@@ -1011,7 +1011,10 @@
       unattempted: Number(scored.unattempted) || 0,
       total: Number(scored.total) || state.publicTest.questions.length,
       percent: Number(scored.percent) || 0,
-      correctAnswers: (scored && scored.correctAnswers) ? scored.correctAnswers : null
+      correctAnswers: (scored && scored.correctAnswers) ? scored.correctAnswers : null,
+      submissionId: (scored && typeof scored.submissionId === "string")
+        ? scored.submissionId
+        : ""
     };
 
     const hideResult = !!(state.publicTest && state.publicTest.hideResult === true);
@@ -1547,7 +1550,7 @@
         body: JSON.stringify({
           testId: state.publicTest.id,
           questionIndex: task.index,
-          userAnswer: task.userIdx
+          submissionId: state.result ? state.result.submissionId : ""
         })
       });
 
