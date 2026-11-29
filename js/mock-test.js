@@ -553,15 +553,26 @@
   async function startSession() {
     if (!state.publicTest || state.sessionId) return;
     try {
+
+      const headers = { "Content-Type": "application/json" };
+
+      try {
+        const token = (window.PK_STUDENT && window.PK_STUDENT.getToken)
+          ? await window.PK_STUDENT.getToken()
+          : null;
+        if (token) headers.Authorization = "Bearer " + token;
+      } catch (e) {}
+
       const res = await fetch(API_BASE + "/sessions/start", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: headers,
         body: JSON.stringify({
           testId: testId,
           testTitle: state.publicTest.title,
           userName: state.userName
         })
       });
+
       if (!res.ok) return;
       const data = await res.json();
       if (data && data.sessionId) {
@@ -663,11 +674,22 @@
     if (hintDivider) hintDivider.style.display = "none";
 
     try {
+
+      const headers = { "Content-Type": "application/json" };
+
+      try {
+        const token = (window.PK_STUDENT && window.PK_STUDENT.getToken)
+          ? await window.PK_STUDENT.getToken()
+          : null;
+        if (token) headers.Authorization = "Bearer " + token;
+      } catch (e) {}
+
       const res = await fetch(API_BASE + "/hint", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: headers,
         body: JSON.stringify({ testId: state.publicTest.id, questionIndex: qIndex })
       });
+
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       const en = (data && data.hintEn) || "";
