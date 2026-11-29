@@ -763,96 +763,83 @@
     return '<span class="' + cls + '">' + safeInitials + '</span>';
   }
 
-  async function init() {
-    try {
-      await window.PK_FIREBASE.ready;
-    } catch (err) {
-      PK_STUDENT.error = err;
+async function init() {
+  try {
+    await window.PK_FIREBASE.ready;
+  } catch (err) {
+    PK_STUDENT.error = err;
+    renderHeader();
+    fireAuthChanged();
+    return;
+  }
+
+  const auth = window.PK_FIREBASE.auth;
+
+  // Pre-warm token so mock-test / dashboard fetch immediately after auth ready.
+  try {
+    if (auth.currentUser) {
+      await auth.currentUser.getIdToken().then(function (t) {
+        try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {}
+      }).catch(function () {});
+    }
+  } catch (e) {}
+
+  auth.onAuthStateChanged(async function (fbUser) {
+    if (fbUser) {
+      PK_STUDENT.user = {
+        uid: fbUser.uid,
+        email: fbUser.email || "",
+        displayName: fbUser.displayName || "",
+        photoURL: fbUser.photoURL || ""
+      };
+
+      storeUser(PK_STUDENT.user);
+
+      try {
+        const token = await fbUser.getIdToken(true);
+        storeToken(token);
+        window.PK_STUDENT._tokenCachedAt = Date.now();
+      } catch (e) {}
+
+      const profile = await fetchProfile();
+      PK_STUDENT.profile = profile;
+      storeProfile(profile);
+
       renderHeader();
       fireAuthChanged();
-      return;
+      applyPremiumStyle();
+
+      // Age gate — check server-side.
+      try {
+        const token = await fbUser.getIdToken();
+        const ageRes = await fetch(API_BASE + "/age/status", {
+          headers: {
+            Authorization: "Bearer " + token,
+            Accept: "application/json"
+          }
+        });
+
+        if (ageRes.ok) {
+          const ageData = await ageRes.json();
+
+          if (!ageData || ageData.verified !== true) {
+            openAgeModal(false);
+          }
+        }
+      } catch (e) {}
+    } else {
+      PK_STUDENT.user = null;
+      PK_STUDENT.profile = null;
+
+      storeUser(null);
+      storeToken(null);
+      storeProfile(null);
+
+      renderHeader();
+      fireAuthChanged();
     }
-
-    const auth = window.PK_FIREBASE.auth;
-
-    // Pre-warm token so mock-test / dashboard fetch immediately after auth ready
-    try {
-      if (auth.currentUser) {
-        await auth.currentUser.getIdToken().then(function (t) {
-          try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {}
-        }).catch(function () {});
-      }
-    } catch (e) {}
-
-    auth.onAuthStateChanged(async function (fbUser) {
-      if (fbUser) {
-        PK_STUDENT.user = {
-          uid: fbUser.uid,
-          email: fbUser.email || "",
-          displayName: fbUser.displayName || "",
-          photoURL: fbUser.photoURL || ""
-        };
-        storeUser(PK_STUDENT.user);
-        try {
-          const token = await fbUser.getIdToken(true);
-          storeToken(token);
-          window.PK_STUDENT._tokenCachedAt = Date.now();
-        } catch (e) {}
-
-        try {
-          const sessUid = sessionStorage.getItem("pk_login_session_uid");
-          if (sessUid !== fbUser.uid) {
-            sessionStorage.setItem("pk_login_session_uid", fbUser.uid);
-            const token = await fbUser.getIdToken();
-            const providerId = (Array.isArray(fbUser.providerData) && fbUser.providerData[0])
-              ? fbUser.providerData[0].providerId : "";
-            fetch(API_BASE + "/students/me/login-event", {
-              method: "POST",
-              headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
-              body: JSON.stringify({
-                provider: providerId || "",
-                userAgent: (navigator.userAgent || "").slice(0, 200)
-              })
-            }).catch(function () {});
-          }
-        } catch (e) {}
-
-        const providers = Array.isArray(fbUser.providerData) ? fbUser.providerData : [];
-        const isGoogleUser = providers.some(function (p) { return p && p.providerId === "google.com"; });
-
-        const profile = await fetchProfile();
-        PK_STUDENT.profile = profile;
-        storeProfile(profile);
-
-        renderHeader();
-        fireAuthChanged();
-        applyPremiumStyle();
-
-        // Age gate — check server-side. Show overlay if not verified.
-        try {
-          const token = await fbUser.getIdToken();
-          const ageRes = await fetch(API_BASE + "/age/status", {
-            headers: { Authorization: "Bearer " + token, Accept: "application/json" }
-          });
-          if (ageRes.ok) {
-            const ageData = await ageRes.json();
-            if (!ageData || ageData.verified !== true) {
-              openAgeModal(false);
-            }
-          }
-        } catch (e) {}
-      } else {
-        try { sessionStorage.removeItem("pk_login_session_uid"); } catch (e) {}
-        PK_STUDENT.user = null;
-        PK_STUDENT.profile = null;
-        storeUser(null);
-        storeToken(null);
-        storeProfile(null);
-        renderHeader();
-        fireAuthChanged();
-      }
-    });
-  }
+  });
+}
 
   try {
     const cu = localStorage.getItem("pk_student_user");
