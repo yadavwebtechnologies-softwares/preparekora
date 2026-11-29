@@ -1508,17 +1508,27 @@
       if (cached) { task.el.textContent = cached; return; }
     } catch (e) {}
 
+
     try {
+      const headers = { "Content-Type": "application/json" };
+
+      try {
+        const token = (window.PK_STUDENT && window.PK_STUDENT.getToken)
+          ? await window.PK_STUDENT.getToken()
+          : null;
+        if (token) headers.Authorization = "Bearer " + token;
+      } catch (e) {}
+
       const res = await fetch(API_BASE + "/explain", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: headers,
         body: JSON.stringify({
-          question: task.question,
-          options: task.options,
-          correctIndex: task.correctIdx,
+          testId: state.publicTest.id,
+          questionIndex: task.index,
           userAnswer: task.userIdx
         })
       });
+
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       const text = (data && data.explanation) || "";
