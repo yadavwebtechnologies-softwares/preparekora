@@ -2476,9 +2476,9 @@
 
   const AN_POLL_MS = 60000;
   const AN_TODAY_MS = 60000;
-  let anPollId = null;
-  let anTodayId = null;
-  let anTickerId = null;
+var anPollId = null;
+var anTodayId = null;
+var anTickerId = null;
   let anLastUpdated = 0;
   let anRefreshInFlight = false;
 
