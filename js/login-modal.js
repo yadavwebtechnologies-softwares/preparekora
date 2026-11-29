@@ -86,9 +86,30 @@
             '<input class="form-input" id="studentSignupDob" type="date">' +
             '<p class="form-hint">You must be 18 or older to create an account.</p>' +
           '</div>' +
-          '<label style="display: flex; align-items: flex-start; gap: 10px; margin: 8px 0 14px; cursor: pointer;">' +
-            '<input type="checkbox" id="studentSignupAgeConsent" style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0;">' +
-            '<span style="font-size: 12px; line-height: 1.5;">I confirm I am 18 years or older and accept the Terms of Service.</span>' +
+          '<div class="form-field" id="studentSignupPrivacyNotice">' +
+            '<p class="form-label">Privacy notice / গোপনীয়তা জাননী</p>' +
+            '<p class="form-hint">' +
+              'We collect your name and email; WhatsApp is optional. Firebase Authentication manages your password. We use account details to provide sign-in, tests, results, test history and support. We also process your test answers, scores and Premium/eBook request details when applicable. Your DOB is checked only to confirm you are 18+ and is not saved in your PrepareKora profile. Firebase/Google and Cloudflare may process data to operate the service. Authorised PrepareKora administrators may access relevant records. We do not use this information for advertising.' +
+            '</p>' +
+            '<p class="form-hint" style="margin-top:8px;">' +
+              'আমি আপোনাৰ নাম আৰু ইমেইল সংগ্ৰহ কৰোঁ; WhatsApp নম্বৰ ঐচ্ছিক। Firebase Authentication-এ আপোনাৰ পাছৱৰ্ড পৰিচালনা কৰে। ছাইন ইন, পৰীক্ষা, ফলাফল, পৰীক্ষাৰ ইতিহাস আৰু সহায় আগবঢ়াবলৈ একাউণ্টৰ তথ্য ব্যৱহাৰ কৰা হয়। আপোনাৰ পৰীক্ষাৰ উত্তৰ, নম্বৰ আৰু প্ৰযোজ্য ক্ষেত্ৰত Premium/eBook অনুৰোধৰ তথ্যও প্ৰক্ৰিয়াকৰণ কৰা হয়। আপোনাৰ জন্মতাৰিখ কেৱল ১৮+ বয়স নিশ্চিত কৰিবলৈ পৰীক্ষা কৰা হয় আৰু PrepareKora profile-ত সংৰক্ষণ কৰা নহয়। সেৱা চলাবলৈ Firebase/Google আৰু Cloudflare-এ তথ্য প্ৰক্ৰিয়াকৰণ কৰিব পাৰে। অনুমোদিত PrepareKora প্ৰশাসকে প্ৰাসংগিক তথ্য চাব পাৰে। এই তথ্য বিজ্ঞাপনৰ বাবে ব্যৱহাৰ কৰা নহয়।' +
+            '</p>' +
+            '<p class="form-hint" style="margin-top:8px;">' +
+              '<a href="privacy.html" target="_blank" rel="noopener">Read full Privacy Notice</a> · ' +
+              '<a href="terms.html" target="_blank" rel="noopener">Read Terms of Service</a>' +
+            '</p>' +
+          '</div>' +
+          '<label style="display:flex;align-items:flex-start;gap:10px;margin:8px 0 10px;cursor:pointer;">' +
+            '<input type="checkbox" id="studentSignupPrivacyConsent" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;">' +
+            '<span style="font-size:12px;line-height:1.5;">I have read the Privacy Notice and consent to the use of my information for the purposes explained above.</span>' +
+          '</label>' +
+          '<label style="display:flex;align-items:flex-start;gap:10px;margin:8px 0 10px;cursor:pointer;">' +
+            '<input type="checkbox" id="studentSignupTermsConsent" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;">' +
+            '<span style="font-size:12px;line-height:1.5;">I agree to the Terms of Service.</span>' +
+          '</label>' +
+          '<label style="display:flex;align-items:flex-start;gap:10px;margin:8px 0 14px;cursor:pointer;">' +
+            '<input type="checkbox" id="studentSignupAgeConsent" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;">' +
+            '<span style="font-size:12px;line-height:1.5;">I declare that I am 18 years or older.</span>' +
           '</label>' +
               '<p class="auth-form-error" id="studentSignupError" hidden></p>' +
               '<button class="btn btn-primary btn-block" type="submit">Create account</button>' +
@@ -233,20 +254,228 @@
 
   function handleGoogle() {
     clearErrors();
+
+    const signupMode = currentMode === "signup";
+    let signupData = null;
+
+    if (signupMode) {
+      const nameEl = document.getElementById("studentSignupName");
+      const waEl = document.getElementById("studentSignupWhatsApp");
+      const dobEl = document.getElementById("studentSignupDob");
+      const privacyEl = document.getElementById("studentSignupPrivacyConsent");
+      const termsEl = document.getElementById("studentSignupTermsConsent");
+      const ageEl = document.getElementById("studentSignupAgeConsent");
+
+      const name = nameEl.value.trim();
+      const wa = waEl.value.replace(/[\s-]/g, "");
+      const dob = dobEl ? dobEl.value : "";
+
+      if (name.length < 2) {
+        showError("signup", "Please enter your name");
+        nameEl.focus();
+        return;
+      }
+
+      if (wa && !/^[0-9]{10,15}$/.test(wa)) {
+        showError("signup", "Enter a valid WhatsApp number");
+        waEl.focus();
+        return;
+      }
+
+      if (!dob) {
+        showError("signup", "Enter your date of birth");
+        if (dobEl) dobEl.focus();
+        return;
+      }
+
+      if (!privacyEl || !privacyEl.checked) {
+        showError("signup", "Please read and accept the Privacy Notice");
+        if (privacyEl) privacyEl.focus();
+        return;
+      }
+
+      if (!termsEl || !termsEl.checked) {
+        showError("signup", "You must agree to the Terms of Service");
+        if (termsEl) termsEl.focus();
+        return;
+      }
+
+      if (!ageEl || !ageEl.checked) {
+        showError("signup", "You must declare that you are 18 or older");
+        if (ageEl) ageEl.focus();
+        return;
+      }
+
+      const parts = dob.split("-").map(Number);
+      const birthDate = new Date(Date.UTC(
+        parts[0],
+        parts[1] - 1,
+        parts[2]
+      ));
+
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(dob) ||
+        !Number.isFinite(birthDate.getTime()) ||
+        birthDate.getUTCFullYear() !== parts[0] ||
+        birthDate.getUTCMonth() !== parts[1] - 1 ||
+        birthDate.getUTCDate() !== parts[2]
+      ) {
+        showError("signup", "Enter a valid date of birth");
+        if (dobEl) dobEl.focus();
+        return;
+      }
+
+      const today = new Date();
+      let age = today.getUTCFullYear() - birthDate.getUTCFullYear();
+      const monthDifference =
+        today.getUTCMonth() - birthDate.getUTCMonth();
+
+      if (
+        monthDifference < 0 ||
+        (monthDifference === 0 &&
+          today.getUTCDate() < birthDate.getUTCDate())
+      ) {
+        age--;
+      }
+
+      if (
+        birthDate.getTime() >= Date.UTC(
+          today.getUTCFullYear(),
+          today.getUTCMonth(),
+          today.getUTCDate()
+        ) ||
+        age < 18 ||
+        age > 100
+      ) {
+        showError(
+          "signup",
+          age < 18
+            ? "You must be 18 or older to create an account"
+            : "Enter a valid date of birth"
+        );
+        if (dobEl) dobEl.focus();
+        return;
+      }
+
+      signupData = { name: name, whatsapp: wa, dob: dob };
+    }
+
     setLoading(true);
+
     window.PK_STUDENT.loginWithGoogle()
-      .then(function () { closeModal(); })
+      .then(function (result) {
+        const user = result && result.user
+          ? result.user
+          : window.PK_FIREBASE.auth.currentUser;
+
+        if (!user) {
+          throw new Error("Google sign-in did not return a user.");
+        }
+
+        const additionalInfo = result && result.additionalUserInfo;
+        const newUser = !!(
+          additionalInfo && additionalInfo.isNewUser === true
+        );
+
+        if (!signupMode && newUser) {
+          return Promise.resolve(
+            typeof user.delete === "function" ? user.delete() : null
+          ).catch(function () {
+            // Do not continue as a normal sign-in.
+          }).then(function () {
+            setMode("signup");
+            showError(
+              "signup",
+              "This is a new Google account. Review the Privacy Notice, agree to the Terms, complete the 18+ declaration, then continue with Google."
+            );
+          });
+        }
+
+        if (!signupMode) {
+          closeModal();
+          return;
+        }
+
+        return user.getIdToken().then(function (token) {
+          function postJSON(path, payload, label) {
+            return fetch(
+              "https://preparekora-api.yadavsubba2003.workers.dev/api" + path,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: "Bearer " + token
+                },
+                body: JSON.stringify(payload)
+              }
+            ).then(function (res) {
+              return res.json().catch(function () {
+                return null;
+              }).then(function (data) {
+                if (!res.ok) {
+                  throw new Error(
+                    (data && data.error) ||
+                    (label + " failed: HTTP " + res.status)
+                  );
+                }
+                return data;
+              });
+            });
+          }
+
+          return postJSON(
+            "/age/submit",
+            {
+              dateOfBirth: signupData.dob,
+              ageConsent: true,
+              method: "self_declared"
+            },
+            "Age declaration"
+          ).then(function () {
+            return postJSON(
+              "/students/me/privacy-consent",
+              {
+                privacyConsent: true,
+                termsAccepted: true,
+                noticeVersion: "2026-11-29-v1",
+                termsVersion: "2026-11-29-v1",
+                language:
+                  window.PK && window.PK.lang === "as" ? "as" : "en",
+                name: signupData.name,
+                whatsapp: signupData.whatsapp
+              },
+              "Privacy consent"
+            );
+          }).then(function () {
+            closeModal();
+            document.dispatchEvent(new CustomEvent("pk:age-verified"));
+            document.dispatchEvent(new CustomEvent("pk:privacy-consent-saved"));
+          });
+        });
+      })
       .catch(function (err) {
         const code = (err && err.code) || "";
-        if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
-          // silent — user closed popup
-        } else if (code === "auth/popup-blocked") {
-          showError("signin", "Popup blocked. Please allow popups and try again.");
+        const which = currentMode === "signup" ? "signup" : "signin";
+
+        if (
+          code === "auth/popup-closed-by-user" ||
+          code === "auth/cancelled-popup-request"
+        ) {
+          return;
+        }
+
+        if (code === "auth/popup-blocked") {
+          showError(which, "Popup blocked. Please allow popups and try again.");
         } else {
-          showError("signin", (err && err.message) || "Google sign-in failed");
+          showError(
+            which,
+            (err && err.message) || "Google sign-in failed"
+          );
         }
       })
-      .finally(function () { setLoading(false); });
+      .finally(function () {
+        setLoading(false);
+      });
   }
 
   function handleSignin(e) {
@@ -279,60 +508,193 @@
   function handleSignup(e) {
     e.preventDefault();
     clearErrors();
+
     const nameEl = document.getElementById("studentSignupName");
     const emailEl = document.getElementById("studentSignupEmail");
     const passEl = document.getElementById("studentSignupPassword");
     const waEl = document.getElementById("studentSignupWhatsApp");
     const dobEl = document.getElementById("studentSignupDob");
-    const consEl = document.getElementById("studentSignupAgeConsent");
+    const privacyEl = document.getElementById("studentSignupPrivacyConsent");
+    const termsEl = document.getElementById("studentSignupTermsConsent");
+    const ageEl = document.getElementById("studentSignupAgeConsent");
 
     const name = nameEl.value.trim();
     const email = emailEl.value.trim();
     const password = passEl.value;
     const wa = waEl.value.replace(/[\s-]/g, "");
     const dob = dobEl ? dobEl.value : "";
-    const consent = consEl ? consEl.checked : false;
 
-    if (name.length < 2) { showError("signup", "Please enter your name"); nameEl.focus(); return; }
-    if (!email) { showError("signup", "Enter your email"); emailEl.focus(); return; }
-    if (password.length < 6) { showError("signup", "Password must be at least 6 characters"); passEl.focus(); return; }
-    if (wa.length > 0 && !/^[0-9]{10,15}$/.test(wa)) { showError("signup", "Enter a valid WhatsApp number"); waEl.focus(); return; }
-    if (!dob) { showError("signup", "Enter your date of birth"); if (dobEl) dobEl.focus(); return; }
-    if (!consent) { showError("signup", "You must confirm the 18+ declaration"); if (consEl) consEl.focus(); return; }
+    if (name.length < 2) {
+      showError("signup", "Please enter your name");
+      nameEl.focus();
+      return;
+    }
 
-    // Client-side 18+ pre-check (server re-validates)
-    const dobMs = Date.parse(dob + "T00:00:00Z");
-    const now = new Date();
-    let age = now.getUTCFullYear() - new Date(dobMs).getUTCFullYear();
-    const md = now.getUTCMonth() - new Date(dobMs).getUTCMonth();
-    if (md < 0 || (md === 0 && now.getUTCDate() < new Date(dobMs).getUTCDate())) age--;
-    if (age < 18) { showError("signup", "You must be 18 or older to create an account"); if (dobEl) dobEl.focus(); return; }
-    if (age > 100) { showError("signup", "Invalid date of birth"); if (dobEl) dobEl.focus(); return; }
+    if (!email) {
+      showError("signup", "Enter your email");
+      emailEl.focus();
+      return;
+    }
+
+    if (password.length < 6) {
+      showError("signup", "Password must be at least 6 characters");
+      passEl.focus();
+      return;
+    }
+
+    if (wa.length > 0 && !/^[0-9]{10,15}$/.test(wa)) {
+      showError("signup", "Enter a valid WhatsApp number");
+      waEl.focus();
+      return;
+    }
+
+    if (!dob) {
+      showError("signup", "Enter your date of birth");
+      if (dobEl) dobEl.focus();
+      return;
+    }
+
+    if (!privacyEl || !privacyEl.checked) {
+      showError("signup", "Please read and accept the Privacy Notice");
+      if (privacyEl) privacyEl.focus();
+      return;
+    }
+
+    if (!termsEl || !termsEl.checked) {
+      showError("signup", "You must agree to the Terms of Service");
+      if (termsEl) termsEl.focus();
+      return;
+    }
+
+    if (!ageEl || !ageEl.checked) {
+      showError("signup", "You must declare that you are 18 or older");
+      if (ageEl) ageEl.focus();
+      return;
+    }
+
+    // Validate the date and calculate age before creating the account.
+    const dobParts = dob.split("-").map(Number);
+    const birthDate = new Date(Date.UTC(
+      dobParts[0],
+      dobParts[1] - 1,
+      dobParts[2]
+    ));
+
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(dob) ||
+      !Number.isFinite(birthDate.getTime()) ||
+      birthDate.getUTCFullYear() !== dobParts[0] ||
+      birthDate.getUTCMonth() !== dobParts[1] - 1 ||
+      birthDate.getUTCDate() !== dobParts[2]
+    ) {
+      showError("signup", "Enter a valid date of birth");
+      if (dobEl) dobEl.focus();
+      return;
+    }
+
+    const today = new Date();
+    let age = today.getUTCFullYear() - birthDate.getUTCFullYear();
+    const monthDifference =
+      today.getUTCMonth() - birthDate.getUTCMonth();
+
+    if (
+      monthDifference < 0 ||
+      (monthDifference === 0 &&
+        today.getUTCDate() < birthDate.getUTCDate())
+    ) {
+      age--;
+    }
+
+    if (birthDate.getTime() >= Date.UTC(
+      today.getUTCFullYear(),
+      today.getUTCMonth(),
+      today.getUTCDate()
+    )) {
+      showError("signup", "Date of birth must be in the past");
+      if (dobEl) dobEl.focus();
+      return;
+    }
+
+    if (age < 18) {
+      showError("signup", "You must be 18 or older to create an account");
+      if (dobEl) dobEl.focus();
+      return;
+    }
+
+    if (age > 100) {
+      showError("signup", "Invalid date of birth");
+      if (dobEl) dobEl.focus();
+      return;
+    }
 
     setLoading(true);
+
     window.PK_STUDENT.signup(email, password, name, wa)
       .then(function (cred) {
-        // Submit age verification to backend after Firebase account created
+        if (!cred || !cred.user) {
+          throw new Error("Account creation failed. Please try again.");
+        }
+
         return cred.user.getIdToken().then(function (token) {
-          return fetch("https://preparekora-api.yadavsubba2003.workers.dev/api/age/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-            body: JSON.stringify({ dateOfBirth: dob, ageConsent: true, method: "self_declared" })
-          }).then(function (res) {
-            if (!res.ok) {
-              return res.json().catch(function () { return null; }).then(function (data) {
-                throw new Error((data && data.error) || ("Age verification failed: HTTP " + res.status));
+          function postJSON(path, payload, errorLabel) {
+            return fetch(
+              "https://preparekora-api.yadavsubba2003.workers.dev/api" + path,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: "Bearer " + token
+                },
+                body: JSON.stringify(payload)
+              }
+            ).then(function (res) {
+              return res.json().catch(function () {
+                return null;
+              }).then(function (data) {
+                if (!res.ok) {
+                  throw new Error(
+                    (data && data.error) ||
+                    (errorLabel + " failed: HTTP " + res.status)
+                  );
+                }
+                return data;
               });
-            }
-            return res.json();
+            });
+          }
+
+          // First save the server-validated adult declaration.
+          return postJSON(
+            "/age/submit",
+            {
+              dateOfBirth: dob,
+              ageConsent: true,
+              method: "self_declared"
+            },
+            "Age declaration"
+          ).then(function () {
+            // Save privacy consent and Terms acceptance separately.
+            return postJSON(
+              "/students/me/privacy-consent",
+              {
+                privacyConsent: true,
+                termsAccepted: true,
+                noticeVersion: "2026-11-29-v1",
+                termsVersion: "2026-11-29-v1",
+                name: name,
+                whatsapp: wa
+              },
+              "Privacy consent"
+            );
           });
         }).then(function () {
           closeModal();
           document.dispatchEvent(new CustomEvent("pk:age-verified"));
+          document.dispatchEvent(new CustomEvent("pk:privacy-consent-saved"));
         });
       })
       .catch(function (err) {
         const code = (err && err.code) || "";
+
         if (code === "auth/email-already-in-use") {
           showError("signup", "An account with this email already exists. Try signing in.");
         } else if (code === "auth/invalid-email") {
@@ -340,10 +702,15 @@
         } else if (code === "auth/weak-password") {
           showError("signup", "Password is too weak");
         } else {
-          showError("signup", (err && err.message) || "Sign-up failed");
+          showError(
+            "signup",
+            (err && err.message) || "Sign-up failed. Please try again."
+          );
         }
       })
-      .finally(function () { setLoading(false); });
+      .finally(function () {
+        setLoading(false);
+      });
   }
 
   function handleForgotPassword() {
