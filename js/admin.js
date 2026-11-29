@@ -251,11 +251,26 @@
 
   function showLogin() {
     stopLivePolling();
-    state.admin = null; state.tests = []; state.editing = null;
-    const u = $id("loginUser"), p = $id("loginPass"), e = $id("loginError");
-    if (u) u.value = ""; if (p) p.value = ""; if (e) e.hidden = true;
+    stopAnalyticsPolling();
+
+    state.admin = null;
+    state.tests = [];
+    state.editing = null;
+
+    const u = $id("loginUser");
+    const p = $id("loginPass");
+    const e = $id("loginError");
+
+    if (u) u.value = "";
+    if (p) p.value = "";
+    if (e) e.hidden = true;
+
     showScreen("login");
   }
+
+  document.addEventListener("pk:admin-session-ended", function () {
+    showLogin();
+  });
 
   const loginForm = $id("loginForm");
   if (loginForm) {
