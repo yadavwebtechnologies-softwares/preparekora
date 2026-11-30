@@ -343,25 +343,38 @@ function setMode(mode) {
     }, 150);
   }
 
-  function clearErrors() {
-    ["studentSigninError", "studentSignupError"].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) { el.textContent = ""; el.hidden = true; }
-    });
-  }
+function clearErrors() {
+  [
+    "studentSigninError",
+    "studentSignupError",
+    "studentConsentError"
+  ].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = "";
+      el.hidden = true;
+    }
+  });
+}
 
   function setLoading(loading) {
     const buttons = document.querySelectorAll("#studentLoginOverlay button[type='submit'], #studentGoogleBtn");
     buttons.forEach(function (b) { b.disabled = !!loading; });
   }
 
-  function showError(which, msg) {
-    const id = which === "signup" ? "studentSignupError" : "studentSigninError";
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = msg;
-    el.hidden = false;
-  }
+function showError(which, msg) {
+  const ids = {
+    signup: "studentSignupError",
+    consent: "studentConsentError",
+    signin: "studentSigninError"
+  };
+
+  const el = document.getElementById(ids[which] || ids.signin);
+  if (!el) return;
+
+  el.textContent = msg;
+  el.hidden = false;
+}
 
   /* ---------- handlers ---------- */
 
@@ -826,6 +839,99 @@ function setMode(mode) {
       });
   }
 
+  function handleConsent(e) {
+  e.preventDefault();
+  clearErrors();
+
+  const privacyEl = document.getElementById("studentExistingPrivacyConsent");
+  const termsEl = document.getElementById("studentExistingTermsConsent");
+
+  if (!privacyEl || !privacyEl.checked) {
+    showError("consent", "Please accept the Privacy Notice to continue.");
+    if (privacyEl) privacyEl.focus();
+    return;
+  }
+
+  if (!termsEl || !termsEl.checked) {
+    showError("consent", "Please agree to the Terms of Service.");
+    if (termsEl) termsEl.focus();
+    return;
+  }
+
+  setLoading(true);
+
+  (async function () {
+    await window.PK_FIREBASE.ready;
+
+    const auth = window.PK_FIREBASE.auth;
+    const user = auth && auth.currentUser;
+
+    if (!user) {
+      throw new Error("Your session has expired. Please sign in again.");
+    }
+
+    const token = await user.getIdToken(true);
+    const profile = window.PK_STUDENT.profile || {};
+
+    const name = String(profile.name || user.displayName || "").trim();
+    const whatsapp = String(profile.whatsapp || "").trim();
+
+    const response = await fetch(
+      "https://preparekora-api.yadavsubba2003.workers.dev/api/students/me/privacy-consent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token
+        },
+        body: JSON.stringify({
+          privacyConsent: true,
+          termsAccepted: true,
+          noticeVersion: "2026-11-29-v1",
+          termsVersion: "2026-11-29-v1",
+          language: window.PK && window.PK.lang === "as" ? "as" : "en",
+          name: name,
+          whatsapp: whatsapp
+        })
+      }
+    );
+
+    const data = await response.json().catch(function () {
+      return null;
+    });
+
+    if (
+      !response.ok ||
+      !data ||
+      data.ok !== true ||
+      data.consentRequired !== false
+    ) {
+      throw new Error(
+        (data && data.error) || "Unable to save consent. Please try again."
+      );
+    }
+
+    if (data.profile) {
+      window.PK_STUDENT.profile = data.profile;
+    }
+
+    closeModal();
+
+    document.dispatchEvent(
+      new CustomEvent("pk:privacy-consent-saved")
+    );
+  })()
+    .catch(function (err) {
+      showError(
+        "consent",
+        (err && err.message) || "Unable to save consent. Please try again."
+      );
+    })
+    .finally(function () {
+      setLoading(false);
+    });
+}
+
   function handleForgotPassword() {
     clearErrors();
     const emailEl = document.getElementById("studentSigninEmail");
@@ -880,8 +986,11 @@ function setMode(mode) {
     const signinForm = document.getElementById("studentSigninForm");
     if (signinForm) signinForm.addEventListener("submit", handleSignin);
 
-    const signupForm = document.getElementById("studentSignupForm");
-    if (signupForm) signupForm.addEventListener("submit", handleSignup);
+const signupForm = document.getElementById("studentSignupForm");
+if (signupForm) signupForm.addEventListener("submit", handleSignup);
+
+const consentForm = document.getElementById("studentConsentForm");
+if (consentForm) consentForm.addEventListener("submit", handleConsent);
 
     const forgot = document.getElementById("studentForgotPassword");
     if (forgot) forgot.addEventListener("click", handleForgotPassword);
