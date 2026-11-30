@@ -708,7 +708,14 @@ function updateAssameseFontPreview() {
       throw new Error((data && data.error) || ("HTTP " + res.status));
     }
 
-    toast("Assamese font saved", "success");
+if (typeof window.PK_APPLY_ASSAMESE_FONT === "function") {
+  window.PK_APPLY_ASSAMESE_FONT(font);
+}
+
+updateAssameseFontPreview();
+
+toast("Assamese font saved", "success");
+    
   } catch (err) {
     if (errEl) {
       errEl.textContent = err.message || "Save failed";
