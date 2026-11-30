@@ -809,24 +809,71 @@ async function init() {
       fireAuthChanged();
       applyPremiumStyle();
 
-      // Age gate — check server-side.
+      // Age gate — check server-side first.
+      let consentCheckToken = null;
+      let ageVerified = false;
+
       try {
-        const token = await fbUser.getIdToken();
+        consentCheckToken = await fbUser.getIdToken();
+
         const ageRes = await fetch(API_BASE + "/age/status", {
           headers: {
-            Authorization: "Bearer " + token,
+            Authorization: "Bearer " + consentCheckToken,
             Accept: "application/json"
           }
         });
 
         if (ageRes.ok) {
           const ageData = await ageRes.json();
-
-          if (!ageData || ageData.verified !== true) {
-            openAgeModal(false);
-          }
+          ageVerified = !!(ageData && ageData.verified === true);
         }
       } catch (e) {}
+
+      if (!ageVerified) {
+        openAgeModal(false);
+        return;
+      }
+
+      // Check current Privacy Notice and Terms acceptance.
+      try {
+        const consentRes = await fetch(
+          API_BASE + "/students/me/privacy-consent",
+          {
+            headers: {
+              Authorization: "Bearer " + consentCheckToken,
+              Accept: "application/json"
+            }
+          }
+        );
+
+        if (!consentRes.ok) {
+          throw new Error("Unable to check privacy consent.");
+        }
+
+        const consentData = await consentRes.json();
+
+        if (!consentData ||
+            typeof consentData.consentRequired !== "boolean") {
+          throw new Error("Invalid privacy consent response.");
+        }
+
+        if (consentData.consentRequired === true) {
+          document.dispatchEvent(
+            new CustomEvent("pk:open-login-modal", {
+              detail: { mode: "consent" }
+            })
+          );
+        }
+      } catch (e) {
+        PK_STUDENT.error = e;
+
+        // Do not silently assume that consent has been recorded.
+        document.dispatchEvent(
+          new CustomEvent("pk:open-login-modal", {
+            detail: { mode: "consent" }
+          })
+        );
+      }
     } else {
       PK_STUDENT.user = null;
       PK_STUDENT.profile = null;
