@@ -1549,3 +1549,34 @@
 .auth-modal .is-hidden {
   display: none !important;
 }
+/* PrepareKora Assamese font options */
+
+@font-face {
+  font-family: "Jyotirupa";
+  src: url("fonts/Jyotirupa.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0980-09FF;
+}
+
+@font-face {
+  font-family: "Rangmon";
+  src: url("fonts/Rangmon.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0980-09FF;
+}
+
+/* Default Assamese font: Jyotirupa */
+html[lang="as"]:not([data-assamese-font="rangmon"]) body {
+  font-family: "Jyotirupa", Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+}
+
+/* Admin-selected Rangmon font */
+html[lang="as"][data-assamese-font="rangmon"] body {
+  font-family: "Rangmon", Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+}
