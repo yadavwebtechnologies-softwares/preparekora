@@ -1580,3 +1580,17 @@ html[lang="as"][data-assamese-font="rangmon"] body {
   font-family: "Rangmon", Arial, Helvetica, sans-serif;
   font-synthesis: none;
 }
+/* Smooth Assamese font switching */
+body.pk-assamese-font-transition {
+  transition: opacity 180ms ease;
+}
+
+body.pk-assamese-font-transition.pk-assamese-font-hidden {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.pk-assamese-font-transition {
+    transition: none;
+  }
+}
