@@ -629,17 +629,95 @@
     }
   }
 
-  async function loadTrialQuota() {
-    const input = $id("trialQuotaInput");
-    if (!input) return;
-    try {
-      const res = await fetch(API_BASE + "/settings", { headers: { Accept: "application/json" } });
-      if (res.ok) {
-        const data = await res.json();
-        if (Number.isInteger(data.trialQuota)) input.value = String(data.trialQuota);
-      }
-    } catch (e) {}
+async function loadTrialQuota() {
+  const input = $id("trialQuotaInput");
+  const fontSelect = $id("assameseFontSelect");
+
+  try {
+    const res = await fetch(API_BASE + "/settings", {
+      headers: { Accept: "application/json" }
+    });
+
+    if (!res.ok) return;
+
+    const data = await res.json();
+
+    if (input && Number.isInteger(data.trialQuota)) {
+      input.value = String(data.trialQuota);
+    }
+
+    if (fontSelect) {
+      fontSelect.value =
+        data.assameseFont === "rangmon" ? "rangmon" : "jyotirupa";
+
+      updateAssameseFontPreview();
+    }
+  } catch (e) {}
+}
+
+function updateAssameseFontPreview() {
+  const select = $id("assameseFontSelect");
+  const preview = $id("assameseFontPreview");
+
+  if (!select || !preview) return;
+
+  preview.style.fontFamily =
+    select.value === "rangmon"
+      ? '"Rangmon", sans-serif'
+      : '"Jyotirupa", sans-serif';
+
+  preview.style.fontWeight = "400";
+}
+  async function saveAssameseFontAdmin() {
+  const select = $id("assameseFontSelect");
+  const errEl = $id("assameseFontError");
+  const btn = $id("saveAssameseFontBtn");
+
+  if (!select || !btn) return;
+  if (errEl) errEl.hidden = true;
+
+  const font = select.value;
+
+  if (font !== "jyotirupa" && font !== "rangmon") {
+    if (errEl) {
+      errEl.textContent = "Invalid font selection.";
+      errEl.hidden = false;
+    }
+    return;
   }
+
+  btn.disabled = true;
+
+  try {
+    const token = getIdToken();
+
+    const res = await fetch(API_BASE + "/settings", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({ assameseFont: font })
+    });
+
+    const data = await res.json().catch(function () {
+      return null;
+    });
+
+    if (!res.ok) {
+      throw new Error((data && data.error) || ("HTTP " + res.status));
+    }
+
+    toast("Assamese font saved", "success");
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = err.message || "Save failed";
+      errEl.hidden = false;
+    }
+  } finally {
+    btn.disabled = false;
+  }
+}
 
   async function saveTrialQuota() {
     const input = $id("trialQuotaInput");
@@ -866,6 +944,16 @@
     } finally {
       if (saveBtn) saveBtn.disabled = false;
     }
+  }
+    const assameseFontSelect = $id("assameseFontSelect");
+  const saveAssameseFontBtn = $id("saveAssameseFontBtn");
+
+  if (assameseFontSelect) {
+    assameseFontSelect.addEventListener("change", updateAssameseFontPreview);
+  }
+
+  if (saveAssameseFontBtn) {
+    saveAssameseFontBtn.addEventListener("click", saveAssameseFontAdmin);
   }
 
   const settingsForm = $id("settingsForm");
