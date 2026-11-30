@@ -643,36 +643,69 @@
   };
 
   window.PK = PK;
+  
     // Load the Assamese font selected in Admin Settings.
-  async function loadAssameseFontPreference() {
-    const root = document.documentElement;
+function applyAssameseFontPreference(font) {
+  const root = document.documentElement;
+  const nextFont = font === "rangmon" ? "rangmon" : "jyotirupa";
 
-    // Default font if the saved preference is unavailable.
-    root.dataset.assameseFont = "jyotirupa";
+  if (root.dataset.assameseFont === nextFont) return;
 
-    try {
-      const res = await fetch(
-        "https://preparekora-api.yadavsubba2003.workers.dev/api/settings",
-        {
-          headers: { Accept: "application/json" }
-        }
-      );
+  const body = document.body;
 
-      if (!res.ok) return;
-
-      const data = await res.json();
-
-      root.dataset.assameseFont =
-        data.assameseFont === "rangmon"
-          ? "rangmon"
-          : "jyotirupa";
-
-    } catch (e) {
-      // Keep Jyotirupa as the default.
-    }
+  if (!body || root.lang !== "as") {
+    root.dataset.assameseFont = nextFont;
+    return;
   }
 
-  loadAssameseFontPreference();
+  body.classList.add("pk-assamese-font-transition");
+
+  // Start the fade-out before changing the font.
+  void body.offsetWidth;
+  body.classList.add("pk-assamese-font-hidden");
+
+  window.setTimeout(function () {
+    root.dataset.assameseFont = nextFont;
+
+    window.setTimeout(function () {
+      body.classList.remove("pk-assamese-font-hidden");
+
+      window.setTimeout(function () {
+        body.classList.remove("pk-assamese-font-transition");
+      }, 220);
+
+    }, 30);
+
+  }, 180);
+}
+
+async function loadAssameseFontPreference() {
+  const root = document.documentElement;
+
+  root.dataset.assameseFont = "jyotirupa";
+
+  try {
+    const res = await fetch(
+      "https://preparekora-api.yadavsubba2003.workers.dev/api/settings",
+      {
+        headers: { Accept: "application/json" }
+      }
+    );
+
+    if (!res.ok) return;
+
+    const data = await res.json();
+
+    applyAssameseFontPreference(data.assameseFont);
+
+  } catch (e) {
+    // Keep Jyotirupa as the default.
+  }
+}
+
+window.PK_APPLY_ASSAMESE_FONT = applyAssameseFontPreference;
+
+loadAssameseFontPreference();
 
   function applyAll() {
     document.documentElement.lang = PK.lang;
