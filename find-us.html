@@ -73,18 +73,19 @@
     </div>
   </header>
 
+
   <main class="page-container legal-content contact-page">
 
     <section class="page-heading">
       <h1>Contact Us</h1>
-      <p>Send your question, request, feedback, or complaint.</p>
+      <p>Send your question, support request, feedback, privacy request, or complaint.</p>
     </section>
 
     <div class="card contact-form-card">
       <p class="eyebrow">Contact form</p>
       <h2 class="contact-card-title">How can we help?</h2>
       <p class="muted-text contact-intro">
-        Choose the relevant category and describe your request. Your email app will open with a prepared message addressed to our support email. Review it and press Send to submit it.
+        Choose the relevant category and describe your request. Your email app will open with a prepared message addressed to our contact email. Review the message and press Send to submit it. This form does not send information directly in the background.
       </p>
 
       <form class="contact-form" id="contactForm">
@@ -127,7 +128,9 @@
 
         <div class="contact-form-actions">
           <button class="btn btn-primary" type="submit">Continue to email</button>
-          <p class="contact-form-note" id="contactFormNote" role="status">This form prepares an email; it does not submit directly in the background.</p>
+          <p class="contact-form-note" id="contactFormNote" role="status">
+            This form prepares an email for you to review and send. Do not include passwords, OTPs, UPI PINs, card details, or banking security credentials.
+          </p>
         </div>
       </form>
     </div>
@@ -137,10 +140,10 @@
         <p class="eyebrow">WhatsApp</p>
         <h2 class="contact-card-title">Quick questions</h2>
         <p class="muted-text">
-          For brief questions, you can use WhatsApp. For privacy requests, detailed reports, or formal grievances, please use the contact form.
+          For brief questions about PrepareKora, you can contact the operator through WhatsApp at +91 7896579939. For privacy requests, personal-data matters, detailed reports, or formal grievances, please use the contact form or email. Avoid sending passwords, OTPs, UPI PINs, or banking security credentials.
         </p>
         <div class="form-actions contact-compact-actions">
-          <a class="btn btn-primary" href="https://wa.me/916003729522" target="_blank" rel="noopener">Open WhatsApp</a>
+          <a class="btn btn-primary" href="https://wa.me/917896579939" target="_blank" rel="noopener">Open WhatsApp</a>
         </div>
       </div>
 
@@ -148,7 +151,7 @@
         <p class="eyebrow">Community</p>
         <h2 class="contact-card-title">Join other aspirants</h2>
         <p class="muted-text">
-          Join the PrepareKora student community for test announcements, discussions, and peer support.
+          Join the PrepareKora student community for test announcements, discussions, and peer support. Community groups are separate from private support channels. Other group participants may be able to see your WhatsApp profile information and phone number. Do not share personal account details, private documents, payment information, or sensitive data in the group.
         </p>
         <div class="form-actions contact-compact-actions">
           <a class="btn btn-primary" href="https://chat.whatsapp.com/DLrcA98MrlYKOeZ5DMeN5Z" target="_blank" rel="noopener">Join community</a>
@@ -157,15 +160,19 @@
     </div>
 
     <div class="card contact-details-card">
-      <p class="eyebrow">Official contact</p>
-      <h2 class="contact-card-title">Yadav Web Technologies</h2>
+      <p class="eyebrow">Operator and grievance contact</p>
+      <h2 class="contact-card-title">PrepareKora</h2>
       <p class="muted-text">
-        <strong>Grievance Officer:</strong> Yadav Subba<br>
-        <strong>Designation:</strong> Grievance Officer<br>
-        <strong>Email:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a>
+        <strong>Operator:</strong> Yadav Subba<br>
+        <strong>Privacy and Grievance Contact:</strong> Yadav Subba<br>
+        <strong>Email:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a><br>
+        <strong>WhatsApp / Mobile:</strong> <a href="https://wa.me/917896579939" target="_blank" rel="noopener">+91 7896579939</a>
       </p>
       <p class="muted-text contact-operator-note">
-        Yadav Web Technologies is the business name used for this web-based startup. The platform is maintained online; no public walk-in office address is listed here.
+        PrepareKora is an independently operated online project maintained by Yadav Subba. Yadav Web Technologies is an unregistered project name used by the operator; it is not a separate incorporated company or legal entity. This is an online project, and no public walk-in office is currently provided.
+      </p>
+      <p class="muted-text">
+        For privacy requests and grievances, please use the contact form or email. We will review and handle requests within the time limits required by applicable law.
       </p>
     </div>
 
@@ -255,7 +262,7 @@
           const recipient = "yadavwebdeveloper@gmail.com";
           const subject = "PrepareKora Contact: " + topic;
           const body = [
-            "Hello Yadav Web Technologies,",
+            "Hello,",
             "",
             "Name: " + name,
             "Reply email: " + email,
@@ -273,6 +280,7 @@
       }
     })();
   </script>
+
 
   <script src="js/firebase-loader.js"></script>
   <script src="js/student-auth.js"></script>
