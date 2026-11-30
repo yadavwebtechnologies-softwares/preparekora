@@ -116,6 +116,32 @@
               '<p class="auth-form-hint">By creating an account you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy</a>.</p>' +
             '</form>' +
 
+            '<form id="studentConsentForm" class="auth-form is-hidden" novalidate>' +
+              '<div class="form-field" id="studentExistingPrivacyNotice">' +
+                '<p class="form-label">Privacy notice / গোপনীয়তা জাননী</p>' +
+                '<p class="form-hint">' +
+                  'We collect your name and email; WhatsApp is optional. Firebase Authentication manages your password. We use account details to provide sign-in, tests, results, test history and support. We also process your test answers, scores and Premium/eBook request details when applicable. Your DOB is checked only to confirm you are 18+ and is not saved in your PrepareKora profile. Firebase/Google and Cloudflare may process data to operate the service. Authorised PrepareKora administrators may access relevant records. We do not use this information for advertising.' +
+                '</p>' +
+                '<p class="form-hint" style="margin-top:8px;">' +
+                  'আমি আপোনাৰ নাম আৰু ইমেইল সংগ্ৰহ কৰোঁ; WhatsApp নম্বৰ ঐচ্ছিক। Firebase Authentication-এ আপোনাৰ পাছৱৰ্ড পৰিচালনা কৰে। ছাইন ইন, পৰীক্ষা, ফলাফল, পৰীক্ষাৰ ইতিহাস আৰু সহায় আগবঢ়াবলৈ একাউণ্টৰ তথ্য ব্যৱহাৰ কৰা হয়। আপোনাৰ পৰীক্ষাৰ উত্তৰ, নম্বৰ আৰু প্ৰযোজ্য ক্ষেত্ৰত Premium/eBook অনুৰোধৰ তথ্যও প্ৰক্ৰিয়াকৰণ কৰা হয়। আপোনাৰ জন্মতাৰিখ কেৱল ১৮+ বয়স নিশ্চিত কৰিবলৈ পৰীক্ষা কৰা হয় আৰু PrepareKora profile-ত সংৰক্ষণ কৰা নহয়। সেৱা চলাবলৈ Firebase/Google আৰু Cloudflare-এ তথ্য প্ৰক্ৰিয়াকৰণ কৰিব পাৰে। অনুমোদিত PrepareKora প্ৰশাসকে প্ৰাসংগিক তথ্য চাব পাৰে। এই তথ্য বিজ্ঞাপনৰ বাবে ব্যৱহাৰ কৰা নহয়।' +
+                '</p>' +
+                '<p class="form-hint" style="margin-top:8px;">' +
+                  '<a href="privacy.html" target="_blank" rel="noopener">Read full Privacy Notice</a> · ' +
+                  '<a href="terms.html" target="_blank" rel="noopener">Read Terms of Service</a>' +
+                '</p>' +
+              '</div>' +
+              '<label style="display:flex;align-items:flex-start;gap:10px;margin:8px 0 10px;cursor:pointer;">' +
+                '<input type="checkbox" id="studentExistingPrivacyConsent" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;">' +
+                '<span style="font-size:12px;line-height:1.5;">I consent to the processing of my personal data for the purposes explained in the Privacy Notice.</span>' +
+              '</label>' +
+              '<label style="display:flex;align-items:flex-start;gap:10px;margin:8px 0 14px;cursor:pointer;">' +
+                '<input type="checkbox" id="studentExistingTermsConsent" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;">' +
+                '<span style="font-size:12px;line-height:1.5;">I agree to the Terms of Service.</span>' +
+              '</label>' +
+              '<p class="auth-form-error" id="studentConsentError" hidden></p>' +
+              '<button class="btn btn-primary btn-block" type="submit">Accept and continue</button>' +
+            '</form>' +
+
           '</div>' +
 
         '</div>' +
@@ -161,35 +187,122 @@
     clearErrors();
     setLoading(false);
   }
-  /* ---------- mode switching ---------- */
-  function applyModeSync(mode) {
-    currentMode = mode;
-    const signinForm = document.getElementById("studentSigninForm");
-    const signupForm = document.getElementById("studentSignupForm");
-    const title = document.getElementById("studentLoginTitle");
-    const sub = document.getElementById("studentLoginSub");
-    if (!signinForm || !signupForm) return;
+/* ---------- mode switching ---------- */
 
-    document.querySelectorAll("#studentLoginOverlay .auth-tab").forEach(function (t) {
-      const active = t.dataset.mode === mode;
-      t.classList.toggle("is-active", active);
-      t.setAttribute("aria-selected", String(active));
-    });
+function applyModeSync(mode) {
+  mode = ["signin", "signup", "consent"].includes(mode)
+    ? mode
+    : "signin";
 
-    if (mode === "signup") {
-      signinForm.classList.add("is-hidden");
-      signupForm.classList.remove("is-hidden");
-      if (title) title.textContent = "Create your account";
-      if (sub) sub.textContent = "Free forever. No credit card required.";
-    } else {
-      signupForm.classList.add("is-hidden");
-      signinForm.classList.remove("is-hidden");
-      if (title) title.textContent = "Welcome back";
-      if (sub) sub.textContent = "Sign in to take tests and track your progress.";
-    }
-    if (title) title.style.opacity = "1";
-    if (sub) sub.style.opacity = "1";
+  currentMode = mode;
+
+  const signinForm = document.getElementById("studentSigninForm");
+  const signupForm = document.getElementById("studentSignupForm");
+  const consentForm = document.getElementById("studentConsentForm");
+  const title = document.getElementById("studentLoginTitle");
+  const sub = document.getElementById("studentLoginSub");
+  const googleBtn = document.getElementById("studentGoogleBtn");
+  const divider = document.querySelector("#studentLoginOverlay .auth-divider");
+  const tabs = document.querySelector("#studentLoginOverlay .auth-tabs");
+
+  if (!signinForm || !signupForm || !consentForm) return;
+
+  const isConsent = mode === "consent";
+
+  signinForm.classList.toggle("is-hidden", mode !== "signin");
+  signupForm.classList.toggle("is-hidden", mode !== "signup");
+  consentForm.classList.toggle("is-hidden", !isConsent);
+
+  [googleBtn, divider, tabs].forEach(function (el) {
+    if (el) el.classList.toggle("is-hidden", isConsent);
+  });
+
+  document.querySelectorAll("#studentLoginOverlay .auth-tab").forEach(function (t) {
+    const active = t.dataset.mode === mode;
+    t.classList.toggle("is-active", active);
+    t.setAttribute("aria-selected", String(active));
+  });
+
+  if (title) {
+    title.textContent = isConsent
+      ? "Review and accept"
+      : mode === "signup" ? "Create your account" : "Welcome back";
+    title.style.opacity = "1";
   }
+
+  if (sub) {
+    sub.textContent = isConsent
+      ? "Please review the updated Privacy Notice and Terms to continue using your account."
+      : mode === "signup"
+        ? "Free forever. No credit card required."
+        : "Sign in to take tests and track your progress.";
+    sub.style.opacity = "1";
+  }
+}
+
+function setMode(mode) {
+  if (!["signin", "signup", "consent"].includes(mode)) return;
+  if (mode === currentMode) return;
+
+  currentMode = mode;
+
+  const signinForm = document.getElementById("studentSigninForm");
+  const signupForm = document.getElementById("studentSignupForm");
+  const consentForm = document.getElementById("studentConsentForm");
+  const title = document.getElementById("studentLoginTitle");
+  const sub = document.getElementById("studentLoginSub");
+  const googleBtn = document.getElementById("studentGoogleBtn");
+  const divider = document.querySelector("#studentLoginOverlay .auth-divider");
+  const tabs = document.querySelector("#studentLoginOverlay .auth-tabs");
+
+  if (!signinForm || !signupForm || !consentForm) return;
+
+  const isConsent = mode === "consent";
+
+  if (modeTimeoutId) {
+    clearTimeout(modeTimeoutId);
+    modeTimeoutId = null;
+  }
+
+  if (title) title.style.opacity = "0";
+  if (sub) sub.style.opacity = "0";
+
+  signinForm.classList.toggle("is-hidden", mode !== "signin");
+  signupForm.classList.toggle("is-hidden", mode !== "signup");
+  consentForm.classList.toggle("is-hidden", !isConsent);
+
+  [googleBtn, divider, tabs].forEach(function (el) {
+    if (el) el.classList.toggle("is-hidden", isConsent);
+  });
+
+  document.querySelectorAll("#studentLoginOverlay .auth-tab").forEach(function (t) {
+    const active = t.dataset.mode === mode;
+    t.classList.toggle("is-active", active);
+    t.setAttribute("aria-selected", String(active));
+  });
+
+  clearErrors();
+
+  modeTimeoutId = setTimeout(function () {
+    modeTimeoutId = null;
+
+    if (title) {
+      title.textContent = isConsent
+        ? "Review and accept"
+        : mode === "signup" ? "Create your account" : "Welcome back";
+      title.style.opacity = "1";
+    }
+
+    if (sub) {
+      sub.textContent = isConsent
+        ? "Please review the updated Privacy Notice and Terms to continue using your account."
+        : mode === "signup"
+          ? "Free forever. No credit card required."
+          : "Sign in to take tests and track your progress.";
+      sub.style.opacity = "1";
+    }
+  }, 150);
+}
 
   function setMode(mode) {
     if (mode === currentMode) return;
