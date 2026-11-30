@@ -643,6 +643,36 @@
   };
 
   window.PK = PK;
+    // Load the Assamese font selected in Admin Settings.
+  async function loadAssameseFontPreference() {
+    const root = document.documentElement;
+
+    // Default font if the saved preference is unavailable.
+    root.dataset.assameseFont = "jyotirupa";
+
+    try {
+      const res = await fetch(
+        "https://preparekora-api.yadavsubba2003.workers.dev/api/settings",
+        {
+          headers: { Accept: "application/json" }
+        }
+      );
+
+      if (!res.ok) return;
+
+      const data = await res.json();
+
+      root.dataset.assameseFont =
+        data.assameseFont === "rangmon"
+          ? "rangmon"
+          : "jyotirupa";
+
+    } catch (e) {
+      // Keep Jyotirupa as the default.
+    }
+  }
+
+  loadAssameseFontPreference();
 
   function applyAll() {
     document.documentElement.lang = PK.lang;
