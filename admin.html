@@ -513,6 +513,32 @@
           <button class="admin-tab" id="premTabMembers" type="button" role="tab" aria-selected="false">Members</button>
         </div>
         <div class="loading-overlay is-hidden" id="premLoading" aria-hidden="true"><div class="spinner"></div></div>
+        <!-- Premium members search and filter -->
+<div id="premMembersControls" style="display:none; margin-bottom:14px;">
+  <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:end;">
+
+    <div class="form-field" style="flex:1; min-width:200px;">
+      <label class="form-label" for="premMembersSearch">Search members</label>
+      <input
+        type="search"
+        class="form-input"
+        id="premMembersSearch"
+        placeholder="Search name, email, WhatsApp or UID..."
+        maxlength="100"
+      >
+    </div>
+
+    <div class="form-field" id="premMembersFilterWrap" style="min-width:150px;">
+      <label class="form-label" for="premMembersFilter">Status</label>
+      <select class="form-input" id="premMembersFilter">
+        <option value="all">All members</option>
+        <option value="active">Active</option>
+        <option value="expired">Expired</option>
+      </select>
+    </div>
+
+  </div>
+</div>
         <div class="empty-state" id="premEmpty" hidden>No requests.</div>
         <div class="submissions-table-wrap" id="premTableWrap" hidden>
           <table class="submissions-table">
@@ -520,6 +546,20 @@
             <tbody id="premTableBody"></tbody>
           </table>
         </div>
+        <div id="premMembersPagination"
+     style="display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:14px;">
+
+  <span id="premMembersPageInfo" class="form-hint"></span>
+
+  <div style="display:flex; gap:8px;">
+    <button class="btn btn-sm" id="premMembersPrev" type="button">
+      Previous
+    </button>
+    <button class="btn btn-sm" id="premMembersNext" type="button">
+      Next
+    </button>
+  </div>
+</div>
       </div>
     </section>
 
