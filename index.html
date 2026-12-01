@@ -167,17 +167,66 @@
         <button class="pagination-btn" id="earlierNext" type="button" data-i18n="Next">Next</button>
       </nav>
 
+
       <div class="empty-state" id="archiveEmpty" hidden data-i18n="noMockTests">
         No mock tests available.
       </div>
 
-    <section class="archive-section" id="ebooksHomeSection" style="margin-top: 40px;" hidden>
-      <h2 class="archive-heading" data-i18n="ebooksHeading">Ebooks &amp; Guidebooks</h2>
-      <p class="muted-text" data-i18n="ebooksSub" style="margin: 0 0 16px; font-size: 13px;">Curated guides to boost your exam preparation.</p>
-      <div id="ebooksHomeGrid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;"></div>
+    </div><!-- End testArchive -->
+
+    <!-- Ebooks & Guidebooks -->
+    <section class="archive-section" id="ebooksHomeSection" hidden>
+      <h2 class="archive-heading" data-i18n="ebooksHeading">
+        Ebooks &amp; Guidebooks
+      </h2>
+
+      <p class="muted-text" data-i18n="ebooksSub">
+        Curated guides to boost your exam preparation.
+      </p>
+
+      <div id="ebooksHomeGrid"></div>
+    </section>
+
+    <!-- About PrepareKora -->
+    <section class="home-about-section" aria-labelledby="homeAboutHeading">
+      <div class="about-topline">
+        <span class="about-label">ABOUT THE PLATFORM</span>
+        <span class="about-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="about-content">
+        <div class="about-heading-wrap">
+          <h2 id="homeAboutHeading">About PrepareKora.in</h2>
+          <p class="about-lead">
+            A simple place to practise, learn and prepare with confidence.
+          </p>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            PrepareKora is an online mock-test platform designed to support
+            students preparing for competitive examinations such as ADRE,
+            Assam Police, SSC and Railway exams. Students can explore available
+            mock tests, practise questions and review their performance after
+            submitting a test.
+          </p>
+
+          <p>
+            The platform supports Assamese and English, helping students
+            practise in a language they are comfortable with. Our aim is to
+            make exam preparation straightforward and accessible.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-bottom-line">
+        <span class="about-check" aria-hidden="true">✓</span>
+        <span>Focused practice. Clear experience. Better preparation.</span>
+      </div>
     </section>
 
   </main>
+
 
   <footer class="footer">
     <div class="footer-inner">
