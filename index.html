@@ -14,14 +14,13 @@
 <meta property="og:title" content="PrepareKora | Online Mock Tests for Competitive Exams">
 <meta property="og:description" content="Prepare for ADRE, Assam Police, SSC and Railway exams with free and premium mock tests in Assamese and English.">
 <meta property="og:locale" content="en_IN">
-     <link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <!-- ============================================================
      HEADER
-     IDs preserved: menuToggle (checkbox #menu), menuPanel (nav)
-     Future: workspaceLink (hidden — shown if admin token exists)
      ============================================================ -->
 <header>
   <div class="wrap">
@@ -48,8 +47,7 @@
 <main id="top">
 
   <!-- ============================================================
-       HERO — admin controllable
-       IDs: heroHeading, heroSubtext, heroBtn1, heroBtn2
+       HERO
        ============================================================ -->
   <div class="hero" data-admin-section="hero">
     <div class="wrap">
@@ -75,8 +73,7 @@
   </div>
 
   <!-- ============================================================
-       STATS STRIP — admin controllable
-       IDs: statsGrid
+       STATS STRIP
        ============================================================ -->
   <div class="stats" data-admin-section="stats">
     <div class="wrap">
@@ -90,8 +87,7 @@
   </div>
 
   <!-- ============================================================
-       EXAM CATEGORIES — admin controllable
-       IDs: categoriesGrid
+       EXAM CATEGORIES
        ============================================================ -->
   <section data-admin-section="categories">
     <div class="wrap">
@@ -113,10 +109,9 @@
   </section>
 
   <!-- ============================================================
-       DAILY CURRENT AFFAIRS — admin controllable
-       IDs: caDatesRow, caCardsGrid
+       DAILY CURRENT AFFAIRS
        ============================================================ -->
-  <section id="daily" style="padding-top:0" data-admin-section="currentAffairs">
+  <section id="daily" class="section-flush" data-admin-section="currentAffairs">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -170,8 +165,7 @@
   </section>
 
   <!-- ============================================================
-       MOCK TESTS — admin controllable
-       IDs: testsGrid
+       MOCK TESTS
        ============================================================ -->
   <section id="tests" class="tests" data-admin-section="tests">
     <div class="wrap">
@@ -230,8 +224,7 @@
   </section>
 
   <!-- ============================================================
-       EBOOKS — admin controllable
-       IDs: ebooksGrid
+       EBOOKS
        ============================================================ -->
   <section id="ebooks" data-admin-section="ebooks">
     <div class="wrap">
@@ -268,8 +261,7 @@
   </section>
 
   <!-- ============================================================
-       CTA BAND — admin controllable
-       IDs: ctaHeading, ctaSubtext, ctaBtn
+       CTA BAND
        ============================================================ -->
   <div class="wrap" id="login" data-admin-section="cta">
     <div class="cta-band">
@@ -283,8 +275,7 @@
 </main>
 
 <!-- ============================================================
-     FOOTER — admin controllable
-     IDs: footerBrand, footerDesc, footerCols, footerCopy
+     FOOTER
      ============================================================ -->
 <footer data-admin-section="footer">
   <div class="wrap">
@@ -325,18 +316,28 @@
 </footer>
 
 <!-- ============================================================
-     BOOTSTRAP — safe hooks
+     SCRIPTS — order matters
+     ============================================================ -->
+<script src="js/translation.js"></script>
+<script src="js/nav-dropdown.js"></script>
+<script src="js/main.js"></script>
+<script src="js/ebooks.js"></script>
+<script src="js/firebase-loader.js"></script>
+<script src="js/student-auth.js"></script>
+<script src="js/login-modal.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/homepage.js" defer></script>
+
+<!-- ============================================================
+     BOOTSTRAP
      ============================================================ -->
 <script>
 (function () {
   "use strict";
-
   function boot() {
-    // Year
     var y = document.getElementById("footerYear");
     if (y) y.textContent = new Date().getFullYear();
 
-    // Admin token → show workspace link
     try {
       if (localStorage.getItem("pk_admin_id_token")) {
         var w = document.getElementById("navWorkspaceLink");
@@ -344,7 +345,6 @@
       }
     } catch (e) {}
 
-    // Expose hooks for future homepage.js
     window.PK_HOMEPAGE = window.PK_HOMEPAGE || {};
     window.PK_HOMEPAGE.revealSection = function (name) {
       var el = document.querySelector('[data-admin-section="' + name + '"]');
@@ -355,7 +355,6 @@
       if (el) el.hidden = true;
     };
   }
-
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {
