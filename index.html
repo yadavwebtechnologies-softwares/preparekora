@@ -7,13 +7,9 @@
   <meta name="theme-color" content="#ffffff">
 
   <!-- Primary SEO -->
-  <title>Preparekora | Free Online Mock Tests for ADRE, Assam Police & SSC</title>
-
+  <title>PrepareKora | Free Online Mock Tests for ADRE, Assam Police & SSC</title>
   <meta name="description" content="PrepareKora offers free and premium online mock tests for ADRE, Assam Police, SSC and Railway exams. Practise in Assamese and English to improve your exam preparation.">
-
   <meta name="robots" content="index, follow, max-image-preview:large">
-
-  <!-- Canonical URL -->
   <link rel="canonical" href="https://yadavwebtechnologies-softwares.github.io/preparekora/">
 
   <!-- Open Graph -->
@@ -29,15 +25,96 @@
   <meta name="twitter:title" content="PrepareKora | Online Competitive Exam Mock Tests">
   <meta name="twitter:description" content="Practise free and premium mock tests for ADRE, Assam Police, SSC and Railway exams in Assamese and English.">
 
+  <!-- Styles -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ebooks.css">
-</head>
 
+  <!-- ============================================================
+       DESIGN SYSTEM TOKENS (inline — no external dependency)
+       White bg, grey border, black accent, 5px radius, small buttons
+       ============================================================ -->
+  <style>
+    :root {
+      /* Colours */
+      --background: #ffffff;
+      --surface: #f7f7f7;
+      --text: #171717;
+      --muted: #737373;
+      --border: #e7e7e7;
+      --accent: #222222;
+
+      /* Border variants (5 types) */
+      --border-none: none;
+      --border-hairline: 1px solid var(--border);
+      --border-subtle: 1px solid #d4d4d4;
+      --border-strong: 1px solid var(--accent);
+      --border-focus: 2px solid var(--accent);
+
+      /* Radius */
+      --radius-sm: 3px;
+      --radius: 5px;
+      --radius-lg: 8px;
+      --radius-pill: 999px;
+
+      /* Button padding (small, proper) */
+      --btn-pad-sm: 6px 12px;
+      --btn-pad-md: 8px 16px;
+      --btn-pad-lg: 10px 20px;
+
+      /* Spacing */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+    }
+
+    /* Base button system */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: var(--btn-pad-md);
+      border: var(--border-hairline);
+      border-radius: var(--radius);
+      background: var(--background);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .btn:hover { background: var(--surface); border-color: #bdbdbd; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-sm { padding: var(--btn-pad-sm); font-size: 13px; border-radius: var(--radius-sm); }
+    .btn-lg { padding: var(--btn-pad-lg); font-size: 15px; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #444; border-color: #444; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { background: var(--surface); }
+  </style>
+</head>
 
 <body>
 
-
-<header class="header">
+  <!-- ============================================================
+       HEADER
+       IDs preserved: menuToggle, menuPanel, menuIcon,
+       desktopAboutToggle, desktopAboutMenu, mobileAboutToggle, mobileAboutMenu
+       ============================================================ -->
+  <header class="header">
     <div class="header-inner">
 
       <a class="brand" href="index.html" aria-label="PrepareKora home">
@@ -61,6 +138,8 @@
           </div>
         </div>
         <a href="admin.html">Administrator</a>
+        <!-- Future: Workspace link (admin-v2) -->
+        <a href="workspace.html" id="navWorkspaceLink" hidden>Workspace</a>
       </nav>
 
       <div class="nav-actions">
@@ -118,6 +197,7 @@
           </div>
         </div>
         <a href="admin.html">Administrator</a>
+        <a href="workspace.html" id="navWorkspaceLinkMobile" hidden>Workspace</a>
 
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -128,7 +208,9 @@
     </div>
   </header>
 
-
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
   <main class="page-container">
 
     <section class="page-heading">
@@ -168,12 +250,69 @@
         <button class="pagination-btn" id="earlierNext" type="button" data-i18n="Next">Next</button>
       </nav>
 
-
       <div class="empty-state" id="archiveEmpty" hidden data-i18n="noMockTests">
         No mock tests available.
       </div>
 
     </div><!-- End testArchive -->
+
+    <!-- ============================================================
+         FUTURE SECTIONS (IDs ready — baad mein admin se control honge)
+         Abhi hidden — JS enable karega jab data aayega
+         ============================================================ -->
+
+    <!-- Future: Hero section (admin se control) -->
+    <section id="heroSection" class="future-section" hidden>
+      <div class="hero-inner">
+        <h1 id="heroHeading">Roz padho, roz test do, exam clear karo.</h1>
+        <p id="heroSubtext">Daily current affairs, full-length mock tests and ebooks for APSC, ADRE, SSC, Banking and UPSC aspirants.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="heroBtn1" href="#">Read today's affairs</a>
+          <a class="btn btn-ghost" id="heroBtn2" href="#">Take a free mock test</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future: Stats strip (admin se control) -->
+    <section id="statsSection" class="future-section" hidden>
+      <div class="stats-grid" id="statsGrid">
+        <!-- JS will populate: 4 stat cards -->
+      </div>
+    </section>
+
+    <!-- Future: Exam categories (admin se control) -->
+    <section id="categoriesSection" class="future-section" hidden>
+      <h2 class="archive-heading" data-i18n="chooseExam">Choose your exam</h2>
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- JS will populate: 6 category cards -->
+      </div>
+    </section>
+
+    <!-- Future: Daily current affairs (admin se control) -->
+    <section id="currentAffairsSection" class="future-section" hidden>
+      <h2 class="archive-heading" data-i18n="dailyAffairs">Daily current affairs</h2>
+      <div class="dates-row" id="caDatesRow">
+        <!-- JS will populate: 7 date tabs -->
+      </div>
+      <div class="cards-grid" id="caCardsGrid">
+        <!-- JS will populate: current affairs cards -->
+      </div>
+    </section>
+
+    <!-- Future: CTA band (admin se control) -->
+    <section id="ctaSection" class="future-section" hidden>
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaHeading">Get the daily digest every morning</h2>
+          <p id="ctaSubtext">Create a free account to save progress and track your mock test scores.</p>
+        </div>
+        <a class="btn btn-primary" id="ctaBtn" href="#">Create free account</a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXISTING SECTIONS (preserved — same IDs)
+         ============================================================ -->
 
     <!-- Ebooks & Guidebooks -->
     <section class="home-ebooks-section" id="ebooksHomeSection" hidden>
@@ -228,8 +367,10 @@
 
   </main>
 
-
-
+  <!-- ============================================================
+       FOOTER
+       IDs preserved: currentYear
+       ============================================================ -->
   <footer class="footer">
     <div class="footer-inner">
 
@@ -252,7 +393,10 @@
     </div>
   </footer>
 
-
+  <!-- ============================================================
+       SEARCH OVERLAY (preserved)
+       IDs: searchOverlay, searchInput, searchClose, searchResults
+       ============================================================ -->
   <div
     class="search-overlay"
     id="searchOverlay"
@@ -297,7 +441,12 @@
     </div>
   </div>
 
-   <script src="js/translation.js"></script>
+  <!-- ============================================================
+       SCRIPTS — ALL LOADED (existing + future, self-contained)
+       ============================================================ -->
+
+  <!-- Existing core scripts (unchanged) -->
+  <script src="js/translation.js"></script>
   <script src="js/main.js"></script>
   <script src="js/ebooks.js"></script>
   <script src="js/nav-dropdown.js"></script>
@@ -305,5 +454,61 @@
   <script src="js/student-auth.js"></script>
   <script src="js/login-modal.js"></script>
   <script src="js/analytics.js"></script>
+
+  <!-- ============================================================
+       FUTURE SCRIPTS (Phase 6 — prepassam homepage)
+       Yeh scripts abhi missing hain — lekin HTML ready hai.
+       Jab files banengi, woh automatically load hongi.
+       Agar file missing hai, browser 404 dega — lekin
+       page break NAHI hoga (defer + onerror).
+       ============================================================ -->
+  <script src="js/homepage.js" defer onerror="this.remove()"></script>
+
+  <!-- ============================================================
+       INLINE BOOTSTRAP — Future sections ko enable/disable karo
+       Yeh sirf tab chalega jab homepage.js load ho.
+       Agar homepage.js nahi hai, toh kuch nahi hoga (safe).
+       ============================================================ -->
+  <script>
+    (function () {
+      "use strict";
+
+      // Wait for DOM ready
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+
+      function boot() {
+        // Set current year (already in main.js, but safe double-guard)
+        var y = document.getElementById("currentYear");
+        if (y && !y.textContent) y.textContent = new Date().getFullYear();
+
+        // Show workspace link only if admin token exists
+        try {
+          var hasAdminToken = !!localStorage.getItem("pk_admin_id_token");
+          if (hasAdminToken) {
+            var a = document.getElementById("navWorkspaceLink");
+            var b = document.getElementById("navWorkspaceLinkMobile");
+            if (a) a.hidden = false;
+            if (b) b.hidden = false;
+          }
+        } catch (e) {}
+
+        // Expose a hook for homepage.js to reveal future sections
+        window.PK_HOMEPAGE = window.PK_HOMEPAGE || {};
+        window.PK_HOMEPAGE.revealSection = function (id) {
+          var el = document.getElementById(id);
+          if (el) el.hidden = false;
+        };
+        window.PK_HOMEPAGE.hideSection = function (id) {
+          var el = document.getElementById(id);
+          if (el) el.hidden = true;
+        };
+      }
+    })();
+  </script>
+
 </body>
 </html>
