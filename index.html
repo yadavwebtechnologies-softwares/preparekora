@@ -33,15 +33,23 @@
   <link rel="stylesheet" href="ebooks.css">
 </head>
 
-
 <body>
 
-
-<header class="header">
+  <header class="header">
     <div class="header-inner">
 
       <a class="brand" href="index.html" aria-label="PrepareKora home">
-        <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"></path>
+            <path d="M4 19h16"></path>
+            <path d="M9 7h6"></path>
+            <path d="M9 11h6"></path>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
+        </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Desktop navigation">
@@ -60,7 +68,7 @@
             <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
           </div>
         </div>
-        <a href="admin.html">Administrator</a>
+        <a href="admin.html" class="nav-link">Administrator</a>
       </nav>
 
       <div class="nav-actions">
@@ -132,6 +140,7 @@
   <main class="page-container">
 
     <section class="page-heading">
+      <span class="page-eyebrow">Mock Test Library</span>
       <h1 data-i18n="mockTestsHeading">Mock Tests</h1>
       <p data-i18n="mockTestsSub">Explore mock tests and prepare for your next exam.</p>
     </section>
@@ -167,7 +176,6 @@
         <span class="pagination-info" id="earlierPageInfo"></span>
         <button class="pagination-btn" id="earlierNext" type="button" data-i18n="Next">Next</button>
       </nav>
-
 
       <div class="empty-state" id="archiveEmpty" hidden data-i18n="noMockTests">
         No mock tests available.
@@ -227,7 +235,6 @@
     </section>
 
   </main>
-
 
 
   <footer class="footer">
@@ -297,7 +304,7 @@
     </div>
   </div>
 
-   <script src="js/translation.js"></script>
+  <script src="js/translation.js"></script>
   <script src="js/main.js"></script>
   <script src="js/ebooks.js"></script>
   <script src="js/nav-dropdown.js"></script>
