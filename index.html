@@ -139,10 +139,12 @@
 
   <main class="page-container">
 
-    <section class="page-heading">
-      <span class="page-eyebrow">Mock Test Library</span>
-      <h1 data-i18n="mockTestsHeading">Mock Tests</h1>
-      <p data-i18n="mockTestsSub">Explore mock tests and prepare for your next exam.</p>
+    <!-- HERO -->
+    <section class="home-hero">
+      <span class="home-hero-eyebrow">Mock Test Library</span>
+      <h1 class="home-hero-title" data-i18n="mockTestsHeading">Mock Tests</h1>
+      <p class="home-hero-sub" data-i18n="mockTestsSub">Explore mock tests and prepare for your next exam.</p>
+      <div class="home-hero-rule" aria-hidden="true"></div>
     </section>
 
     <div id="testArchive">
@@ -203,28 +205,35 @@
         <span class="about-rule" aria-hidden="true"></span>
       </div>
 
-      <div class="about-content">
-        <div class="about-heading-wrap">
-          <h2 id="homeAboutHeading">About PrepareKora.in</h2>
-          <p class="about-lead">
-            A simple place to practise, learn and prepare with confidence.
-          </p>
+      <div class="about-heading-wrap">
+        <h2 id="homeAboutHeading">About PrepareKora.in</h2>
+        <p class="about-lead">
+          A simple place to practise, learn and prepare with confidence.
+        </p>
+      </div>
+
+      <div class="about-panel">
+        <div class="about-item">
+          <span class="about-item-index" aria-hidden="true">01</span>
+          <div class="about-item-body">
+            <p>
+              PrepareKora is an online mock-test platform designed to support
+              students preparing for competitive examinations such as ADRE,
+              Assam Police, SSC and Railway exams. Students can explore available
+              mock tests, practise questions and review their performance after
+              submitting a test.
+            </p>
+          </div>
         </div>
-
-        <div class="about-copy">
-          <p>
-            PrepareKora is an online mock-test platform designed to support
-            students preparing for competitive examinations such as ADRE,
-            Assam Police, SSC and Railway exams. Students can explore available
-            mock tests, practise questions and review their performance after
-            submitting a test.
-          </p>
-
-          <p>
-            The platform supports Assamese and English, helping students
-            practise in a language they are comfortable with. Our aim is to
-            make exam preparation straightforward and accessible.
-          </p>
+        <div class="about-item">
+          <span class="about-item-index" aria-hidden="true">02</span>
+          <div class="about-item-body">
+            <p>
+              The platform supports Assamese and English, helping students
+              practise in a language they are comfortable with. Our aim is to
+              make exam preparation straightforward and accessible.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -240,22 +249,29 @@
   <footer class="footer">
     <div class="footer-inner">
 
-      <div class="footer-brand-wrap">
+      <div class="footer-col footer-col--brand">
         <a href="index.html" class="footer-brand">PrepareKora.in</a>
         <p class="footer-tagline">A focused space for exam preparation.</p>
       </div>
 
-      <div class="footer-copy">
-        © <span id="currentYear"></span> PrepareKora.in
-      </div>
-
-      <nav class="footer-links" aria-label="Footer navigation">
+      <nav class="footer-col footer-col--links" aria-label="Footer navigation">
+        <span class="footer-col-title">Explore</span>
         <a href="about.html" data-i18n="navAbout">About</a>
         <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
+        <a href="premium.html">Premium Plans</a>
       </nav>
 
+      <div class="footer-col footer-col--legal">
+        <span class="footer-col-title">Legal</span>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refund-policy.html">Refund Policy</a>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> PrepareKora.in</span>
+      <span>Built for focused preparation.</span>
     </div>
   </footer>
 
