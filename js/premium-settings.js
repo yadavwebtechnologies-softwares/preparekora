@@ -19,6 +19,7 @@
   function getRefreshToken() { try { return localStorage.getItem(REFRESH_KEY) || ""; } catch (e) { return ""; } }
 
   let refreshing = null;
+
   async function refreshAccess() {
     if (refreshing) return refreshing;
     refreshing = (async function () {
@@ -99,6 +100,7 @@
       return m[c];
     });
   }
+
   const state = {
     plans: [],
     config: {},
@@ -179,7 +181,7 @@
         '</div>' +
         '<label style="display: flex; align-items: center; gap: 10px; padding: 8px 0; cursor: pointer;">' +
           '<input type="checkbox" data-field="active" data-idx="' + i + '"' + (plan.active !== false ? " checked" : "") + ' style="width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer;">' +
-          '<span style="font-size: 13px; font-weight: 500;">Active — visible to students</span>' +
+          '<span style="font-size: 13px; font-weight: 600;">Active — visible to students</span>' +
         '</label>';
       list.appendChild(row);
     });
@@ -207,25 +209,32 @@
         renderPlans();
       });
     });
+
     const addBtn = document.getElementById("psAddPlanBtn");
-    if (addBtn) { addBtn.disabled = state.plans.length >= state.constraints.maxPlans; addBtn.style.display = ""; }
+    if (addBtn) {
+      addBtn.disabled = state.plans.length >= state.constraints.maxPlans;
+      addBtn.style.display = "";
+    }
   }
 
-  document.getElementById("psAddPlanBtn").addEventListener("click", function () {
-    if (state.plans.length >= state.constraints.maxPlans) {
-      toast("Maximum " + state.constraints.maxPlans + " plans", "error");
-      return;
-    }
-    const n = state.plans.length + 1;
-    state.plans.push({
-      key: "plan" + n + "-" + Math.random().toString(36).slice(2, 6),
-      label: "Plan " + n,
-      price: 19,
-      days: 7,
-      active: true
+  const addPlanBtn = document.getElementById("psAddPlanBtn");
+  if (addPlanBtn) {
+    addPlanBtn.addEventListener("click", function () {
+      if (state.plans.length >= state.constraints.maxPlans) {
+        toast("Maximum " + state.constraints.maxPlans + " plans", "error");
+        return;
+      }
+      const n = state.plans.length + 1;
+      state.plans.push({
+        key: "plan" + n + "-" + Math.random().toString(36).slice(2, 6),
+        label: "Plan " + n,
+        price: 19,
+        days: 7,
+        active: true
+      });
+      renderPlans();
     });
-    renderPlans();
-  });
+  }
 
   async function saveAll() {
     const errEl = document.getElementById("psError");
@@ -271,9 +280,11 @@
     }
   }
 
-  document.getElementById("psSaveBtn").addEventListener("click", saveAll);
+  const saveBtn = document.getElementById("psSaveBtn");
+  if (saveBtn) saveBtn.addEventListener("click", saveAll);
 
-  document.getElementById("currentYear").textContent = new Date().getFullYear();
+  const yearEl = document.getElementById("currentYear");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   loadSettings();
 
