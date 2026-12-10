@@ -159,6 +159,7 @@
     container.appendChild(el);
     setTimeout(function () { el.remove(); }, 3200);
   }
+
   let confirmCallback = null;
 
   function openConfirmModal(opts) {
@@ -233,6 +234,7 @@
   }
 
   const state = { admin: null, tests: [], editing: null, currentTab: "tests" };
+
   const screens = {
     loading: $id("adminLoading"),
     login: $id("loginScreen"),
@@ -347,46 +349,54 @@
     });
   }
 
-  const tabTests = $id("tabTests"), tabSettings = $id("tabSettings");
-  const tabUsersEl = $id("tabUsers");
-  const panelTests = $id("panelTests"), panelSettings = $id("panelSettings");
-  const panelUsers = $id("panelUsers");
-
-  const tabLiveEl = $id("tabLive");
-  const panelLive = $id("panelLive");
-
-  const tabPremiumEl = $id("tabPremium");
-  const panelPremium = $id("panelPremium");
-
-  const tabEbooksElTop = $id("tabEbooks");
-  const panelEbooks = $id("panelEbooks");
-
+  /* ============================================================
+     SIDEBAR TAB SWITCHING (new layout)
+     ============================================================ */
   function setTab(tab) {
     state.currentTab = tab;
-    if (tabTests) { const a = tab === "tests"; tabTests.classList.toggle("is-active", a); tabTests.setAttribute("aria-selected", String(a)); }
-    if (tabUsersEl) { const a = tab === "users"; tabUsersEl.classList.toggle("is-active", a); tabUsersEl.setAttribute("aria-selected", String(a)); }
-    if (tabLiveEl) { const a = tab === "live"; tabLiveEl.classList.toggle("is-active", a); tabLiveEl.setAttribute("aria-selected", String(a)); }
-    if (tabPremiumEl) { const a = tab === "premium"; tabPremiumEl.classList.toggle("is-active", a); tabPremiumEl.setAttribute("aria-selected", String(a)); }
-    if (tabSettings) { const a = tab === "settings"; tabSettings.classList.toggle("is-active", a); tabSettings.setAttribute("aria-selected", String(a)); }
-    if (panelTests) panelTests.hidden = tab !== "tests";
-    if (panelUsers) panelUsers.hidden = tab !== "users";
-    if (panelLive) panelLive.hidden = tab !== "live";
-    if (panelPremium) panelPremium.hidden = tab !== "premium";
-    if (panelSettings) panelSettings.hidden = tab !== "settings";
+
+    document.querySelectorAll(".admin-nav-link").forEach(function (link) {
+      const active = link.getAttribute("data-tab") === tab;
+      link.classList.toggle("is-active", active);
+      link.setAttribute("aria-selected", String(active));
+    });
+
+    document.querySelectorAll(".admin-panel").forEach(function (p) { p.hidden = true; });
+
+    const panelMap = {
+      "tests": "panelTests",
+      "users": "panelUsers",
+      "live": "panelLive",
+      "premium": "panelPremium",
+      "ebooks": "panelEbooks",
+      "current-affairs": "panelCurrentAffairs",
+      "categories": "panelCategories",
+      "settings": "panelSettings"
+    };
+    const panelId = panelMap[tab];
+    if (panelId) {
+      const panel = $id(panelId);
+      if (panel) panel.hidden = false;
+    }
+
     if (tab === "settings") loadSettings();
     if (tab === "users") loadUsers();
-    if (tab === "premium") loadPremiumPanel();
+    if (tab === "premium" && typeof loadPremiumPanel === "function") loadPremiumPanel();
+    if (tab === "ebooks" && typeof loadEbooksAdmin === "function") loadEbooksAdmin();
+    if (tab === "current-affairs" && typeof loadCurrentAffairs === "function") loadCurrentAffairs();
+    if (tab === "categories" && typeof loadCategories === "function") loadCategories();
     if (tab === "live") startAnalyticsPolling();
     if (tab !== "live") stopAnalyticsPolling();
     if (tab === "tests") startLivePolling();
     if (tab !== "tests") stopLivePolling();
   }
 
-  if (tabTests) tabTests.addEventListener("click", function () { setTab("tests"); });
-  if (tabSettings) tabSettings.addEventListener("click", function () { setTab("settings"); });
-  if (tabUsersEl) tabUsersEl.addEventListener("click", function () { setTab("users"); });
-  if (tabLiveEl) tabLiveEl.addEventListener("click", function () { setTab("live"); });
-  if (tabPremiumEl) tabPremiumEl.addEventListener("click", function () { setTab("premium"); });
+  document.querySelectorAll(".admin-nav-link").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      setTab(link.getAttribute("data-tab"));
+    });
+  });
 
   const TESTS_PAGE_SIZE = 5;
   let testsCurrentPage = 1;
@@ -629,102 +639,48 @@
     }
   }
 
-async function loadTrialQuota() {
-  const input = $id("trialQuotaInput");
-  const fontSelect = $id("assameseFontSelect");
+  async function loadTrialQuota() {
+    const input = $id("trialQuotaInput");
+    const fontSelect = $id("assameseFontSelect");
+    try {
+      const data = await request("/settings", { noAuth: true });
+      if (input && Number.isInteger(data.dailyTrialQuota)) input.value = String(data.dailyTrialQuota);
+      if (fontSelect) {
+        fontSelect.value = data.assameseFont === "rangmon" ? "rangmon" : "jyotirupa";
+        updateAssameseFontPreview();
+      }
+    } catch (e) {}
+  }
 
-  try {
-    const res = await fetch(API_BASE + "/settings", {
-      headers: { Accept: "application/json" }
-    });
+  function updateAssameseFontPreview() {
+    const select = $id("assameseFontSelect");
+    const preview = $id("assameseFontPreview");
+    if (!select || !preview) return;
+    preview.style.fontFamily = select.value === "rangmon" ? '"Rangmon", sans-serif' : '"Jyotirupa", sans-serif';
+    preview.style.fontWeight = "400";
+  }
 
-    if (!res.ok) return;
-
-    const data = await res.json();
-
-    if (input && Number.isInteger(data.trialQuota)) {
-      input.value = String(data.trialQuota);
-    }
-
-    if (fontSelect) {
-      fontSelect.value =
-        data.assameseFont === "rangmon" ? "rangmon" : "jyotirupa";
-
-      updateAssameseFontPreview();
-    }
-  } catch (e) {}
-}
-
-function updateAssameseFontPreview() {
-  const select = $id("assameseFontSelect");
-  const preview = $id("assameseFontPreview");
-
-  if (!select || !preview) return;
-
-  preview.style.fontFamily =
-    select.value === "rangmon"
-      ? '"Rangmon", sans-serif'
-      : '"Jyotirupa", sans-serif';
-
-  preview.style.fontWeight = "400";
-}
   async function saveAssameseFontAdmin() {
-  const select = $id("assameseFontSelect");
-  const errEl = $id("assameseFontError");
-  const btn = $id("saveAssameseFontBtn");
-
-  if (!select || !btn) return;
-  if (errEl) errEl.hidden = true;
-
-  const font = select.value;
-
-  if (font !== "jyotirupa" && font !== "rangmon") {
-    if (errEl) {
-      errEl.textContent = "Invalid font selection.";
-      errEl.hidden = false;
+    const select = $id("assameseFontSelect");
+    const errEl = $id("assameseFontError");
+    const btn = $id("saveAssameseFontBtn");
+    if (!select || !btn) return;
+    if (errEl) errEl.hidden = true;
+    const font = select.value;
+    if (font !== "jyotirupa" && font !== "rangmon") {
+      if (errEl) { errEl.textContent = "Invalid font selection."; errEl.hidden = false; }
+      return;
     }
-    return;
+    btn.disabled = true;
+    try {
+      await request("/settings", { method: "PUT", body: JSON.stringify({ assameseFont: font }) });
+      if (typeof window.PK_APPLY_ASSAMESE_FONT === "function") window.PK_APPLY_ASSAMESE_FONT(font);
+      updateAssameseFontPreview();
+      toast("Assamese font saved", "success");
+    } catch (err) {
+      if (errEl) { errEl.textContent = err.message || "Save failed"; errEl.hidden = false; }
+    } finally { btn.disabled = false; }
   }
-
-  btn.disabled = true;
-
-  try {
-    const token = getIdToken();
-
-    const res = await fetch(API_BASE + "/settings", {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + token
-      },
-      body: JSON.stringify({ assameseFont: font })
-    });
-
-    const data = await res.json().catch(function () {
-      return null;
-    });
-
-    if (!res.ok) {
-      throw new Error((data && data.error) || ("HTTP " + res.status));
-    }
-
-if (typeof window.PK_APPLY_ASSAMESE_FONT === "function") {
-  window.PK_APPLY_ASSAMESE_FONT(font);
-}
-
-updateAssameseFontPreview();
-
-toast("Assamese font saved", "success");
-    
-  } catch (err) {
-    if (errEl) {
-      errEl.textContent = err.message || "Save failed";
-      errEl.hidden = false;
-    }
-  } finally {
-    btn.disabled = false;
-  }
-}
 
   async function saveTrialQuota() {
     const input = $id("trialQuotaInput");
@@ -739,14 +695,7 @@ toast("Assamese font saved", "success");
     }
     btn.disabled = true;
     try {
-      const token = getIdToken();
-      const res = await fetch(API_BASE + "/settings", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
-        body: JSON.stringify({ dailyTrialQuota: n })
-      });
-      const data = await res.json().catch(function () { return null; });
-      if (!res.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
+      await request("/settings", { method: "PUT", body: JSON.stringify({ dailyTrialQuota: n }) });
       toast("Trial quota saved", "success");
     } catch (err) {
       if (errEl) { errEl.textContent = err.message || "Save failed"; errEl.hidden = false; }
@@ -856,23 +805,18 @@ toast("Assamese font saved", "success");
   async function loadFreeTestsSettings() {
     const panel = $id("panelSettings");
     if (!panel) return;
-
     let published = [];
     try {
       const listRes = await api.listOwn();
-      published = (Array.isArray(listRes.tests) ? listRes.tests : [])
-        .filter(function (x) { return x.status === "published"; });
+      published = (Array.isArray(listRes.tests) ? listRes.tests : []).filter(function (x) { return x.status === "published"; });
     } catch (e) { published = []; }
 
     let freeTestIds = [];
     let gatingEnabled = false;
     try {
-      const res = await fetch(API_BASE + "/settings", { headers: { Accept: "application/json" } });
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data.freeTestIds)) freeTestIds = data.freeTestIds;
-        if (data.gatingEnabled === true) gatingEnabled = true;
-      }
+      const data = await request("/settings", { noAuth: true });
+      if (Array.isArray(data.freeTestIds)) freeTestIds = data.freeTestIds;
+      if (data.gatingEnabled === true) gatingEnabled = true;
     } catch (e) {}
 
     let card = $id("freeTestsCard");
@@ -880,12 +824,12 @@ toast("Assamese font saved", "success");
       card = document.createElement("div");
       card.className = "card";
       card.id = "freeTestsCard";
-      card.style.maxWidth = "480px";
+      card.style.maxWidth = "520px";
       card.style.marginTop = "16px";
       panel.appendChild(card);
     }
 
-    let html = '<h2 style="margin: 0 0 16px; font-size: 15px; font-weight: 600;">Free tests</h2>';
+    let html = '<h2 style="margin: 0 0 16px; font-size: 17px; font-weight: 600;">Free tests</h2>';
     html += '<p class="form-hint" style="margin: 0 0 14px;">Select which published tests can be taken without login.</p>';
 
     if (published.length === 0) {
@@ -902,7 +846,7 @@ toast("Assamese font saved", "success");
       html += '</div>';
     }
 
-    html += '<label style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--border); cursor: pointer;">' +
+    html += '<label style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer;">' +
       '<input type="checkbox" id="gatingEnabledCheckbox"' + (gatingEnabled ? " checked" : "") + ' style="width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer;">' +
       '<span style="font-size: 13px; font-weight: 500;">Require login for non-free tests</span>' +
     '</label>';
@@ -934,17 +878,10 @@ toast("Assamese font saved", "success");
     if (saveBtn) saveBtn.disabled = true;
 
     try {
-      const token = getIdToken();
-      const res = await fetch(API_BASE + "/settings", {
+      await request("/settings", {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token
-        },
         body: JSON.stringify({ freeTestIds: freeTestIds, gatingEnabled: gatingEnabled })
       });
-      const data = await res.json().catch(function () { return null; });
-      if (!res.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
       toast("Free test settings saved", "success");
     } catch (err) {
       if (errEl) { errEl.textContent = err.message || "Save failed"; errEl.hidden = false; }
@@ -952,16 +889,12 @@ toast("Assamese font saved", "success");
       if (saveBtn) saveBtn.disabled = false;
     }
   }
-    const assameseFontSelect = $id("assameseFontSelect");
+
+  const assameseFontSelect = $id("assameseFontSelect");
   const saveAssameseFontBtn = $id("saveAssameseFontBtn");
 
-  if (assameseFontSelect) {
-    assameseFontSelect.addEventListener("change", updateAssameseFontPreview);
-  }
-
-  if (saveAssameseFontBtn) {
-    saveAssameseFontBtn.addEventListener("click", saveAssameseFontAdmin);
-  }
+  if (assameseFontSelect) assameseFontSelect.addEventListener("change", updateAssameseFontPreview);
+  if (saveAssameseFontBtn) saveAssameseFontBtn.addEventListener("click", saveAssameseFontAdmin);
 
   const settingsForm = $id("settingsForm");
   if (settingsForm) {
@@ -999,7 +932,8 @@ toast("Assamese font saved", "success");
 
   const editorBackBtn = $id("editorBackBtn");
   if (editorBackBtn) {
-    editorBackBtn.addEventListener("click", function () {
+    editorBackBtn.addEventListener("click", function (e) {
+      if (e) e.preventDefault();
       state.editing = null;
       showScreen("dashboard");
       loadTests();
@@ -1018,16 +952,16 @@ toast("Assamese font saved", "success");
         exam: typeof res.test.exam === "string" ? res.test.exam : "",
         hideResult: res.test.hideResult === true,
         questions: (res.test.questions || []).map(function (q) {
-        const out = { q: q.q, options: q.options.slice(), answer: q.answer, hint: "", direction: "" };
-        if (typeof q.hint === "string" && q.hint.trim()) out.hint = q.hint;
-        if (typeof q.direction === "string" && q.direction.trim()) out.direction = q.direction;
-        if (q.type === "math" || q.type === "reasoning") out.type = q.type;
-        if (typeof q.latex === "string" && q.latex.length) out.latex = q.latex;
-        if (typeof q.imageBase64 === "string" && q.imageBase64.indexOf("data:image/") === 0) {
-          out.imageBase64 = q.imageBase64;
-        }
-        return out;
-      })
+          const out = { q: q.q, options: q.options.slice(), answer: q.answer, hint: "", direction: "" };
+          if (typeof q.hint === "string" && q.hint.trim()) out.hint = q.hint;
+          if (typeof q.direction === "string" && q.direction.trim()) out.direction = q.direction;
+          if (q.type === "math" || q.type === "reasoning") out.type = q.type;
+          if (typeof q.latex === "string" && q.latex.length) out.latex = q.latex;
+          if (typeof q.imageBase64 === "string" && q.imageBase64.indexOf("data:image/") === 0) {
+            out.imageBase64 = q.imageBase64;
+          }
+          return out;
+        })
       };
       renderEditor();
       showScreen("editor");
@@ -1036,6 +970,7 @@ toast("Assamese font saved", "success");
       toast(err.message || "Error", "error");
     }
   }
+
   function blankQuestion() {
     return { q: "", options: ["", "", "", ""], answer: 0, hint: "", direction: "" };
   }
@@ -1100,7 +1035,7 @@ toast("Assamese font saved", "success");
       head.appendChild(removeBtn);
       block.appendChild(head);
 
-            const dirField = document.createElement("div");
+      const dirField = document.createElement("div");
       dirField.className = "form-field";
 
       const dirLabel = document.createElement("label");
@@ -1219,7 +1154,7 @@ toast("Assamese font saved", "success");
     });
   }
 
-    function collectEditor() {
+  function collectEditor() {
     const title = $id("editorTitle").value.trim();
     const minutes = Number($id("editorMinutes").value);
     const examEl = $id("editorExam");
@@ -1314,6 +1249,9 @@ toast("Assamese font saved", "success");
     });
   }
 
+  /* ============================================================
+     LIVE POLLING
+     ============================================================ */
   const LIVE_POLL_MS = 30000;
   let livePollId = null;
   let liveTickerId = null;
@@ -1433,6 +1371,9 @@ toast("Assamese font saved", "success");
     }
   });
 
+  /* ============================================================
+     SUBMISSIONS
+     ============================================================ */
   let currentSubmissionsTestId = null;
   const SUBMISSIONS_PAGE_SIZE = 10;
   let submittedAllRows = [];
@@ -1618,7 +1559,8 @@ toast("Assamese font saved", "success");
 
   const submissionsBackBtn = $id("submissionsBackBtn");
   if (submissionsBackBtn) {
-    submissionsBackBtn.addEventListener("click", function () {
+    submissionsBackBtn.addEventListener("click", function (e) {
+      if (e) e.preventDefault();
       currentSubmissionsTestId = null;
       showScreen("dashboard");
       loadTests();
@@ -1658,6 +1600,9 @@ toast("Assamese font saved", "success");
     });
   }
 
+  /* ============================================================
+     ANALYSIS
+     ============================================================ */
   const ANALYSIS_PAGE_SIZE = 10;
   let analysisTestId = null;
   let analysisData = null;
@@ -1719,7 +1664,7 @@ toast("Assamese font saved", "success");
     if (!wrap) return;
     wrap.innerHTML = "";
     const labels = ["0–20%", "21–40%", "41–60%", "61–80%", "81–100%"];
-    const buckets = Array.isArray(analysisData.scoreBuckets) ? analysisData.scoreBuckets : [0,0,0,0,0];
+    const buckets = Array.isArray(analysisData.scoreBuckets) ? analysisData.scoreBuckets : [0, 0, 0, 0, 0];
     const maxCount = Math.max.apply(null, buckets.concat([1]));
 
     buckets.forEach(function (count, i) {
@@ -1980,7 +1925,8 @@ toast("Assamese font saved", "success");
   });
 
   const analysisBackBtn = $id("analysisBackBtn");
-  if (analysisBackBtn) analysisBackBtn.addEventListener("click", function () {
+  if (analysisBackBtn) analysisBackBtn.addEventListener("click", function (e) {
+    if (e) e.preventDefault();
     analysisTestId = null;
     analysisData = null;
     showScreen("dashboard");
@@ -2017,6 +1963,9 @@ toast("Assamese font saved", "success");
     toast("CSV downloaded");
   });
 
+  /* ============================================================
+     JSON IMPORT
+     ============================================================ */
   const importOverlay = $id("importOverlay");
   const importInput = $id("importInput");
   const importError = $id("importError");
@@ -2166,7 +2115,7 @@ toast("Assamese font saved", "success");
   }
 
   if (importJsonBtn) importJsonBtn.addEventListener("click", openImportModal);
-  if (importCancel)  importCancel.addEventListener("click", closeImportModal);
+  if (importCancel) importCancel.addEventListener("click", closeImportModal);
   if (importConfirm) importConfirm.addEventListener("click", handleImport);
 
   if (importOverlay) {
@@ -2175,6 +2124,9 @@ toast("Assamese font saved", "success");
     });
   }
 
+  /* ============================================================
+     MOBILE MENU (header)
+     ============================================================ */
   const menuToggle = $id("menuToggle"), menuPanel = $id("menuPanel"), menuIcon = $id("menuIcon");
   const hamburgerSVG = '<path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>';
   const closeSVG = '<path d="m6 6 12 12"></path><path d="M18 6 6 18"></path>';
@@ -2215,6 +2167,9 @@ toast("Assamese font saved", "success");
     if (state.editing && screens.editor && !screens.editor.hidden) renderEditor();
   });
 
+  /* ============================================================
+     USERS
+     ============================================================ */
   const USERS_PAGE_SIZE = 20;
   let allUsersCache = [];
   let usersFiltered = [];
@@ -2476,7 +2431,7 @@ toast("Assamese font saved", "success");
 
       html += '<h3 class="user-details-section-title">Login History</h3>';
       if (!u.loginHistory || u.loginHistory.length === 0) {
-        html += '<p class="muted-text" style="font-size: 12px;">No login events recorded yet. Activity will appear here for future logins.</p>';
+        html += '<p class="muted-text" style="font-size: 12px;">No login events recorded yet.</p>';
       } else {
         html += '<div class="user-login-history">';
         u.loginHistory.forEach(function (ev) {
@@ -2554,26 +2509,529 @@ toast("Assamese font saved", "success");
   const yearEl = $id("currentYear");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  (async function init() {
-    showScreen("loading");
-    if (getIdToken() || getRefreshToken()) {
-      try {
-        const me = await api.me();
-        state.admin = me;
-        await enterDashboard();
-        return;
-      } catch (err) { clearTokens(); }
+  /* ============================================================
+     PREMIUM PANEL
+     ============================================================ */
+  let premiumCache = { pending: [], rejected: [], members: [] };
+  let premiumCurrentTab = "pending";
+  let premiumMembersSearch = "";
+  let premiumMembersFilter = "all";
+
+  async function loadPremiumPanel() {
+    const loading = $id("premLoading");
+    showOverlay(loading);
+    try {
+      const data = await request("/admin/premium/requests");
+      premiumCache.pending = Array.isArray(data.pending) ? data.pending : [];
+      premiumCache.rejected = Array.isArray(data.rejected) ? data.rejected : [];
+      premiumCache.members = Array.isArray(data.members) ? data.members : [];
+      renderPremiumTable();
+    } catch (err) {
+      if (err.status === 401) return showLogin();
+      toast(err.message || "Failed to load premium data", "error");
+    } finally {
+      hideOverlay(loading);
     }
-    showLogin();
+  }
+
+  function setPremiumTab(tab) {
+    premiumCurrentTab = tab;
+    ["pending", "rejected", "members"].forEach(function (t) {
+      const btn = $id("premTab" + t.charAt(0).toUpperCase() + t.slice(1));
+      if (btn) {
+        const active = t === tab;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      }
+    });
+    const controls = $id("premMembersControls");
+    if (controls) controls.style.display = tab === "members" ? "" : "none";
+    renderPremiumTable();
+  }
+
+  function renderPremiumTable() {
+    const head = $id("premTableHead");
+    const body = $id("premTableBody");
+    const wrap = $id("premTableWrap");
+    const empty = $id("premEmpty");
+    if (!head || !body) return;
+
+    let rows = [];
+    if (premiumCurrentTab === "pending" || premiumCurrentTab === "rejected") {
+      head.innerHTML = "<th>Name</th><th>Email</th><th>Plan</th><th>Amount</th><th>Requested</th><th>Actions</th>";
+      rows = premiumCache[premiumCurrentTab] || [];
+    } else {
+      head.innerHTML = "<th>Name</th><th>Email</th><th>Plan</th><th>Expires</th><th>Status</th>";
+      const q = premiumMembersSearch.toLowerCase();
+      rows = premiumCache.members.filter(function (m) {
+        if (premiumMembersFilter === "active" && m.status !== "active") return false;
+        if (premiumMembersFilter === "expired" && m.status !== "expired") return false;
+        if (q) {
+          const hay = [m.name, m.email, m.whatsapp, m.uid].join(" ").toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    if (rows.length === 0) {
+      body.innerHTML = "";
+      if (wrap) wrap.hidden = true;
+      if (empty) { empty.hidden = false; empty.textContent = "No " + premiumCurrentTab + "."; }
+      return;
+    }
+    if (empty) empty.hidden = true;
+    if (wrap) wrap.hidden = false;
+    body.innerHTML = "";
+
+    rows.forEach(function (r) {
+      const tr = document.createElement("tr");
+      if (premiumCurrentTab === "members") {
+        tr.innerHTML =
+          "<td>" + esc(r.name || "—") + "</td>" +
+          "<td>" + esc(r.email || "—") + "</td>" +
+          "<td>" + esc(r.plan || "—") + "</td>" +
+          "<td>" + esc(r.expiresAt ? formatDate(r.expiresAt) : "—") + "</td>" +
+          "<td><span class='user-status " + (r.status === "active" ? "active" : "disabled") + "'>" + esc(r.status || "—") + "</span></td>";
+      } else {
+        tr.innerHTML =
+          "<td>" + esc(r.name || "—") + "</td>" +
+          "<td>" + esc(r.email || "—") + "</td>" +
+          "<td>" + esc(r.plan || "—") + "</td>" +
+          "<td>₹" + (Number(r.amount) || 0) + "</td>" +
+          "<td>" + esc(formatDate(r.requestedAt)) + "</td>" +
+          "<td><div class='user-action-row'></div></td>";
+        const actions = tr.querySelector(".user-action-row");
+        if (premiumCurrentTab === "pending") {
+          const approve = document.createElement("button");
+          approve.type = "button"; approve.className = "btn btn-sm btn-primary"; approve.textContent = "Approve";
+          approve.addEventListener("click", function () { approvePremium(r.id, true); });
+          actions.appendChild(approve);
+          const reject = document.createElement("button");
+          reject.type = "button"; reject.className = "btn btn-sm"; reject.textContent = "Reject";
+          reject.addEventListener("click", function () { approvePremium(r.id, false); });
+          actions.appendChild(reject);
+        }
+      }
+      body.appendChild(tr);
+    });
+  }
+
+  async function approvePremium(id, approve) {
+    openConfirmModal({
+      title: approve ? "Approve request?" : "Reject request?",
+      message: approve ? "This will grant premium access." : "This will reject the request.",
+      confirmLabel: approve ? "Approve" : "Reject",
+      onConfirm: async function () {
+        try {
+          await request("/admin/premium/requests/" + encodeURIComponent(id), {
+            method: "POST",
+            body: JSON.stringify({ approve: approve })
+          });
+          toast(approve ? "Approved" : "Rejected", "success");
+          await loadPremiumPanel();
+        } catch (err) {
+          if (err.status === 401) return showLogin();
+          toast(err.message || "Failed", "error");
+        }
+      }
+    });
+  }
+
+  (function wirePremium() {
+    ["Pending", "Rejected", "Members"].forEach(function (t) {
+      const btn = $id("premTab" + t);
+      if (btn) btn.addEventListener("click", function () { setPremiumTab(t.toLowerCase()); });
+    });
+    const s = $id("premMembersSearch");
+    if (s) s.addEventListener("input", function () { premiumMembersSearch = s.value; renderPremiumTable(); });
+    const f = $id("premMembersFilter");
+    if (f) f.addEventListener("change", function () { premiumMembersFilter = f.value; renderPremiumTable(); });
   })();
 
-  /* ---------- LIVE ANALYTICS MODULE ---------- */
+  /* ============================================================
+     EBOOKS PANEL
+     ============================================================ */
+  let ebooksCache = [];
+  let ebookEditing = null;
 
+  async function loadEbooksAdmin() {
+    const listPanel = $id("ebookListPanel");
+    const editPanel = $id("ebookEditPanel");
+    const loading = $id("settingsLoading");
+    if (listPanel) listPanel.hidden = false;
+    if (editPanel) editPanel.hidden = true;
+    if (loading) showOverlay(loading);
+    try {
+      const data = await request("/admin/ebooks");
+      ebooksCache = Array.isArray(data.ebooks) ? data.ebooks : [];
+      renderEbooksAdminList();
+    } catch (err) {
+      if (err.status === 401) return showLogin();
+      toast(err.message || "Failed to load ebooks", "error");
+    } finally {
+      if (loading) hideOverlay(loading);
+    }
+  }
+
+  function renderEbooksAdminList() {
+    const wrap = $id("ebookListWrap");
+    const empty = $id("ebookListEmpty");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    if (ebooksCache.length === 0) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+
+    ebooksCache.forEach(function (e) {
+      const card = document.createElement("div");
+      card.className = "admin-test-card";
+      card.innerHTML =
+        '<div class="admin-test-info">' +
+          '<p class="admin-test-title">' + esc(e.title || "Untitled") + '</p>' +
+          '<div class="admin-test-meta">' +
+            '<span>₹' + (Number(e.price) || 0) + '</span>' +
+            '<span>' + esc(e.category || "—") + '</span>' +
+            '<span>Order: ' + (Number(e.order) || 0) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="admin-test-actions"></div>';
+      const actions = card.querySelector(".admin-test-actions");
+      const editBtn = document.createElement("button");
+      editBtn.type = "button"; editBtn.className = "btn btn-sm"; editBtn.textContent = "Edit";
+      editBtn.addEventListener("click", function () { openEbookEditor(e); });
+      actions.appendChild(editBtn);
+      const delBtn = document.createElement("button");
+      delBtn.type = "button"; delBtn.className = "btn btn-sm"; delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", function () {
+        openConfirmModal({
+          title: "Delete ebook?",
+          message: "This cannot be undone.",
+          confirmLabel: "Delete",
+          onConfirm: async function () {
+            try {
+              await request("/admin/ebooks/" + encodeURIComponent(e.id), { method: "DELETE" });
+              toast("Deleted", "success");
+              await loadEbooksAdmin();
+            } catch (err) {
+              if (err.status === 401) return showLogin();
+              toast(err.message || "Failed", "error");
+            }
+          }
+        });
+      });
+      actions.appendChild(delBtn);
+      wrap.appendChild(card);
+    });
+  }
+
+  function openEbookEditor(ebook) {
+    ebookEditing = ebook || { id: "", slug: "", title: "", description: "", price: 0, originalPrice: 0, order: 0, category: "", coverPath: "", coverStyle: "c1", sections: [] };
+    $id("ebookFieldId").value = ebookEditing.id || "";
+    $id("ebookFieldSlug").value = ebookEditing.slug || "";
+    $id("ebookFieldTitle").value = ebookEditing.title || "";
+    $id("ebookFieldDesc").value = ebookEditing.description || "";
+    $id("ebookFieldPrice").value = ebookEditing.price || 0;
+    $id("ebookFieldOrigPrice").value = ebookEditing.originalPrice || 0;
+    $id("ebookFieldOrder").value = ebookEditing.order || 0;
+    $id("ebookFieldCategory").value = ebookEditing.category || "";
+    $id("ebookFieldCover").value = ebookEditing.coverPath || "";
+    const h = $id("ebookEditorHeading");
+    if (h) h.textContent = ebookEditing.id ? "Edit Ebook" : "New Ebook";
+    $id("ebookListPanel").hidden = true;
+    $id("ebookEditPanel").hidden = false;
+  }
+
+  async function saveEbook() {
+    const errEl = $id("ebookEditorError");
+    if (errEl) errEl.hidden = true;
+    const payload = {
+      id: $id("ebookFieldId").value.trim(),
+      slug: $id("ebookFieldSlug").value.trim(),
+      title: $id("ebookFieldTitle").value.trim(),
+      description: $id("ebookFieldDesc").value.trim(),
+      price: Number($id("ebookFieldPrice").value) || 0,
+      originalPrice: Number($id("ebookFieldOrigPrice").value) || 0,
+      order: Number($id("ebookFieldOrder").value) || 0,
+      category: $id("ebookFieldCategory").value.trim(),
+      coverPath: $id("ebookFieldCover").value.trim(),
+      coverStyle: ebookEditing.coverStyle || "c1",
+      sections: ebookEditing.sections || []
+    };
+    if (!payload.id || !payload.title) {
+      if (errEl) { errEl.textContent = "ID and title are required"; errEl.hidden = false; }
+      return;
+    }
+    try {
+      if (ebookEditing.id) {
+        await request("/admin/ebooks/" + encodeURIComponent(ebookEditing.id), { method: "PUT", body: JSON.stringify(payload) });
+      } else {
+        await request("/admin/ebooks", { method: "POST", body: JSON.stringify(payload) });
+      }
+      toast("Saved", "success");
+      await loadEbooksAdmin();
+    } catch (err) {
+      if (err.status === 401) return showLogin();
+      if (errEl) { errEl.textContent = err.message || "Failed"; errEl.hidden = false; }
+    }
+  }
+
+  (function wireEbooks() {
+    const newBtn = $id("ebookNewBtn");
+    if (newBtn) newBtn.addEventListener("click", function () { openEbookEditor(null); });
+    const backBtn = $id("ebookBackBtn");
+    if (backBtn) backBtn.addEventListener("click", function () {
+      $id("ebookListPanel").hidden = false;
+      $id("ebookEditPanel").hidden = true;
+    });
+    const saveBtn = $id("ebookSaveBtn");
+    if (saveBtn) saveBtn.addEventListener("click", saveEbook);
+  })();
+
+  /* ============================================================
+     CURRENT AFFAIRS PANEL
+     ============================================================ */
+  let caCache = [];
+  let caEditing = null;
+  let caSelectedDate = new Date().toISOString().slice(0, 10);
+
+  async function loadCurrentAffairs() {
+    const loading = $id("caLoading");
+    if (loading) showOverlay(loading);
+    try {
+      const data = await request("/admin/current-affairs");
+      caCache = Array.isArray(data.cards) ? data.cards : [];
+      renderCACalendar();
+      renderCACards();
+    } catch (err) {
+      if (err.status === 401) return showLogin();
+      toast(err.message || "Failed to load", "error");
+    } finally {
+      if (loading) hideOverlay(loading);
+    }
+  }
+
+  function renderCACalendar() {
+    const cal = $id("caCalendar");
+    if (!cal) return;
+    cal.innerHTML = "";
+    const dates = {};
+    caCache.forEach(function (c) { if (c.date) dates[c.date] = (dates[c.date] || 0) + 1; });
+    const sorted = Object.keys(dates).sort().reverse();
+    sorted.forEach(function (d) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ca-cal-btn" + (d === caSelectedDate ? " is-active" : "");
+      btn.textContent = d + " (" + dates[d] + ")";
+      btn.addEventListener("click", function () { caSelectedDate = d; renderCACalendar(); renderCACards(); });
+      cal.appendChild(btn);
+    });
+  }
+
+  function renderCACards() {
+    const list = $id("caCardsList");
+    const empty = $id("caEmpty");
+    if (!list) return;
+    list.innerHTML = "";
+    const rows = caCache.filter(function (c) { return c.date === caSelectedDate; });
+    if (rows.length === 0) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    rows.forEach(function (c) {
+      const card = document.createElement("div");
+      card.className = "admin-test-card";
+      card.innerHTML =
+        '<div class="admin-test-info">' +
+          '<p class="admin-test-title">' + esc(c.title || "Untitled") + '</p>' +
+          '<div class="admin-test-meta">' +
+            '<span class="status-badge ' + (c.published ? "published" : "draft") + '">' + (c.published ? "Published" : "Draft") + '</span>' +
+            (c.badge ? '<span>' + esc(c.badge) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="admin-test-actions"></div>';
+      const actions = card.querySelector(".admin-test-actions");
+      const editBtn = document.createElement("button");
+      editBtn.type = "button"; editBtn.className = "btn btn-sm"; editBtn.textContent = "Edit";
+      editBtn.addEventListener("click", function () { openCAEditor(c); });
+      actions.appendChild(editBtn);
+      const delBtn = document.createElement("button");
+      delBtn.type = "button"; delBtn.className = "btn btn-sm"; delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", function () {
+        openConfirmModal({
+          title: "Delete card?",
+          message: "This cannot be undone.",
+          confirmLabel: "Delete",
+          onConfirm: async function () {
+            try {
+              await request("/admin/current-affairs/" + encodeURIComponent(c.id), { method: "DELETE" });
+              toast("Deleted", "success");
+              await loadCurrentAffairs();
+            } catch (err) {
+              if (err.status === 401) return showLogin();
+              toast(err.message || "Failed", "error");
+            }
+          }
+        });
+      });
+      actions.appendChild(delBtn);
+      list.appendChild(card);
+    });
+  }
+
+  function openCAEditor(card) {
+    caEditing = card || { id: "", date: caSelectedDate, badge: "", badgeType: "", title: "", description: "", content: "", readTime: "", href: "", wide: false, published: false };
+    $id("caFieldDate").value = caEditing.date;
+    $id("caFieldBadgeType").value = caEditing.badgeType || "";
+    $id("caFieldBadge").value = caEditing.badge || "";
+    $id("caFieldTitle").value = caEditing.title || "";
+    $id("caFieldDescription").value = caEditing.description || "";
+    $id("caFieldContent").value = caEditing.content || "";
+    $id("caFieldReadTime").value = caEditing.readTime || "";
+    $id("caFieldHref").value = caEditing.href || "";
+    $id("caFieldWide").checked = caEditing.wide === true;
+    $id("caFieldPublished").checked = caEditing.published === true;
+    $id("caEditorHeading").textContent = caEditing.id ? "Edit Card" : "New Card";
+    $id("caEditPanel").hidden = false;
+  }
+
+  async function saveCA() {
+    const errEl = $id("caEditorError");
+    if (errEl) errEl.hidden = true;
+    const payload = {
+      date: $id("caFieldDate").value,
+      badgeType: $id("caFieldBadgeType").value,
+      badge: $id("caFieldBadge").value.trim(),
+      title: $id("caFieldTitle").value.trim(),
+      description: $id("caFieldDescription").value.trim(),
+      content: $id("caFieldContent").value.trim(),
+      readTime: $id("caFieldReadTime").value.trim(),
+      href: $id("caFieldHref").value.trim(),
+      wide: $id("caFieldWide").checked,
+      published: $id("caFieldPublished").checked
+    };
+    if (!payload.date || !payload.title) {
+      if (errEl) { errEl.textContent = "Date and title required"; errEl.hidden = false; }
+      return;
+    }
+    try {
+      if (caEditing.id) {
+        await request("/admin/current-affairs/" + encodeURIComponent(caEditing.id), { method: "PUT", body: JSON.stringify(payload) });
+      } else {
+        await request("/admin/current-affairs", { method: "POST", body: JSON.stringify(payload) });
+      }
+      toast("Saved", "success");
+      caSelectedDate = payload.date;
+      await loadCurrentAffairs();
+      $id("caEditPanel").hidden = true;
+    } catch (err) {
+      if (err.status === 401) return showLogin();
+      if (errEl) { errEl.textContent = err.message || "Failed"; errEl.hidden = false; }
+    }
+  }
+
+  (function wireCA() {
+    const newBtn = $id("caNewBtn");
+    if (newBtn) newBtn.addEventListener("click", function () { openCAEditor(null); });
+    const backBtn = $id("caBackBtn");
+    if (backBtn) backBtn.addEventListener("click", function () { $id("caEditPanel").hidden = true; });
+    const saveBtn = $id("caSaveBtn");
+    if (saveBtn) saveBtn.addEventListener("click", saveCA);
+  })();
+
+  /* ============================================================
+     EXAM CATEGORIES PANEL
+     ============================================================ */
+  let catCache = [];
+
+  async function loadCategories() {
+    const loading = $id("catLoading");
+    if (loading) showOverlay(loading);
+    try {
+      const data = await request("/admin/exam-categories");
+      catCache = Array.isArray(data.categories) ? data.categories : [];
+      renderCategoriesAdmin();
+    } catch (err) {
+      if (err.status === 401) return showLogin();
+      toast(err.message || "Failed to load categories", "error");
+    } finally {
+      if (loading) hideOverlay(loading);
+    }
+  }
+
+  function renderCategoriesAdmin() {
+    const list = $id("catList");
+    if (!list) return;
+    list.innerHTML = "";
+    catCache.forEach(function (c, i) {
+      const row = document.createElement("div");
+      row.className = "editor-question";
+      row.innerHTML =
+        '<div class="editor-question-head">' +
+          '<div class="editor-question-num-wrap">' +
+            '<span class="editor-question-number">' + (i + 1) + '</span>' +
+            '<span class="editor-question-label">' + esc(c.name || "Category") + '</span>' +
+          '</div>' +
+          '<button type="button" class="editor-remove-btn" data-remove="' + i + '">Remove</button>' +
+        '</div>' +
+        '<div class="editor-grid-2" style="grid-template-columns: 1fr 1fr; gap: 12px;">' +
+          '<div class="form-field"><label class="form-label">Icon (2 letters)</label><input class="form-input" data-field="icon" data-idx="' + i + '" maxlength="2" value="' + esc(c.icon || "") + '"></div>' +
+          '<div class="form-field"><label class="form-label">Name</label><input class="form-input" data-field="name" data-idx="' + i + '" maxlength="40" value="' + esc(c.name || "") + '"></div>' +
+        '</div>' +
+        '<div class="form-field"><label class="form-label">Link</label><input class="form-input" data-field="href" data-idx="' + i + '" maxlength="200" value="' + esc(c.href || "") + '"></div>';
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll("[data-field]").forEach(function (el) {
+      el.addEventListener("input", function () {
+        const idx = Number(el.getAttribute("data-idx"));
+        const field = el.getAttribute("data-field");
+        if (catCache[idx]) catCache[idx][field] = el.value;
+      });
+    });
+
+    list.querySelectorAll("[data-remove]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const idx = Number(btn.getAttribute("data-remove"));
+        catCache.splice(idx, 1);
+        renderCategoriesAdmin();
+      });
+    });
+  }
+
+  async function saveCategories() {
+    const errEl = $id("catError");
+    if (errEl) errEl.hidden = true;
+    try {
+      await request("/admin/exam-categories", { method: "PUT", body: JSON.stringify({ categories: catCache }) });
+      toast("Saved", "success");
+    } catch (err) {
+      if (err.status === 401) return showLogin();
+      if (errEl) { errEl.textContent = err.message || "Failed"; errEl.hidden = false; }
+    }
+  }
+
+  (function wireCategories() {
+    const addBtn = $id("catAddBtn");
+    if (addBtn) addBtn.addEventListener("click", function () {
+      catCache.push({ icon: "", name: "", href: "" });
+      renderCategoriesAdmin();
+    });
+    const saveBtn = $id("catSaveBtn");
+    if (saveBtn) saveBtn.addEventListener("click", saveCategories);
+  })();
+
+  /* ============================================================
+     LIVE ANALYTICS POLLING
+     ============================================================ */
   const AN_POLL_MS = 60000;
   const AN_TODAY_MS = 60000;
-var anPollId = null;
-var anTodayId = null;
-var anTickerId = null;
+  let anPollId = null;
+  let anTodayId = null;
+  let anTickerId = null;
   let anLastUpdated = 0;
   let anRefreshInFlight = false;
 
@@ -2637,712 +3095,105 @@ var anTickerId = null;
     if (anTickerId) { clearInterval(anTickerId); anTickerId = null; }
   }
 
-  function renderAnalyticsLive(d) {
+  function renderAnalyticsLive(data) {
     const countEl = $id("anLiveCount");
-    const pill = $id("anPill");
-    const dot = pill ? pill.querySelector(".live-dot") : null;
-
-    const total = Number(d.liveCount) || 0;
-    if (countEl) countEl.textContent = total + (total === 1 ? " live tab" : " live tabs");
-    if (dot) dot.classList.toggle("is-idle", total === 0);
-    if (pill) pill.classList.remove("is-failed");
-
-    const pagesWrap = $id("anPages");
-    if (pagesWrap) {
-      const pages = Array.isArray(d.pages) ? d.pages : [];
-      if (pages.length === 0) {
-        pagesWrap.innerHTML = '<p class="muted-text" style="font-size: 12px;">No active pages.</p>';
-      } else {
-        pagesWrap.innerHTML = pages.map(function (p) {
-          return '<div class="an-row"><span class="an-row-key">' + esc(p.path) + '</span><span class="an-row-val">' + p.count + '</span></div>';
-        }).join("");
-      }
+    if (countEl) {
+      const n = Number(data.activeTabs) || 0;
+      countEl.textContent = n === 1 ? "1 live tab" : n + " live tabs";
     }
+    const dot = document.querySelector("#anPill .live-dot");
+    if (dot) dot.classList.toggle("is-idle", (Number(data.activeTabs) || 0) === 0);
 
-    const devWrap = $id("anDevices");
-    if (devWrap) {
-      const dev = d.devices || {};
-      const m = Number(dev.mobile) || 0;
-      const ds = Number(dev.desktop) || 0;
-      devWrap.innerHTML =
-        '<div class="an-row"><span class="an-row-key">Mobile</span><span class="an-row-val">' + m + '</span></div>' +
-        '<div class="an-row"><span class="an-row-key">Desktop</span><span class="an-row-val">' + ds + '</span></div>';
-    }
-
-    const langWrap = $id("anLanguages");
-    if (langWrap) {
-      const l = d.languages || {};
-      const en = Number(l.en) || 0;
-      const as = Number(l.as) || 0;
-      langWrap.innerHTML =
-        '<div class="an-row"><span class="an-row-key">English</span><span class="an-row-val">' + en + '</span></div>' +
-        '<div class="an-row"><span class="an-row-key">অসমীয়া</span><span class="an-row-val">' + as + '</span></div>';
-    }
-
-    const evWrap = $id("anEvents");
-    if (evWrap) {
-      const events = Array.isArray(d.recentEvents) ? d.recentEvents.slice(0, 10) : [];
-      if (events.length === 0) {
-        evWrap.innerHTML = '<p class="muted-text" style="font-size: 12px;">No events yet.</p>';
-      } else {
-        const now = Date.now();
-        evWrap.innerHTML = events.map(function (e) {
-          const secs = Math.max(0, Math.round((now - (Number(e.at) || now)) / 1000));
-          const ago = secs < 60 ? secs + "s ago" : Math.round(secs / 60) + "m ago";
-          return '<div class="an-row"><span class="an-row-key">' + ago + ' · ' + esc(e.type || "event") + ' · ' + esc(e.page || "/") + '</span></div>';
-        }).join("");
-      }
-    }
-  }
-
-  function renderAnalyticsToday(d) {
-    const sub = $id("anTodaySub");
-    if (sub) {
-      const total = Number(d.totalViews) || 0;
-      const dev = d.byDevice || {};
-      const l = d.byLang || {};
-      const devTotal = (Number(dev.mobile) || 0) + (Number(dev.desktop) || 0);
-      const mobPct = devTotal > 0 ? Math.round(((Number(dev.mobile) || 0) / devTotal) * 100) : 0;
-      const langTotal = (Number(l.en) || 0) + (Number(l.as) || 0);
-      const enPct = langTotal > 0 ? Math.round(((Number(l.en) || 0) / langTotal) * 100) : 0;
-      sub.textContent = total + " views · " + mobPct + "% mobile · " + enPct + "% EN";
-    }
-
-    const wrap = $id("anToday");
-    if (wrap) {
-      const byPath = d.byPath || {};
-      const entries = Object.keys(byPath).map(function (k) { return { path: k, count: byPath[k] }; });
-      entries.sort(function (a, b) { return b.count - a.count; });
-      const top = entries.slice(0, 5);
-      if (top.length === 0) {
-        wrap.innerHTML = '<p class="muted-text" style="font-size: 12px;">No views today.</p>';
-      } else {
-        wrap.innerHTML = top.map(function (p) {
-          return '<div class="an-row"><span class="an-row-key">' + esc(p.path) + '</span><span class="an-row-val">' + p.count + '</span></div>';
-        }).join("");
-      }
-    }
-
-    renderTodayChart(d.byHour || []);
-  }
-
-  function renderTodayChart(byHour) {
-    const c = $id("anChartCanvas");
-    if (!c) return;
-    const ctx = c.getContext("2d");
-    if (!ctx) return;
-    const W = c.width, H = c.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const hours = Array.isArray(byHour) ? byHour.slice(0, 24) : [];
-    const maxVal = Math.max.apply(null, hours.concat([1]));
-    const barW = W / 24;
-
-    hours.forEach(function (v, i) {
-      const h = Math.round((v / maxVal) * (H - 20));
-      const x = i * barW + 2;
-      const y = H - h - 4;
-      ctx.fillStyle = "#e7e7e7";
-      ctx.fillRect(x, 4, barW - 4, H - 8);
-      if (h > 0) {
-        ctx.fillStyle = "#222222";
-        ctx.fillRect(x, y, barW - 4, h);
-      }
-    });
-  }
-
-  const anRefreshBtn = $id("anRefreshBtn");
-  if (anRefreshBtn) {
-    anRefreshBtn.addEventListener("click", function () {
-      anRefreshBtn.disabled = true;
-      Promise.all([fetchAnalyticsLive(), fetchAnalyticsToday()]).finally(function () {
-        anRefreshBtn.disabled = false;
-      });
-    });
-  }
-
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && state.admin && state.currentTab === "live") {
-      fetchAnalyticsLive();
-    }
-  });
-
-  /* ========== PREMIUM MODULE ========== */
-
-  let premTab = "pending";
-  let premRequests = [];
-  let premMembers = [];
-
-  function setPremTab(tab) {
-    premTab = tab;
-    ["pending", "rejected", "members"].forEach(function (t) {
-      const btn = $id("premTab" + t.charAt(0).toUpperCase() + t.slice(1));
-      if (btn) {
-        const active = t === tab;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", String(active));
-      }
-    });
-    renderPremTable();
-  }
-
-  async function loadPremiumPanel() {
-    setPremTab(premTab);
-    await refreshPremData();
-  }
-
-  async function refreshPremData() {
-    const loading = $id("premLoading");
-    showOverlay(loading);
-    try {
-      if (premTab === "members") {
-        const fEl = $id("premMembersFilter");
-        const f = fEl ? fEl.value : "all";
-        const res = await request("/admin/premium/members?status=" + encodeURIComponent(f));
-        premMembers = Array.isArray(res.members) ? res.members : [];
-      } else {
-        const res = await request("/admin/premium/requests?status=" + encodeURIComponent(premTab));
-        premRequests = Array.isArray(res.requests) ? res.requests : [];
-      }
-      renderPremTable();
-    } catch (err) {
-      if (err.status === 401) return showLogin();
-      toast(err.message || "Failed to load", "error");
-    } finally {
-      hideOverlay(loading);
-    }
-  }
-
-  async function openPremiumRequestProfile(reqId, studentName) {
-    try {
-      const data = await request("/admin/premium/requests/" + encodeURIComponent(reqId) + "/profile");
-      const r = data.request || {};
-      const p = data.profile || {};
-      const a = data.authUser || {};
-      const prem = data.premium || {};
-      const hist = Array.isArray(data.loginHistory) ? data.loginHistory : [];
-      const reqs = Array.isArray(data.requestHistory) ? data.requestHistory : [];
-      let html = '<div class="user-details-grid">';
-      html += '<div><span class="user-details-label">Name</span><span class="user-details-value">' + esc(p.name || r.name || "—") + '</span></div>';
-      html += '<div><span class="user-details-label">Email</span><span class="user-details-value">' + esc(a.email || r.email || p.email || "—") + '</span></div>';
-      html += '<div><span class="user-details-label">WhatsApp</span><span class="user-details-value">' + esc(p.whatsapp || r.whatsapp || "—") + '</span></div>';
-      html += '<div><span class="user-details-label">DOB</span><span class="user-details-value">' + esc(p.dob || "—") + '</span></div>';
-      html += '<div><span class="user-details-label">PIN Code</span><span class="user-details-value">' + esc(p.pincode || "—") + '</span></div>';
-      html += '<div><span class="user-details-label">Provider</span><span class="user-details-value">' + esc(a.provider || "—") + '</span></div>';
-      html += '<div><span class="user-details-label">Registered</span><span class="user-details-value">' + esc(formatDate(a.createdAt)) + '</span></div>';
-      html += '<div><span class="user-details-label">Last Login</span><span class="user-details-value">' + esc(formatDate(a.lastLoginAt)) + '</span></div>';
-      html += '<div><span class="user-details-label">Current Premium</span><span class="user-details-value">' + (prem.expiresAt && prem.expiresAt > Date.now() ? "Active · expires " + formatDate(prem.expiresAt) : "None / Expired") + '</span></div>';
-      html += '<div><span class="user-details-label">Requested Plan</span><span class="user-details-value">' + esc(r.planLabel) + ' · ₹' + (Number(r.planPrice) || 0) + ' · ' + (Number(r.planDays) || 0) + ' days</span></div>';
-      html += '</div>';
-      if (hist.length > 0) {
-        html += '<h3 class="user-details-section-title">Login History</h3><div class="user-login-history">';
-        hist.forEach(function (ev) {
-          html += '<div class="user-login-event"><span class="user-login-date">' + esc(formatDate(ev.at)) + '</span><span class="user-login-provider">' + esc(ev.provider || "—") + '</span></div>';
-        });
-        html += '</div>';
-      }
-      if (reqs.length > 0) {
-        html += '<h3 class="user-details-section-title">Request History</h3>';
-        reqs.forEach(function (rh) {
-          html += '<div class="user-login-event"><span class="user-login-date">' + esc(formatDate(rh.submittedAt)) + ' · ' + esc(rh.planLabel) + ' · ' + esc(rh.status) + '</span></div>';
-        });
-      }
-      const overlay = $id("premProfileOverlay");
-      if (!overlay) {
+    function renderRows(containerId, obj) {
+      const c = $id(containerId);
+      if (!c) return;
+      c.innerHTML = "";
+      const entries = obj && typeof obj === "object" ? Object.keys(obj) : [];
+      if (entries.length === 0) {
         const div = document.createElement("div");
-        div.className = "modal-overlay";
-        div.id = "premProfileOverlay";
-        div.innerHTML = '<div class="modal user-details-modal"><h2>Applicant Profile</h2><div id="premProfileBody"></div><div class="modal-actions" style="margin-top:16px;"><button class="btn" id="premProfileClose" type="button">Close</button></div></div>';
-        document.body.appendChild(div);
-        $id("premProfileClose").addEventListener("click", function () { div.classList.remove("open"); });
-        div.addEventListener("click", function (e) { if (e.target === div) div.classList.remove("open"); });
-      }
-      $id("premProfileBody").innerHTML = html;
-      $id("premProfileOverlay").classList.add("open");
-    } catch (e) {
-      toast(e.message || "Failed to load profile", "error");
-    }
-  }
-
-  function renderPremTable() {
-    const head = $id("premTableHead");
-    const body = $id("premTableBody");
-    const wrap = $id("premTableWrap");
-    const empty = $id("premEmpty");
-    if (!head || !body) return;
-
-    const fWrap = $id("premMembersFilterWrap");
-    if (fWrap) fWrap.style.display = premTab === "members" ? "block" : "none";
-
-    if (premTab === "members") {
-      head.innerHTML = "<th>Name</th><th>Email</th><th>Plan</th><th>Started</th><th>Expires</th><th>Status</th>";
-      body.innerHTML = "";
-      if (premMembers.length === 0) {
-        if (wrap) wrap.hidden = true;
-        if (empty) { empty.hidden = false; empty.textContent = "No premium members yet."; }
+        div.className = "an-row";
+        div.innerHTML = '<span class="an-row-key">No data</span>';
+        c.appendChild(div);
         return;
       }
-      if (empty) empty.hidden = true;
-      if (wrap) wrap.hidden = false;
-      head.innerHTML = "<th>Name</th><th>Email</th><th>Plan</th><th>Started</th><th>Expires</th><th>Status</th><th>Actions</th>";
-      premMembers.forEach(function (m) {
-        const tr = document.createElement("tr");
-        const statusBadge = m.active
-          ? '<span class="user-status active">Active · ' + m.remainingDays + 'd</span>'
-          : '<span class="user-status disabled">Expired</span>';
-        tr.innerHTML =
-          "<td>" + esc(m.name || "—") + "</td>" +
-          "<td>" + esc(m.email || "—") + "</td>" +
-          "<td>" + esc(m.planLabel) + "</td>" +
-          "<td>" + esc(formatShortDate(m.startedAt)) + "</td>" +
-          "<td>" + esc(formatShortDate(m.expiresAt)) + "</td>" +
-          "<td>" + statusBadge + "</td>" +
-          "<td><div class='user-action-row'></div></td>";
-        const actions = tr.querySelector(".user-action-row");
-
-        const revokeBtn = document.createElement("button");
-        revokeBtn.type = "button"; revokeBtn.className = "btn btn-sm"; revokeBtn.textContent = "Revoke";
-        revokeBtn.addEventListener("click", function () {
-          openConfirmModal({
-            title: "Revoke premium?",
-            message: "This will end premium for " + (m.name || "this user") + " immediately.",
-            confirmLabel: "Revoke",
-            onConfirm: async function () {
-              try {
-                await request("/admin/premium/members/" + encodeURIComponent(m.uid) + "/revoke", { method: "POST" });
-                toast("Premium revoked", "success");
-                await refreshPremData();
-              } catch (err) {
-                if (err.status === 401) return showLogin();
-                toast(err.message || "Revoke failed", "error");
-              }
-            }
-          });
-        });
-        actions.appendChild(revokeBtn);
-
-        body.appendChild(tr);
+      entries.sort(function (a, b) { return (obj[b] || 0) - (obj[a] || 0); }).forEach(function (k) {
+        const row = document.createElement("div");
+        row.className = "an-row";
+        row.innerHTML = '<span class="an-row-key">' + esc(k) + '</span><span class="an-row-val">' + (obj[k] || 0) + '</span>';
+        c.appendChild(row);
       });
-      return;
     }
+    renderRows("anPages", data.pages);
+    renderRows("anDevices", data.devices);
+    renderRows("anLanguages", data.languages);
 
-    head.innerHTML = "<th>Name</th><th>Plan</th><th>WhatsApp</th><th>Submitted</th><th>Status</th><th>Actions</th>";
-    body.innerHTML = "";
-    if (premRequests.length === 0) {
-      if (wrap) wrap.hidden = true;
-      if (empty) { empty.hidden = false; empty.textContent = "No " + premTab + " requests."; }
-      return;
-    }
-    if (empty) empty.hidden = true;
-    if (wrap) wrap.hidden = false;
-
-    premRequests.forEach(function (r) {
-      const tr = document.createElement("tr");
-      let statusHtml = "";
-      if (r.status === "pending") statusHtml = '<span class="user-status" style="color:#737373;border-color:#e7e7e7;background:#f7f7f7;">Pending</span>';
-      else if (r.status === "approved") statusHtml = '<span class="user-status active">Approved</span>';
-      else statusHtml = '<span class="user-status disabled">Rejected</span>';
-
-      tr.innerHTML =
-        "<td>" + esc(r.name || "—") + "<br><span style='font-size:11px;color:#737373;'>" + esc(r.email || "") + "</span></td>" +
-        "<td>" + esc(r.planLabel) + " · ₹" + r.planPrice + "<br><span style='font-size:11px;color:#737373;'>" + r.planDays + " days</span></td>" +
-        "<td>" + esc(r.whatsapp || "—") + "</td>" +
-        "<td>" + esc(formatShortDate(r.submittedAt)) + "</td>" +
-        "<td>" + statusHtml + "</td>" +
-        "<td><div class='user-action-row'></div></td>";
-      const actions = tr.querySelector(".user-action-row");
-
-      if (r.status === "pending") {
-        const profBtn = document.createElement("button");
-        profBtn.type = "button"; profBtn.className = "btn btn-sm"; profBtn.textContent = "View Profile";
-        profBtn.addEventListener("click", function () { openPremiumRequestProfile(r.id, r.name); });
-        actions.appendChild(profBtn);
-
-        const approveBtn = document.createElement("button");
-        approveBtn.type = "button"; approveBtn.className = "btn btn-sm"; approveBtn.textContent = "Approve";
-        approveBtn.addEventListener("click", function () { approvePremiumRequest(r); });
-        actions.appendChild(approveBtn);
-
-        const rejectBtn = document.createElement("button");
-        rejectBtn.type = "button"; rejectBtn.className = "btn btn-sm"; rejectBtn.textContent = "Reject";
-        rejectBtn.addEventListener("click", function () { rejectPremiumRequest(r); });
-        actions.appendChild(rejectBtn);
-      } else if (r.status === "rejected" && r.rejectionReason) {
-        actions.innerHTML = '<span style="font-size:11px;color:#737373;">' + esc(r.rejectionReason) + '</span>';
+    const ev = $id("anEvents");
+    if (ev) {
+      ev.innerHTML = "";
+      const events = Array.isArray(data.recentEvents) ? data.recentEvents : [];
+      if (events.length === 0) {
+        ev.innerHTML = '<div class="an-row"><span class="an-row-key">No events</span></div>';
       } else {
-        actions.innerHTML = '<span style="font-size:11px;color:#737373;">' + esc(formatShortDate(r.reviewedAt)) + '</span>';
-      }
-      body.appendChild(tr);
-    });
-  }
-
-  function approvePremiumRequest(r) {
-    openConfirmModal({
-      title: "Approve " + r.planLabel + " plan?",
-      message: "Premium will be activated for " + r.name + " for " + r.planDays + " days. User will appear in Members. Confirm after verifying payment.",
-      confirmLabel: "Approve",
-      onConfirm: async function () {
-        try {
-          await request("/admin/premium/requests/" + encodeURIComponent(r.id) + "/approve", { method: "POST" });
-          toast("Premium activated — moved to Members", "success");
-          setPremTab("members");
-          await refreshPremData();
-        } catch (err) {
-          if (err.status === 401) return showLogin();
-          toast(err.message || "Approve failed", "error");
-        }
-      }
-    });
-  }
-
-  function rejectPremiumRequest(r) {
-    const reason = prompt("Rejection reason (optional):", "");
-    if (reason === null) return;
-    (async function () {
-      try {
-        await request("/admin/premium/requests/" + encodeURIComponent(r.id) + "/reject", {
-          method: "POST",
-          body: JSON.stringify({ reason: reason.trim().slice(0, 300) })
+        events.slice(0, 15).forEach(function (e) {
+          const row = document.createElement("div");
+          row.className = "an-row";
+          row.innerHTML = '<span class="an-row-key">' + esc(e.name || e.type || "—") + '</span><span class="an-row-val">' + esc(e.page || "") + '</span>';
+          ev.appendChild(row);
         });
-        toast("Request rejected", "success");
-        await refreshPremData();
-      } catch (err) {
-        if (err.status === 401) return showLogin();
-        toast(err.message || "Reject failed", "error");
       }
-    })();
-  }
-
-  (function wirePremiumTabs() {
-    ["pending", "approved", "rejected", "members"].forEach(function (t) {
-      const id = "premTab" + t.charAt(0).toUpperCase() + t.slice(1);
-      const btn = $id(id);
-      if (btn) btn.addEventListener("click", function () { setPremTab(t); refreshPremData(); });
-    });
-    const mf = $id("premMembersFilter");
-    if (mf) mf.addEventListener("change", refreshPremData);
-  })();
-
-  /* ========== END PREMIUM MODULE ========== */
-
-  /* ========== EBOOK ADMIN MODULE ========== */
-
-  let ebookList = [];
-  let ebookEditing = null;
-  let ebookTab = "list";
-
-  function setEbookTab(tab) {
-    ebookTab = tab;
-    const listEl = $id("ebookListPanel");
-    const editEl = $id("ebookEditPanel");
-    if (listEl) listEl.hidden = tab !== "list";
-    if (editEl) editEl.hidden = tab !== "edit";
-  }
-
-  async function loadEbooksAdmin() {
-    const wrap = $id("ebookListWrap");
-    const empty = $id("ebookListEmpty");
-    if (!wrap) return;
-    wrap.innerHTML = '<p class="muted-text">Loading…</p>';
-    try {
-      const res = await request("/admin/ebooks");
-      ebookList = Array.isArray(res.ebooks) ? res.ebooks : [];
-      renderEbookList();
-    } catch (err) {
-      if (err.status === 401) return showLogin();
-      wrap.innerHTML = '<p class="form-error">' + esc(err.message || "Failed to load") + '</p>';
     }
   }
 
-  function renderEbookList() {
-    const wrap = $id("ebookListWrap");
-    const empty = $id("ebookListEmpty");
-    if (!wrap) return;
-    wrap.innerHTML = "";
-    if (ebookList.length === 0) {
-      if (empty) empty.hidden = false;
-      return;
-    }
-    if (empty) empty.hidden = true;
-    ebookList.forEach(function (e) {
-      const row = document.createElement("div");
-      row.className = "admin-test-card";
-      row.style.marginBottom = "8px";
-      const isPub = e.status === "published";
-      row.innerHTML =
-        '<div class="admin-test-info">' +
-          '<p class="admin-test-title">' + esc(e.title) + '</p>' +
-          '<div class="admin-test-meta">' +
-            '<span class="status-badge ' + (isPub ? "published" : "draft") + '">' + (isPub ? "Published" : "Draft") + '</span>' +
-            '<span>₹' + e.price + (e.originalPrice > e.price ? ' <s style="color:#737373;">₹' + e.originalPrice + '</s>' : '') + '</span>' +
-            '<span>ID: ' + esc(e.id) + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="admin-test-actions">' +
-          '<button class="btn btn-sm" data-act="edit" data-id="' + esc(e.id) + '">Edit</button>' +
-          '<button class="btn btn-sm" data-act="' + (isPub ? 'unpublish' : 'publish') + '" data-id="' + esc(e.id) + '">' + (isPub ? 'Unpublish' : 'Publish') + '</button>' +
-          '<button class="btn btn-sm" data-act="delete" data-id="' + esc(e.id) + '">Delete</button>' +
-        '</div>';
-      row.querySelectorAll("[data-act]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          const act = b.getAttribute("data-act");
-          const id = b.getAttribute("data-id");
-          if (act === "edit") openEbookEditor(id);
-          else if (act === "publish") ebookAction(id, "publish");
-          else if (act === "unpublish") ebookAction(id, "unpublish");
-          else if (act === "delete") ebookDelete(id);
-        });
+  function renderAnalyticsToday(data) {
+    const sub = $id("anTodaySub");
+    if (sub) sub.textContent = data && data.date ? data.date : "—";
+
+    const container = $id("anToday");
+    if (container) {
+      container.innerHTML = "";
+      const rows = [
+        { k: "Visitors", v: data.visitors || 0 },
+        { k: "Page views", v: data.pageViews || 0 },
+        { k: "Test starts", v: data.testStarts || 0 },
+        { k: "Sign-ins", v: data.signIns || 0 }
+      ];
+      rows.forEach(function (r) {
+        const row = document.createElement("div");
+        row.className = "an-row";
+        row.innerHTML = '<span class="an-row-key">' + r.k + '</span><span class="an-row-val">' + r.v + '</span>';
+        container.appendChild(row);
       });
-      wrap.appendChild(row);
-    });
-  }
+    }
 
-  async function ebookAction(id, action) {
-    try {
-      await request("/admin/ebooks/" + encodeURIComponent(id) + "/" + action, { method: "POST" });
-      toast("Ebook " + action + "d", "success");
-      loadEbooksAdmin();
-    } catch (err) {
-      if (err.status === 401) return showLogin();
-      toast(err.message || "Action failed", "error");
+    const canvas = $id("anChartCanvas");
+    if (canvas && Array.isArray(data.hourly)) {
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const max = Math.max.apply(null, data.hourly.concat([1]));
+      const barW = w / data.hourly.length;
+      ctx.fillStyle = "#222222";
+      data.hourly.forEach(function (v, i) {
+        const bh = (v / max) * (h - 10);
+        ctx.fillRect(i * barW + 2, h - bh, barW - 4, bh);
+      });
     }
   }
 
-  function ebookDelete(id) {
-    openConfirmModal({
-      title: "Delete ebook?",
-      message: "This removes the ebook permanently.",
-      confirmLabel: "Delete",
-      onConfirm: async function () {
-        try {
-          await request("/admin/ebooks/" + encodeURIComponent(id), { method: "DELETE" });
-          toast("Ebook deleted", "success");
-          loadEbooksAdmin();
-        } catch (err) {
-          if (err.status === 401) return showLogin();
-          toast(err.message || "Delete failed", "error");
-        }
-      }
-    });
-  }
-
-  async function openEbookEditor(id) {
-    setEbookTab("edit");
-    const heading = $id("ebookEditorHeading");
-    if (id) {
+  /* ============================================================
+     INIT
+     ============================================================ */
+  (async function init() {
+    showScreen("loading");
+    if (getIdToken() || getRefreshToken()) {
       try {
-        const res = await request("/admin/ebooks/" + encodeURIComponent(id));
-        ebookEditing = res.ebook;
-        if (heading) heading.textContent = "Edit Ebook";
-      } catch (err) {
-        toast("Failed to load", "error");
-        setEbookTab("list");
+        const me = await api.me();
+        state.admin = me;
+        await enterDashboard();
         return;
-      }
-    } else {
-      ebookEditing = { id: "", title: "", slug: "", description: "", price: 0, originalPrice: 0, category: "", coverPath: "", sections: [], displayOrder: 0 };
-      if (heading) heading.textContent = "New Ebook";
+      } catch (err) { clearTokens(); }
     }
-    renderEbookEditor();
-  }
-
-  function renderEbookEditor() {
-    if (!ebookEditing) return;
-    const e = ebookEditing;
-    $id("ebookFieldId").value = e.id || "";
-    $id("ebookFieldId").disabled = !!e.id;
-    $id("ebookFieldTitle").value = e.title || "";
-    $id("ebookFieldSlug").value = e.slug || "";
-    $id("ebookFieldDesc").value = e.description || "";
-    $id("ebookFieldPrice").value = Number(e.price) || 0;
-    $id("ebookFieldOrigPrice").value = Number(e.originalPrice) || 0;
-    $id("ebookFieldCategory").value = e.category || "";
-    $id("ebookFieldCover").value = e.coverPath || "";
-    $id("ebookFieldOrder").value = Number(e.displayOrder) || 0;
-    renderEbookSections();
-    renderEbookCoverPreview();
-  }
-
-  function renderEbookSections() {
-    const wrap = $id("ebookSectionsWrap");
-    if (!wrap || !ebookEditing) return;
-    wrap.innerHTML = "";
-    const sections = Array.isArray(ebookEditing.sections) ? ebookEditing.sections : [];
-    if (sections.length === 0) {
-      wrap.innerHTML = '<p class="muted-text" style="margin-bottom: 10px;">No sections yet. Click "Add Section".</p>';
-      return;
-    }
-    sections.forEach(function (s, i) {
-      const card = document.createElement("div");
-      card.className = "editor-question";
-      card.style.marginBottom = "10px";
-      card.innerHTML =
-        '<div class="editor-question-head">' +
-          '<span class="editor-question-label">Section ' + (i + 1) + ' — ' + esc(s.type || "text") + '</span>' +
-          '<button type="button" class="editor-remove-btn" data-rm="' + i + '">Remove</button>' +
-        '</div>' +
-        '<div class="form-field">' +
-          '<label class="form-label">Type</label>' +
-          '<select class="form-input" data-fld="type" data-idx="' + i + '">' +
-            '<option value="h2"' + (s.type === "h2" ? " selected" : "") + '>Heading (H2)</option>' +
-            '<option value="h3"' + (s.type === "h3" ? " selected" : "") + '>Subheading (H3)</option>' +
-            '<option value="p"' + (s.type === "p" ? " selected" : "") + '>Paragraph</option>' +
-            '<option value="list"' + (s.type === "list" ? " selected" : "") + '>Bullet list</option>' +
-            '<option value="numlist"' + (s.type === "numlist" ? " selected" : "") + '>Numbered list</option>' +
-            '<option value="highlight"' + (s.type === "highlight" ? " selected" : "") + '>Highlight box</option>' +
-            '<option value="image"' + (s.type === "image" ? " selected" : "") + '>Image</option>' +
-          '</select>' +
-        '</div>' +
-        '<div class="form-field">' +
-          '<label class="form-label">Content' + (s.type === "list" || s.type === "numlist" ? " (one item per line)" : s.type === "image" ? " (image path)" : "") + '</label>' +
-          '<textarea class="form-input" style="height: auto; min-height: 70px; padding: 8px 10px; font-size: 13px; line-height: 1.5; resize: vertical;" data-fld="content" data-idx="' + i + '">' + esc(s.content || "") + '</textarea>' +
-        '</div>';
-      wrap.appendChild(card);
-    });
-    wrap.querySelectorAll("[data-rm]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        const idx = Number(b.getAttribute("data-rm"));
-        ebookEditing.sections.splice(idx, 1);
-        renderEbookSections();
-      });
-    });
-    wrap.querySelectorAll("[data-fld]").forEach(function (el) {
-      el.addEventListener("input", function () {
-        const idx = Number(el.getAttribute("data-idx"));
-        const fld = el.getAttribute("data-fld");
-        if (ebookEditing.sections[idx]) {
-          ebookEditing.sections[idx][fld] = el.value;
-        }
-      });
-      el.addEventListener("change", function () {
-        if (el.getAttribute("data-fld") === "type") renderEbookSections();
-      });
-    });
-  }
-
-  function renderEbookCoverPreview() {
-    const wrap = $id("ebookCoverPreview");
-    if (!wrap) return;
-    const p = ebookEditing && ebookEditing.coverPath ? ebookEditing.coverPath : "";
-    if (!p) { wrap.innerHTML = '<p class="muted-text" style="font-size: 12px;">No cover uploaded.</p>'; return; }
-    wrap.innerHTML = '<img src="' + esc(p) + '" alt="Cover" style="max-width: 200px; border-radius: 8px; border: 1px solid #e7e7e7;" onerror="this.parentNode.innerHTML=\'<p class=form-error>Image not found at path</p>\';">';
-  }
-
-  async function uploadEbookCover(file) {
-    if (!file) return;
-    const allowed = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
-    if (allowed.indexOf(file.type) === -1) { toast("Only JPG, PNG, WebP allowed", "error"); return; }
-    if (file.size > 120 * 1024) { toast("Image must be under 120KB (yours: " + Math.round(file.size / 1024) + "KB)", "error"); return; }
-
-    const filenameInput = $id("ebookFieldCoverName");
-    let filename = (filenameInput && filenameInput.value.trim()) || file.name.replace(/[^a-zA-Z0-9_.-]/g, "_");
-    if (!/\.(jpg|jpeg|png|webp)$/i.test(filename)) filename += ".jpg";
-
-    const progress = $id("ebookUploadProgress");
-    if (progress) progress.textContent = "Uploading…";
-
-    const reader = new FileReader();
-    reader.onload = async function () {
-      try {
-        const b64 = String(reader.result).split(",")[1];
-        const res = await request("/admin/github/upload", {
-          method: "POST",
-          body: JSON.stringify({ filename: filename, content: b64 })
-        });
-        ebookEditing.coverPath = res.path;
-        const cf = $id("ebookFieldCover");
-        if (cf) cf.value = res.path;
-        renderEbookCoverPreview();
-        if (progress) progress.textContent = "Uploaded: " + res.path + (res.overwritten ? " (overwritten)" : "");
-        toast("Cover uploaded", "success");
-      } catch (err) {
-        if (progress) progress.textContent = "";
-        toast(err.message || "Upload failed", "error");
-      }
-    };
-    reader.readAsDataURL(file);
-  }
-
-  async function saveEbook() {
-    const errEl = $id("ebookEditorError");
-    if (errEl) errEl.hidden = true;
-    const payload = {
-      id: $id("ebookFieldId").value.trim(),
-      title: $id("ebookFieldTitle").value.trim(),
-      slug: $id("ebookFieldSlug").value.trim(),
-      description: $id("ebookFieldDesc").value.trim(),
-      price: Number($id("ebookFieldPrice").value) || 0,
-      originalPrice: Number($id("ebookFieldOrigPrice").value) || 0,
-      category: $id("ebookFieldCategory").value.trim(),
-      coverPath: $id("ebookFieldCover").value.trim(),
-      displayOrder: Number($id("ebookFieldOrder").value) || 0,
-      sections: ebookEditing.sections || []
-    };
-    if (!payload.id || !payload.title) {
-      if (errEl) { errEl.textContent = "ID and Title required"; errEl.hidden = false; }
-      return;
-    }
-    const btn = $id("ebookSaveBtn");
-    if (btn) btn.disabled = true;
-    try {
-      const isNew = !ebookEditing.id;
-      if (isNew) {
-        await request("/admin/ebooks", { method: "POST", body: JSON.stringify(payload) });
-      } else {
-        await request("/admin/ebooks/" + encodeURIComponent(ebookEditing.id), { method: "PUT", body: JSON.stringify(payload) });
-      }
-      toast("Ebook saved", "success");
-      ebookEditing = null;
-      setEbookTab("list");
-      loadEbooksAdmin();
-    } catch (err) {
-      if (err.status === 401) return showLogin();
-      if (errEl) { errEl.textContent = err.message || "Save failed"; errEl.hidden = false; }
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  }
-
-  (function wireEbookUI() {
-    const newBtn = $id("ebookNewBtn");
-    if (newBtn) newBtn.addEventListener("click", function () { openEbookEditor(null); });
-
-    const backBtn = $id("ebookBackBtn");
-    if (backBtn) backBtn.addEventListener("click", function () {
-      ebookEditing = null;
-      setEbookTab("list");
-    });
-
-    const saveBtn = $id("ebookSaveBtn");
-    if (saveBtn) saveBtn.addEventListener("click", saveEbook);
-
-    const addSec = $id("ebookAddSectionBtn");
-    if (addSec) addSec.addEventListener("click", function () {
-      if (!ebookEditing) return;
-      ebookEditing.sections = ebookEditing.sections || [];
-      ebookEditing.sections.push({ type: "p", content: "" });
-      renderEbookSections();
-    });
-
-    const coverFile = $id("ebookCoverFile");
-    if (coverFile) coverFile.addEventListener("change", function (e) {
-      if (e.target.files && e.target.files[0]) uploadEbookCover(e.target.files[0]);
-    });
+    showLogin();
   })();
-
-  const tabEbooksEl = $id("tabEbooks");
-  if (tabEbooksEl) {
-    tabEbooksEl.addEventListener("click", function () {
-      if (panelEbooks) panelEbooks.hidden = false;
-      if (panelTests) panelTests.hidden = true;
-      if (panelUsers) panelUsers.hidden = true;
-      if (panelLive) panelLive.hidden = true;
-      if (panelPremium) panelPremium.hidden = true;
-      if (panelSettings) panelSettings.hidden = true;
-      loadEbooksAdmin();
-    });
-  }
-
-  /* ========== END EBOOK ADMIN MODULE ========== */
 
 })();
