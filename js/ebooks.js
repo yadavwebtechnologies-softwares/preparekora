@@ -1,6 +1,7 @@
 "use strict";
 
 (function () {
+
   const API_BASE = (function () {
     const host = window.location.hostname;
     const isLocal =
@@ -9,7 +10,6 @@
       host === "0.0.0.0" ||
       host === "" ||
       host.endsWith(".local");
-
     return isLocal
       ? "http://localhost:8787/api"
       : "https://preparekora-api.yadavsubba2003.workers.dev/api";
