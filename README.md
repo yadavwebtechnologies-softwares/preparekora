@@ -56,3 +56,16 @@ Developed as an independent educational technology project to provide accessible
 Yadav Subba
 
 GitHub: https://github.com/yadavwebtechnologies-softwares
+## Application Screenshots
+
+### Homepage
+![Homepage](screenshots/home.png)
+
+### Student Dashboard
+![Student Dashboard](screenshots/dashboard.png)
+
+### Online Mock Test
+![Mock Test](screenshots/mock-test.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
