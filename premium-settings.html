@@ -1,108 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Premium customization — Admin">
-  <title>Premium Settings — Admin</title>
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="PrepareKora.in — Premium plans settings.">
+<title>Premium Settings — PrepareKora.in</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-  <header class="header">
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="PrepareKora home">
-        <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
-      </a>
-      <nav class="desktop-nav" aria-label="Desktop navigation">
-        <a href="admin.html">← Back to Admin</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-button" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuPanel">
-          <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
-        </button>
-      </div>
-      <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
-        <a href="admin.html">Back to Admin</a>
-      </nav>
+<!-- ============================================================
+     PREMIUM SETTINGS PAGE — standalone
+     ============================================================ -->
+
+<!-- Loading -->
+<section id="psLoading" class="admin-loading-screen">
+  <div class="spinner"></div>
+</section>
+
+<!-- Auth required -->
+<section id="psAuthRequired" class="admin-login-screen" hidden>
+  <div class="admin-login-card">
+    <p class="eyebrow">Admin only</p>
+    <h1>Please sign in to manage premium plans.</h1>
+    <div class="form-actions">
+      <a href="admin.html" class="btn btn-primary">Go to admin login</a>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main class="page-container" style="max-width: 900px;">
+<!-- Main -->
+<section id="psMain" class="admin-dashboard" hidden>
 
-    <section id="psLoading">
-      <div class="loading-state"><div class="spinner"></div></div>
-    </section>
+  <aside class="admin-sidebar" aria-label="Premium navigation">
+    <div class="admin-sidebar-brand">
+      <a href="admin.html" class="admin-brand">Prepare<span>Kora</span></a>
+      <p class="admin-brand-sub">Premium settings</p>
+    </div>
+    <nav class="admin-sidebar-nav">
+      <a href="admin.html#premium" class="admin-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+        <span>Back to admin</span>
+      </a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <span class="admin-name-tag"><strong>Premium</strong></span>
+    </div>
+  </aside>
 
-    <section id="psAuthRequired" hidden>
-      <div class="card" style="max-width: 480px; margin: 40px auto; text-align: center;">
-        <h1 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">Admin login required</h1>
-        <p class="muted-text" style="margin: 0 0 20px;">You must be signed in as admin to access this page.</p>
-        <a class="btn btn-primary" href="admin.html">Go to Admin Login</a>
+  <main class="admin-content">
+
+    <div class="admin-panel-header">
+      <div>
+        <h1>Premium plans &amp; config</h1>
+        <p class="admin-panel-sub">Edit plan prices, durations, WhatsApp number and payment instructions.</p>
       </div>
-    </section>
+    </div>
 
-    <section id="psMain" hidden>
-
-      <div class="admin-header">
-        <h1>Premium Customization</h1>
-        <div class="admin-header-actions">
-          <a class="btn btn-sm" href="admin.html">Back to Admin</a>
-        </div>
+    <!-- Plans list -->
+    <div class="card" style="max-width: 720px; margin-bottom: 16px;">
+      <div class="card-head">
+        <h2 class="card-title">Plans</h2>
+        <button class="btn btn-sm btn-primary" id="psAddPlanBtn" type="button">+ Add plan</button>
       </div>
+      <p class="form-hint" style="margin: 0 0 14px;">Each plan has a unique key, label, price (₹1–49), and duration (1–365 days).</p>
+      <div id="psPlansList"></div>
+    </div>
 
-      <div class="card" style="margin-bottom: 16px;">
-        <div class="card-head">
-          <h2 class="card-title">Plan</h2>
-          <button class="btn btn-sm" id="psAddPlanBtn" type="button">+ Add plan</button>
-        </div>
-        <p class="card-sub" style="margin: 0 0 14px;">Add up to 10 plans. Each plan is independent. Price ₹1–₹49. Days 1–365.</p>
-        <div id="psPlansList"></div>
+    <!-- Config -->
+    <div class="card" style="max-width: 720px; margin-bottom: 16px;">
+      <div class="card-head">
+        <h2 class="card-title">Payment config</h2>
       </div>
-
-      <div class="card" style="margin-bottom: 16px;">
-        <div class="card-head">
-          <h2 class="card-title">WhatsApp & Payment</h2>
-        </div>
-        <div class="form-field">
-          <label class="form-label" for="psWhatsapp">WhatsApp number (with country code, digits only)</label>
-          <input id="psWhatsapp" type="text" class="form-input" maxlength="15" inputmode="numeric" placeholder="917896579939">
-          <p class="form-hint">Orders will open this number. Format: 91XXXXXXXXXX (no +, no spaces).</p>
-        </div>
-        <div class="form-field">
-          <label class="form-label" for="psInstructions">Payment instructions (shown to students)</label>
-          <textarea id="psInstructions" class="form-input" style="height: auto; min-height: 90px; padding: 10px 12px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.55; resize: vertical;" maxlength="500" rows="4"></textarea>
-        </div>
-        <div class="form-field">
-          <label class="form-label" for="psBenefits">Benefits text (shown on plans card)</label>
-          <textarea id="psBenefits" class="form-input" style="height: auto; min-height: 70px; padding: 10px 12px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.55; resize: vertical;" maxlength="300" rows="3"></textarea>
-        </div>
+      <div class="form-field">
+        <label class="form-label" for="psWhatsapp">WhatsApp number</label>
+        <input class="form-input" id="psWhatsapp" type="text" maxlength="15" placeholder="e.g. 919876543210">
+        <p class="form-hint">Used for premium payment instructions.</p>
       </div>
-
-      <p class="form-error" id="psError" hidden></p>
-
-      <div class="form-actions" style="margin-bottom: 30px;">
-        <button class="btn btn-primary" id="psSaveBtn" type="button">Save All Changes</button>
-        <a class="btn" href="admin.html">Cancel</a>
+      <div class="form-field">
+        <label class="form-label" for="psInstructions">Payment instructions</label>
+        <textarea class="form-textarea" id="psInstructions" maxlength="500" placeholder="e.g. Send screenshot to WhatsApp after UPI payment."></textarea>
       </div>
+      <div class="form-field">
+        <label class="form-label" for="psBenefits">Benefits (one per line)</label>
+        <textarea class="form-textarea" id="psBenefits" maxlength="300" placeholder="e.g. Unlimited tests&#10;Detailed analysis&#10;Priority support"></textarea>
+      </div>
+    </div>
 
-    </section>
+    <!-- Save -->
+    <div class="form-actions" style="max-width: 720px;">
+      <button class="btn btn-primary" id="psSaveBtn" type="button">Save all</button>
+    </div>
+    <p class="form-error" id="psError" hidden></p>
 
   </main>
+</section>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <a href="index.html" class="footer-brand">PrepareKora.in</a>
-      <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
-    </div>
-  </footer>
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
 
-  <div class="toast-container" id="toastContainer"></div>
-
-  <script src="js/translation.js"></script>
-  <script src="js/premium-settings.js"></script>
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="js/admin-session.js"></script>
+<script src="js/premium-settings.js"></script>
 
 </body>
 </html>
