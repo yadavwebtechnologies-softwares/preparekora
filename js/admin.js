@@ -2,71 +2,19 @@
 
 (function () {
 
-  const API_BASE = (function () {
+  const API_BASE = (window.PK_ADMIN_SESSION && window.PK_ADMIN_SESSION.API_BASE) || (function () {
     const host = window.location.hostname;
-    const isLocal =
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "0.0.0.0" ||
-      host === "" ||
-      host.endsWith(".local");
-    return isLocal
-      ? "http://localhost:8787/api"
-      : "https://preparekora-api.yadavsubba2003.workers.dev/api";
+    const isLocal = host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0" || host === "" || host.endsWith(".local");
+    return isLocal ? "http://localhost:8787/api" : "https://preparekora-api.yadavsubba2003.workers.dev/api";
   })();
 
-  const TOKEN_KEY = "pk_admin_id_token";
-  const REFRESH_KEY = "pk_admin_refresh_token";
-  const EXPIRES_KEY = "pk_admin_expires_at";
-
-  function storeTokens(idToken, refreshToken, expiresIn) {
-    try {
-      if (idToken) localStorage.setItem(TOKEN_KEY, idToken);
-      if (refreshToken) localStorage.setItem(REFRESH_KEY, refreshToken);
-      if (expiresIn) localStorage.setItem(EXPIRES_KEY, String(Date.now() + Number(expiresIn) * 1000));
-    } catch (e) {}
-  }
-
-  function getIdToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
-  function getRefreshToken() { try { return localStorage.getItem(REFRESH_KEY) || ""; } catch (e) { return ""; } }
-  function getExpiresAt() { try { return parseInt(localStorage.getItem(EXPIRES_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
-
-  function clearTokens() {
-    try {
-      localStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem(REFRESH_KEY);
-      localStorage.removeItem(EXPIRES_KEY);
-    } catch (e) {}
-  }
-
-  let refreshingPromise = null;
-
-  async function refreshTokens() {
-    if (refreshingPromise) return refreshingPromise;
-    refreshingPromise = (async function () {
-      const rt = getRefreshToken();
-      if (!rt) throw new Error("No refresh token");
-      const res = await fetch(API_BASE + "/refresh", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refreshToken: rt })
-      });
-      if (!res.ok) { clearTokens(); throw new Error("Session expired"); }
-      const data = await res.json();
-      storeTokens(data.idToken, data.refreshToken, data.expiresIn);
-      return data.idToken;
-    })();
-    try { return await refreshingPromise; } finally { refreshingPromise = null; }
-  }
-
-  async function ensureFreshToken() {
-    const token = getIdToken();
-    const expiresAt = getExpiresAt();
-    if (token && expiresAt && expiresAt - Date.now() < 60000) {
-      try { return await refreshTokens(); } catch (e) { return token; }
-    }
-    return token;
-  }
+  const S = window.PK_ADMIN_SESSION || {};
+  function getIdToken() { return typeof S.getIdToken === "function" ? S.getIdToken() : ""; }
+  function getRefreshToken() { return typeof S.getRefreshToken === "function" ? S.getRefreshToken() : ""; }
+  function clearTokens() { if (typeof S.clearTokens === "function") S.clearTokens(); }
+  function storeTokens(a, b, c) { if (typeof S.storeTokens === "function") S.storeTokens(a, b, c); }
+  async function ensureFreshToken() { return typeof S.ensureFreshToken === "function" ? await S.ensureFreshToken() : getIdToken(); }
+  async function refreshTokens() { return typeof S.refreshTokens === "function" ? await S.refreshTokens() : ""; }
 
   async function request(path, opts) {
     opts = opts || {};
@@ -80,11 +28,7 @@
 
     let res;
     try {
-      res = await fetch(API_BASE + path, {
-        method: opts.method || "GET",
-        headers: headers,
-        body: opts.body
-      });
+      res = await fetch(API_BASE + path, { method: opts.method || "GET", headers: headers, body: opts.body });
     } catch (err) {
       const e = new Error("Network error. Check your connection.");
       e.status = 0;
@@ -94,11 +38,7 @@
     if (res.status === 401 && !opts.noAuth) {
       try { await refreshTokens(); } catch (e) { clearTokens(); showLogin(); throw new Error("Session expired"); }
       headers["Authorization"] = "Bearer " + getIdToken();
-      res = await fetch(API_BASE + path, {
-        method: opts.method || "GET",
-        headers: headers,
-        body: opts.body
-      });
+      res = await fetch(API_BASE + path, { method: opts.method || "GET", headers: headers, body: opts.body });
     }
 
     let data = null;
@@ -109,7 +49,6 @@
       e.status = res.status;
       throw e;
     }
-
     return data;
   }
 
@@ -118,17 +57,11 @@
       return request("/login", { method: "POST", noAuth: true, body: JSON.stringify({ email: email, password: password }) });
     },
     me: function () { return request("/me"); },
-    updateMe: function (name) {
-      return request("/me", { method: "PUT", body: JSON.stringify({ displayName: name }) });
-    },
+    updateMe: function (name) { return request("/me", { method: "PUT", body: JSON.stringify({ displayName: name }) }); },
     listOwn: function () { return request("/admin/tests"); },
     getOwn: function (id) { return request("/admin/tests/" + encodeURIComponent(id)); },
-    createTest: function (payload) {
-      return request("/admin/tests", { method: "POST", body: JSON.stringify(payload) });
-    },
-    updateTest: function (id, payload) {
-      return request("/admin/tests/" + encodeURIComponent(id), { method: "PUT", body: JSON.stringify(payload) });
-    },
+    createTest: function (payload) { return request("/admin/tests", { method: "POST", body: JSON.stringify(payload) }); },
+    updateTest: function (id, payload) { return request("/admin/tests/" + encodeURIComponent(id), { method: "PUT", body: JSON.stringify(payload) }); },
     deleteTest: function (id) { return request("/admin/tests/" + encodeURIComponent(id), { method: "DELETE" }); },
     publish: function (id) { return request("/admin/tests/" + encodeURIComponent(id) + "/publish", { method: "POST" }); },
     unpublish: function (id) { return request("/admin/tests/" + encodeURIComponent(id) + "/unpublish", { method: "POST" }); }
@@ -143,7 +76,6 @@
     el.classList.remove("is-hidden");
     el.setAttribute("aria-hidden", "false");
   }
-
   function hideOverlay(el) {
     if (!el) return;
     el.classList.add("is-hidden");
@@ -161,28 +93,18 @@
   }
 
   let confirmCallback = null;
-
   function openConfirmModal(opts) {
     const overlay = $id("confirmOverlay");
-    if (!overlay) {
-      if (window.confirm(opts.message || "Are you sure?")) {
-        if (typeof opts.onConfirm === "function") opts.onConfirm();
-      }
-      return;
-    }
+    if (!overlay) { if (window.confirm(opts.message || "Are you sure?")) { if (typeof opts.onConfirm === "function") opts.onConfirm(); } return; }
     if (overlay.classList.contains("open")) return;
-    const title = $id("confirmTitle");
-    const msg = $id("confirmMessage");
-    const okBtn = $id("confirmOk");
-    if (title) title.textContent = opts.title || "Are you sure?";
-    if (msg) msg.textContent = opts.message || "";
-    if (okBtn) okBtn.textContent = opts.confirmLabel || "Confirm";
+    if ($id("confirmTitle")) $id("confirmTitle").textContent = opts.title || "Are you sure?";
+    if ($id("confirmMessage")) $id("confirmMessage").textContent = opts.message || "";
+    if ($id("confirmOk")) $id("confirmOk").textContent = opts.confirmLabel || "Confirm";
     confirmCallback = typeof opts.onConfirm === "function" ? opts.onConfirm : null;
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
     setTimeout(function () { const c = $id("confirmCancel"); if (c) c.focus(); }, 40);
   }
-
   function closeConfirmModal() {
     const overlay = $id("confirmOverlay");
     if (!overlay) return;
@@ -212,7 +134,6 @@
     const s = sec % 60;
     return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   }
-
   function formatDate(ts) {
     if (!ts) return "—";
     const d = new Date(ts);
@@ -224,12 +145,9 @@
     const mn = String(d.getMinutes()).padStart(2, "0");
     return day + " " + mon + " " + yr + " " + hr + ":" + mn;
   }
-
   function csvEsc(v) {
     const s = String(v == null ? "" : v);
-    if (s.indexOf(",") !== -1 || s.indexOf('"') !== -1 || s.indexOf("\n") !== -1) {
-      return '"' + s.replace(/"/g, '""') + '"';
-    }
+    if (s.indexOf(",") !== -1 || s.indexOf('"') !== -1 || s.indexOf("\n") !== -1) return '"' + s.replace(/"/g, '""') + '"';
     return s;
   }
 
@@ -254,25 +172,16 @@
   function showLogin() {
     stopLivePolling();
     stopAnalyticsPolling();
-
     state.admin = null;
     state.tests = [];
     state.editing = null;
-
-    const u = $id("loginUser");
-    const p = $id("loginPass");
-    const e = $id("loginError");
-
-    if (u) u.value = "";
-    if (p) p.value = "";
-    if (e) e.hidden = true;
-
+    if ($id("loginUser")) $id("loginUser").value = "";
+    if ($id("loginPass")) $id("loginPass").value = "";
+    if ($id("loginError")) $id("loginError").hidden = true;
     showScreen("login");
   }
 
-  document.addEventListener("pk:admin-session-ended", function () {
-    showLogin();
-  });
+  document.addEventListener("pk:admin-session-ended", function () { showLogin(); });
 
   const loginForm = $id("loginForm");
   if (loginForm) {
@@ -291,10 +200,7 @@
         state.admin = res.admin;
         await enterDashboard();
       } catch (err) {
-        errEl.textContent =
-          err.status === 401 ? t("invalidLogin") :
-          err.status === 403 ? (err.message || "Not authorized") :
-          (err.message || "Error");
+        errEl.textContent = err.status === 401 ? t("invalidLogin") : (err.message || "Error");
         errEl.hidden = false;
       } finally { btn.disabled = false; }
     });
@@ -302,83 +208,57 @@
 
   const signOutBtn = $id("signOutBtn");
   const logoutOverlay = $id("logoutOverlay");
-  const logoutCancel = $id("logoutCancel");
-  const logoutConfirm = $id("logoutConfirm");
-
   function openLogoutModal() {
     if (!logoutOverlay) { clearTokens(); showLogin(); return; }
     logoutOverlay.classList.add("open");
     logoutOverlay.setAttribute("aria-hidden", "false");
-    setTimeout(function () { if (logoutCancel) logoutCancel.focus(); }, 40);
+    setTimeout(function () { const c = $id("logoutCancel"); if (c) c.focus(); }, 40);
   }
-
   function closeLogoutModal() {
     if (!logoutOverlay) return;
     logoutOverlay.classList.remove("open");
     logoutOverlay.setAttribute("aria-hidden", "true");
   }
-
   if (signOutBtn) signOutBtn.addEventListener("click", openLogoutModal);
-  if (logoutCancel) logoutCancel.addEventListener("click", closeLogoutModal);
-  if (logoutConfirm) logoutConfirm.addEventListener("click", function () {
-    closeLogoutModal();
-    clearTokens();
-    showLogin();
+  if ($id("logoutCancel")) $id("logoutCancel").addEventListener("click", closeLogoutModal);
+  if ($id("logoutConfirm")) $id("logoutConfirm").addEventListener("click", function () {
+    closeLogoutModal(); clearTokens(); showLogin();
   });
   if (logoutOverlay) {
-    logoutOverlay.addEventListener("click", function (e) {
-      if (e.target === logoutOverlay) closeLogoutModal();
-    });
+    logoutOverlay.addEventListener("click", function (e) { if (e.target === logoutOverlay) closeLogoutModal(); });
   }
 
   const confirmOverlay = $id("confirmOverlay");
-  const confirmCancel = $id("confirmCancel");
-  const confirmOk = $id("confirmOk");
-
-  if (confirmCancel) confirmCancel.addEventListener("click", closeConfirmModal);
-  if (confirmOk) {
-    confirmOk.addEventListener("click", function () {
+  if ($id("confirmCancel")) $id("confirmCancel").addEventListener("click", closeConfirmModal);
+  if ($id("confirmOk")) {
+    $id("confirmOk").addEventListener("click", function () {
       const cb = confirmCallback;
       closeConfirmModal();
       if (cb) cb();
     });
   }
   if (confirmOverlay) {
-    confirmOverlay.addEventListener("click", function (e) {
-      if (e.target === confirmOverlay) closeConfirmModal();
-    });
+    confirmOverlay.addEventListener("click", function (e) { if (e.target === confirmOverlay) closeConfirmModal(); });
   }
 
   /* ============================================================
-     SIDEBAR TAB SWITCHING (new layout)
+     SIDEBAR TAB SWITCHING
      ============================================================ */
   function setTab(tab) {
     state.currentTab = tab;
-
     document.querySelectorAll(".admin-nav-link").forEach(function (link) {
       const active = link.getAttribute("data-tab") === tab;
       link.classList.toggle("is-active", active);
       link.setAttribute("aria-selected", String(active));
     });
-
     document.querySelectorAll(".admin-panel").forEach(function (p) { p.hidden = true; });
-
     const panelMap = {
-      "tests": "panelTests",
-      "users": "panelUsers",
-      "live": "panelLive",
-      "premium": "panelPremium",
-      "ebooks": "panelEbooks",
-      "current-affairs": "panelCurrentAffairs",
-      "categories": "panelCategories",
+      "tests": "panelTests", "users": "panelUsers", "live": "panelLive",
+      "premium": "panelPremium", "ebooks": "panelEbooks",
+      "current-affairs": "panelCurrentAffairs", "categories": "panelCategories",
       "settings": "panelSettings"
     };
-    const panelId = panelMap[tab];
-    if (panelId) {
-      const panel = $id(panelId);
-      if (panel) panel.hidden = false;
-    }
-
+    if (panelMap[tab] && $id(panelMap[tab])) $id(panelMap[tab]).hidden = false;
     if (tab === "settings") loadSettings();
     if (tab === "users") loadUsers();
     if (tab === "premium" && typeof loadPremiumPanel === "function") loadPremiumPanel();
@@ -390,7 +270,6 @@
     if (tab === "tests") startLivePolling();
     if (tab !== "tests") stopLivePolling();
   }
-
   document.querySelectorAll(".admin-nav-link").forEach(function (link) {
     link.addEventListener("click", function (e) {
       e.preventDefault();
@@ -398,6 +277,9 @@
     });
   });
 
+  /* ============================================================
+     TESTS
+     ============================================================ */
   const TESTS_PAGE_SIZE = 5;
   let testsCurrentPage = 1;
   let testsSearchQuery = "";
@@ -405,8 +287,7 @@
 
   async function enterDashboard() {
     if (!state.admin) return;
-    const nameEl = $id("adminDisplayName");
-    if (nameEl) nameEl.textContent = state.admin.displayName || "";
+    if ($id("adminDisplayName")) $id("adminDisplayName").textContent = state.admin.displayName || "";
     showScreen("dashboard");
     setTab("tests");
     await loadTests();
@@ -418,9 +299,7 @@
     showOverlay(loading);
     if (empty) empty.hidden = true;
     list.hidden = true; list.innerHTML = "";
-    const pagination = $id("testsPagination");
-    if (pagination) pagination.hidden = true;
-
+    if ($id("testsPagination")) $id("testsPagination").hidden = true;
     try {
       const res = await api.listOwn();
       state.tests = Array.isArray(res.tests) ? res.tests : [];
@@ -435,60 +314,36 @@
   }
 
   function renderTestsPage() {
-    const list = $id("testsList");
-    const empty = $id("testsEmpty");
-    const pagination = $id("testsPagination");
+    const list = $id("testsList"), empty = $id("testsEmpty"), pagination = $id("testsPagination");
     if (!list) return;
-
     const q = testsSearchQuery.trim().toLowerCase();
-    testsFilteredList = q
-      ? state.tests.filter(function (test) {
-          const hay = [
-            test.title || "",
-            test.status || "",
-            String(test.questionCount || ""),
-            String(test.minutes || "")
-          ].join(" ").toLowerCase();
-          return hay.indexOf(q) !== -1;
-        })
-      : state.tests.slice();
-
+    testsFilteredList = q ? state.tests.filter(function (test) {
+      const hay = [test.title || "", test.status || "", String(test.questionCount || ""), String(test.minutes || "")].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }) : state.tests.slice();
     list.innerHTML = "";
     list.hidden = false;
-
     if (testsFilteredList.length === 0) {
       list.hidden = true;
-      if (empty) {
-        empty.hidden = false;
-        empty.textContent = q ? t("noMatches") : t("noTests");
-      }
+      if (empty) { empty.hidden = false; empty.textContent = q ? t("noMatches") : t("noTests"); }
       if (pagination) pagination.hidden = true;
       return;
     }
-
     if (empty) empty.hidden = true;
-
     const totalPages = Math.max(1, Math.ceil(testsFilteredList.length / TESTS_PAGE_SIZE));
     if (testsCurrentPage > totalPages) testsCurrentPage = totalPages;
     if (testsCurrentPage < 1) testsCurrentPage = 1;
-
     const start = (testsCurrentPage - 1) * TESTS_PAGE_SIZE;
     const pageItems = testsFilteredList.slice(start, start + TESTS_PAGE_SIZE);
-
     pageItems.forEach(function (test) { list.appendChild(renderTestCard(test)); });
-    if (liveLastData) updateTestCardBadges();
-
+    if (typeof liveLastData !== "undefined" && liveLastData) updateTestCardBadges();
     if (pagination) {
-      if (totalPages <= 1) {
-        pagination.hidden = true;
-      } else {
+      if (totalPages <= 1) pagination.hidden = true;
+      else {
         pagination.hidden = false;
-        const info = $id("testsPageInfo");
-        if (info) info.textContent = t("pageOf", { a: testsCurrentPage, b: totalPages });
-        const prev = $id("testsPrev");
-        const next = $id("testsNext");
-        if (prev) prev.disabled = testsCurrentPage <= 1;
-        if (next) next.disabled = testsCurrentPage >= totalPages;
+        if ($id("testsPageInfo")) $id("testsPageInfo").textContent = t("pageOf", { a: testsCurrentPage, b: totalPages });
+        if ($id("testsPrev")) $id("testsPrev").disabled = testsCurrentPage <= 1;
+        if ($id("testsNext")) $id("testsNext").disabled = testsCurrentPage >= totalPages;
       }
     }
   }
@@ -498,50 +353,40 @@
     card.className = "admin-test-card";
     card.setAttribute("data-test-id", test.id);
     const isPublished = test.status === "published";
-
     card.innerHTML =
       '<div class="admin-test-info">' +
         '<p class="admin-test-title">' + esc(test.title) + '</p>' +
         '<div class="admin-test-meta">' +
-          '<span class="status-badge ' + (isPublished ? "published" : "draft") + '">' +
-            esc(isPublished ? t("published") : t("draft")) +
-          '</span>' +
+          '<span class="status-badge ' + (isPublished ? "published" : "draft") + '">' + esc(isPublished ? t("published") : t("draft")) + '</span>' +
           '<span>' + Number(test.questionCount || 0) + " " + esc(t("questionsUnit")) + '</span>' +
           '<span>' + Number(test.minutes || 0) + " " + esc(t("minutesUnit")) + '</span>' +
         '</div>' +
       '</div>' +
       '<div class="admin-test-actions"></div>';
-
     const actions = card.querySelector(".admin-test-actions");
 
     if (isPublished) {
       const copyBtn = document.createElement("button");
       copyBtn.type = "button"; copyBtn.className = "btn btn-sm"; copyBtn.textContent = t("copyUrl");
       copyBtn.addEventListener("click", function () {
-        copyText(publicTestUrl(test.id)).then(function () { toast(t("urlCopied"), "success"); })
-          .catch(function () { toast("Copy failed", "error"); });
+        copyText(publicTestUrl(test.id)).then(function () { toast(t("urlCopied"), "success"); }).catch(function () { toast("Copy failed", "error"); });
       });
       actions.appendChild(copyBtn);
     }
-
     const editBtn = document.createElement("button");
     editBtn.type = "button"; editBtn.className = "btn btn-sm"; editBtn.textContent = t("edit");
     editBtn.addEventListener("click", function () { openEditor(test.id); });
     actions.appendChild(editBtn);
-
     const subsBtn = document.createElement("button");
     subsBtn.type = "button"; subsBtn.className = "btn btn-sm"; subsBtn.textContent = "Submissions";
     subsBtn.addEventListener("click", function () { openSubmissions(test.id); });
     actions.appendChild(subsBtn);
-
     const analysisBtn = document.createElement("button");
     analysisBtn.type = "button"; analysisBtn.className = "btn btn-sm"; analysisBtn.textContent = "Analysis";
     analysisBtn.addEventListener("click", function () { openAnalysis(test.id); });
     actions.appendChild(analysisBtn);
-
     const pubBtn = document.createElement("button");
-    pubBtn.type = "button";
-    pubBtn.className = "btn btn-sm" + (isPublished ? "" : " btn-primary");
+    pubBtn.type = "button"; pubBtn.className = "btn btn-sm" + (isPublished ? "" : " btn-primary");
     pubBtn.textContent = isPublished ? t("unpublish") : t("publish");
     pubBtn.addEventListener("click", function () {
       const doAction = async function () {
@@ -556,150 +401,105 @@
           toast(err.message || "Error", "error");
         } finally { pubBtn.disabled = false; }
       };
-      if (isPublished) {
-        openConfirmModal({
-          title: "Unpublish test?",
-          message: t("confirmUnpublish"),
-          confirmLabel: t("unpublish"),
-          onConfirm: doAction
-        });
-      } else {
-        doAction();
-      }
+      if (isPublished) openConfirmModal({ title: "Unpublish test?", message: t("confirmUnpublish"), confirmLabel: t("unpublish"), onConfirm: doAction });
+      else doAction();
     });
     actions.appendChild(pubBtn);
-
     const delBtn = document.createElement("button");
     delBtn.type = "button"; delBtn.className = "btn btn-sm"; delBtn.textContent = t("delete");
     delBtn.addEventListener("click", function () {
       openConfirmModal({
-        title: "Delete test?",
-        message: t("confirmDelete"),
-        confirmLabel: t("delete"),
+        title: "Delete test?", message: t("confirmDelete"), confirmLabel: t("delete"),
         onConfirm: async function () {
           delBtn.disabled = true;
-          try {
-            await api.deleteTest(test.id);
-            toast(t("testDeleted"));
-            await loadTests();
-          } catch (err) {
-            if (err.status === 401) return showLogin();
-            toast(err.message || "Error", "error");
-          } finally { delBtn.disabled = false; }
+          try { await api.deleteTest(test.id); toast(t("testDeleted")); await loadTests(); }
+          catch (err) { if (err.status === 401) return showLogin(); toast(err.message || "Error", "error"); }
+          finally { delBtn.disabled = false; }
         }
       });
     });
     actions.appendChild(delBtn);
-
     return card;
   }
 
-  const testsSearchInput = $id("testsSearchInput");
-  if (testsSearchInput) {
-    testsSearchInput.addEventListener("input", function () {
-      testsSearchQuery = testsSearchInput.value;
+  if ($id("testsSearchInput")) {
+    $id("testsSearchInput").addEventListener("input", function () {
+      testsSearchQuery = $id("testsSearchInput").value;
       testsCurrentPage = 1;
       renderTestsPage();
     });
   }
+  if ($id("testsPrev")) $id("testsPrev").addEventListener("click", function () { if (testsCurrentPage > 1) { testsCurrentPage--; renderTestsPage(); } });
+  if ($id("testsNext")) $id("testsNext").addEventListener("click", function () {
+    const totalPages = Math.max(1, Math.ceil(testsFilteredList.length / TESTS_PAGE_SIZE));
+    if (testsCurrentPage < totalPages) { testsCurrentPage++; renderTestsPage(); }
+  });
 
-  const testsPrev = $id("testsPrev");
-  if (testsPrev) {
-    testsPrev.addEventListener("click", function () {
-      if (testsCurrentPage > 1) { testsCurrentPage--; renderTestsPage(); }
-    });
-  }
-  const testsNext = $id("testsNext");
-  if (testsNext) {
-    testsNext.addEventListener("click", function () {
-      const totalPages = Math.max(1, Math.ceil(testsFilteredList.length / TESTS_PAGE_SIZE));
-      if (testsCurrentPage < totalPages) { testsCurrentPage++; renderTestsPage(); }
-    });
-  }
-
+  /* ============================================================
+     SETTINGS
+     ============================================================ */
   async function loadSettings() {
     const input = $id("displayNameInput");
     if (!input) return;
-    const loading = $id("settingsLoading");
-    showOverlay(loading);
+    showOverlay($id("settingsLoading"));
     try {
       const me = await api.me();
       state.admin = me;
-      const nameEl = $id("adminDisplayName");
-      if (nameEl) nameEl.textContent = me.displayName || "";
+      if ($id("adminDisplayName")) $id("adminDisplayName").textContent = me.displayName || "";
       input.value = me.displayName || "";
-      const errEl = $id("displayNameError"); if (errEl) errEl.hidden = true;
+      if ($id("displayNameError")) $id("displayNameError").hidden = true;
       await loadTrialQuota();
       await loadFreeTestsSettings();
       await loadPremiumStyleAdmin();
-    } catch (err) {
-      if (err.status === 401) showLogin();
-    } finally {
-      hideOverlay(loading);
-    }
+    } catch (err) { if (err.status === 401) showLogin(); }
+    finally { hideOverlay($id("settingsLoading")); }
   }
 
   async function loadTrialQuota() {
-    const input = $id("trialQuotaInput");
-    const fontSelect = $id("assameseFontSelect");
     try {
       const data = await request("/settings", { noAuth: true });
-      if (input && Number.isInteger(data.dailyTrialQuota)) input.value = String(data.dailyTrialQuota);
-      if (fontSelect) {
-        fontSelect.value = data.assameseFont === "rangmon" ? "rangmon" : "jyotirupa";
+      if ($id("trialQuotaInput") && Number.isInteger(data.dailyTrialQuota)) $id("trialQuotaInput").value = String(data.dailyTrialQuota);
+      if ($id("assameseFontSelect")) {
+        $id("assameseFontSelect").value = data.assameseFont === "rangmon" ? "rangmon" : "jyotirupa";
         updateAssameseFontPreview();
       }
     } catch (e) {}
   }
-
   function updateAssameseFontPreview() {
-    const select = $id("assameseFontSelect");
-    const preview = $id("assameseFontPreview");
+    const select = $id("assameseFontSelect"), preview = $id("assameseFontPreview");
     if (!select || !preview) return;
     preview.style.fontFamily = select.value === "rangmon" ? '"Rangmon", sans-serif' : '"Jyotirupa", sans-serif';
     preview.style.fontWeight = "400";
   }
-
   async function saveAssameseFontAdmin() {
-    const select = $id("assameseFontSelect");
-    const errEl = $id("assameseFontError");
+    if ($id("assameseFontError")) $id("assameseFontError").hidden = true;
     const btn = $id("saveAssameseFontBtn");
-    if (!select || !btn) return;
-    if (errEl) errEl.hidden = true;
-    const font = select.value;
-    if (font !== "jyotirupa" && font !== "rangmon") {
-      if (errEl) { errEl.textContent = "Invalid font selection."; errEl.hidden = false; }
-      return;
-    }
-    btn.disabled = true;
+    if (btn) btn.disabled = true;
+    const font = $id("assameseFontSelect").value;
     try {
       await request("/settings", { method: "PUT", body: JSON.stringify({ assameseFont: font }) });
       if (typeof window.PK_APPLY_ASSAMESE_FONT === "function") window.PK_APPLY_ASSAMESE_FONT(font);
       updateAssameseFontPreview();
       toast("Assamese font saved", "success");
     } catch (err) {
-      if (errEl) { errEl.textContent = err.message || "Save failed"; errEl.hidden = false; }
-    } finally { btn.disabled = false; }
+      if ($id("assameseFontError")) { $id("assameseFontError").textContent = err.message || "Save failed"; $id("assameseFontError").hidden = false; }
+    } finally { if (btn) btn.disabled = false; }
   }
-
   async function saveTrialQuota() {
-    const input = $id("trialQuotaInput");
-    const errEl = $id("trialQuotaError");
+    if ($id("trialQuotaError")) $id("trialQuotaError").hidden = true;
     const btn = $id("saveTrialQuotaBtn");
-    if (!input || !btn) return;
-    if (errEl) errEl.hidden = true;
-    const n = Number(input.value);
+    const n = Number($id("trialQuotaInput").value);
     if (!Number.isInteger(n) || n < 0 || n > 20) {
-      if (errEl) { errEl.textContent = "Enter a whole number 0-20"; errEl.hidden = false; }
+      if ($id("trialQuotaError")) { $id("trialQuotaError").textContent = "Enter a whole number 0-20"; $id("trialQuotaError").hidden = false; }
       return;
     }
-    btn.disabled = true;
+    if (btn) btn.disabled = true;
     try {
       await request("/settings", { method: "PUT", body: JSON.stringify({ dailyTrialQuota: n }) });
       toast("Trial quota saved", "success");
     } catch (err) {
-      if (errEl) { errEl.textContent = err.message || "Save failed"; errEl.hidden = false; }
-    } finally { btn.disabled = false; }
+      if ($id("trialQuotaError")) { $id("trialQuotaError").textContent = err.message || "Save failed"; $id("trialQuotaError").hidden = false; }
+    } finally { if (btn) btn.disabled = false; }
   }
 
   async function loadPremiumStyleAdmin() {
@@ -707,34 +507,26 @@
       const res = await request("/admin/premium/style");
       const style = res.style || {};
       const notif = res.notifications || {};
-      const modes = document.querySelectorAll('input[name="premMode"]');
-      modes.forEach(function (m) { m.checked = (m.value === (style.mode || "auto")); });
-      const c1 = $id("premColor1"), c2 = $id("premColor2"), c3 = $id("premColor3");
+      document.querySelectorAll('input[name="premMode"]').forEach(function (m) { m.checked = (m.value === (style.mode || "auto")); });
       const colors = Array.isArray(style.colors) && style.colors.length === 3 ? style.colors : ["#FFD700", "#FFF8DC", "#DAA520"];
-      if (c1) c1.value = colors[0];
-      if (c2) c2.value = colors[1];
-      if (c3) c3.value = colors[2];
-      const sp = $id("premSpeedSelect");
-      if (sp) sp.value = style.speed || "medium";
-      const pal = $id("premPalette"); if (pal) pal.value = style.palette || "gold";
-      const rot = $id("premRotationEnabled"); if (rot) rot.checked = style.rotationEnabled !== false;
-      const rs = $id("premRotationSpeed"); if (rs) rs.value = String(style.rotationSpeed || 4);
-      const ts = $id("premTransitionSpeed"); if (ts) ts.value = String(style.transitionSpeed || 0.8);
-      const intel = $id("premIntensity"); if (intel) intel.value = String(style.intensity || 1);
-      const intval = $id("premIntensityVal"); if (intval) intval.textContent = (style.intensity || 1).toFixed(1);
+      if ($id("premColor1")) $id("premColor1").value = colors[0];
+      if ($id("premColor2")) $id("premColor2").value = colors[1];
+      if ($id("premColor3")) $id("premColor3").value = colors[2];
+      if ($id("premSpeedSelect")) $id("premSpeedSelect").value = style.speed || "medium";
+      if ($id("premPalette")) $id("premPalette").value = style.palette || "gold";
+      if ($id("premRotationEnabled")) $id("premRotationEnabled").checked = style.rotationEnabled !== false;
+      if ($id("premRotationSpeed")) $id("premRotationSpeed").value = String(style.rotationSpeed || 4);
+      if ($id("premTransitionSpeed")) $id("premTransitionSpeed").value = String(style.transitionSpeed || 0.8);
+      if ($id("premIntensity")) $id("premIntensity").value = String(style.intensity || 1);
+      if ($id("premIntensityVal")) $id("premIntensityVal").textContent = (style.intensity || 1).toFixed(1);
       updateStylePreview();
-      const nEn = $id("premNotifEnabled");
-      const nAdv = $id("premNotifAdvance");
-      const nMax = $id("premNotifMax");
-      if (nEn) nEn.checked = notif.enabled === true;
-      if (nAdv) nAdv.value = String(notif.advanceDays || 3);
-      if (nMax) nMax.value = String(notif.maxPerDay || 1);
+      if ($id("premNotifEnabled")) $id("premNotifEnabled").checked = notif.enabled === true;
+      if ($id("premNotifAdvance")) $id("premNotifAdvance").value = String(notif.advanceDays || 3);
+      if ($id("premNotifMax")) $id("premNotifMax").value = String(notif.maxPerDay || 1);
     } catch (e) {}
   }
-
   function updateStylePreview() {
-    const av = $id("premPreviewAvatar");
-    const nm = $id("premPreviewName");
+    const av = $id("premPreviewAvatar"), nm = $id("premPreviewName");
     if (!av || !nm) return;
     const mode = (document.querySelector('input[name="premMode"]:checked') || {}).value || "auto";
     const c1 = ($id("premColor1") || {}).value || "#FFD700";
@@ -743,63 +535,46 @@
     const speed = ($id("premSpeedSelect") || {}).value || "medium";
     const dur = speed === "slow" ? "8s" : (speed === "fast" ? "2s" : "4s");
     const grad = "linear-gradient(90deg," + c1 + "," + c2 + "," + c3 + "," + c2 + "," + c1 + ")";
-    av.style.background = grad;
-    av.style.backgroundSize = "200% auto";
-    av.style.color = "#111111";
-    av.style.border = "2px solid " + c1;
-    nm.style.background = grad;
-    nm.style.backgroundSize = "200% auto";
-    nm.style.webkitBackgroundClip = "text";
-    nm.style.backgroundClip = "text";
-    nm.style.color = "transparent";
-    if (mode === "auto") {
-      av.style.animation = "premShimmer " + dur + " linear infinite";
-      nm.style.animation = "premShimmer " + dur + " linear infinite";
-    } else {
-      av.style.animation = "none";
-      nm.style.animation = "none";
-    }
+    av.style.background = grad; av.style.backgroundSize = "200% auto"; av.style.color = "#111111"; av.style.border = "2px solid " + c1;
+    nm.style.background = grad; nm.style.backgroundSize = "200% auto";
+    nm.style.webkitBackgroundClip = "text"; nm.style.backgroundClip = "text"; nm.style.color = "transparent";
+    if (mode === "auto") { av.style.animation = "premShimmer " + dur + " linear infinite"; nm.style.animation = "premShimmer " + dur + " linear infinite"; }
+    else { av.style.animation = "none"; nm.style.animation = "none"; }
   }
-
   async function savePremiumStyleAdmin() {
-    const err = $id("premStyleError");
-    if (err) err.hidden = true;
-    const btn = $id("savePremStyleBtn");
-    if (btn) btn.disabled = true;
+    if ($id("premStyleError")) $id("premStyleError").hidden = true;
+    if ($id("savePremStyleBtn")) $id("savePremStyleBtn").disabled = true;
     try {
       const mode = (document.querySelector('input[name="premMode"]:checked') || {}).value || "auto";
       const colors = [($id("premColor1") || {}).value || "#FFD700", ($id("premColor2") || {}).value || "#FFF8DC", ($id("premColor3") || {}).value || "#DAA520"];
-      const speed = ($id("premSpeedSelect") || {}).value || "medium";
-      const palette = ($id("premPalette") || {}).value || "gold";
-      const rotationEnabled = ($id("premRotationEnabled") || {}).checked !== false;
-      const rotationSpeed = Number(($id("premRotationSpeed") || {}).value) || 4;
-      const transitionSpeed = Number(($id("premTransitionSpeed") || {}).value) || 0.8;
-      const intensity = Number(($id("premIntensity") || {}).value) || 1;
-      await request("/admin/premium/style", { method: "PUT", body: JSON.stringify({ style: {
-        mode: mode, colors: colors, speed: speed, theme: "custom",
-        palette: palette, rotationEnabled: rotationEnabled, rotationSpeed: rotationSpeed,
-        transitionSpeed: transitionSpeed, intensity: intensity
-      } }) });
+      const style = {
+        mode: mode, colors: colors, speed: ($id("premSpeedSelect") || {}).value || "medium",
+        theme: "custom", palette: ($id("premPalette") || {}).value || "gold",
+        rotationEnabled: ($id("premRotationEnabled") || {}).checked !== false,
+        rotationSpeed: Number(($id("premRotationSpeed") || {}).value) || 4,
+        transitionSpeed: Number(($id("premTransitionSpeed") || {}).value) || 0.8,
+        intensity: Number(($id("premIntensity") || {}).value) || 1
+      };
+      await request("/admin/premium/style", { method: "PUT", body: JSON.stringify({ style: style }) });
       toast("Premium style saved", "success");
     } catch (e) {
-      if (err) { err.textContent = e.message || "Save failed"; err.hidden = false; }
-    } finally { if (btn) btn.disabled = false; }
+      if ($id("premStyleError")) { $id("premStyleError").textContent = e.message || "Save failed"; $id("premStyleError").hidden = false; }
+    } finally { if ($id("savePremStyleBtn")) $id("savePremStyleBtn").disabled = false; }
   }
-
   async function savePremiumNotifAdmin() {
-    const err = $id("premNotifError");
-    if (err) err.hidden = true;
-    const btn = $id("savePremNotifBtn");
-    if (btn) btn.disabled = true;
+    if ($id("premNotifError")) $id("premNotifError").hidden = true;
+    if ($id("savePremNotifBtn")) $id("savePremNotifBtn").disabled = true;
     try {
-      const enabled = ($id("premNotifEnabled") || {}).checked === true;
-      const advanceDays = Number(($id("premNotifAdvance") || {}).value) || 3;
-      const maxPerDay = Number(($id("premNotifMax") || {}).value) || 1;
-      await request("/admin/premium/style", { method: "PUT", body: JSON.stringify({ notifications: { enabled: enabled, advanceDays: advanceDays, maxPerDay: maxPerDay } }) });
+      const notif = {
+        enabled: ($id("premNotifEnabled") || {}).checked === true,
+        advanceDays: Number(($id("premNotifAdvance") || {}).value) || 3,
+        maxPerDay: Number(($id("premNotifMax") || {}).value) || 1
+      };
+      await request("/admin/premium/style", { method: "PUT", body: JSON.stringify({ notifications: notif }) });
       toast("Notifications saved", "success");
     } catch (e) {
-      if (err) { err.textContent = e.message || "Save failed"; err.hidden = false; }
-    } finally { if (btn) btn.disabled = false; }
+      if ($id("premNotifError")) { $id("premNotifError").textContent = e.message || "Save failed"; $id("premNotifError").hidden = false; }
+    } finally { if ($id("savePremNotifBtn")) $id("savePremNotifBtn").disabled = false; }
   }
 
   async function loadFreeTestsSettings() {
@@ -810,7 +585,6 @@
       const listRes = await api.listOwn();
       published = (Array.isArray(listRes.tests) ? listRes.tests : []).filter(function (x) { return x.status === "published"; });
     } catch (e) { published = []; }
-
     let freeTestIds = [];
     let gatingEnabled = false;
     try {
@@ -818,7 +592,6 @@
       if (Array.isArray(data.freeTestIds)) freeTestIds = data.freeTestIds;
       if (data.gatingEnabled === true) gatingEnabled = true;
     } catch (e) {}
-
     let card = $id("freeTestsCard");
     if (!card) {
       card = document.createElement("div");
@@ -828,10 +601,8 @@
       card.style.marginTop = "16px";
       panel.appendChild(card);
     }
-
     let html = '<h2 style="margin: 0 0 16px; font-size: 17px; font-weight: 600;">Free tests</h2>';
     html += '<p class="form-hint" style="margin: 0 0 14px;">Select which published tests can be taken without login.</p>';
-
     if (published.length === 0) {
       html += '<div class="empty-state" style="padding: 16px; font-size: 12px;">No published tests yet. Publish a test first.</div>';
     } else {
@@ -845,56 +616,36 @@
       });
       html += '</div>';
     }
-
     html += '<label style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer;">' +
       '<input type="checkbox" id="gatingEnabledCheckbox"' + (gatingEnabled ? " checked" : "") + ' style="width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer;">' +
       '<span style="font-size: 13px; font-weight: 500;">Require login for non-free tests</span>' +
     '</label>';
-
     html += '<p class="form-hint" style="margin: 0 0 12px;">When OFF, all tests are free (default). When ON, only checked tests are free — others require sign-in.</p>';
     html += '<div class="form-error" id="freeTestsError" hidden></div>';
-    html += '<div class="form-actions" style="margin-top: 12px;">' +
-      '<button class="btn btn-primary" id="saveFreeTestsBtn" type="button">Save</button>' +
-    '</div>';
-
+    html += '<div class="form-actions" style="margin-top: 12px;"><button class="btn btn-primary" id="saveFreeTestsBtn" type="button">Save</button></div>';
     card.innerHTML = html;
-
-    const saveBtn = $id("saveFreeTestsBtn");
-    if (saveBtn) saveBtn.addEventListener("click", saveFreeTestsSettings);
+    if ($id("saveFreeTestsBtn")) $id("saveFreeTestsBtn").addEventListener("click", saveFreeTestsSettings);
   }
 
   async function saveFreeTestsSettings() {
-    const errEl = $id("freeTestsError");
-    if (errEl) errEl.hidden = true;
-
-    const checkboxes = document.querySelectorAll(".freeTestCheckbox");
+    if ($id("freeTestsError")) $id("freeTestsError").hidden = true;
     const freeTestIds = [];
-    checkboxes.forEach(function (cb) { if (cb.checked) freeTestIds.push(cb.value); });
-
-    const gatingEl = $id("gatingEnabledCheckbox");
-    const gatingEnabled = !!(gatingEl && gatingEl.checked);
-
-    const saveBtn = $id("saveFreeTestsBtn");
-    if (saveBtn) saveBtn.disabled = true;
-
+    document.querySelectorAll(".freeTestCheckbox").forEach(function (cb) { if (cb.checked) freeTestIds.push(cb.value); });
+    const gatingEnabled = !!($id("gatingEnabledCheckbox") && $id("gatingEnabledCheckbox").checked);
+    if ($id("saveFreeTestsBtn")) $id("saveFreeTestsBtn").disabled = true;
     try {
-      await request("/settings", {
-        method: "PUT",
-        body: JSON.stringify({ freeTestIds: freeTestIds, gatingEnabled: gatingEnabled })
-      });
+      await request("/settings", { method: "PUT", body: JSON.stringify({ freeTestIds: freeTestIds, gatingEnabled: gatingEnabled }) });
       toast("Free test settings saved", "success");
     } catch (err) {
-      if (errEl) { errEl.textContent = err.message || "Save failed"; errEl.hidden = false; }
-    } finally {
-      if (saveBtn) saveBtn.disabled = false;
-    }
+      if ($id("freeTestsError")) { $id("freeTestsError").textContent = err.message || "Save failed"; $id("freeTestsError").hidden = false; }
+    } finally { if ($id("saveFreeTestsBtn")) $id("saveFreeTestsBtn").disabled = false; }
   }
 
-  const assameseFontSelect = $id("assameseFontSelect");
-  const saveAssameseFontBtn = $id("saveAssameseFontBtn");
-
-  if (assameseFontSelect) assameseFontSelect.addEventListener("change", updateAssameseFontPreview);
-  if (saveAssameseFontBtn) saveAssameseFontBtn.addEventListener("click", saveAssameseFontAdmin);
+  if ($id("assameseFontSelect")) $id("assameseFontSelect").addEventListener("change", updateAssameseFontPreview);
+  if ($id("saveAssameseFontBtn")) $id("saveAssameseFontBtn").addEventListener("click", saveAssameseFontAdmin);
+  if ($id("saveTrialQuotaBtn")) $id("saveTrialQuotaBtn").addEventListener("click", saveTrialQuota);
+  if ($id("savePremStyleBtn")) $id("savePremStyleBtn").addEventListener("click", savePremiumStyleAdmin);
+  if ($id("savePremNotifBtn")) $id("savePremNotifBtn").addEventListener("click", savePremiumNotifAdmin);
 
   const settingsForm = $id("settingsForm");
   if (settingsForm) {
@@ -911,8 +662,7 @@
       try {
         const res = await api.updateMe(value);
         state.admin = res;
-        const nameEl = $id("adminDisplayName");
-        if (nameEl) nameEl.textContent = res.displayName;
+        if ($id("adminDisplayName")) $id("adminDisplayName").textContent = res.displayName;
         toast(t("nameUpdated"), "success");
       } catch (err) {
         if (err.status === 401) return showLogin();
@@ -921,6 +671,18 @@
     });
   }
 
+  document.querySelectorAll('input[name="premMode"]').forEach(function (r) { r.addEventListener("change", updateStylePreview); });
+  ["premColor1", "premColor2", "premColor3", "premSpeedSelect", "premPalette", "premRotationSpeed", "premTransitionSpeed", "premIntensity", "premRotationEnabled"].forEach(function (id) {
+    const el = $id(id);
+    if (el) { el.addEventListener("input", updateStylePreview); el.addEventListener("change", updateStylePreview); }
+  });
+  if ($id("premIntensity")) $id("premIntensity").addEventListener("input", function () {
+    if ($id("premIntensityVal")) $id("premIntensityVal").textContent = Number($id("premIntensity").value).toFixed(1);
+  });
+
+  /* ============================================================
+     EDITOR
+     ============================================================ */
   const newTestBtn = $id("newTestBtn");
   if (newTestBtn) {
     newTestBtn.addEventListener("click", function () {
@@ -945,10 +707,7 @@
       const res = await api.getOwn(id);
       if (!res || !res.test) throw new Error("Test not found");
       state.editing = {
-        id: res.test.id,
-        status: res.test.status,
-        title: res.test.title,
-        minutes: res.test.minutes,
+        id: res.test.id, status: res.test.status, title: res.test.title, minutes: res.test.minutes,
         exam: typeof res.test.exam === "string" ? res.test.exam : "",
         hideResult: res.test.hideResult === true,
         questions: (res.test.questions || []).map(function (q) {
@@ -957,9 +716,7 @@
           if (typeof q.direction === "string" && q.direction.trim()) out.direction = q.direction;
           if (q.type === "math" || q.type === "reasoning") out.type = q.type;
           if (typeof q.latex === "string" && q.latex.length) out.latex = q.latex;
-          if (typeof q.imageBase64 === "string" && q.imageBase64.indexOf("data:image/") === 0) {
-            out.imageBase64 = q.imageBase64;
-          }
+          if (typeof q.imageBase64 === "string" && q.imageBase64.indexOf("data:image/") === 0) out.imageBase64 = q.imageBase64;
           return out;
         })
       };
@@ -971,9 +728,7 @@
     }
   }
 
-  function blankQuestion() {
-    return { q: "", options: ["", "", "", ""], answer: 0, hint: "", direction: "" };
-  }
+  function blankQuestion() { return { q: "", options: ["", "", "", ""], answer: 0, hint: "", direction: "" }; }
 
   function renderEditor() {
     if (!state.editing) return;
@@ -981,15 +736,11 @@
     $id("editorHeading").textContent = state.editing.id ? (isPublished ? "Edit test" : "Edit draft") : "New test";
     $id("editorTitle").value = state.editing.title || "";
     $id("editorMinutes").value = state.editing.minutes || 10;
-    const examEl = $id("editorExam");
-    if (examEl) examEl.value = state.editing.exam || "";
-    const hideResultEl = $id("editorHideResult");
-    if (hideResultEl) hideResultEl.checked = state.editing.hideResult === true;
+    if ($id("editorExam")) $id("editorExam").value = state.editing.exam || "";
+    if ($id("editorHideResult")) $id("editorHideResult").checked = state.editing.hideResult === true;
     $id("editorError").hidden = true;
-    const saveDraftBtn = $id("saveDraftBtn");
-    const publishBtn = $id("publishBtn");
-    if (saveDraftBtn) { saveDraftBtn.removeAttribute("data-i18n"); saveDraftBtn.textContent = isPublished ? "Save changes" : t("saveDraft"); }
-    if (publishBtn) { publishBtn.removeAttribute("data-i18n"); publishBtn.textContent = isPublished ? t("unpublish") : t("publishNow"); publishBtn.className = isPublished ? "btn btn-sm" : "btn btn-primary btn-sm"; }
+    if ($id("saveDraftBtn")) { $id("saveDraftBtn").removeAttribute("data-i18n"); $id("saveDraftBtn").textContent = isPublished ? "Save changes" : t("saveDraft"); }
+    if ($id("publishBtn")) { $id("publishBtn").removeAttribute("data-i18n"); $id("publishBtn").textContent = isPublished ? t("unpublish") : t("publishNow"); $id("publishBtn").className = isPublished ? "btn btn-sm" : "btn btn-primary btn-sm"; }
     renderQuestionsList();
   }
 
@@ -1004,44 +755,34 @@
 
       const head = document.createElement("div");
       head.className = "editor-question-head";
-
       const numWrap = document.createElement("div");
       numWrap.className = "editor-question-num-wrap";
-
       const num = document.createElement("span");
       num.className = "editor-question-number";
       num.textContent = String(qi + 1);
-
       const label = document.createElement("span");
       label.className = "editor-question-label";
       label.textContent = "Question " + (qi + 1);
-
       numWrap.appendChild(num);
       numWrap.appendChild(label);
-
       const removeBtn = document.createElement("button");
       removeBtn.type = "button";
       removeBtn.className = "editor-remove-btn";
       removeBtn.textContent = "Remove";
       removeBtn.addEventListener("click", function () {
-        if (state.editing.questions.length <= 1) {
-          toast(t("atLeastOneQuestion"), "error"); return;
-        }
+        if (state.editing.questions.length <= 1) { toast(t("atLeastOneQuestion"), "error"); return; }
         state.editing.questions.splice(qi, 1);
         renderQuestionsList();
       });
-
       head.appendChild(numWrap);
       head.appendChild(removeBtn);
       block.appendChild(head);
 
       const dirField = document.createElement("div");
       dirField.className = "form-field";
-
       const dirLabel = document.createElement("label");
       dirLabel.className = "form-label";
       dirLabel.textContent = "Direction (optional — shown above the question)";
-
       const dirInput = document.createElement("textarea");
       dirInput.className = "form-textarea";
       dirInput.rows = 2;
@@ -1049,25 +790,21 @@
       dirInput.placeholder = "e.g. Select the one-word substitute for the given expression.";
       dirInput.value = question.direction || "";
       dirInput.addEventListener("input", function () { question.direction = dirInput.value; });
-
       dirField.appendChild(dirLabel);
       dirField.appendChild(dirInput);
       block.appendChild(dirField);
 
       const qField = document.createElement("div");
       qField.className = "form-field";
-
       const qLabel = document.createElement("label");
       qLabel.className = "form-label";
       qLabel.textContent = "Question";
-
       const qInput = document.createElement("textarea");
       qInput.className = "form-textarea";
       qInput.rows = 2;
       qInput.value = question.q;
       qInput.placeholder = "Type the question";
       qInput.addEventListener("input", function () { question.q = qInput.value; });
-
       qField.appendChild(qLabel);
       qField.appendChild(qInput);
       block.appendChild(qField);
@@ -1084,7 +821,6 @@
       question.options.forEach(function (_, oi) {
         const row = document.createElement("div");
         row.className = "editor-option" + (question.answer === oi ? " is-answer" : "");
-
         const radio = document.createElement("input");
         radio.type = "radio";
         radio.name = "answer-q" + qi;
@@ -1097,34 +833,28 @@
             r.classList.toggle("is-answer", idx === oi);
           });
         });
-
         const key = document.createElement("span");
         key.className = "editor-option-key";
         key.textContent = "ABCD".charAt(oi);
-
         const input = document.createElement("input");
         input.type = "text";
         input.className = "editor-option-input";
         input.placeholder = "Option " + "ABCD".charAt(oi);
         input.value = question.options[oi];
         input.addEventListener("input", function () { question.options[oi] = input.value; });
-
         row.appendChild(radio);
         row.appendChild(key);
         row.appendChild(input);
         optWrap.appendChild(row);
       });
-
       block.appendChild(optWrap);
 
       const hintField = document.createElement("div");
       hintField.className = "form-field";
       hintField.style.marginTop = "14px";
-
       const hintLabel = document.createElement("label");
       hintLabel.className = "form-label";
       hintLabel.textContent = "Hint (optional — English, auto-translated to Assamese)";
-
       const hintInput = document.createElement("textarea");
       hintInput.className = "form-textarea";
       hintInput.rows = 2;
@@ -1132,7 +862,6 @@
       hintInput.placeholder = "One-line conceptual hint. Do not reveal the answer.";
       hintInput.value = question.hint || "";
       hintInput.addEventListener("input", function () { question.hint = hintInput.value; });
-
       hintField.appendChild(hintLabel);
       hintField.appendChild(hintInput);
       block.appendChild(hintField);
@@ -1141,16 +870,13 @@
     });
   }
 
-  const addQuestionBtn = $id("addQuestionBtn");
-  if (addQuestionBtn) {
-    addQuestionBtn.addEventListener("click", function () {
+  if ($id("addQuestionBtn")) {
+    $id("addQuestionBtn").addEventListener("click", function () {
       if (!state.editing) return;
       state.editing.questions.push(blankQuestion());
       renderQuestionsList();
       const container = $id("questionsContainer");
-      if (container && container.lastElementChild) {
-        container.lastElementChild.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      if (container && container.lastElementChild) container.lastElementChild.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
 
@@ -1159,8 +885,7 @@
     const minutes = Number($id("editorMinutes").value);
     const examEl = $id("editorExam");
     const exam = examEl ? examEl.value.trim() : "";
-    const hideResultEl = $id("editorHideResult");
-    const hideResult = !!(hideResultEl && hideResultEl.checked);
+    const hideResult = !!($id("editorHideResult") && $id("editorHideResult").checked);
     if (!title) return { error: "Test title is required" };
     if (!Number.isInteger(minutes) || minutes < 1 || minutes > 180) return { error: "Duration must be between 1 and 180 minutes" };
     if (exam.length > 30) return { error: "Exam name too long (max 30 chars)" };
@@ -1174,9 +899,7 @@
       if (typeof cleaned.answer !== "number" || cleaned.answer < 0 || cleaned.answer > 3) return { error: "Question " + (i + 1) + ": select the correct answer" };
       if (raw.type === "math" || raw.type === "reasoning") cleaned.type = raw.type;
       if (typeof raw.latex === "string" && raw.latex.length) cleaned.latex = raw.latex;
-      if (typeof raw.imageBase64 === "string" && raw.imageBase64.indexOf("data:image/") === 0) {
-        cleaned.imageBase64 = raw.imageBase64;
-      }
+      if (typeof raw.imageBase64 === "string" && raw.imageBase64.indexOf("data:image/") === 0) cleaned.imageBase64 = raw.imageBase64;
       if (typeof raw.hint === "string" && raw.hint.trim()) {
         if (raw.hint.trim().length > 500) return { error: "Question " + (i + 1) + ": hint too long (max 500 chars)" };
         cleaned.hint = raw.hint.trim();
@@ -1196,27 +919,16 @@
     errEl.hidden = true;
     const collected = collectEditor();
     if (collected.error) { errEl.textContent = collected.error; errEl.hidden = false; errEl.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-
     const payload = collected.payload;
     const saveDraftBtn = $id("saveDraftBtn");
     const publishBtn = $id("publishBtn");
     saveDraftBtn.disabled = true; publishBtn.disabled = true;
-
     try {
       if (state.editing.id) await api.updateTest(state.editing.id, payload);
       else { const created = await api.createTest(payload); state.editing.id = created.test.id; }
-
-      if (action === "publish") {
-        await new Promise(function (r) { setTimeout(r, 250); });
-        await api.publish(state.editing.id);
-        toast(t("testPublished"), "success");
-      } else if (action === "unpublish") {
-        await api.unpublish(state.editing.id);
-        toast(t("testUnpublished"));
-      } else {
-        toast(t("testUpdated"));
-      }
-
+      if (action === "publish") { await new Promise(function (r) { setTimeout(r, 250); }); await api.publish(state.editing.id); toast(t("testPublished"), "success"); }
+      else if (action === "unpublish") { await api.unpublish(state.editing.id); toast(t("testUnpublished")); }
+      else { toast(t("testUpdated")); }
       state.editing = null;
       showScreen("dashboard");
       await loadTests();
@@ -1228,24 +940,12 @@
     } finally { saveDraftBtn.disabled = false; publishBtn.disabled = false; }
   }
 
-  const saveDraftBtn = $id("saveDraftBtn");
-  if (saveDraftBtn) saveDraftBtn.addEventListener("click", function () { saveEditor("save"); });
-
-  const publishBtn = $id("publishBtn");
-  if (publishBtn) {
-    publishBtn.addEventListener("click", function () {
+  if ($id("saveDraftBtn")) $id("saveDraftBtn").addEventListener("click", function () { saveEditor("save"); });
+  if ($id("publishBtn")) {
+    $id("publishBtn").addEventListener("click", function () {
       const isPublished = state.editing && state.editing.status === "published";
-      if (isPublished) {
-        openConfirmModal({
-          title: "Unpublish test?",
-          message: t("confirmUnpublish"),
-          confirmLabel: t("unpublish"),
-          onConfirm: function () { saveEditor("unpublish"); }
-        });
-      } else {
-        if (!window.confirm(t("confirmPublish"))) return;
-        saveEditor("publish");
-      }
+      if (isPublished) openConfirmModal({ title: "Unpublish test?", message: t("confirmUnpublish"), confirmLabel: t("unpublish"), onConfirm: function () { saveEditor("unpublish"); } });
+      else { if (!window.confirm(t("confirmPublish"))) return; saveEditor("publish"); }
     });
   }
 
@@ -1272,7 +972,6 @@
       return false;
     }
   }
-
   function startLivePolling() {
     if (livePollId) return;
     if (!state.admin) return;
@@ -1296,19 +995,16 @@
       }, 1000);
     }
   }
-
   function stopLivePolling() {
     if (livePollId) { clearInterval(livePollId); livePollId = null; }
     if (liveTickerId) { clearInterval(liveTickerId); liveTickerId = null; }
   }
-
   function renderLivePill(failed) {
     const pill = $id("livePill");
     if (!pill) return;
     const dot = pill.querySelector(".live-dot");
     const countEl = pill.querySelector(".live-count");
     const updatedEl = pill.querySelector(".live-updated");
-
     if (failed) {
       pill.classList.add("is-failed");
       if (dot) dot.classList.add("is-idle");
@@ -1316,7 +1012,6 @@
       if (updatedEl) updatedEl.textContent = "";
       return;
     }
-
     pill.classList.remove("is-failed");
     const total = liveLastData ? (Number(liveLastData.total) || 0) : 0;
     if (dot) dot.classList.toggle("is-idle", total === 0);
@@ -1326,22 +1021,16 @@
       updatedEl.textContent = "Updated " + secs + "s ago";
     }
   }
-
   function updateTestCardBadges() {
     if (!liveLastData || !Array.isArray(liveLastData.sessions)) return;
     const map = {};
-    liveLastData.sessions.forEach(function (s) {
-      if (s && s.testId) map[s.testId] = Number(s.activeCount) || 0;
-    });
-
+    liveLastData.sessions.forEach(function (s) { if (s && s.testId) map[s.testId] = Number(s.activeCount) || 0; });
     const list = $id("testsList");
     if (!list) return;
-
     list.querySelectorAll(".admin-test-card").forEach(function (card) {
       const testId = card.getAttribute("data-test-id");
       if (!testId) return;
       const count = map[testId] || 0;
-
       let badge = card.querySelector(".live-badge");
       if (!badge) {
         badge = document.createElement("span");
@@ -1356,19 +1045,14 @@
       if (text) text.textContent = count + " live";
     });
   }
-
-  const liveRefreshBtn = $id("liveRefreshBtn");
-  if (liveRefreshBtn) {
-    liveRefreshBtn.addEventListener("click", function () {
-      liveRefreshBtn.disabled = true;
-      fetchLiveSessions().finally(function () { liveRefreshBtn.disabled = false; });
+  if ($id("liveRefreshBtn")) {
+    $id("liveRefreshBtn").addEventListener("click", function () {
+      $id("liveRefreshBtn").disabled = true;
+      fetchLiveSessions().finally(function () { $id("liveRefreshBtn").disabled = false; });
     });
   }
-
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && state.admin && screens.dashboard && !screens.dashboard.hidden) {
-      fetchLiveSessions();
-    }
+    if (!document.hidden && state.admin && screens.dashboard && !screens.dashboard.hidden) fetchLiveSessions();
   });
 
   /* ============================================================
@@ -1382,16 +1066,13 @@
   let pendingPage = 1;
 
   function setSubmissionsTab(tab) {
-    const tabSubmitted = $id("tabSubmitted");
-    const tabPending = $id("tabPending");
-    const panelSubmitted = $id("panelSubmitted");
-    const panelPending = $id("panelPending");
+    const tabSubmitted = $id("tabSubmitted"), tabPending = $id("tabPending");
+    const panelSubmitted = $id("panelSubmitted"), panelPending = $id("panelPending");
     if (tabSubmitted) { const a = tab === "submitted"; tabSubmitted.classList.toggle("is-active", a); tabSubmitted.setAttribute("aria-selected", String(a)); }
     if (tabPending) { const a = tab === "pending"; tabPending.classList.toggle("is-active", a); tabPending.setAttribute("aria-selected", String(a)); }
     if (panelSubmitted) panelSubmitted.hidden = tab !== "submitted";
     if (panelPending) panelPending.hidden = tab !== "pending";
   }
-
   async function openSubmissions(id) {
     currentSubmissionsTestId = id;
     const heading = $id("submissionsHeading");
@@ -1401,22 +1082,15 @@
     setSubmissionsTab("submitted");
     await Promise.all([loadSubmitted(), loadPending()]);
   }
-
   async function loadSubmitted() {
-    const loading = $id("submittedLoading");
-    const empty = $id("submittedEmpty");
-    const wrap = $id("submittedTableWrap");
-    const body = $id("submittedTableBody");
-    const pagination = $id("submittedPagination");
+    const loading = $id("submittedLoading"), empty = $id("submittedEmpty"), wrap = $id("submittedTableWrap");
+    const body = $id("submittedTableBody"), pagination = $id("submittedPagination");
     if (!body) return;
     showOverlay(loading);
     if (empty) empty.hidden = true;
     if (wrap) wrap.hidden = true;
     if (pagination) pagination.hidden = true;
-    body.innerHTML = "";
-    submittedAllRows = [];
-    submittedPage = 1;
-
+    body.innerHTML = ""; submittedAllRows = []; submittedPage = 1;
     try {
       const res = await request("/admin/tests/" + encodeURIComponent(currentSubmissionsTestId) + "/submissions");
       const list = (res && Array.isArray(res.submissions)) ? res.submissions : [];
@@ -1430,74 +1104,53 @@
       if (empty) { empty.hidden = false; empty.textContent = err.message || "Failed to load"; }
     }
   }
-
   function renderSubmittedPage() {
-    const wrap = $id("submittedTableWrap");
-    const body = $id("submittedTableBody");
-    const pagination = $id("submittedPagination");
+    const wrap = $id("submittedTableWrap"), body = $id("submittedTableBody"), pagination = $id("submittedPagination");
     if (!body) return;
-
     const totalPages = Math.max(1, Math.ceil(submittedAllRows.length / SUBMISSIONS_PAGE_SIZE));
     if (submittedPage > totalPages) submittedPage = totalPages;
     if (submittedPage < 1) submittedPage = 1;
-
     const start = (submittedPage - 1) * SUBMISSIONS_PAGE_SIZE;
     const pageRows = submittedAllRows.slice(start, start + SUBMISSIONS_PAGE_SIZE);
-
     body.innerHTML = "";
     pageRows.forEach(function (sub) { body.appendChild(renderSubmissionRow(sub)); });
     if (wrap) wrap.hidden = false;
-
     if (pagination) {
-      if (totalPages <= 1) {
-        pagination.hidden = true;
-      } else {
+      if (totalPages <= 1) pagination.hidden = true;
+      else {
         pagination.hidden = false;
-        const info = $id("submittedPageInfo");
-        if (info) info.textContent = t("pageOf", { a: submittedPage, b: totalPages });
-        const prev = $id("submittedPrev");
-        const next = $id("submittedNext");
-        if (prev) prev.disabled = submittedPage <= 1;
-        if (next) next.disabled = submittedPage >= totalPages;
+        if ($id("submittedPageInfo")) $id("submittedPageInfo").textContent = t("pageOf", { a: submittedPage, b: totalPages });
+        if ($id("submittedPrev")) $id("submittedPrev").disabled = submittedPage <= 1;
+        if ($id("submittedNext")) $id("submittedNext").disabled = submittedPage >= totalPages;
       }
     }
   }
-
   function renderSubmissionRow(sub) {
     const tr = document.createElement("tr");
     const total = Number(sub.total) || 0;
     const correct = Number(sub.correct) || 0;
     const unattempted = Number(sub.unattempted) || 0;
     const attempted = total - unattempted;
-    const scoreCell =
-      '<div class="sub-score-cell">' +
-        '<span class="sub-score-main">' + correct + ' / ' + total + '</span>' +
-        '<span class="sub-score-sub">' + attempted + ' / ' + total + ' att.</span>' +
-      '</div>';
-    tr.innerHTML =
-      '<td>' + esc(sub.userName || "—") + '</td>' +
+    const scoreCell = '<div class="sub-score-cell">' +
+      '<span class="sub-score-main">' + correct + ' / ' + total + '</span>' +
+      '<span class="sub-score-sub">' + attempted + ' / ' + total + ' att.</span>' +
+    '</div>';
+    tr.innerHTML = '<td>' + esc(sub.userName || "—") + '</td>' +
       '<td>' + scoreCell + '</td>' +
       '<td>' + (Number(sub.percent) || 0) + '%</td>' +
       '<td>' + esc(formatDuration(sub.timeTaken)) + '</td>' +
       '<td>' + esc(formatDate(sub.submittedAt)) + '</td>';
     return tr;
   }
-
   async function loadPending() {
-    const loading = $id("pendingLoading");
-    const empty = $id("pendingEmpty");
-    const wrap = $id("pendingTableWrap");
-    const body = $id("pendingTableBody");
-    const pagination = $id("pendingPagination");
+    const loading = $id("pendingLoading"), empty = $id("pendingEmpty"), wrap = $id("pendingTableWrap");
+    const body = $id("pendingTableBody"), pagination = $id("pendingPagination");
     if (!body) return;
     showOverlay(loading);
     if (empty) empty.hidden = true;
     if (wrap) wrap.hidden = true;
     if (pagination) pagination.hidden = true;
-    body.innerHTML = "";
-    pendingAllRows = [];
-    pendingPage = 1;
-
+    body.innerHTML = ""; pendingAllRows = []; pendingPage = 1;
     try {
       const res = await request("/admin/tests/" + encodeURIComponent(currentSubmissionsTestId) + "/pending");
       const list = (res && Array.isArray(res.pending)) ? res.pending : [];
@@ -1511,94 +1164,56 @@
       if (empty) { empty.hidden = false; empty.textContent = err.message || "Failed to load"; }
     }
   }
-
   function renderPendingPage() {
-    const wrap = $id("pendingTableWrap");
-    const body = $id("pendingTableBody");
-    const pagination = $id("pendingPagination");
+    const wrap = $id("pendingTableWrap"), body = $id("pendingTableBody"), pagination = $id("pendingPagination");
     if (!body) return;
-
     const totalPages = Math.max(1, Math.ceil(pendingAllRows.length / SUBMISSIONS_PAGE_SIZE));
     if (pendingPage > totalPages) pendingPage = totalPages;
     if (pendingPage < 1) pendingPage = 1;
-
     const start = (pendingPage - 1) * SUBMISSIONS_PAGE_SIZE;
     const pageRows = pendingAllRows.slice(start, start + SUBMISSIONS_PAGE_SIZE);
-
     body.innerHTML = "";
     pageRows.forEach(function (p) { body.appendChild(renderPendingRow(p)); });
     if (wrap) wrap.hidden = false;
-
     if (pagination) {
-      if (totalPages <= 1) {
-        pagination.hidden = true;
-      } else {
+      if (totalPages <= 1) pagination.hidden = true;
+      else {
         pagination.hidden = false;
-        const info = $id("pendingPageInfo");
-        if (info) info.textContent = t("pageOf", { a: pendingPage, b: totalPages });
-        const prev = $id("pendingPrev");
-        const next = $id("pendingNext");
-        if (prev) prev.disabled = pendingPage <= 1;
-        if (next) next.disabled = pendingPage >= totalPages;
+        if ($id("pendingPageInfo")) $id("pendingPageInfo").textContent = t("pageOf", { a: pendingPage, b: totalPages });
+        if ($id("pendingPrev")) $id("pendingPrev").disabled = pendingPage <= 1;
+        if ($id("pendingNext")) $id("pendingNext").disabled = pendingPage >= totalPages;
       }
     }
   }
-
   function renderPendingRow(p) {
     const tr = document.createElement("tr");
     const isLive = p.status === "live";
-    const statusHtml = '<span class="sub-status-badge ' + (isLive ? "live" : "left") + '">' +
-      (isLive ? "In test" : "Left") + '</span>';
-    tr.innerHTML =
-      '<td>' + esc(p.userName || "—") + '</td>' +
+    const statusHtml = '<span class="sub-status-badge ' + (isLive ? "live" : "left") + '">' + (isLive ? "In test" : "Left") + '</span>';
+    tr.innerHTML = '<td>' + esc(p.userName || "—") + '</td>' +
       '<td>' + statusHtml + '</td>' +
       '<td>' + esc(formatDate(p.startedAt)) + '</td>' +
       '<td>' + esc(formatDuration(p.elapsedSeconds)) + '</td>';
     return tr;
   }
-
-  const submissionsBackBtn = $id("submissionsBackBtn");
-  if (submissionsBackBtn) {
-    submissionsBackBtn.addEventListener("click", function (e) {
+  if ($id("submissionsBackBtn")) {
+    $id("submissionsBackBtn").addEventListener("click", function (e) {
       if (e) e.preventDefault();
       currentSubmissionsTestId = null;
-      showScreen("dashboard");
-      loadTests();
+      showScreen("dashboard"); loadTests();
     });
   }
-
-  const tabSubmittedEl = $id("tabSubmitted");
-  const tabPendingEl = $id("tabPending");
-  if (tabSubmittedEl) tabSubmittedEl.addEventListener("click", function () { setSubmissionsTab("submitted"); });
-  if (tabPendingEl) tabPendingEl.addEventListener("click", function () { setSubmissionsTab("pending"); });
-
-  const submittedPrev = $id("submittedPrev");
-  if (submittedPrev) {
-    submittedPrev.addEventListener("click", function () {
-      if (submittedPage > 1) { submittedPage--; renderSubmittedPage(); }
-    });
-  }
-  const submittedNext = $id("submittedNext");
-  if (submittedNext) {
-    submittedNext.addEventListener("click", function () {
-      const totalPages = Math.max(1, Math.ceil(submittedAllRows.length / SUBMISSIONS_PAGE_SIZE));
-      if (submittedPage < totalPages) { submittedPage++; renderSubmittedPage(); }
-    });
-  }
-
-  const pendingPrev = $id("pendingPrev");
-  if (pendingPrev) {
-    pendingPrev.addEventListener("click", function () {
-      if (pendingPage > 1) { pendingPage--; renderPendingPage(); }
-    });
-  }
-  const pendingNext = $id("pendingNext");
-  if (pendingNext) {
-    pendingNext.addEventListener("click", function () {
-      const totalPages = Math.max(1, Math.ceil(pendingAllRows.length / SUBMISSIONS_PAGE_SIZE));
-      if (pendingPage < totalPages) { pendingPage++; renderPendingPage(); }
-    });
-  }
+  if ($id("tabSubmitted")) $id("tabSubmitted").addEventListener("click", function () { setSubmissionsTab("submitted"); });
+  if ($id("tabPending")) $id("tabPending").addEventListener("click", function () { setSubmissionsTab("pending"); });
+  if ($id("submittedPrev")) $id("submittedPrev").addEventListener("click", function () { if (submittedPage > 1) { submittedPage--; renderSubmittedPage(); } });
+  if ($id("submittedNext")) $id("submittedNext").addEventListener("click", function () {
+    const totalPages = Math.max(1, Math.ceil(submittedAllRows.length / SUBMISSIONS_PAGE_SIZE));
+    if (submittedPage < totalPages) { submittedPage++; renderSubmittedPage(); }
+  });
+  if ($id("pendingPrev")) $id("pendingPrev").addEventListener("click", function () { if (pendingPage > 1) { pendingPage--; renderPendingPage(); } });
+  if ($id("pendingNext")) $id("pendingNext").addEventListener("click", function () {
+    const totalPages = Math.max(1, Math.ceil(pendingAllRows.length / SUBMISSIONS_PAGE_SIZE));
+    if (pendingPage < totalPages) { pendingPage++; renderPendingPage(); }
+  });
 
   /* ============================================================
      ANALYSIS
@@ -1614,17 +1229,10 @@
     const s = sec % 60;
     return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   }
-
-  function difficultyLabel(d) {
-    if (d === "easy") return "Easy";
-    if (d === "medium") return "Medium";
-    return "Hard";
-  }
+  function difficultyLabel(d) { if (d === "easy") return "Easy"; if (d === "medium") return "Medium"; return "Hard"; }
 
   async function openAnalysis(id) {
-    analysisTestId = id;
-    analysisData = null;
-    analysisQuestionsPage = 1;
+    analysisTestId = id; analysisData = null; analysisQuestionsPage = 1;
     const heading = $id("analysisHeading");
     const test = state.tests.find(function (x) { return x.id === id; });
     if (heading) heading.textContent = test ? ("Analysis — " + test.title) : "Analysis";
@@ -1637,28 +1245,20 @@
     } catch (err) {
       if (err.status === 401) return showLogin();
       toast(err.message || "Failed to load analysis", "error");
-    } finally {
-      hideOverlay($id("analysisLoading"));
-    }
+    } finally { hideOverlay($id("analysisLoading")); }
   }
-
   function renderAnalysis() {
     if (!analysisData) return;
-    renderAnalysisOverview();
-    renderAnalysisBuckets();
-    renderAnalysisTopPerformers();
-    renderAnalysisToughest();
-    renderAnalysisQuestions();
+    renderAnalysisOverview(); renderAnalysisBuckets(); renderAnalysisTopPerformers();
+    renderAnalysisToughest(); renderAnalysisQuestions();
   }
-
   function renderAnalysisOverview() {
     const d = analysisData;
-    const s1 = $id("anStatSubs"); if (s1) s1.textContent = String(d.totalSubmissions || 0);
-    const s2 = $id("anStatAvg"); if (s2) s2.textContent = (d.avgPercent || 0) + "%";
-    const s3 = $id("anStatPass"); if (s3) s3.textContent = (d.passRate || 0) + "%";
-    const s4 = $id("anStatTime"); if (s4) s4.textContent = formatClock(d.avgTime || 0);
+    if ($id("anStatSubs")) $id("anStatSubs").textContent = String(d.totalSubmissions || 0);
+    if ($id("anStatAvg")) $id("anStatAvg").textContent = (d.avgPercent || 0) + "%";
+    if ($id("anStatPass")) $id("anStatPass").textContent = (d.passRate || 0) + "%";
+    if ($id("anStatTime")) $id("anStatTime").textContent = formatClock(d.avgTime || 0);
   }
-
   function renderAnalysisBuckets() {
     const wrap = $id("analysisBuckets");
     if (!wrap) return;
@@ -1666,49 +1266,41 @@
     const labels = ["0–20%", "21–40%", "41–60%", "61–80%", "81–100%"];
     const buckets = Array.isArray(analysisData.scoreBuckets) ? analysisData.scoreBuckets : [0, 0, 0, 0, 0];
     const maxCount = Math.max.apply(null, buckets.concat([1]));
-
     buckets.forEach(function (count, i) {
       const row = document.createElement("div");
       row.className = "analysis-bucket";
-      row.innerHTML =
-        '<span class="analysis-bucket-label">' + labels[i] + '</span>' +
+      row.innerHTML = '<span class="analysis-bucket-label">' + labels[i] + '</span>' +
         '<div class="analysis-bucket-bar"><span style="width:' + Math.round((count / maxCount) * 100) + '%"></span></div>' +
         '<span class="analysis-bucket-count">' + count + ' student' + (count === 1 ? "" : "s") + '</span>';
       wrap.appendChild(row);
     });
   }
-
   function renderAnalysisTopPerformers() {
     const wrap = $id("analysisTopPerformers");
     if (!wrap) return;
     wrap.innerHTML = "";
     const list = Array.isArray(analysisData.topPerformers) ? analysisData.topPerformers : [];
     if (list.length === 0) { wrap.innerHTML = '<div class="empty-state">No submissions yet.</div>'; return; }
-
     list.forEach(function (p, i) {
       const row = document.createElement("div");
       row.className = "analysis-performer";
-      row.innerHTML =
-        '<span class="analysis-performer-rank">#' + (i + 1) + '</span>' +
+      row.innerHTML = '<span class="analysis-performer-rank">#' + (i + 1) + '</span>' +
         '<span class="analysis-performer-name">' + esc(p.name) + '</span>' +
         '<span class="analysis-performer-score">' + p.percent + '%</span>' +
         '<span class="analysis-performer-time">' + esc(formatClock(p.time)) + '</span>';
       wrap.appendChild(row);
     });
   }
-
   function renderAnalysisToughest() {
     const wrap = $id("analysisToughest");
     if (!wrap) return;
     wrap.innerHTML = "";
     const list = Array.isArray(analysisData.toughest) ? analysisData.toughest : [];
     if (list.length === 0) { wrap.innerHTML = '<div class="empty-state">No data yet.</div>'; return; }
-
     list.forEach(function (tv, i) {
       const row = document.createElement("div");
       row.className = "analysis-tough";
-      row.innerHTML =
-        '<div class="analysis-tough-head">' +
+      row.innerHTML = '<div class="analysis-tough-head">' +
           '<span class="analysis-tough-rank">#' + (i + 1) + ' · Q' + (tv.index + 1) + '</span>' +
           '<span class="analysis-badge ' + tv.difficulty + '">' + difficultyLabel(tv.difficulty) + '</span>' +
           '<span class="analysis-tough-pct">' + tv.wrongPercent + '% wrong</span>' +
@@ -1724,66 +1316,47 @@
       wrap.appendChild(row);
     });
   }
-
   function renderAnalysisQuestions() {
-    const wrap = $id("analysisQuestions");
-    const pagination = $id("analysisPagination");
+    const wrap = $id("analysisQuestions"), pagination = $id("analysisPagination");
     if (!wrap) return;
     wrap.innerHTML = "";
     const all = Array.isArray(analysisData.questions) ? analysisData.questions : [];
-    if (all.length === 0) {
-      wrap.innerHTML = '<div class="empty-state">No questions.</div>';
-      if (pagination) pagination.hidden = true;
-      return;
-    }
-
+    if (all.length === 0) { wrap.innerHTML = '<div class="empty-state">No questions.</div>'; if (pagination) pagination.hidden = true; return; }
     const totalPages = Math.max(1, Math.ceil(all.length / ANALYSIS_PAGE_SIZE));
     if (analysisQuestionsPage > totalPages) analysisQuestionsPage = totalPages;
     if (analysisQuestionsPage < 1) analysisQuestionsPage = 1;
     const start = (analysisQuestionsPage - 1) * ANALYSIS_PAGE_SIZE;
     const pageItems = all.slice(start, start + ANALYSIS_PAGE_SIZE);
-
     pageItems.forEach(function (q) { wrap.appendChild(renderAnalysisQuestionCard(q)); });
-
     if (pagination) {
-      if (totalPages <= 1) { pagination.hidden = true; }
+      if (totalPages <= 1) pagination.hidden = true;
       else {
         pagination.hidden = false;
-        const info = $id("analysisPageInfo");
-        if (info) info.textContent = "Page " + analysisQuestionsPage + " of " + totalPages;
-        const prev = $id("analysisPrev");
-        const next = $id("analysisNext");
-        if (prev) prev.disabled = analysisQuestionsPage <= 1;
-        if (next) next.disabled = analysisQuestionsPage >= totalPages;
+        if ($id("analysisPageInfo")) $id("analysisPageInfo").textContent = "Page " + analysisQuestionsPage + " of " + totalPages;
+        if ($id("analysisPrev")) $id("analysisPrev").disabled = analysisQuestionsPage <= 1;
+        if ($id("analysisNext")) $id("analysisNext").disabled = analysisQuestionsPage >= totalPages;
       }
     }
   }
-
   function renderAnalysisQuestionCard(q) {
     const card = document.createElement("div");
     card.className = "analysis-q-card";
     card.setAttribute("data-an-qindex", q.index);
-
     const letters = ["A", "B", "C", "D"];
     const statsLine = q.correctPercent + "% correct · " + q.wrongPercent + "% wrong · " + q.skippedPercent + "% skipped";
-
     const head = document.createElement("div");
     head.className = "analysis-q-head";
-    head.innerHTML =
-      '<span class="analysis-q-num">Q' + (q.index + 1) + '</span>' +
+    head.innerHTML = '<span class="analysis-q-num">Q' + (q.index + 1) + '</span>' +
       '<span class="analysis-badge ' + q.difficulty + '">' + difficultyLabel(q.difficulty) + '</span>' +
       '<span class="analysis-q-stats">' + statsLine + '</span>';
     card.appendChild(head);
-
     const qText = document.createElement("div");
     qText.className = "analysis-q-text";
     qText.textContent = q.q;
     card.appendChild(qText);
-
     const opts = document.createElement("div");
     opts.className = "analysis-options";
     const totalAns = (q.correct + q.wrong + q.skipped) || 1;
-
     q.options.forEach(function (optText, oi) {
       const count = q.counts[oi] || 0;
       const pct = Math.round((count / totalAns) * 100);
@@ -1791,34 +1364,26 @@
       row.className = "analysis-option";
       if (oi === q.correctIndex) row.classList.add("is-correct");
       if (oi === q.trapIndex && q.trapIndex !== q.correctIndex) row.classList.add("is-trap");
-
       let tag = "";
       if (oi === q.correctIndex) tag = '<span class="analysis-opt-tag correct">CORRECT</span>';
       else if (oi === q.trapIndex) tag = '<span class="analysis-opt-tag trap">TRAP</span>';
-
-      row.innerHTML =
-        '<span class="analysis-opt-key">' + letters[oi] + '</span>' +
-        '<span class="analysis-opt-text">' + esc(optText) + '</span>' +
-        tag +
+      row.innerHTML = '<span class="analysis-opt-key">' + letters[oi] + '</span>' +
+        '<span class="analysis-opt-text">' + esc(optText) + '</span>' + tag +
         '<span class="analysis-opt-count">' + count + ' (' + pct + '%)</span>' +
         '<div class="analysis-opt-bar"><span style="width:' + pct + '%"></span></div>';
       opts.appendChild(row);
     });
-
     if (q.skipped > 0) {
       const skippedRow = document.createElement("div");
       skippedRow.className = "analysis-option is-skipped";
       const pct = Math.round((q.skipped / totalAns) * 100);
-      skippedRow.innerHTML =
-        '<span class="analysis-opt-key">—</span>' +
+      skippedRow.innerHTML = '<span class="analysis-opt-key">—</span>' +
         '<span class="analysis-opt-text">Not answered</span>' +
         '<span class="analysis-opt-count">' + q.skipped + ' (' + pct + '%)</span>' +
         '<div class="analysis-opt-bar"><span style="width:' + pct + '%"></span></div>';
       opts.appendChild(skippedRow);
     }
-
     card.appendChild(opts);
-
     const actions = document.createElement("div");
     actions.className = "analysis-q-actions";
     const btn = document.createElement("button");
@@ -1828,7 +1393,6 @@
     btn.addEventListener("click", function () { openAnalysisUsers(q.index); });
     actions.appendChild(btn);
     card.appendChild(actions);
-
     return card;
   }
 
@@ -1856,21 +1420,18 @@
       if (analysisUsersSub) analysisUsersSub.textContent = err.message || "Failed to load";
     }
   }
-
   function closeAnalysisUsers() {
     if (!analysisUsersOverlay) return;
     analysisUsersOverlay.classList.remove("open");
     analysisUsersOverlay.setAttribute("aria-hidden", "true");
     analysisUsersCache = null;
   }
-
   function renderAnalysisUsers(query) {
     if (!analysisUsersBody || !analysisUsersCache) return;
     const q = (query || "").trim().toLowerCase();
     analysisUsersBody.innerHTML = "";
     const letters = ["A", "B", "C", "D"];
     const correct = analysisUsersCache.correctIndex;
-
     function renderGroup(label, users, isCorrect) {
       const filtered = q ? users.filter(function (u) { return u.toLowerCase().indexOf(q) !== -1; }) : users;
       if (q && filtered.length === 0) return;
@@ -1894,74 +1455,49 @@
       }
       analysisUsersBody.appendChild(group);
     }
-
     analysisUsersCache.grouped.forEach(function (g) {
       renderGroup(letters[g.index] + ". " + analysisUsersCache.options[g.index], g.users, g.index === correct);
     });
     renderGroup("Not answered", analysisUsersCache.notAnswered, false);
   }
-
-  if (analysisUsersSearch) {
-    analysisUsersSearch.addEventListener("input", function () {
-      renderAnalysisUsers(analysisUsersSearch.value);
-    });
-  }
+  if (analysisUsersSearch) analysisUsersSearch.addEventListener("input", function () { renderAnalysisUsers(analysisUsersSearch.value); });
   if (analysisUsersClose) analysisUsersClose.addEventListener("click", closeAnalysisUsers);
   if (analysisUsersOverlay) {
-    analysisUsersOverlay.addEventListener("click", function (e) {
-      if (e.target === analysisUsersOverlay) closeAnalysisUsers();
-    });
+    analysisUsersOverlay.addEventListener("click", function (e) { if (e.target === analysisUsersOverlay) closeAnalysisUsers(); });
   }
-
-  const analysisPrev = $id("analysisPrev");
-  if (analysisPrev) analysisPrev.addEventListener("click", function () {
-    if (analysisQuestionsPage > 1) { analysisQuestionsPage--; renderAnalysisQuestions(); }
-  });
-  const analysisNext = $id("analysisNext");
-  if (analysisNext) analysisNext.addEventListener("click", function () {
+  if ($id("analysisPrev")) $id("analysisPrev").addEventListener("click", function () { if (analysisQuestionsPage > 1) { analysisQuestionsPage--; renderAnalysisQuestions(); } });
+  if ($id("analysisNext")) $id("analysisNext").addEventListener("click", function () {
     const all = analysisData && Array.isArray(analysisData.questions) ? analysisData.questions : [];
     const totalPages = Math.max(1, Math.ceil(all.length / ANALYSIS_PAGE_SIZE));
     if (analysisQuestionsPage < totalPages) { analysisQuestionsPage++; renderAnalysisQuestions(); }
   });
-
-  const analysisBackBtn = $id("analysisBackBtn");
-  if (analysisBackBtn) analysisBackBtn.addEventListener("click", function (e) {
-    if (e) e.preventDefault();
-    analysisTestId = null;
-    analysisData = null;
-    showScreen("dashboard");
-    loadTests();
-  });
-
-  const analysisExportBtn = $id("analysisExportBtn");
-  if (analysisExportBtn) analysisExportBtn.addEventListener("click", function () {
-    if (!analysisData || !Array.isArray(analysisData.questions)) { toast("Nothing to export", "error"); return; }
-    const rows = ["Q#,Question,A,B,C,D,Correct,Correct %,Wrong,Skipped,Difficulty"];
-    analysisData.questions.forEach(function (q) {
-      const o = q.options || ["", "", "", ""];
-      const row = [
-        "Q" + (q.index + 1),
-        csvEsc(q.q),
-        csvEsc(o[0]), csvEsc(o[1]), csvEsc(o[2]), csvEsc(o[3]),
-        csvEsc(o[q.correctIndex]),
-        q.correctPercent + "%",
-        q.wrongPercent + "%",
-        q.skippedPercent + "%",
-        q.difficulty
-      ].join(",");
-      rows.push(row);
+  if ($id("analysisBackBtn")) {
+    $id("analysisBackBtn").addEventListener("click", function (e) {
+      if (e) e.preventDefault();
+      analysisTestId = null;
+      analysisData = null;
+      showScreen("dashboard"); loadTests();
     });
-    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "analysis-" + (analysisTestId || "test") + "-" + new Date().toISOString().slice(0, 10) + ".csv";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-    toast("CSV downloaded");
-  });
+  }
+  if ($id("analysisExportBtn")) {
+    $id("analysisExportBtn").addEventListener("click", function () {
+      if (!analysisData || !Array.isArray(analysisData.questions)) { toast("Nothing to export", "error"); return; }
+      const rows = ["Q#,Question,A,B,C,D,Correct,Correct %,Wrong,Skipped,Difficulty"];
+      analysisData.questions.forEach(function (q) {
+        const o = q.options || ["", "", "", ""];
+        const row = ["Q" + (q.index + 1), csvEsc(q.q), csvEsc(o[0]), csvEsc(o[1]), csvEsc(o[2]), csvEsc(o[3]),
+          csvEsc(o[q.correctIndex]), q.correctPercent + "%", q.wrongPercent + "%", q.skippedPercent + "%", q.difficulty].join(",");
+        rows.push(row);
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "analysis-" + (analysisTestId || "test") + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      toast("CSV downloaded");
+    });
+  }
 
   /* ============================================================
      JSON IMPORT
@@ -1969,15 +1505,8 @@
   const importOverlay = $id("importOverlay");
   const importInput = $id("importInput");
   const importError = $id("importError");
-  const importConfirm = $id("importConfirm");
-  const importCancel = $id("importCancel");
   const importJsonBtn = $id("importJsonBtn");
-
-  const BANNED_KEYS = [
-    "numericAnswer", "tolerance",
-    "explanation", "explanationLatex", "explanationImageBase64",
-    "qAs", "optionsAs"
-  ];
+  const BANNED_KEYS = ["numericAnswer", "tolerance", "explanation", "explanationLatex", "explanationImageBase64", "qAs", "optionsAs"];
 
   function setImportError(msg) {
     if (!importError) return;
@@ -1985,7 +1514,6 @@
     importError.textContent = msg;
     importError.hidden = false;
   }
-
   function openImportModal() {
     if (!importOverlay) return;
     if (!state.editing) { toast("Open a test first", "error"); return; }
@@ -1995,42 +1523,26 @@
     importOverlay.setAttribute("aria-hidden", "false");
     setTimeout(function () { if (importInput) importInput.focus(); }, 40);
   }
-
   function closeImportModal() {
     if (!importOverlay) return;
     importOverlay.classList.remove("open");
     importOverlay.setAttribute("aria-hidden", "true");
   }
-
   function validateImportQuestion(raw, index) {
     const where = "Question " + (index + 1) + ": ";
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-      return { error: where + "must be an object" };
-    }
-    BANNED_KEYS.forEach(function (k) {
-      if (Object.prototype.hasOwnProperty.call(raw, k)) delete raw[k];
-    });
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { error: where + "must be an object" };
+    BANNED_KEYS.forEach(function (k) { if (Object.prototype.hasOwnProperty.call(raw, k)) delete raw[k]; });
     const q = typeof raw.q === "string" ? raw.q.trim() : "";
     if (!q) return { error: where + "text is required" };
-    if (!Array.isArray(raw.options) || raw.options.length !== 4) {
-      return { error: where + "exactly 4 options required" };
-    }
-    const options = raw.options.map(function (o) {
-      return (typeof o === "string") ? o.trim() : String(o == null ? "" : o).trim();
-    });
-    if (options.some(function (o) { return !o; })) {
-      return { error: where + "all 4 options must be non-empty" };
-    }
+    if (!Array.isArray(raw.options) || raw.options.length !== 4) return { error: where + "exactly 4 options required" };
+    const options = raw.options.map(function (o) { return (typeof o === "string") ? o.trim() : String(o == null ? "" : o).trim(); });
+    if (options.some(function (o) { return !o; })) return { error: where + "all 4 options must be non-empty" };
     const answer = raw.answer;
-    if (typeof answer !== "number" || !Number.isInteger(answer) || answer < 0 || answer > 3) {
-      return { error: where + "answer must be 0, 1, 2, or 3" };
-    }
+    if (typeof answer !== "number" || !Number.isInteger(answer) || answer < 0 || answer > 3) return { error: where + "answer must be 0, 1, 2, or 3" };
     const cleaned = { q: q, options: options, answer: answer };
     if (raw.type === "math" || raw.type === "reasoning") cleaned.type = raw.type;
     if (typeof raw.latex === "string" && raw.latex.length) cleaned.latex = raw.latex;
-    if (typeof raw.imageBase64 === "string" && raw.imageBase64.indexOf("data:image/") === 0) {
-      cleaned.imageBase64 = raw.imageBase64;
-    }
+    if (typeof raw.imageBase64 === "string" && raw.imageBase64.indexOf("data:image/") === 0) cleaned.imageBase64 = raw.imageBase64;
     if (raw.hint != null) {
       if (typeof raw.hint !== "string") return { error: where + "hint must be a string" };
       if (raw.hint.trim().length > 500) return { error: where + "hint too long (max 500 chars)" };
@@ -2043,22 +1555,16 @@
     }
     return { question: cleaned };
   }
-
   function handleImport() {
     if (!state.editing) return;
     setImportError(null);
     const rawText = importInput ? importInput.value.trim() : "";
     if (!rawText) return setImportError("Paste JSON first.");
-
     let parsed;
-    try { parsed = JSON.parse(rawText); }
-    catch (e) { return setImportError("Invalid JSON — check the syntax and try again."); }
-
+    try { parsed = JSON.parse(rawText); } catch (e) { return setImportError("Invalid JSON — check the syntax and try again."); }
     let questions = null, title = null, minutes = null, exam = null, hideResult = null;
-
-    if (Array.isArray(parsed)) {
-      questions = parsed;
-    } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.questions)) {
+    if (Array.isArray(parsed)) { questions = parsed; }
+    else if (parsed && typeof parsed === "object" && Array.isArray(parsed.questions)) {
       questions = parsed.questions;
       if (typeof parsed.title === "string") title = parsed.title.trim();
       if (parsed.exam != null) {
@@ -2075,32 +1581,20 @@
         const m = Number(parsed.minutes);
         if (Number.isInteger(m) && m >= 1 && m <= 180) minutes = m;
       }
-    } else {
-      return setImportError("Provide a question array or a test object with a questions array.");
-    }
-
+    } else { return setImportError("Provide a question array or a test object with a questions array."); }
     if (!questions.length) return setImportError("No questions found in the JSON.");
-
     const cleaned = [];
     for (let i = 0; i < questions.length; i++) {
       const res = validateImportQuestion(questions[i], i);
       if (res.error) return setImportError(res.error);
       cleaned.push(res.question);
     }
-
     const isFullTest = (title !== null) || (minutes !== null) || (exam !== null) || (hideResult !== null);
-
     if (isFullTest) {
       if (title !== null) $id("editorTitle").value = title;
       if (minutes !== null) $id("editorMinutes").value = minutes;
-      if (exam !== null) {
-        const examEl = $id("editorExam");
-        if (examEl) examEl.value = exam;
-      }
-      if (hideResult !== null) {
-        const hrEl = $id("editorHideResult");
-        if (hrEl) hrEl.checked = hideResult;
-      }
+      if (exam !== null) { if ($id("editorExam")) $id("editorExam").value = exam; }
+      if (hideResult !== null) { if ($id("editorHideResult")) $id("editorHideResult").checked = hideResult; }
       state.editing.questions = cleaned;
     } else {
       const onlyOne = state.editing.questions.length === 1;
@@ -2108,36 +1602,29 @@
       const isBlank = blank && !blank.q && blank.options.every(function (o) { return !o; });
       state.editing.questions = isBlank ? cleaned : state.editing.questions.concat(cleaned);
     }
-
     renderQuestionsList();
     closeImportModal();
     toast("Imported " + cleaned.length + " question(s).", "success");
   }
-
   if (importJsonBtn) importJsonBtn.addEventListener("click", openImportModal);
-  if (importCancel) importCancel.addEventListener("click", closeImportModal);
-  if (importConfirm) importConfirm.addEventListener("click", handleImport);
-
+  if ($id("importCancel")) $id("importCancel").addEventListener("click", closeImportModal);
+  if ($id("importConfirm")) $id("importConfirm").addEventListener("click", handleImport);
   if (importOverlay) {
-    importOverlay.addEventListener("click", function (e) {
-      if (e.target === importOverlay) closeImportModal();
-    });
+    importOverlay.addEventListener("click", function (e) { if (e.target === importOverlay) closeImportModal(); });
   }
 
   /* ============================================================
-     MOBILE MENU (header)
+     MOBILE MENU
      ============================================================ */
   const menuToggle = $id("menuToggle"), menuPanel = $id("menuPanel"), menuIcon = $id("menuIcon");
   const hamburgerSVG = '<path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>';
   const closeSVG = '<path d="m6 6 12 12"></path><path d="M18 6 6 18"></path>';
-
   function closeMenu() {
     if (!menuPanel || !menuToggle || !menuIcon) return;
     menuPanel.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
     menuIcon.innerHTML = hamburgerSVG;
   }
-
   if (menuToggle && menuPanel && menuIcon) {
     menuToggle.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -2149,7 +1636,6 @@
     });
     menuPanel.querySelectorAll("a").forEach(function (link) { link.addEventListener("click", closeMenu); });
   }
-
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       closeMenu();
@@ -2159,11 +1645,8 @@
       if (confirmOverlay && confirmOverlay.classList.contains("open")) closeConfirmModal();
     }
   });
-
   document.addEventListener("pk:langchange", function () {
-    if (screens.dashboard && !screens.dashboard.hidden && state.tests.length) {
-      renderTestsPage();
-    }
+    if (screens.dashboard && !screens.dashboard.hidden && state.tests.length) renderTestsPage();
     if (state.editing && screens.editor && !screens.editor.hidden) renderEditor();
   });
 
@@ -2185,7 +1668,6 @@
     const mon = d.toLocaleString("en-IN", { month: "short" });
     return day + " " + mon + " " + d.getFullYear();
   }
-
   function formatDateTime(ts) {
     if (!ts) return "—";
     const d = new Date(ts);
@@ -2198,17 +1680,12 @@
   }
 
   async function loadUsers() {
-    const loading = $id("usersLoading");
-    const empty = $id("usersEmpty");
-    const wrap = $id("usersTableWrap");
-    const tbody = $id("usersTableBody");
+    const loading = $id("usersLoading"), empty = $id("usersEmpty"), wrap = $id("usersTableWrap"), tbody = $id("usersTableBody");
     if (!tbody) return;
-
     showOverlay(loading);
     if (empty) empty.hidden = true;
     if (wrap) wrap.hidden = true;
     tbody.innerHTML = "";
-
     try {
       const res = await request("/admin/users");
       allUsersCache = Array.isArray(res.users) ? res.users : [];
@@ -2220,18 +1697,12 @@
       if (empty) { empty.hidden = false; empty.textContent = err.message || "Failed to load users"; }
     }
   }
-
   function renderUsers() {
-    const empty = $id("usersEmpty");
-    const wrap = $id("usersTableWrap");
-    const tbody = $id("usersTableBody");
-    const pagination = $id("usersPagination");
+    const empty = $id("usersEmpty"), wrap = $id("usersTableWrap"), tbody = $id("usersTableBody"), pagination = $id("usersPagination");
     if (!tbody) return;
-
     const q = usersSearchQuery.trim().toLowerCase();
     const now = Date.now();
     const NEW_MS = 24 * 60 * 60 * 1000;
-
     usersFiltered = allUsersCache.filter(function (u) {
       if (usersStatusFilter === "active" && u.disabled) return false;
       if (usersStatusFilter === "disabled" && !u.disabled) return false;
@@ -2242,139 +1713,97 @@
       }
       return true;
     });
-
     if (usersFiltered.length === 0) {
       if (empty) { empty.hidden = false; empty.textContent = allUsersCache.length === 0 ? "No users yet." : "No matching users."; }
       if (wrap) wrap.hidden = true;
       if (pagination) pagination.hidden = true;
       return;
     }
-
     if (empty) empty.hidden = true;
     if (wrap) wrap.hidden = false;
-
     const totalPages = Math.max(1, Math.ceil(usersFiltered.length / USERS_PAGE_SIZE));
     if (usersCurrentPage > totalPages) usersCurrentPage = totalPages;
     if (usersCurrentPage < 1) usersCurrentPage = 1;
     const start = (usersCurrentPage - 1) * USERS_PAGE_SIZE;
     const pageItems = usersFiltered.slice(start, start + USERS_PAGE_SIZE);
-
     tbody.innerHTML = "";
     pageItems.forEach(function (u) {
       const tr = document.createElement("tr");
       const isNew = (now - u.createdAt) < NEW_MS;
-      const statusBadge = u.disabled
-        ? '<span class="user-status disabled">Disabled</span>'
-        : '<span class="user-status active">Active</span>';
+      const statusBadge = u.disabled ? '<span class="user-status disabled">Disabled</span>' : '<span class="user-status active">Active</span>';
       const newBadge = isNew ? '<span class="user-new-badge">NEW</span>' : "";
-      tr.innerHTML =
-        '<td><div class="user-name-cell"><span class="user-name-text">' + esc(u.name || "—") + '</span>' + newBadge + '</div></td>' +
+      tr.innerHTML = '<td><div class="user-name-cell"><span class="user-name-text">' + esc(u.name || "—") + '</span>' + newBadge + '</div></td>' +
         '<td>' + esc(u.email || "—") + '</td>' +
         '<td>' + esc(u.whatsapp || "—") + '</td>' +
         '<td>' + esc(formatShortDate(u.createdAt)) + '</td>' +
         '<td>' + statusBadge + '</td>' +
         '<td><div class="user-action-row"></div></td>';
       const actions = tr.querySelector(".user-action-row");
-
       const viewBtn = document.createElement("button");
       viewBtn.type = "button"; viewBtn.className = "btn btn-sm"; viewBtn.textContent = "View";
       viewBtn.addEventListener("click", function () { openUserDetails(u.uid); });
       actions.appendChild(viewBtn);
-
       if (u.canResetPassword) {
         const resetBtn = document.createElement("button");
         resetBtn.type = "button"; resetBtn.className = "btn btn-sm"; resetBtn.textContent = "Reset";
         resetBtn.addEventListener("click", function () { resetUserPassword(u); });
         actions.appendChild(resetBtn);
       }
-
       const toggleBtn = document.createElement("button");
       toggleBtn.type = "button"; toggleBtn.className = "btn btn-sm";
       toggleBtn.textContent = u.disabled ? "Enable" : "Disable";
       toggleBtn.addEventListener("click", function () { toggleUserStatus(u); });
       actions.appendChild(toggleBtn);
-
       const delBtn = document.createElement("button");
       delBtn.type = "button"; delBtn.className = "btn btn-sm"; delBtn.textContent = "Delete";
       delBtn.addEventListener("click", function () { deleteUserConfirm(u); });
       actions.appendChild(delBtn);
-
       tbody.appendChild(tr);
     });
-
     if (pagination) {
       if (totalPages <= 1) pagination.hidden = true;
       else {
         pagination.hidden = false;
-        const info = $id("usersPageInfo");
-        if (info) info.textContent = "Page " + usersCurrentPage + " of " + totalPages;
-        const prev = $id("usersPrev");
-        const next = $id("usersNext");
-        if (prev) prev.disabled = usersCurrentPage <= 1;
-        if (next) next.disabled = usersCurrentPage >= totalPages;
+        if ($id("usersPageInfo")) $id("usersPageInfo").textContent = "Page " + usersCurrentPage + " of " + totalPages;
+        if ($id("usersPrev")) $id("usersPrev").disabled = usersCurrentPage <= 1;
+        if ($id("usersNext")) $id("usersNext").disabled = usersCurrentPage >= totalPages;
       }
     }
   }
-
   async function resetUserPassword(u) {
-    openConfirmModal({
-      title: "Send password reset?",
-      message: "A reset link will be emailed to " + (u.email || "this user") + ".",
-      confirmLabel: "Send",
+    openConfirmModal({ title: "Send password reset?", message: "A reset link will be emailed to " + (u.email || "this user") + ".", confirmLabel: "Send",
       onConfirm: async function () {
-        try {
-          await request("/admin/users/" + encodeURIComponent(u.uid) + "/reset-password", { method: "POST" });
-          toast("Reset email sent to " + u.email, "success");
-        } catch (err) {
-          if (err.status === 401) return showLogin();
-          toast(err.message || "Failed to send reset email", "error");
-        }
+        try { await request("/admin/users/" + encodeURIComponent(u.uid) + "/reset-password", { method: "POST" }); toast("Reset email sent to " + u.email, "success"); }
+        catch (err) { if (err.status === 401) return showLogin(); toast(err.message || "Failed to send reset email", "error"); }
       }
     });
   }
-
   async function toggleUserStatus(u) {
     const willDisable = !u.disabled;
     openConfirmModal({
       title: willDisable ? "Disable this user?" : "Re-enable this user?",
-      message: willDisable
-        ? "They will not be able to sign in until re-enabled."
-        : "They will be able to sign in again.",
+      message: willDisable ? "They will not be able to sign in until re-enabled." : "They will be able to sign in again.",
       confirmLabel: willDisable ? "Disable" : "Enable",
       onConfirm: async function () {
         try {
-          await request("/admin/users/" + encodeURIComponent(u.uid) + "/status", {
-            method: "PUT",
-            body: JSON.stringify({ disabled: willDisable })
-          });
+          await request("/admin/users/" + encodeURIComponent(u.uid) + "/status", { method: "PUT", body: JSON.stringify({ disabled: willDisable }) });
           toast(willDisable ? "User disabled" : "User re-enabled", "success");
           await loadUsers();
-        } catch (err) {
-          if (err.status === 401) return showLogin();
-          toast(err.message || "Failed to update user", "error");
-        }
+        } catch (err) { if (err.status === 401) return showLogin(); toast(err.message || "Failed to update user", "error"); }
       }
     });
   }
-
   function deleteUserConfirm(u) {
     openConfirmModal({
       title: "Delete this user permanently?",
       message: "This removes their Firebase account, profile, and login history. Cannot be undone.",
       confirmLabel: "Delete",
       onConfirm: async function () {
-        try {
-          await request("/admin/users/" + encodeURIComponent(u.uid), { method: "DELETE" });
-          toast("User deleted", "success");
-          await loadUsers();
-        } catch (err) {
-          if (err.status === 401) return showLogin();
-          toast(err.message || "Failed to delete user", "error");
-        }
+        try { await request("/admin/users/" + encodeURIComponent(u.uid), { method: "DELETE" }); toast("User deleted", "success"); await loadUsers(); }
+        catch (err) { if (err.status === 401) return showLogin(); toast(err.message || "Failed to delete user", "error"); }
       }
     });
   }
-
   function ensureUserDetailsModal() {
     if ($id("userDetailsOverlay")) return;
     const overlay = document.createElement("div");
@@ -2384,35 +1813,22 @@
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-labelledby", "userDetailsTitle");
     overlay.setAttribute("aria-hidden", "true");
-    overlay.innerHTML =
-      '<div class="modal user-details-modal">' +
-        '<h2 id="userDetailsTitle">User details</h2>' +
-        '<div id="userDetailsBody"></div>' +
-        '<div class="modal-actions" style="margin-top: 16px;">' +
-          '<button class="btn" id="userDetailsClose" type="button">Close</button>' +
-        '</div>' +
-      '</div>';
+    overlay.innerHTML = '<div class="modal user-details-modal"><h2 id="userDetailsTitle">User details</h2><div id="userDetailsBody"></div><div class="modal-actions" style="margin-top: 16px;"><button class="btn" id="userDetailsClose" type="button">Close</button></div></div>';
     document.body.appendChild(overlay);
     $id("userDetailsClose").addEventListener("click", function () {
       overlay.classList.remove("open");
       overlay.setAttribute("aria-hidden", "true");
     });
     overlay.addEventListener("click", function (e) {
-      if (e.target === overlay) {
-        overlay.classList.remove("open");
-        overlay.setAttribute("aria-hidden", "true");
-      }
+      if (e.target === overlay) { overlay.classList.remove("open"); overlay.setAttribute("aria-hidden", "true"); }
     });
   }
-
   async function openUserDetails(uid) {
     ensureUserDetailsModal();
-    const overlay = $id("userDetailsOverlay");
-    const body = $id("userDetailsBody");
+    const overlay = $id("userDetailsOverlay"), body = $id("userDetailsBody");
     body.innerHTML = '<div class="loading-state"><div class="spinner"></div></div>';
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
-
     try {
       const u = await request("/admin/users/" + encodeURIComponent(uid));
       const providerLabel = u.provider === "google.com" ? "Google" : (u.provider === "password" ? "Email / Password" : (u.provider || "—"));
@@ -2428,7 +1844,6 @@
       html += '<div><span class="user-details-label">Registered</span><span class="user-details-value">' + esc(formatDateTime(u.createdAt)) + '</span></div>';
       html += '<div><span class="user-details-label">Last Login</span><span class="user-details-value">' + esc(formatDateTime(u.lastLoginAt)) + '</span></div>';
       html += '</div>';
-
       html += '<h3 class="user-details-section-title">Login History</h3>';
       if (!u.loginHistory || u.loginHistory.length === 0) {
         html += '<p class="muted-text" style="font-size: 12px;">No login events recorded yet.</p>';
@@ -2436,74 +1851,34 @@
         html += '<div class="user-login-history">';
         u.loginHistory.forEach(function (ev) {
           const prov = ev.provider === "google.com" ? "Google" : (ev.provider === "password" ? "Email" : (ev.provider || "—"));
-          html += '<div class="user-login-event">' +
-            '<span class="user-login-date">' + esc(formatDateTime(ev.at)) + '</span>' +
-            '<span class="user-login-provider">' + esc(prov) + '</span>' +
-          '</div>';
+          html += '<div class="user-login-event"><span class="user-login-date">' + esc(formatDateTime(ev.at)) + '</span><span class="user-login-provider">' + esc(prov) + '</span></div>';
         });
         html += '</div>';
       }
-
       body.innerHTML = html;
     } catch (err) {
       if (err.status === 401) { overlay.classList.remove("open"); return showLogin(); }
       body.innerHTML = '<p class="form-error">' + esc(err.message || "Failed to load user") + '</p>';
     }
   }
-
-  const usersSearchInput = $id("usersSearchInput");
-  if (usersSearchInput) {
-    usersSearchInput.addEventListener("input", function () {
-      usersSearchQuery = usersSearchInput.value;
+  if ($id("usersSearchInput")) {
+    $id("usersSearchInput").addEventListener("input", function () {
+      usersSearchQuery = $id("usersSearchInput").value;
       usersCurrentPage = 1;
       renderUsers();
     });
   }
-
-  const usersStatusFilterEl = $id("usersStatusFilter");
-  if (usersStatusFilterEl) {
-    usersStatusFilterEl.addEventListener("change", function () {
-      usersStatusFilter = usersStatusFilterEl.value;
+  if ($id("usersStatusFilter")) {
+    $id("usersStatusFilter").addEventListener("change", function () {
+      usersStatusFilter = $id("usersStatusFilter").value;
       usersCurrentPage = 1;
       renderUsers();
     });
   }
-
-  const usersPrevEl = $id("usersPrev");
-  if (usersPrevEl) {
-    usersPrevEl.addEventListener("click", function () {
-      if (usersCurrentPage > 1) { usersCurrentPage--; renderUsers(); }
-    });
-  }
-
-  const usersNextEl = $id("usersNext");
-  if (usersNextEl) {
-    usersNextEl.addEventListener("click", function () {
-      const totalPages = Math.max(1, Math.ceil(usersFiltered.length / USERS_PAGE_SIZE));
-      if (usersCurrentPage < totalPages) { usersCurrentPage++; renderUsers(); }
-    });
-  }
-
-  const saveTrialQuotaBtn = $id("saveTrialQuotaBtn");
-  if (saveTrialQuotaBtn) saveTrialQuotaBtn.addEventListener("click", saveTrialQuota);
-
-  const savePremStyleBtn = $id("savePremStyleBtn");
-  if (savePremStyleBtn) savePremStyleBtn.addEventListener("click", savePremiumStyleAdmin);
-  const savePremNotifBtn = $id("savePremNotifBtn");
-  if (savePremNotifBtn) savePremNotifBtn.addEventListener("click", savePremiumNotifAdmin);
-
-  document.querySelectorAll('input[name="premMode"]').forEach(function (r) {
-    r.addEventListener("change", updateStylePreview);
-  });
-  ["premColor1", "premColor2", "premColor3", "premSpeedSelect", "premPalette", "premRotationSpeed", "premTransitionSpeed", "premIntensity", "premRotationEnabled"].forEach(function (id) {
-    const el = $id(id);
-    if (el) el.addEventListener("input", updateStylePreview);
-    if (el) el.addEventListener("change", updateStylePreview);
-  });
-  const intelEl = $id("premIntensity");
-  if (intelEl) intelEl.addEventListener("input", function () {
-    const v = $id("premIntensityVal");
-    if (v) v.textContent = Number(intelEl.value).toFixed(1);
+  if ($id("usersPrev")) $id("usersPrev").addEventListener("click", function () { if (usersCurrentPage > 1) { usersCurrentPage--; renderUsers(); } });
+  if ($id("usersNext")) $id("usersNext").addEventListener("click", function () {
+    const totalPages = Math.max(1, Math.ceil(usersFiltered.length / USERS_PAGE_SIZE));
+    if (usersCurrentPage < totalPages) { usersCurrentPage++; renderUsers(); }
   });
 
   const yearEl = $id("currentYear");
@@ -2518,8 +1893,7 @@
   let premiumMembersFilter = "all";
 
   async function loadPremiumPanel() {
-    const loading = $id("premLoading");
-    showOverlay(loading);
+    showOverlay($id("premLoading"));
     try {
       const data = await request("/admin/premium/requests");
       premiumCache.pending = Array.isArray(data.pending) ? data.pending : [];
@@ -2529,33 +1903,20 @@
     } catch (err) {
       if (err.status === 401) return showLogin();
       toast(err.message || "Failed to load premium data", "error");
-    } finally {
-      hideOverlay(loading);
-    }
+    } finally { hideOverlay($id("premLoading")); }
   }
-
   function setPremiumTab(tab) {
     premiumCurrentTab = tab;
     ["pending", "rejected", "members"].forEach(function (t) {
       const btn = $id("premTab" + t.charAt(0).toUpperCase() + t.slice(1));
-      if (btn) {
-        const active = t === tab;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", String(active));
-      }
+      if (btn) { const active = t === tab; btn.classList.toggle("is-active", active); btn.setAttribute("aria-selected", String(active)); }
     });
-    const controls = $id("premMembersControls");
-    if (controls) controls.style.display = tab === "members" ? "" : "none";
+    if ($id("premMembersControls")) $id("premMembersControls").style.display = tab === "members" ? "" : "none";
     renderPremiumTable();
   }
-
   function renderPremiumTable() {
-    const head = $id("premTableHead");
-    const body = $id("premTableBody");
-    const wrap = $id("premTableWrap");
-    const empty = $id("premEmpty");
+    const head = $id("premTableHead"), body = $id("premTableBody"), wrap = $id("premTableWrap"), empty = $id("premEmpty");
     if (!head || !body) return;
-
     let rows = [];
     if (premiumCurrentTab === "pending" || premiumCurrentTab === "rejected") {
       head.innerHTML = "<th>Name</th><th>Email</th><th>Plan</th><th>Amount</th><th>Requested</th><th>Actions</th>";
@@ -2566,14 +1927,10 @@
       rows = premiumCache.members.filter(function (m) {
         if (premiumMembersFilter === "active" && m.status !== "active") return false;
         if (premiumMembersFilter === "expired" && m.status !== "expired") return false;
-        if (q) {
-          const hay = [m.name, m.email, m.whatsapp, m.uid].join(" ").toLowerCase();
-          if (hay.indexOf(q) === -1) return false;
-        }
+        if (q) { const hay = [m.name, m.email, m.whatsapp, m.uid].join(" ").toLowerCase(); if (hay.indexOf(q) === -1) return false; }
         return true;
       });
     }
-
     if (rows.length === 0) {
       body.innerHTML = "";
       if (wrap) wrap.hidden = true;
@@ -2583,19 +1940,16 @@
     if (empty) empty.hidden = true;
     if (wrap) wrap.hidden = false;
     body.innerHTML = "";
-
     rows.forEach(function (r) {
       const tr = document.createElement("tr");
       if (premiumCurrentTab === "members") {
-        tr.innerHTML =
-          "<td>" + esc(r.name || "—") + "</td>" +
+        tr.innerHTML = "<td>" + esc(r.name || "—") + "</td>" +
           "<td>" + esc(r.email || "—") + "</td>" +
           "<td>" + esc(r.plan || "—") + "</td>" +
           "<td>" + esc(r.expiresAt ? formatDate(r.expiresAt) : "—") + "</td>" +
           "<td><span class='user-status " + (r.status === "active" ? "active" : "disabled") + "'>" + esc(r.status || "—") + "</span></td>";
       } else {
-        tr.innerHTML =
-          "<td>" + esc(r.name || "—") + "</td>" +
+        tr.innerHTML = "<td>" + esc(r.name || "—") + "</td>" +
           "<td>" + esc(r.email || "—") + "</td>" +
           "<td>" + esc(r.plan || "—") + "</td>" +
           "<td>₹" + (Number(r.amount) || 0) + "</td>" +
@@ -2616,7 +1970,6 @@
       body.appendChild(tr);
     });
   }
-
   async function approvePremium(id, approve) {
     openConfirmModal({
       title: approve ? "Approve request?" : "Reject request?",
@@ -2624,29 +1977,20 @@
       confirmLabel: approve ? "Approve" : "Reject",
       onConfirm: async function () {
         try {
-          await request("/admin/premium/requests/" + encodeURIComponent(id), {
-            method: "POST",
-            body: JSON.stringify({ approve: approve })
-          });
+          await request("/admin/premium/requests/" + encodeURIComponent(id), { method: "POST", body: JSON.stringify({ approve: approve }) });
           toast(approve ? "Approved" : "Rejected", "success");
           await loadPremiumPanel();
-        } catch (err) {
-          if (err.status === 401) return showLogin();
-          toast(err.message || "Failed", "error");
-        }
+        } catch (err) { if (err.status === 401) return showLogin(); toast(err.message || "Failed", "error"); }
       }
     });
   }
-
   (function wirePremium() {
     ["Pending", "Rejected", "Members"].forEach(function (t) {
       const btn = $id("premTab" + t);
       if (btn) btn.addEventListener("click", function () { setPremiumTab(t.toLowerCase()); });
     });
-    const s = $id("premMembersSearch");
-    if (s) s.addEventListener("input", function () { premiumMembersSearch = s.value; renderPremiumTable(); });
-    const f = $id("premMembersFilter");
-    if (f) f.addEventListener("change", function () { premiumMembersFilter = f.value; renderPremiumTable(); });
+    if ($id("premMembersSearch")) $id("premMembersSearch").addEventListener("input", function () { premiumMembersSearch = $id("premMembersSearch").value; renderPremiumTable(); });
+    if ($id("premMembersFilter")) $id("premMembersFilter").addEventListener("change", function () { premiumMembersFilter = $id("premMembersFilter").value; renderPremiumTable(); });
   })();
 
   /* ============================================================
@@ -2656,12 +2000,9 @@
   let ebookEditing = null;
 
   async function loadEbooksAdmin() {
-    const listPanel = $id("ebookListPanel");
-    const editPanel = $id("ebookEditPanel");
-    const loading = $id("settingsLoading");
-    if (listPanel) listPanel.hidden = false;
-    if (editPanel) editPanel.hidden = true;
-    if (loading) showOverlay(loading);
+    if ($id("ebookListPanel")) $id("ebookListPanel").hidden = false;
+    if ($id("ebookEditPanel")) $id("ebookEditPanel").hidden = true;
+    showOverlay($id("settingsLoading"));
     try {
       const data = await request("/admin/ebooks");
       ebooksCache = Array.isArray(data.ebooks) ? data.ebooks : [];
@@ -2669,27 +2010,18 @@
     } catch (err) {
       if (err.status === 401) return showLogin();
       toast(err.message || "Failed to load ebooks", "error");
-    } finally {
-      if (loading) hideOverlay(loading);
-    }
+    } finally { hideOverlay($id("settingsLoading")); }
   }
-
   function renderEbooksAdminList() {
-    const wrap = $id("ebookListWrap");
-    const empty = $id("ebookListEmpty");
+    const wrap = $id("ebookListWrap"), empty = $id("ebookListEmpty");
     if (!wrap) return;
     wrap.innerHTML = "";
-    if (ebooksCache.length === 0) {
-      if (empty) empty.hidden = false;
-      return;
-    }
+    if (ebooksCache.length === 0) { if (empty) empty.hidden = false; return; }
     if (empty) empty.hidden = true;
-
     ebooksCache.forEach(function (e) {
       const card = document.createElement("div");
       card.className = "admin-test-card";
-      card.innerHTML =
-        '<div class="admin-test-info">' +
+      card.innerHTML = '<div class="admin-test-info">' +
           '<p class="admin-test-title">' + esc(e.title || "Untitled") + '</p>' +
           '<div class="admin-test-meta">' +
             '<span>₹' + (Number(e.price) || 0) + '</span>' +
@@ -2706,19 +2038,10 @@
       const delBtn = document.createElement("button");
       delBtn.type = "button"; delBtn.className = "btn btn-sm"; delBtn.textContent = "Delete";
       delBtn.addEventListener("click", function () {
-        openConfirmModal({
-          title: "Delete ebook?",
-          message: "This cannot be undone.",
-          confirmLabel: "Delete",
+        openConfirmModal({ title: "Delete ebook?", message: "This cannot be undone.", confirmLabel: "Delete",
           onConfirm: async function () {
-            try {
-              await request("/admin/ebooks/" + encodeURIComponent(e.id), { method: "DELETE" });
-              toast("Deleted", "success");
-              await loadEbooksAdmin();
-            } catch (err) {
-              if (err.status === 401) return showLogin();
-              toast(err.message || "Failed", "error");
-            }
+            try { await request("/admin/ebooks/" + encodeURIComponent(e.id), { method: "DELETE" }); toast("Deleted", "success"); await loadEbooksAdmin(); }
+            catch (err) { if (err.status === 401) return showLogin(); toast(err.message || "Failed", "error"); }
           }
         });
       });
@@ -2726,7 +2049,6 @@
       wrap.appendChild(card);
     });
   }
-
   function openEbookEditor(ebook) {
     ebookEditing = ebook || { id: "", slug: "", title: "", description: "", price: 0, originalPrice: 0, order: 0, category: "", coverPath: "", coverStyle: "c1", sections: [] };
     $id("ebookFieldId").value = ebookEditing.id || "";
@@ -2738,15 +2060,12 @@
     $id("ebookFieldOrder").value = ebookEditing.order || 0;
     $id("ebookFieldCategory").value = ebookEditing.category || "";
     $id("ebookFieldCover").value = ebookEditing.coverPath || "";
-    const h = $id("ebookEditorHeading");
-    if (h) h.textContent = ebookEditing.id ? "Edit Ebook" : "New Ebook";
+    if ($id("ebookEditorHeading")) $id("ebookEditorHeading").textContent = ebookEditing.id ? "Edit Ebook" : "New Ebook";
     $id("ebookListPanel").hidden = true;
     $id("ebookEditPanel").hidden = false;
   }
-
   async function saveEbook() {
-    const errEl = $id("ebookEditorError");
-    if (errEl) errEl.hidden = true;
+    if ($id("ebookEditorError")) $id("ebookEditorError").hidden = true;
     const payload = {
       id: $id("ebookFieldId").value.trim(),
       slug: $id("ebookFieldSlug").value.trim(),
@@ -2761,33 +2080,23 @@
       sections: ebookEditing.sections || []
     };
     if (!payload.id || !payload.title) {
-      if (errEl) { errEl.textContent = "ID and title are required"; errEl.hidden = false; }
+      if ($id("ebookEditorError")) { $id("ebookEditorError").textContent = "ID and title are required"; $id("ebookEditorError").hidden = false; }
       return;
     }
     try {
-      if (ebookEditing.id) {
-        await request("/admin/ebooks/" + encodeURIComponent(ebookEditing.id), { method: "PUT", body: JSON.stringify(payload) });
-      } else {
-        await request("/admin/ebooks", { method: "POST", body: JSON.stringify(payload) });
-      }
+      if (ebookEditing.id) await request("/admin/ebooks/" + encodeURIComponent(ebookEditing.id), { method: "PUT", body: JSON.stringify(payload) });
+      else await request("/admin/ebooks", { method: "POST", body: JSON.stringify(payload) });
       toast("Saved", "success");
       await loadEbooksAdmin();
     } catch (err) {
       if (err.status === 401) return showLogin();
-      if (errEl) { errEl.textContent = err.message || "Failed"; errEl.hidden = false; }
+      if ($id("ebookEditorError")) { $id("ebookEditorError").textContent = err.message || "Failed"; $id("ebookEditorError").hidden = false; }
     }
   }
-
   (function wireEbooks() {
-    const newBtn = $id("ebookNewBtn");
-    if (newBtn) newBtn.addEventListener("click", function () { openEbookEditor(null); });
-    const backBtn = $id("ebookBackBtn");
-    if (backBtn) backBtn.addEventListener("click", function () {
-      $id("ebookListPanel").hidden = false;
-      $id("ebookEditPanel").hidden = true;
-    });
-    const saveBtn = $id("ebookSaveBtn");
-    if (saveBtn) saveBtn.addEventListener("click", saveEbook);
+    if ($id("ebookNewBtn")) $id("ebookNewBtn").addEventListener("click", function () { openEbookEditor(null); });
+    if ($id("ebookBackBtn")) $id("ebookBackBtn").addEventListener("click", function () { $id("ebookListPanel").hidden = false; $id("ebookEditPanel").hidden = true; });
+    if ($id("ebookSaveBtn")) $id("ebookSaveBtn").addEventListener("click", saveEbook);
   })();
 
   /* ============================================================
@@ -2798,21 +2107,16 @@
   let caSelectedDate = new Date().toISOString().slice(0, 10);
 
   async function loadCurrentAffairs() {
-    const loading = $id("caLoading");
-    if (loading) showOverlay(loading);
+    showOverlay($id("caLoading"));
     try {
       const data = await request("/admin/current-affairs");
       caCache = Array.isArray(data.cards) ? data.cards : [];
-      renderCACalendar();
-      renderCACards();
+      renderCACalendar(); renderCACards();
     } catch (err) {
       if (err.status === 401) return showLogin();
       toast(err.message || "Failed to load", "error");
-    } finally {
-      if (loading) hideOverlay(loading);
-    }
+    } finally { hideOverlay($id("caLoading")); }
   }
-
   function renderCACalendar() {
     const cal = $id("caCalendar");
     if (!cal) return;
@@ -2829,23 +2133,17 @@
       cal.appendChild(btn);
     });
   }
-
   function renderCACards() {
-    const list = $id("caCardsList");
-    const empty = $id("caEmpty");
+    const list = $id("caCardsList"), empty = $id("caEmpty");
     if (!list) return;
     list.innerHTML = "";
     const rows = caCache.filter(function (c) { return c.date === caSelectedDate; });
-    if (rows.length === 0) {
-      if (empty) empty.hidden = false;
-      return;
-    }
+    if (rows.length === 0) { if (empty) empty.hidden = false; return; }
     if (empty) empty.hidden = true;
     rows.forEach(function (c) {
       const card = document.createElement("div");
       card.className = "admin-test-card";
-      card.innerHTML =
-        '<div class="admin-test-info">' +
+      card.innerHTML = '<div class="admin-test-info">' +
           '<p class="admin-test-title">' + esc(c.title || "Untitled") + '</p>' +
           '<div class="admin-test-meta">' +
             '<span class="status-badge ' + (c.published ? "published" : "draft") + '">' + (c.published ? "Published" : "Draft") + '</span>' +
@@ -2861,19 +2159,10 @@
       const delBtn = document.createElement("button");
       delBtn.type = "button"; delBtn.className = "btn btn-sm"; delBtn.textContent = "Delete";
       delBtn.addEventListener("click", function () {
-        openConfirmModal({
-          title: "Delete card?",
-          message: "This cannot be undone.",
-          confirmLabel: "Delete",
+        openConfirmModal({ title: "Delete card?", message: "This cannot be undone.", confirmLabel: "Delete",
           onConfirm: async function () {
-            try {
-              await request("/admin/current-affairs/" + encodeURIComponent(c.id), { method: "DELETE" });
-              toast("Deleted", "success");
-              await loadCurrentAffairs();
-            } catch (err) {
-              if (err.status === 401) return showLogin();
-              toast(err.message || "Failed", "error");
-            }
+            try { await request("/admin/current-affairs/" + encodeURIComponent(c.id), { method: "DELETE" }); toast("Deleted", "success"); await loadCurrentAffairs(); }
+            catch (err) { if (err.status === 401) return showLogin(); toast(err.message || "Failed", "error"); }
           }
         });
       });
@@ -2881,7 +2170,6 @@
       list.appendChild(card);
     });
   }
-
   function openCAEditor(card) {
     caEditing = card || { id: "", date: caSelectedDate, badge: "", badgeType: "", title: "", description: "", content: "", readTime: "", href: "", wide: false, published: false };
     $id("caFieldDate").value = caEditing.date;
@@ -2897,10 +2185,8 @@
     $id("caEditorHeading").textContent = caEditing.id ? "Edit Card" : "New Card";
     $id("caEditPanel").hidden = false;
   }
-
   async function saveCA() {
-    const errEl = $id("caEditorError");
-    if (errEl) errEl.hidden = true;
+    if ($id("caEditorError")) $id("caEditorError").hidden = true;
     const payload = {
       date: $id("caFieldDate").value,
       badgeType: $id("caFieldBadgeType").value,
@@ -2914,32 +2200,25 @@
       published: $id("caFieldPublished").checked
     };
     if (!payload.date || !payload.title) {
-      if (errEl) { errEl.textContent = "Date and title required"; errEl.hidden = false; }
+      if ($id("caEditorError")) { $id("caEditorError").textContent = "Date and title required"; $id("caEditorError").hidden = false; }
       return;
     }
     try {
-      if (caEditing.id) {
-        await request("/admin/current-affairs/" + encodeURIComponent(caEditing.id), { method: "PUT", body: JSON.stringify(payload) });
-      } else {
-        await request("/admin/current-affairs", { method: "POST", body: JSON.stringify(payload) });
-      }
+      if (caEditing.id) await request("/admin/current-affairs/" + encodeURIComponent(caEditing.id), { method: "PUT", body: JSON.stringify(payload) });
+      else await request("/admin/current-affairs", { method: "POST", body: JSON.stringify(payload) });
       toast("Saved", "success");
       caSelectedDate = payload.date;
       await loadCurrentAffairs();
       $id("caEditPanel").hidden = true;
     } catch (err) {
       if (err.status === 401) return showLogin();
-      if (errEl) { errEl.textContent = err.message || "Failed"; errEl.hidden = false; }
+      if ($id("caEditorError")) { $id("caEditorError").textContent = err.message || "Failed"; $id("caEditorError").hidden = false; }
     }
   }
-
   (function wireCA() {
-    const newBtn = $id("caNewBtn");
-    if (newBtn) newBtn.addEventListener("click", function () { openCAEditor(null); });
-    const backBtn = $id("caBackBtn");
-    if (backBtn) backBtn.addEventListener("click", function () { $id("caEditPanel").hidden = true; });
-    const saveBtn = $id("caSaveBtn");
-    if (saveBtn) saveBtn.addEventListener("click", saveCA);
+    if ($id("caNewBtn")) $id("caNewBtn").addEventListener("click", function () { openCAEditor(null); });
+    if ($id("caBackBtn")) $id("caBackBtn").addEventListener("click", function () { $id("caEditPanel").hidden = true; });
+    if ($id("caSaveBtn")) $id("caSaveBtn").addEventListener("click", saveCA);
   })();
 
   /* ============================================================
@@ -2948,8 +2227,7 @@
   let catCache = [];
 
   async function loadCategories() {
-    const loading = $id("catLoading");
-    if (loading) showOverlay(loading);
+    showOverlay($id("catLoading"));
     try {
       const data = await request("/admin/exam-categories");
       catCache = Array.isArray(data.categories) ? data.categories : [];
@@ -2957,11 +2235,8 @@
     } catch (err) {
       if (err.status === 401) return showLogin();
       toast(err.message || "Failed to load categories", "error");
-    } finally {
-      if (loading) hideOverlay(loading);
-    }
+    } finally { hideOverlay($id("catLoading")); }
   }
-
   function renderCategoriesAdmin() {
     const list = $id("catList");
     if (!list) return;
@@ -2969,8 +2244,7 @@
     catCache.forEach(function (c, i) {
       const row = document.createElement("div");
       row.className = "editor-question";
-      row.innerHTML =
-        '<div class="editor-question-head">' +
+      row.innerHTML = '<div class="editor-question-head">' +
           '<div class="editor-question-num-wrap">' +
             '<span class="editor-question-number">' + (i + 1) + '</span>' +
             '<span class="editor-question-label">' + esc(c.name || "Category") + '</span>' +
@@ -2984,7 +2258,6 @@
         '<div class="form-field"><label class="form-label">Link</label><input class="form-input" data-field="href" data-idx="' + i + '" maxlength="200" value="' + esc(c.href || "") + '"></div>';
       list.appendChild(row);
     });
-
     list.querySelectorAll("[data-field]").forEach(function (el) {
       el.addEventListener("input", function () {
         const idx = Number(el.getAttribute("data-idx"));
@@ -2992,7 +2265,6 @@
         if (catCache[idx]) catCache[idx][field] = el.value;
       });
     });
-
     list.querySelectorAll("[data-remove]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const idx = Number(btn.getAttribute("data-remove"));
@@ -3001,31 +2273,23 @@
       });
     });
   }
-
   async function saveCategories() {
-    const errEl = $id("catError");
-    if (errEl) errEl.hidden = true;
+    if ($id("catError")) $id("catError").hidden = true;
     try {
       await request("/admin/exam-categories", { method: "PUT", body: JSON.stringify({ categories: catCache }) });
       toast("Saved", "success");
     } catch (err) {
       if (err.status === 401) return showLogin();
-      if (errEl) { errEl.textContent = err.message || "Failed"; errEl.hidden = false; }
+      if ($id("catError")) { $id("catError").textContent = err.message || "Failed"; $id("catError").hidden = false; }
     }
   }
-
   (function wireCategories() {
-    const addBtn = $id("catAddBtn");
-    if (addBtn) addBtn.addEventListener("click", function () {
-      catCache.push({ icon: "", name: "", href: "" });
-      renderCategoriesAdmin();
-    });
-    const saveBtn = $id("catSaveBtn");
-    if (saveBtn) saveBtn.addEventListener("click", saveCategories);
+    if ($id("catAddBtn")) $id("catAddBtn").addEventListener("click", function () { catCache.push({ icon: "", name: "", href: "" }); renderCategoriesAdmin(); });
+    if ($id("catSaveBtn")) $id("catSaveBtn").addEventListener("click", saveCategories);
   })();
 
   /* ============================================================
-     LIVE ANALYTICS POLLING
+     ANALYTICS POLLING
      ============================================================ */
   const AN_POLL_MS = 60000;
   const AN_TODAY_MS = 60000;
@@ -3038,34 +2302,23 @@
   async function fetchAnalyticsLive() {
     if (anRefreshInFlight) return;
     anRefreshInFlight = true;
-    const loading = $id("anLoading");
-    showOverlay(loading);
+    showOverlay($id("anLoading"));
     try {
       const data = await request("/admin/analytics/live");
       anLastUpdated = Date.now();
       renderAnalyticsLive(data || {});
     } catch (err) {
       if (err.status === 401) { stopAnalyticsPolling(); showLogin(); return; }
-      const countEl = $id("anLiveCount");
-      if (countEl) countEl.textContent = "Unavailable";
-    } finally {
-      hideOverlay(loading);
-      anRefreshInFlight = false;
-    }
+      if ($id("anLiveCount")) $id("anLiveCount").textContent = "Unavailable";
+    } finally { hideOverlay($id("anLoading")); anRefreshInFlight = false; }
   }
-
   async function fetchAnalyticsToday() {
-    try {
-      const data = await request("/admin/analytics/today");
-      renderAnalyticsToday(data || {});
-    } catch (e) {}
+    try { const data = await request("/admin/analytics/today"); renderAnalyticsToday(data || {}); } catch (e) {}
   }
-
   function startAnalyticsPolling() {
     if (anPollId) return;
     if (!state.admin) return;
-    fetchAnalyticsLive();
-    fetchAnalyticsToday();
+    fetchAnalyticsLive(); fetchAnalyticsToday();
     anPollId = setInterval(function () {
       if (document.hidden) return;
       if (!screens.dashboard || screens.dashboard.hidden) return;
@@ -3088,34 +2341,24 @@
       }, 1000);
     }
   }
-
   function stopAnalyticsPolling() {
     if (anPollId) { clearInterval(anPollId); anPollId = null; }
     if (anTodayId) { clearInterval(anTodayId); anTodayId = null; }
     if (anTickerId) { clearInterval(anTickerId); anTickerId = null; }
   }
-
   function renderAnalyticsLive(data) {
-    const countEl = $id("anLiveCount");
-    if (countEl) {
+    if ($id("anLiveCount")) {
       const n = Number(data.activeTabs) || 0;
-      countEl.textContent = n === 1 ? "1 live tab" : n + " live tabs";
+      $id("anLiveCount").textContent = n === 1 ? "1 live tab" : n + " live tabs";
     }
     const dot = document.querySelector("#anPill .live-dot");
     if (dot) dot.classList.toggle("is-idle", (Number(data.activeTabs) || 0) === 0);
-
     function renderRows(containerId, obj) {
       const c = $id(containerId);
       if (!c) return;
       c.innerHTML = "";
       const entries = obj && typeof obj === "object" ? Object.keys(obj) : [];
-      if (entries.length === 0) {
-        const div = document.createElement("div");
-        div.className = "an-row";
-        div.innerHTML = '<span class="an-row-key">No data</span>';
-        c.appendChild(div);
-        return;
-      }
+      if (entries.length === 0) { c.innerHTML = '<div class="an-row"><span class="an-row-key">No data</span></div>'; return; }
       entries.sort(function (a, b) { return (obj[b] || 0) - (obj[a] || 0); }).forEach(function (k) {
         const row = document.createElement("div");
         row.className = "an-row";
@@ -3126,45 +2369,31 @@
     renderRows("anPages", data.pages);
     renderRows("anDevices", data.devices);
     renderRows("anLanguages", data.languages);
-
     const ev = $id("anEvents");
     if (ev) {
       ev.innerHTML = "";
       const events = Array.isArray(data.recentEvents) ? data.recentEvents : [];
-      if (events.length === 0) {
-        ev.innerHTML = '<div class="an-row"><span class="an-row-key">No events</span></div>';
-      } else {
-        events.slice(0, 15).forEach(function (e) {
-          const row = document.createElement("div");
-          row.className = "an-row";
-          row.innerHTML = '<span class="an-row-key">' + esc(e.name || e.type || "—") + '</span><span class="an-row-val">' + esc(e.page || "") + '</span>';
-          ev.appendChild(row);
-        });
-      }
+      if (events.length === 0) ev.innerHTML = '<div class="an-row"><span class="an-row-key">No events</span></div>';
+      else events.slice(0, 15).forEach(function (e) {
+        const row = document.createElement("div");
+        row.className = "an-row";
+        row.innerHTML = '<span class="an-row-key">' + esc(e.name || e.type || "—") + '</span><span class="an-row-val">' + esc(e.page || "") + '</span>';
+        ev.appendChild(row);
+      });
     }
   }
-
   function renderAnalyticsToday(data) {
-    const sub = $id("anTodaySub");
-    if (sub) sub.textContent = data && data.date ? data.date : "—";
-
+    if ($id("anTodaySub")) $id("anTodaySub").textContent = data && data.date ? data.date : "—";
     const container = $id("anToday");
     if (container) {
       container.innerHTML = "";
-      const rows = [
-        { k: "Visitors", v: data.visitors || 0 },
-        { k: "Page views", v: data.pageViews || 0 },
-        { k: "Test starts", v: data.testStarts || 0 },
-        { k: "Sign-ins", v: data.signIns || 0 }
-      ];
-      rows.forEach(function (r) {
+      [{ k: "Visitors", v: data.visitors || 0 }, { k: "Page views", v: data.pageViews || 0 }, { k: "Test starts", v: data.testStarts || 0 }, { k: "Sign-ins", v: data.signIns || 0 }].forEach(function (r) {
         const row = document.createElement("div");
         row.className = "an-row";
         row.innerHTML = '<span class="an-row-key">' + r.k + '</span><span class="an-row-val">' + r.v + '</span>';
         container.appendChild(row);
       });
     }
-
     const canvas = $id("anChartCanvas");
     if (canvas && Array.isArray(data.hourly)) {
       const ctx = canvas.getContext("2d");
