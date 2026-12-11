@@ -1650,3 +1650,392 @@ body.font-as-rangmon.lang-as .lang-tab[data-lang="as"] {
   .resource-body h3{font-size:13px}
   .resource-body p{font-size:12px}
 }
+/* ============================================================
+   CURRENT AFFAIRS — Archive page
+   ============================================================ */
+.ca-archive-page{padding:40px 0 96px}
+
+.ca-archive-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:32px;
+  padding-bottom:24px;
+  border-bottom:1px solid var(--line);
+}
+.ca-archive-head-text h1{
+  font-size:clamp(1.75rem, 4vw, 2.35rem);
+  font-weight:800;
+  letter-spacing:-0.03em;
+  line-height:1.15;
+  color:var(--ink);
+  margin:0 0 8px;
+}
+.ca-archive-head-text p{
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.55;
+}
+
+.ca-archive-loading{
+  display:flex;
+  justify-content:center;
+  padding:64px 0;
+}
+.ca-archive-loading .spinner{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:3px solid var(--line);
+  border-top-color:var(--ink);
+  animation:pkSpin .8s linear infinite;
+}
+@keyframes pkSpin{to{transform:rotate(360deg)}}
+
+.ca-archive-error{
+  text-align:center;
+  padding:64px 20px;
+}
+.ca-archive-error p{
+  margin:0 0 16px;
+  color:var(--ink);
+  font-size:15px;
+  font-weight:600;
+}
+
+/* Grid of cards */
+.ca-archive-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:16px;
+}
+
+/* Card */
+.ca-archive-card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:18px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  text-decoration:none;
+  color:inherit;
+  transition:all .2s ease;
+}
+.ca-archive-card:hover{
+  border-color:var(--line-strong);
+  box-shadow:var(--shadow-md);
+  transform:translateY(-2px);
+}
+
+.ca-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.ca-card-top .badge{
+  flex-shrink:0;
+}
+.ca-card-date{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+.ca-card-title{
+  margin:0;
+  font-size:1rem;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:-0.01em;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.ca-card-desc{
+  margin:0;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.ca-card-foot{
+  margin-top:auto;
+  padding-top:6px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.ca-card-time{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.ca-card-foot .more{
+  font-size:12px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+}
+
+/* ============================================================
+   CURRENT AFFAIRS — Article detail page
+   ============================================================ */
+.article-page{padding:40px 0 96px}
+.article-page > .wrap{max-width:780px}
+
+.article-loading{
+  text-align:center;
+  padding:64px 20px;
+  color:var(--muted);
+}
+.article-loading .spinner{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:3px solid var(--line);
+  border-top-color:var(--ink);
+  animation:pkSpin .8s linear infinite;
+  margin:0 auto 16px;
+}
+
+.article-error{
+  text-align:center;
+  padding:64px 20px;
+}
+.article-error h1{
+  font-size:1.4rem;
+  font-weight:800;
+  margin:0 0 8px;
+  color:var(--ink);
+}
+.article-error p{
+  margin:0 0 20px;
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* Head */
+.article-head{
+  padding-bottom:24px;
+  margin-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.article-head .badge{
+  margin-bottom:14px;
+}
+.article-title{
+  font-size:clamp(1.65rem, 4vw, 2.2rem);
+  font-weight:800;
+  letter-spacing:-0.025em;
+  line-height:1.2;
+  margin:0 0 12px;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.article-desc{
+  margin:0 0 16px;
+  font-size:1.05rem;
+  line-height:1.6;
+  color:var(--muted);
+  max-width:62ch;
+}
+.article-meta{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+}
+.article-meta-dot{color:var(--line-strong)}
+.article-meta .lang-toggle{margin-left:auto}
+
+/* TTS toolbar */
+.article-toolbar{
+  display:flex;
+  gap:8px;
+  margin-bottom:24px;
+  flex-wrap:wrap;
+}
+
+/* Body */
+.article-body{
+  font-size:15.5px;
+  line-height:1.75;
+  color:var(--ink-soft);
+}
+.article-body-empty{
+  padding:32px 16px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  border:1px dashed var(--line);
+  border-radius:var(--r);
+  background:var(--bg-subtle);
+}
+.article-h2{
+  margin:32px 0 14px;
+  font-size:1.2rem;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+  line-height:1.3;
+}
+.article-points{
+  margin:0;
+  padding:0 0 0 24px;
+  list-style:none;
+  counter-reset:article-point;
+}
+.article-point{
+  counter-increment:article-point;
+  position:relative;
+  margin-bottom:14px;
+  padding-left:34px;
+  overflow-wrap:anywhere;
+}
+.article-point::before{
+  content:counter(article-point);
+  position:absolute;
+  left:0;
+  top:1px;
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-size:11.5px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1;
+}
+.article-point.is-premium{
+  opacity:0.6;
+}
+.article-point.is-premium::before{
+  background:var(--bg-subtle);
+  color:var(--muted);
+}
+.article-point.is-premium::after{
+  content:"Premium";
+  display:inline-block;
+  margin-left:8px;
+  padding:2px 6px;
+  border-radius:var(--r-pill);
+  background:var(--bg-subtle);
+  border:1px solid var(--line-strong);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  vertical-align:middle;
+}
+
+/* Premium lock banner */
+.article-locked{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:32px;
+  padding:20px;
+  background:var(--bg-subtle);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  flex-wrap:wrap;
+}
+.article-locked-icon{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:var(--r-sm);
+  background:var(--accent);
+  color:var(--bg);
+  flex-shrink:0;
+}
+.article-locked-icon svg{width:22px;height:22px}
+.article-locked-body{flex:1;min-width:200px}
+.article-locked-body h3{
+  margin:0 0 4px;
+  font-size:15px;
+  font-weight:800;
+  color:var(--ink);
+}
+.article-locked-body p{
+  margin:0;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--muted);
+}
+
+/* Related */
+.article-related{
+  margin-top:56px;
+  padding-top:32px;
+  border-top:1px solid var(--line);
+}
+.article-related .ca-archive-grid{
+  grid-template-columns:repeat(3, 1fr);
+}
+
+/* Assamese font on both pages */
+body.lang-as .ca-card-title,
+body.lang-as .ca-card-desc,
+body.lang-as .article-title,
+body.lang-as .article-desc,
+body.lang-as .article-body {
+  font-family: 'Jyotirupa', 'Manrope', system-ui, sans-serif;
+}
+body.font-as-rangmon.lang-as .ca-card-title,
+body.font-as-rangmon.lang-as .ca-card-desc,
+body.font-as-rangmon.lang-as .article-title,
+body.font-as-rangmon.lang-as .article-desc,
+body.font-as-rangmon.lang-as .article-body {
+  font-family: 'Rangmon', 'Manrope', system-ui, sans-serif;
+}
+
+/* Responsive */
+@media (max-width:900px){
+  .ca-archive-grid{grid-template-columns:repeat(2, 1fr)}
+  .article-related .ca-archive-grid{grid-template-columns:repeat(2, 1fr)}
+}
+@media (max-width:640px){
+  .ca-archive-page{padding:24px 0 64px}
+  .ca-archive-head{margin-bottom:24px;padding-bottom:20px}
+  .ca-archive-head-text h1{font-size:1.55rem}
+  .ca-archive-head-text p{font-size:14px}
+  .ca-archive-head .lang-toggle{width:100%}
+  .ca-archive-head .lang-toggle .lang-tab{flex:1;text-align:center}
+  .ca-archive-grid{grid-template-columns:1fr;gap:12px}
+  .article-related .ca-archive-grid{grid-template-columns:1fr}
+
+  .article-page{padding:24px 0 64px}
+  .article-title{font-size:1.5rem}
+  .article-desc{font-size:0.98rem}
+  .article-body{font-size:14.5px;line-height:1.7}
+  .article-meta .lang-toggle{width:100%;margin-left:0}
+  .article-meta .lang-toggle .lang-tab{flex:1;text-align:center}
+  .article-locked{padding:16px;gap:12px}
+  .article-locked .btn{width:100%;justify-content:center}
+}
