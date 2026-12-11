@@ -1150,3 +1150,107 @@ footer .copy{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;f
   .ca-col-toolbar .lang-toggle{width:100%}
   .ca-col-toolbar .lang-toggle .lang-tab{flex:1;text-align:center}
 }
+/* ============================================================
+   ASSAMESE FONTS (admin-controlled)
+   ============================================================ */
+@font-face {
+  font-family: 'Jyotirupa';
+  src: url('fonts/Jyotirupa.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rangmon';
+  src: url('fonts/Rangmon.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Default: Jyotirupa for Assamese text */
+.pk-as,
+.lang-tab[data-lang="as"],
+body.lang-as .ca-cards-grid,
+body.lang-as .ca-col-toolbar,
+body.lang-as .lang-tab[data-lang="as"] {
+  font-family: 'Jyotirupa', 'Manrope', system-ui, sans-serif;
+}
+
+/* Override: Rangmon when admin selects Rangmon */
+body.font-as-rangmon .pk-as,
+body.font-as-rangmon .lang-tab[data-lang="as"],
+body.font-as-rangmon.lang-as .ca-cards-grid,
+body.font-as-rangmon.lang-as .ca-col-toolbar,
+body.font-as-rangmon.lang-as .lang-tab[data-lang="as"] {
+  font-family: 'Rangmon', 'Manrope', system-ui, sans-serif;
+}
+
+/* ============================================================
+   REDUCED CARD SIZES (global)
+   ============================================================ */
+.card{padding:18px}
+.card h3{font-size:1rem}
+.card p{font-size:13.5px;line-height:1.55}
+.card .foot{font-size:12px;padding-top:6px}
+
+.cat{padding:20px 10px;gap:10px;font-size:13px}
+.cat i{width:46px;height:46px;font-size:13px}
+
+.subject-card{padding:14px 12px;gap:12px}
+.subject-icon{width:42px;height:42px;font-size:13px}
+.subject-body h3{font-size:13px}
+.subject-body p{font-size:11.5px}
+
+.book .cover{padding:18px 14px}
+.cover b{font-size:1.05rem}
+.cover small{font-size:.75rem}
+.book h3{font-size:0.98rem;margin-top:12px}
+.book p{font-size:13px}
+.price{font-size:1rem}
+
+.today{padding:20px}
+.today h3{font-size:.95rem}
+.today ol{font-size:13.5px;gap:8px}
+
+.why-mini-card{padding:12px;gap:10px}
+.why-mini-icon{width:32px;height:32px}
+.why-mini-icon svg{width:16px;height:16px}
+.why-mini-body h4{font-size:13px;margin-bottom:2px}
+.why-mini-body p{font-size:13px;line-height:1.5}
+
+.wa-banner{padding:16px;gap:10px}
+.wa-banner .wa-text h4{font-size:14px}
+.wa-banner .wa-text p{font-size:12.5px}
+.wa-banner .wa-join-btn{padding:9px 14px;font-size:13px}
+
+.cta-band{padding:32px 28px}
+.cta-band h2{font-size:1.4rem}
+
+/* ============================================================
+   CA GRID — reduced
+   ============================================================ */
+.ca-cards-grid{gap:12px}
+.ca-cards-grid .card{padding:14px;gap:8px}
+.ca-cards-grid .card h3{font-size:0.92rem;line-height:1.35}
+.ca-cards-grid .card p{font-size:12.5px;line-height:1.5}
+.ca-cards-grid .badge{font-size:10px;padding:3px 8px}
+.ca-cards-grid .card .foot{font-size:11.5px}
+
+/* ============================================================
+   RECOMMENDED FIXES
+   ============================================================ */
+/* 1. Mobile touch targets */
+@media (max-width:560px){
+  .btn{min-height:44px}
+  .ca-view-all{min-height:48px}
+  .ca-cards-grid .card{padding:16px}
+  .why-mini-body p{font-size:13px}
+}
+
+/* 2. Section padding tightening on mobile */
+@media (max-width:560px){
+  .ca-section{padding:40px 0}
+  .ca-cards-grid{grid-template-columns:1fr;gap:10px}
+  .ca-cards-grid .card.wide{grid-column:auto}
+}
