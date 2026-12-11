@@ -1,206 +1,24 @@
 /* =========================================================
-   PrepareKora.in — Integration additions
-   Bridges new design (styles.css) with existing functionality
-   (auth modal, i18n, search overlay, skeletons).
-   Load AFTER styles.css on pages that need it.
+   Reader page additions
    ========================================================= */
 
-/* Header extras — lang switch + search icon inside account-actions */
-.header-extras {
-  display: flex;
+.back-link-wrap {
+  padding: 24px 0 0;
+}
+.back-link {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-}
-.lang-switch {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface-soft);
-}
-.lang-btn {
-  padding: 6px 9px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  font-family: inherit;
-  line-height: 1;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background .15s ease, color .15s ease;
-}
-.lang-btn:hover { color: var(--charcoal); }
-.lang-btn.is-active {
-  background: var(--surface);
+  gap: 6px;
   color: var(--plum);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  font-size: .88rem;
+  font-weight: 700;
+  transition: gap .2s ease;
 }
-.search-icon-btn {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--plum);
-  cursor: pointer;
-  transition: background .15s ease, border-color .15s ease;
-}
-.search-icon-btn:hover { background: var(--surface-soft); border-color: var(--rose); }
-.search-icon-btn svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+.back-link:hover { gap: 10px; color: #7D4D69; }
 
-/* Mobile — hide extras in header, show inside mobile nav */
-.mobile-extras {
-  display: flex;
-  grid-column: 1 / -1;
-  justify-content: center;
-  padding: 10px 8px 0;
-  border-top: 1px solid var(--line);
-  margin-top: 8px;
-}
-@media (min-width: 821px) {
-  .mobile-extras { display: none; }
-}
-
-/* Search overlay */
-.search-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: none;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 90px 20px 20px;
-  background: rgba(56, 37, 48, .35);
-  backdrop-filter: blur(4px);
-}
-.search-overlay.open { display: flex; }
-.search-box {
-  width: 100%;
-  max-width: 600px;
-  padding: 18px;
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
-}
-.search-top { display: flex; align-items: center; gap: 10px; }
-.search-input-wrap {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #FFFEFC;
-}
-.search-input-wrap svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  stroke: var(--muted);
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#searchInput {
-  width: 100%;
-  height: 43px;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--charcoal);
-  font-size: 14px;
-  font-family: inherit;
-}
-#searchClose {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--plum);
-  cursor: pointer;
-}
-#searchClose:hover { background: var(--surface-soft); }
-#searchClose svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Featured article placeholder (when CA content pending) */
-.featured-article-placeholder {
-  grid-column: 1 / -1;
-  padding: 48px 32px;
-  background: var(--gradient-soft);
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
-  text-align: center;
-}
-.featured-article-placeholder h3 {
-  margin: 14px 0 8px;
-  color: var(--charcoal);
-  font-size: 1.4rem;
-  letter-spacing: -.02em;
-}
-.featured-article-placeholder p {
-  margin: 0;
-  color: var(--muted);
-  max-width: 560px;
-  margin-inline: auto;
-}
-
-/* Skeleton loaders */
-.skeleton-card { pointer-events: none; }
-.skeleton-line {
-  height: 12px;
-  margin: 10px 0;
-  border-radius: 4px;
-  background: linear-gradient(90deg, rgba(81,44,70,.06) 0%, rgba(81,44,70,.12) 50%, rgba(81,44,70,.06) 100%);
-  background-size: 200% 100%;
-  animation: pk-shimmer 1.4s ease-in-out infinite;
-}
-.skeleton-line.sk-short { width: 35%; }
-.skeleton-line.sk-title { height: 18px; width: 85%; }
+/* Skeleton adaption for article cards */
 .skeleton-cover {
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius);
-  background: linear-gradient(90deg, rgba(81,44,70,.06) 0%, rgba(81,44,70,.12) 50%, rgba(81,44,70,.06) 100%);
-  background-size: 200% 100%;
-  animation: pk-shimmer 1.4s ease-in-out infinite;
+  aspect-ratio: 16 / 9 !important;
+  width: 100%;
 }
-@keyframes pk-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-/* Empty state icon tweak for consistency with new design */
-.empty-icon {
-  background: var(--gradient-warm) !important;
-  color: #3C2930 !important;
-}
+.article-card .skeleton-cover { border-radius: 0; }
