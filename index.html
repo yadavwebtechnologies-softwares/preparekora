@@ -17,9 +17,6 @@
 </head>
 <body>
 
-<!-- ============================================================
-     HEADER
-     ============================================================ -->
 <header>
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="PrepareKora home">
@@ -29,7 +26,7 @@
     <label class="burger" for="menu">Menu</label>
     <nav aria-label="Main navigation">
       <ul>
-        <li><a href="#daily">Current Affairs</a></li>
+        <li><a href="current-affairs.html">Current Affairs</a></li>
         <li><a href="#subjects">Subjects</a></li>
         <li><a href="#tests">Mock Tests</a></li>
         <li><a href="#ebooks">Ebooks</a></li>
@@ -79,7 +76,7 @@
     </div>
   </div>
 
-  <!-- EXAM CATEGORIES / SELECT EXAM -->
+  <!-- EXAM CATEGORIES -->
   <section data-admin-section="categories">
     <div class="wrap">
       <div class="sec-head">
@@ -99,7 +96,7 @@
     </div>
   </section>
 
-  <!-- SUBJECT-WISE TESTS (NEW) -->
+  <!-- SUBJECT-WISE TESTS -->
   <section id="subjects" class="subjects-section" data-admin-section="subjects">
     <div class="wrap">
       <div class="sec-head">
@@ -122,62 +119,109 @@
     </div>
   </section>
 
-  <!-- DAILY CURRENT AFFAIRS (upgraded with EN/AS toggle) -->
-  <section id="daily" class="section-flush" data-admin-section="currentAffairs">
+  <!-- DAILY CURRENT AFFAIRS — TWO COLUMN -->
+  <section id="daily" class="ca-section" data-admin-section="currentAffairs">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>Daily current affairs</h2>
-          <p>Short, exam-focused notes. Pick a date to revise.</p>
-        </div>
-        <div class="ca-controls">
-          <div class="lang-toggle" role="group" aria-label="Content language">
-            <button class="lang-tab is-active" type="button" data-lang="en">English</button>
-            <button class="lang-tab" type="button" data-lang="as">অসমীয়া</button>
+      <div class="ca-two-col">
+
+        <!-- LEFT COLUMN -->
+        <div class="ca-col-main">
+          <div class="ca-col-head">
+            <h2>Daily current affairs</h2>
+            <p>Short, exam-focused notes. Pick a date to revise.</p>
           </div>
-          <a class="more" href="#">View archive</a>
+
+          <div class="ca-col-toolbar">
+            <div class="lang-toggle" role="group" aria-label="Content language">
+              <button class="lang-tab is-active" type="button" data-lang="en">English</button>
+              <button class="lang-tab" type="button" data-lang="as">অসমীয়া</button>
+            </div>
+            <a class="more" href="current-affairs.html">View archive</a>
+          </div>
+
+          <div class="dates" id="caDatesRow" aria-label="Pick a date">
+            <a href="#" class="on">Today<small>10 Dec</small></a>
+            <a href="#">Wed<small>9 Dec</small></a>
+            <a href="#">Tue<small>8 Dec</small></a>
+            <a href="#">Mon<small>7 Dec</small></a>
+          </div>
+
+          <div class="ca-cards-grid" id="caCardsGrid">
+            <article class="card wide">
+              <span class="badge badge-primary">Top story</span>
+              <h3>Top 10 current affairs points of the day</h3>
+              <p>A one-page summary of the most important national and international events, written for quick revision before your exam.</p>
+              <div class="foot"><span>5 min read</span><a class="more" href="current-affairs-reader.html">Read</a></div>
+            </article>
+            <article class="card">
+              <span class="badge">Assam</span>
+              <h3>Assam state news round-up</h3>
+              <p>Government schemes, appointments and events from across the state.</p>
+              <div class="foot"><span>3 min read</span><a class="more" href="current-affairs-reader.html">Read</a></div>
+            </article>
+            <article class="card">
+              <span class="badge">Economy</span>
+              <h3>Economy and banking highlights</h3>
+              <p>Policy changes, indices and reports with the figures you need.</p>
+              <div class="foot"><span>4 min read</span><a class="more" href="current-affairs-reader.html">Read</a></div>
+            </article>
+          </div>
+
+          <a class="btn btn-primary btn-block ca-view-all" href="current-affairs.html">
+            View All Current Affairs
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
         </div>
-      </div>
-      <div class="dates" id="caDatesRow" aria-label="Pick a date">
-        <a href="#" class="on">Today<small>10 Dec</small></a>
-        <a href="#">Wed<small>9 Dec</small></a>
-        <a href="#">Tue<small>8 Dec</small></a>
-        <a href="#">Mon<small>7 Dec</small></a>
-        <a href="#">Sun<small>6 Dec</small></a>
-        <a href="#">Sat<small>5 Dec</small></a>
-        <a href="#">Fri<small>4 Dec</small></a>
-      </div>
-      <div class="cards" id="caCardsGrid">
-        <article class="card wide">
-          <span class="badge badge-primary">Top story</span>
-          <h3>Top 10 current affairs points of the day</h3>
-          <p>A one-page summary of the most important national and international events, written for quick revision before your exam.</p>
-          <div class="foot"><span>5 min read</span><a class="more" href="current-affairs-reader.html">Read</a></div>
-        </article>
-        <article class="card">
-          <span class="badge">Assam</span>
-          <h3>Assam state news round-up</h3>
-          <p>Government schemes, appointments and events from across the state.</p>
-          <div class="foot"><span>3 min read</span><a class="more" href="current-affairs-reader.html">Read</a></div>
-        </article>
-        <article class="card">
-          <span class="badge">Economy</span>
-          <h3>Economy and banking highlights</h3>
-          <p>Policy changes, indices and reports with the figures you need.</p>
-          <div class="foot"><span>4 min read</span><a class="more" href="current-affairs-reader.html">Read</a></div>
-        </article>
-        <article class="card">
-          <span class="badge badge-soft">Editorial</span>
-          <h3>Editorial analysis in simple words</h3>
-          <p>Main arguments of the day's editorials explained for mains answers.</p>
-          <div class="foot"><span>6 min read</span><a class="more" href="current-affairs-reader.html">Read</a></div>
-        </article>
-        <article class="card">
-          <span class="badge">International</span>
-          <h3>World affairs and summits</h3>
-          <p>Agreements, visits and global rankings in one place.</p>
-          <div class="foot"><span>4 min read</span><a class="more" href="current-affairs-reader.html">Read</a></div>
-        </article>
+
+        <!-- RIGHT COLUMN -->
+        <aside class="ca-col-side">
+          <div class="ca-side-head">
+            <h3>Why PrepareKora</h3>
+            <p>Built for real exam success.</p>
+          </div>
+
+          <div class="why-mini-list" id="whyGrid">
+            <div class="why-mini-card">
+              <div class="why-mini-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+              </div>
+              <div class="why-mini-body">
+                <h4>Bilingual MCQs</h4>
+                <p>Every question available in English and Assamese.</p>
+              </div>
+            </div>
+            <div class="why-mini-card">
+              <div class="why-mini-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              </div>
+              <div class="why-mini-body">
+                <h4>Real exam pattern</h4>
+                <p>Timed full-length tests modelled on actual papers.</p>
+              </div>
+            </div>
+            <div class="why-mini-card">
+              <div class="why-mini-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+              </div>
+              <div class="why-mini-body">
+                <h4>Performance tracking</h4>
+                <p>Score trends, weak topics and question-wise analysis.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wa-banner" id="waBanner">
+            <div class="wa-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3zm-5.5-11.7c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.1 4.3L3.4 20l4.5-1.1c1.2.6 2.6 1 4.1 1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.5-8.7-8.5zm0 15.7c-1.3 0-2.6-.4-3.7-1l-.3-.2-2.7.7.7-2.6-.2-.3c-.7-1.1-1.1-2.4-1.1-3.8 0-4 3.3-7.3 7.3-7.3s7.3 3.3 7.3 7.3-3.3 7.2-7.3 7.2z"/></svg>
+            </div>
+            <div class="wa-text">
+              <h4 id="waHeading">Daily MCQs on WhatsApp</h4>
+              <p id="waSubtext">Study updates, exam alerts and free test links.</p>
+            </div>
+            <a class="btn wa-join-btn" id="waBtn" href="#" target="_blank" rel="noopener">Join</a>
+          </div>
+        </aside>
+
       </div>
     </div>
   </section>
@@ -239,81 +283,7 @@
     </div>
   </section>
 
-  <!-- WHY PREPAREKORA (NEW) -->
-  <section class="why-section" data-admin-section="why">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>Why PrepareKora</h2>
-          <p>Built for real exam success — not just practice.</p>
-        </div>
-      </div>
-      <div class="why-grid" id="whyGrid">
-        <div class="why-card">
-          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></div>
-          <h3>Bilingual MCQs</h3>
-          <p>Every question available in English and Assamese — practise in the language you think in.</p>
-        </div>
-        <div class="why-card">
-          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
-          <h3>Real exam patterns</h3>
-          <p>Timed full-length tests modelled on actual ADRE, APSC, SSC and Railway papers.</p>
-        </div>
-        <div class="why-card">
-          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
-          <h3>Performance tracking</h3>
-          <p>See your score trends, weak topics and question-wise analysis after every test.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS (NEW — complementary) -->
-  <section class="how-section" data-admin-section="howItWorks">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>How PrepareKora works</h2>
-          <p>Three simple steps to exam readiness.</p>
-        </div>
-      </div>
-      <div class="how-grid" id="howGrid">
-        <div class="how-step">
-          <div class="how-num">1</div>
-          <h3>Choose your exam</h3>
-          <p>Pick your target paper — ADRE, APSC, SSC, Banking, Railways or UPSC.</p>
-        </div>
-        <div class="how-step">
-          <div class="how-num">2</div>
-          <h3>Practice with real tests</h3>
-          <p>Take timed subject-wise and full-length mock tests with instant scoring.</p>
-        </div>
-        <div class="how-step">
-          <div class="how-num">3</div>
-          <h3>Track and improve</h3>
-          <p>Review detailed analytics, fix weak areas and watch your scores rise.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHATSAPP CTA (NEW) -->
-  <section class="whatsapp-cta" data-admin-section="whatsapp">
-    <div class="wrap">
-      <div class="wa-banner" id="waBanner">
-        <div class="wa-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3zm-5.5-11.7c-4.8 0-8.7 3.9-8.7 8.7 0 1.5.4 3 1.1 4.3L3.4 20l4.5-1.1c1.2.6 2.6 1 4.1 1 4.8 0 8.7-3.9 8.7-8.7s-3.9-8.5-8.7-8.5zm0 15.7c-1.3 0-2.6-.4-3.7-1l-.3-.2-2.7.7.7-2.6-.2-.3c-.7-1.1-1.1-2.4-1.1-3.8 0-4 3.3-7.3 7.3-7.3s7.3 3.3 7.3 7.3-3.3 7.2-7.3 7.2z"/></svg>
-        </div>
-        <div class="wa-text">
-          <h3 id="waHeading">Get daily MCQs on WhatsApp</h3>
-          <p id="waSubtext">Study updates, exam alerts and free test links — straight to your phone.</p>
-        </div>
-        <a class="btn btn-light wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">Join channel</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXAM GUIDES & EBOOKS (upgraded) -->
+  <!-- EXAM GUIDES & EBOOKS -->
   <section id="ebooks" class="guides-section" data-admin-section="ebooks">
     <div class="wrap">
       <div class="sec-head">
@@ -371,7 +341,7 @@
       <div>
         <h4>Learn</h4>
         <ul>
-          <li><a href="#daily">Current affairs</a></li>
+          <li><a href="current-affairs.html">Current affairs</a></li>
           <li><a href="#subjects">Subjects</a></li>
           <li><a href="#tests">Mock tests</a></li>
           <li><a href="#ebooks">Ebooks</a></li>
@@ -400,7 +370,6 @@
   </div>
 </footer>
 
-<!-- SCRIPTS -->
 <script src="js/translation.js"></script>
 <script src="js/nav-dropdown.js"></script>
 <script src="js/main.js"></script>
