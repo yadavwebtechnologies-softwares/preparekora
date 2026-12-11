@@ -53,6 +53,7 @@
   /* ---------- CA language state ---------- */
   let caLang = "en";
   try { caLang = localStorage.getItem(CA_LANG_KEY) || "en"; } catch (e) {}
+  if (caLang !== "en" && caLang !== "as") caLang = "en";
   let caData = null;
 
   function setCaLang(lang) {
@@ -67,13 +68,9 @@
     if (caData) renderCurrentAffairs(caData);
   }
 
-  function pickLang(obj, fallbackLang) {
-    if (!obj) return "";
-    const primary = obj[caLang];
-    if (primary && String(primary).trim()) return primary;
-    const fallback = obj[fallbackLang || "en"];
-    if (fallback && String(fallback).trim()) return fallback;
-    return "";
+  function pickLang(enVal, asVal) {
+    if (caLang === "as" && asVal && String(asVal).trim()) return asVal;
+    return enVal || "";
   }
 
   /* ---------- Hero ---------- */
@@ -150,7 +147,7 @@
     });
   }
 
-  /* ---------- Subjects (NEW) ---------- */
+  /* ---------- Subjects ---------- */
   function renderSubjects(subjects) {
     const grid = $id("subjectsGrid");
     if (!grid || !Array.isArray(subjects)) return;
@@ -208,11 +205,11 @@
       a.setAttribute("data-date", d.date);
       if (d.date === activeDate) a.className = "on";
 
-      const dayLabel = (caLang === "as" && d.labelAs) ? d.labelAs : (d.label || d.date);
-      a.appendChild(document.createTextNode(dayLabel));
+      const label = pickLang(d.label || d.date, d.labelAs);
+      a.appendChild(document.createTextNode(label));
+
       const small = document.createElement("small");
-      const dateLabel = (caLang === "as" && d.dateLabelAs) ? d.dateLabelAs : (d.dateLabel || "");
-      small.textContent = dateLabel;
+      small.textContent = pickLang(d.dateLabel || "", d.dateLabelAs);
       a.appendChild(small);
 
       a.addEventListener("click", function (e) {
@@ -246,26 +243,17 @@
       }
 
       const h3 = document.createElement("h3");
-      h3.textContent = pickLang({
-        en: c.titleEn || c.title,
-        as: c.titleAs
-      });
+      h3.textContent = pickLang(c.titleEn || c.title, c.titleAs);
       article.appendChild(h3);
 
       const p = document.createElement("p");
-      p.textContent = pickLang({
-        en: c.descEn || c.description,
-        as: c.descAs
-      });
+      p.textContent = pickLang(c.descEn || c.description, c.descAs);
       article.appendChild(p);
 
       const foot = document.createElement("div");
       foot.className = "foot";
       const time = document.createElement("span");
-      time.textContent = pickLang({
-        en: c.readTimeEn || c.readTime,
-        as: c.readTimeAs
-      });
+      time.textContent = pickLang(c.readTimeEn || c.readTime, c.readTimeAs);
       foot.appendChild(time);
 
       const read = document.createElement("a");
@@ -335,57 +323,45 @@
     });
   }
 
-  /* ---------- Why PrepareKora (NEW) ---------- */
+  /* ---------- Why PrepareKora (mini cards) ---------- */
   function renderWhy(items) {
     const grid = $id("whyGrid");
     if (!grid || !Array.isArray(items)) return;
     grid.innerHTML = "";
-    items.forEach(function (w) {
+
+    const defaultIcons = [
+      '<svg viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>'
+    ];
+
+    items.forEach(function (w, i) {
       if (!w) return;
       const card = document.createElement("div");
-      card.className = "why-card";
+      card.className = "why-mini-card";
 
       const icon = document.createElement("div");
-      icon.className = "why-icon";
-      icon.innerHTML = String(w.iconSvg || '<svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>');
+      icon.className = "why-mini-icon";
+      icon.innerHTML = String(w.iconSvg || defaultIcons[i % defaultIcons.length]);
       card.appendChild(icon);
 
-      const h3 = document.createElement("h3");
-      h3.textContent = String(w.title || "");
-      card.appendChild(h3);
+      const body = document.createElement("div");
+      body.className = "why-mini-body";
+
+      const h4 = document.createElement("h4");
+      h4.textContent = String(w.title || "");
+      body.appendChild(h4);
 
       const p = document.createElement("p");
       p.textContent = String(w.description || "");
-      card.appendChild(p);
+      body.appendChild(p);
 
+      card.appendChild(body);
       grid.appendChild(card);
     });
   }
 
-  /* ---------- How It Works (NEW) ---------- */
-  function renderHowItWorks(items) {
-    const grid = $id("howGrid");
-    if (!grid || !Array.isArray(items)) return;
-    grid.innerHTML = "";
-    items.forEach(function (h, i) {
-      if (!h) return;
-      const step = document.createElement("div");
-      step.className = "how-step";
-      const num = document.createElement("div");
-      num.className = "how-num";
-      num.textContent = String(h.number || (i + 1));
-      step.appendChild(num);
-      const title = document.createElement("h3");
-      title.textContent = String(h.title || "");
-      step.appendChild(title);
-      const desc = document.createElement("p");
-      desc.textContent = String(h.description || "");
-      step.appendChild(desc);
-      grid.appendChild(step);
-    });
-  }
-
-  /* ---------- WhatsApp CTA (NEW) ---------- */
+  /* ---------- WhatsApp CTA ---------- */
   function renderWhatsapp(wa) {
     if (!wa) return;
     const h = $id("waHeading");
@@ -483,7 +459,6 @@
     if (data.currentAffairs) renderCurrentAffairs(data.currentAffairs);
     if (data.tests) renderTests(data.tests);
     if (data.why) renderWhy(data.why);
-    if (data.howItWorks) renderHowItWorks(data.howItWorks);
     if (data.whatsapp) renderWhatsapp(data.whatsapp);
     if (data.ebooks) renderEbooks(data.ebooks);
     if (data.cta) renderCta(data.cta);
