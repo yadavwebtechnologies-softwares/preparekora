@@ -4,286 +4,153 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Current Affairs — PrepareKora</title>
+<title>Daily Current Affairs — PrepareKora</title>
+<meta name="description" content="Daily current affairs for ADRE, APSC, SSC and Railway exams — in English and Assamese.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yadavwebtechnologies-softwares.github.io/preparekora/current-affairs-reader.html">
 <link rel="stylesheet" href="style.css">
-<style>
-  .reader-page{max-width:760px;margin:0 auto;padding:32px 20px 80px}
-  .reader-back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14px;margin-bottom:20px;text-decoration:none;transition:color .15s ease}
-  .reader-back:hover{color:var(--ink)}
-  .reader-back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .reader-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--surface);color:var(--ink-soft);border:1px solid var(--line);margin-bottom:14px}
-  .reader-badge.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-  .reader-title{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:0 0 12px}
-  .reader-meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;margin-bottom:24px}
-  .reader-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px;background:var(--bg-subtle);border:1px solid var(--line);border-radius:var(--r);margin-bottom:28px}
-  .reader-toolbar .btn{padding:8px 14px;font-size:13px;border-radius:var(--r-sm)}
-  .reader-toolbar .lang-toggle{margin-left:auto}
-  .reader-body{font-size:1.05rem;line-height:1.8;color:var(--ink-soft)}
-  .reader-body p{margin:0 0 18px}
-  .reader-body h2{margin:28px 0 12px;font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
-  .reader-body ul,.reader-body ol{margin:0 0 18px;padding-left:26px}
-  .reader-body li{margin-bottom:8px}
-  .reader-loading{text-align:center;padding:60px 20px;color:var(--muted)}
-  .reader-error{text-align:center;padding:60px 20px;color:#b91c1c;font-weight:600}
-</style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="index.html">Prepare<span>Kora</span></a>
+    <a class="logo" href="index.html" aria-label="PrepareKora home">
+      Prepare<span>Kora</span>
+    </a>
     <input type="checkbox" id="menu">
     <label class="burger" for="menu">Menu</label>
-    <nav>
+    <nav aria-label="Main navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#daily">Current Affairs</a></li>
+        <li><a href="current-affairs.html" class="is-active">Current Affairs</a></li>
+        <li><a href="index.html#subjects">Subjects</a></li>
         <li><a href="index.html#tests">Mock Tests</a></li>
         <li><a href="index.html#ebooks">Ebooks</a></li>
+        <li><a href="find-us.html" class="more">Contact</a></li>
+        <li><a href="index.html#login" class="cta" id="signInBtn" data-open-login>Sign in</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main class="reader-page" id="readerPage">
-  <a class="reader-back" href="index.html#daily">
-    <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
-    Back to current affairs
-  </a>
+<main class="reader-page">
+  <div class="wrap">
 
-  <div id="readerLoading" class="reader-loading">Loading article…</div>
+    <!-- Back navigation -->
+    <a class="reader-back" href="current-affairs.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 19l-7-7 7-7"/>
+      </svg>
+      Back to current affairs
+    </a>
 
-  <div id="readerContent" hidden>
-    <div id="readerBadge" class="reader-badge"></div>
-    <h1 id="readerTitle" class="reader-title"></h1>
-    <div class="reader-meta">
-      <span id="readerDate"></span>
-      <span id="readerReadTime"></span>
+    <!-- Loading -->
+    <div class="reader-loading" id="readerLoading">
+      <div class="spinner"></div>
+      <p>Loading article…</p>
     </div>
 
-    <!-- TTS toolbar -->
-    <div class="reader-toolbar" id="readerToolbar">
-      <button class="btn btn-primary" id="ttsPlayBtn" type="button">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        Listen
-      </button>
-      <button class="btn btn-secondary" id="ttsPauseBtn" type="button" disabled>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
-        Pause
-      </button>
-      <button class="btn btn-secondary" id="ttsStopBtn" type="button" disabled>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="6" width="12" height="12"/></svg>
-        Stop
-      </button>
-      <div class="lang-toggle" role="group" aria-label="Article language">
-        <button class="lang-tab is-active" type="button" data-lang="en">English</button>
-        <button class="lang-tab" type="button" data-lang="as">অসমীয়া</button>
+    <!-- Error -->
+    <div class="reader-error" id="readerError" hidden>
+      <p>Could not load this article. Please try again.</p>
+      <a class="btn btn-secondary" href="current-affairs.html">Back to archive</a>
+    </div>
+
+    <!-- Content -->
+    <article class="reader-article" id="readerArticle" hidden>
+
+      <!-- Date-based header -->
+      <div class="reader-meta-head">
+        <div class="reader-date" id="readerDate">—</div>
+        <div class="reader-meta-row">
+          <span class="reader-count" id="readerCount">0 updates</span>
+          <span class="reader-dot" aria-hidden="true">·</span>
+          <span class="reader-bilingual" id="readerBilingual">English</span>
+        </div>
       </div>
-    </div>
 
-    <div class="reader-body" id="readerBody"></div>
+      <!-- Toolbar: language toggle -->
+      <div class="reader-toolbar">
+        <div class="lang-toggle" role="group" aria-label="Content language" id="readerLangToggle">
+          <button class="lang-tab is-active" type="button" data-lang="en">English</button>
+          <button class="lang-tab" type="button" data-lang="as">অসমীয়া</button>
+        </div>
+      </div>
+
+      <!-- Title + description -->
+      <header class="reader-head">
+        <span class="badge" id="readerBadge" hidden></span>
+        <h1 class="reader-title" id="readerTitle">—</h1>
+        <p class="reader-desc" id="readerDesc"></p>
+        <div class="reader-head-meta">
+          <span id="readerReadTime"></span>
+        </div>
+      </header>
+
+      <!-- Numbered points -->
+      <ol class="reader-points" id="readerPoints"></ol>
+
+      <!-- Locked / premium banner -->
+      <div class="reader-locked" id="readerLocked" hidden>
+        <div class="reader-locked-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div class="reader-locked-body">
+          <h3>Some updates are premium</h3>
+          <p>Unlock the full article and all premium current affairs to keep your preparation complete.</p>
+        </div>
+        <a class="btn btn-primary" href="premium.html">Unlock Premium</a>
+      </div>
+
+    </article>
+
   </div>
-
-  <div id="readerError" class="reader-error" hidden></div>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="copy" style="text-align:center;padding:24px 0;color:var(--muted);font-size:13px;">
-      © <span id="readerYear"></span> PrepareKora · <a href="index.html" style="color:inherit;text-decoration:underline">Home</a>
+    <div class="cols">
+      <div class="footer-brand-col">
+        <h4>PrepareKora</h4>
+        <p>Current affairs, mock tests and ebooks for competitive exams in Assam and across India.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="current-affairs.html">Current affairs</a></li>
+          <li><a href="index.html#subjects">Subjects</a></li>
+          <li><a href="index.html#tests">Mock tests</a></li>
+          <li><a href="index.html#ebooks">Ebooks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="find-us.html">Contact</a></li>
+          <li><a href="premium.html">Premium</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      © <span id="year">2026</span> PrepareKora. All rights reserved.
     </div>
   </div>
 </footer>
 
-<script>
-(function () {
-  "use strict";
-
-  const API_BASE = (function () {
-    const host = window.location.hostname;
-    const isLocal = host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0" || host === "" || host.endsWith(".local");
-    return isLocal ? "http://localhost:8787/api" : "https://preparekora-api.yadavsubba2003.workers.dev/api";
-  })();
-
-  const params = new URLSearchParams(window.location.search);
-  const cardId = params.get("id") || "";
-  let lang = params.get("lang") || (localStorage.getItem("pk_ca_lang") || "en");
-  if (lang !== "en" && lang !== "as") lang = "en";
-
-  let article = null;
-  let utterance = null;
-
-  function $id(id) { return document.getElementById(id); }
-  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { const m = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}; return m[c]; }); }
-
-  function pickLang(en, as) {
-    if (lang === "as" && as && String(as).trim()) return as;
-    return en || "";
-  }
-
-  function updateLangTabs() {
-    document.querySelectorAll(".lang-tab").forEach(function (t) {
-      const active = t.getAttribute("data-lang") === lang;
-      t.classList.toggle("is-active", active);
-      t.setAttribute("aria-pressed", String(active));
-    });
-  }
-
-  function render() {
-    if (!article) return;
-
-    const badge = $id("readerBadge");
-    badge.textContent = article.badge || "";
-    badge.className = "reader-badge" + (article.badgeType === "primary" ? " primary" : "");
-    badge.hidden = !article.badge;
-
-    $id("readerTitle").textContent = pickLang(article.titleEn || article.title, article.titleAs);
-    $id("readerDate").textContent = article.date || "";
-    $id("readerReadTime").textContent = pickLang(article.readTimeEn || article.readTime, article.readTimeAs);
-
-    const body = $id("readerBody");
-    const contentRaw = pickLang(article.contentEn || article.content, article.contentAs);
-    if (contentRaw) {
-      // Split by double newline into paragraphs
-      const paras = String(contentRaw).split(/\n\n+/);
-      body.innerHTML = paras.map(function (p) {
-        p = p.trim();
-        if (!p) return "";
-        if (p.startsWith("## ")) return "<h2>" + esc(p.slice(3)) + "</h2>";
-        if (p.startsWith("- ")) {
-          const items = p.split(/\n/).map(function (l) { return "<li>" + esc(l.replace(/^- /, "")) + "</li>"; }).join("");
-          return "<ul>" + items + "</ul>";
-        }
-        return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>";
-      }).join("");
-    } else {
-      body.innerHTML = "<p>No content available.</p>";
-    }
-
-    document.title = pickLang(article.titleEn || article.title, article.titleAs) + " — PrepareKora";
-  }
-
-  function ttsText() {
-    if (!article) return "";
-    const title = pickLang(article.titleEn || article.title, article.titleAs);
-    const content = pickLang(article.contentEn || article.content, article.contentAs);
-    return title + ". " + content;
-  }
-
-  function ttsLang() {
-    if (lang === "as") {
-      // Browsers rarely support as-IN — try, fallback to hi-IN
-      return "as-IN";
-    }
-    return "en-IN";
-  }
-
-  function stopTTS() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    utterance = null;
-    $id("ttsPauseBtn").disabled = true;
-    $id("ttsStopBtn").disabled = true;
-    $id("ttsPlayBtn").disabled = false;
-  }
-
-  function playTTS() {
-    if (!("speechSynthesis" in window)) {
-      alert("Text-to-speech is not supported in this browser.");
-      return;
-    }
-    stopTTS();
-    const text = ttsText();
-    if (!text) return;
-    utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = ttsLang();
-    utterance.rate = 0.95;
-    utterance.pitch = 1;
-
-    // Try to find a matching voice
-    const voices = window.speechSynthesis.getVoices();
-    const target = lang === "as" ? ["as", "hi", "bn"] : ["en-IN", "en"];
-    for (const prefix of target) {
-      const v = voices.find(function (vv) { return vv.lang.toLowerCase().startsWith(prefix); });
-      if (v) { utterance.voice = v; break; }
-    }
-
-    utterance.onend = stopTTS;
-    utterance.onerror = stopTTS;
-
-    $id("ttsPauseBtn").disabled = false;
-    $id("ttsStopBtn").disabled = false;
-    $id("ttsPlayBtn").disabled = true;
-    window.speechSynthesis.speak(utterance);
-  }
-
-  function pauseTTS() {
-    if (!("speechSynthesis" in window)) return;
-    if (window.speechSynthesis.paused) {
-      window.speechSynthesis.resume();
-      $id("ttsPauseBtn").textContent = "Pause";
-    } else {
-      window.speechSynthesis.pause();
-      $id("ttsPauseBtn").textContent = "Resume";
-    }
-  }
-
-  async function loadArticle() {
-    if (!cardId) {
-      $id("readerLoading").hidden = true;
-      $id("readerError").textContent = "No article selected.";
-      $id("readerError").hidden = false;
-      return;
-    }
-    try {
-      const res = await fetch(API_BASE + "/current-affairs/card/" + encodeURIComponent(cardId), {
-        headers: { "Accept": "application/json" }
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      article = data.card || data;
-      $id("readerLoading").hidden = true;
-      $id("readerContent").hidden = false;
-      render();
-      updateLangTabs();
-    } catch (e) {
-      $id("readerLoading").hidden = true;
-      $id("readerError").textContent = "Could not load this article. Please try again.";
-      $id("readerError").hidden = false;
-    }
-  }
-
-  // Wire lang toggle
-  document.querySelectorAll(".lang-tab").forEach(function (t) {
-    t.addEventListener("click", function () {
-      lang = t.getAttribute("data-lang");
-      try { localStorage.setItem("pk_ca_lang", lang); } catch (e) {}
-      updateLangTabs();
-      render();
-      stopTTS();
-    });
-  });
-
-  document.querySelectorAll(".lang-tab").forEach(function (t) {
-    const active = t.getAttribute("data-lang") === lang;
-    t.classList.toggle("is-active", active);
-    t.setAttribute("aria-pressed", String(active));
-  });
-
-  $id("ttsPlayBtn").addEventListener("click", playTTS);
-  $id("ttsPauseBtn").addEventListener("click", pauseTTS);
-  $id("ttsStopBtn").addEventListener("click", stopTTS);
-
-  // Voices may load asynchronously
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.onvoiceschanged = function () {};
-  }
-
-  $id("readerYear").textContent = new Date().getFullYear();
-  loadArticle();
-})();
-</script>
+<script src="js/current-affairs-reader.js"></script>
 
 </body>
 </html>
