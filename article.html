@@ -35,9 +35,9 @@
 <main class="article-page">
   <div class="wrap">
 
-    <a class="reader-back" href="current-affairs.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
-      Back to current affairs
+    <a class="page-back" href="current-affairs.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Back to current affairs</span>
     </a>
 
     <div class="article-loading" id="articleLoading">
@@ -53,7 +53,6 @@
 
     <article class="article-content" id="articleContent" hidden>
 
-      <!-- Head -->
       <header class="article-head">
         <span class="badge" id="articleBadge" hidden></span>
         <h1 class="article-title" id="articleTitle">—</h1>
@@ -69,28 +68,23 @@
         </div>
       </header>
 
-      <!-- Optional TTS toolbar -->
       <div class="article-toolbar" id="articleToolbar" hidden>
         <button class="btn btn-secondary btn-sm" id="articleTtsBtn" type="button">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M11 5L6 9H2v6h4l5 4V5z"/>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
           </svg>
           Listen
         </button>
-        <button class="btn btn-secondary btn-sm" id="articleTtsStopBtn" type="button" hidden>
-          Stop
-        </button>
+        <button class="btn btn-secondary btn-sm" id="articleTtsStopBtn" type="button" hidden>Stop</button>
       </div>
 
-      <!-- Body -->
       <div class="article-body" id="articleBody"></div>
 
-      <!-- Premium lock -->
       <div class="article-locked" id="articleLocked" hidden>
         <div class="article-locked-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2"/>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
@@ -104,7 +98,6 @@
 
     </article>
 
-    <!-- Related -->
     <section class="article-related" id="articleRelated" hidden>
       <div class="sec-head">
         <div>
