@@ -12,8 +12,9 @@
       : "https://preparekora-api.yadavsubba2003.workers.dev/api";
   })();
 
-  const CACHE_KEY = "pk_homepage_cache_v1";
+  const CACHE_KEY = "pk_homepage_cache_v2";
   const CACHE_TTL_MS = 5 * 60 * 1000;
+  const CA_LANG_KEY = "pk_ca_lang";
 
   function readCache() {
     try {
@@ -47,6 +48,32 @@
     });
     if (!res.ok) throw new Error("HTTP " + res.status);
     return res.json();
+  }
+
+  /* ---------- CA language state ---------- */
+  let caLang = "en";
+  try { caLang = localStorage.getItem(CA_LANG_KEY) || "en"; } catch (e) {}
+  let caData = null;
+
+  function setCaLang(lang) {
+    if (lang !== "en" && lang !== "as") return;
+    caLang = lang;
+    try { localStorage.setItem(CA_LANG_KEY, lang); } catch (e) {}
+    document.querySelectorAll(".lang-tab").forEach(function (t) {
+      const active = t.getAttribute("data-lang") === lang;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-pressed", String(active));
+    });
+    if (caData) renderCurrentAffairs(caData);
+  }
+
+  function pickLang(obj, fallbackLang) {
+    if (!obj) return "";
+    const primary = obj[caLang];
+    if (primary && String(primary).trim()) return primary;
+    const fallback = obj[fallbackLang || "en"];
+    if (fallback && String(fallback).trim()) return fallback;
+    return "";
   }
 
   /* ---------- Hero ---------- */
@@ -123,9 +150,49 @@
     });
   }
 
-  /* ---------- Current Affairs ---------- */
+  /* ---------- Subjects (NEW) ---------- */
+  function renderSubjects(subjects) {
+    const grid = $id("subjectsGrid");
+    if (!grid || !Array.isArray(subjects)) return;
+    grid.innerHTML = "";
+    subjects.forEach(function (s) {
+      if (!s) return;
+      const a = document.createElement("a");
+      a.className = "subject-card";
+      a.href = typeof s.href === "string" ? s.href : "#";
+
+      const icon = document.createElement("div");
+      icon.className = "subject-icon";
+      icon.textContent = String(s.icon || "").slice(0, 2).toUpperCase();
+      a.appendChild(icon);
+
+      const body = document.createElement("div");
+      body.className = "subject-body";
+      const h3 = document.createElement("h3");
+      h3.textContent = String(s.name || "");
+      const p = document.createElement("p");
+      const count = Number(s.testCount) || 0;
+      p.textContent = count + " test" + (count === 1 ? "" : "s");
+      body.appendChild(h3);
+      body.appendChild(p);
+      a.appendChild(body);
+
+      const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      arrow.setAttribute("class", "subject-arrow");
+      arrow.setAttribute("viewBox", "0 0 24 24");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M9 18l6-6-6-6");
+      arrow.appendChild(path);
+      a.appendChild(arrow);
+
+      grid.appendChild(a);
+    });
+  }
+
+  /* ---------- Current Affairs (bilingual) ---------- */
   function renderCurrentAffairs(data) {
     if (!data) return;
+    caData = data;
     const datesRow = $id("caDatesRow");
     const cardsGrid = $id("caCardsGrid");
     if (!datesRow || !cardsGrid) return;
@@ -140,10 +207,14 @@
       a.href = "#";
       a.setAttribute("data-date", d.date);
       if (d.date === activeDate) a.className = "on";
-      a.appendChild(document.createTextNode(d.label || d.date));
+
+      const dayLabel = (caLang === "as" && d.labelAs) ? d.labelAs : (d.label || d.date);
+      a.appendChild(document.createTextNode(dayLabel));
       const small = document.createElement("small");
-      small.textContent = d.dateLabel || "";
+      const dateLabel = (caLang === "as" && d.dateLabelAs) ? d.dateLabelAs : (d.dateLabel || "");
+      small.textContent = dateLabel;
       a.appendChild(small);
+
       a.addEventListener("click", function (e) {
         e.preventDefault();
         datesRow.querySelectorAll("a").forEach(function (x) { x.classList.remove("on"); });
@@ -166,27 +237,41 @@
 
       if (c.badge) {
         const badge = document.createElement("span");
-        badge.className = "badge" + (c.badgeType === "red" ? " red" : c.badgeType === "gold" ? " gold" : "");
+        let cls = "badge";
+        if (c.badgeType === "primary" || c.badgeType === "red") cls += " badge-primary";
+        else if (c.badgeType === "soft" || c.badgeType === "gold") cls += " badge-soft";
+        badge.className = cls;
         badge.textContent = c.badge;
         article.appendChild(badge);
       }
+
       const h3 = document.createElement("h3");
-      h3.textContent = String(c.title || "");
+      h3.textContent = pickLang({
+        en: c.titleEn || c.title,
+        as: c.titleAs
+      });
       article.appendChild(h3);
 
       const p = document.createElement("p");
-      p.textContent = String(c.description || "");
+      p.textContent = pickLang({
+        en: c.descEn || c.description,
+        as: c.descAs
+      });
       article.appendChild(p);
 
       const foot = document.createElement("div");
       foot.className = "foot";
       const time = document.createElement("span");
-      time.textContent = String(c.readTime || "");
+      time.textContent = pickLang({
+        en: c.readTimeEn || c.readTime,
+        as: c.readTimeAs
+      });
       foot.appendChild(time);
+
       const read = document.createElement("a");
       read.className = "more";
-      read.href = typeof c.href === "string" ? c.href : "#";
-      read.textContent = "Read";
+      read.href = "current-affairs-reader.html?id=" + encodeURIComponent(c.id || "") + "&lang=" + caLang;
+      read.textContent = caLang === "as" ? "পঢ়ক" : "Read";
       foot.appendChild(read);
       article.appendChild(foot);
 
@@ -206,7 +291,10 @@
 
       if (t.badge) {
         const badge = document.createElement("span");
-        badge.className = "badge" + (t.badgeType === "red" ? " red" : t.badgeType === "gold" ? " gold" : "");
+        let cls = "badge";
+        if (t.badgeType === "primary" || t.badgeType === "red") cls += " badge-primary";
+        else if (t.badgeType === "soft" || t.badgeType === "gold") cls += " badge-soft";
+        badge.className = cls;
         badge.textContent = t.badge;
         article.appendChild(badge);
       }
@@ -247,7 +335,71 @@
     });
   }
 
-  /* ---------- Ebooks ---------- */
+  /* ---------- Why PrepareKora (NEW) ---------- */
+  function renderWhy(items) {
+    const grid = $id("whyGrid");
+    if (!grid || !Array.isArray(items)) return;
+    grid.innerHTML = "";
+    items.forEach(function (w) {
+      if (!w) return;
+      const card = document.createElement("div");
+      card.className = "why-card";
+
+      const icon = document.createElement("div");
+      icon.className = "why-icon";
+      icon.innerHTML = String(w.iconSvg || '<svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>');
+      card.appendChild(icon);
+
+      const h3 = document.createElement("h3");
+      h3.textContent = String(w.title || "");
+      card.appendChild(h3);
+
+      const p = document.createElement("p");
+      p.textContent = String(w.description || "");
+      card.appendChild(p);
+
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------- How It Works (NEW) ---------- */
+  function renderHowItWorks(items) {
+    const grid = $id("howGrid");
+    if (!grid || !Array.isArray(items)) return;
+    grid.innerHTML = "";
+    items.forEach(function (h, i) {
+      if (!h) return;
+      const step = document.createElement("div");
+      step.className = "how-step";
+      const num = document.createElement("div");
+      num.className = "how-num";
+      num.textContent = String(h.number || (i + 1));
+      step.appendChild(num);
+      const title = document.createElement("h3");
+      title.textContent = String(h.title || "");
+      step.appendChild(title);
+      const desc = document.createElement("p");
+      desc.textContent = String(h.description || "");
+      step.appendChild(desc);
+      grid.appendChild(step);
+    });
+  }
+
+  /* ---------- WhatsApp CTA (NEW) ---------- */
+  function renderWhatsapp(wa) {
+    if (!wa) return;
+    const h = $id("waHeading");
+    const s = $id("waSubtext");
+    const b = $id("waBtn");
+    if (h && typeof wa.heading === "string") h.textContent = wa.heading;
+    if (s && typeof wa.subtext === "string") s.textContent = wa.subtext;
+    if (b) {
+      if (typeof wa.btnText === "string") b.textContent = wa.btnText;
+      if (typeof wa.btnHref === "string") b.href = wa.btnHref;
+    }
+  }
+
+  /* ---------- Ebooks / Guides ---------- */
   function renderEbooks(ebooks) {
     const grid = $id("ebooksGrid");
     if (!grid || !Array.isArray(ebooks)) return;
@@ -327,19 +479,34 @@
     if (data.hero) renderHero(data.hero);
     if (data.stats) renderStats(data.stats);
     if (data.categories) renderCategories(data.categories);
+    if (data.subjects) renderSubjects(data.subjects);
     if (data.currentAffairs) renderCurrentAffairs(data.currentAffairs);
     if (data.tests) renderTests(data.tests);
+    if (data.why) renderWhy(data.why);
+    if (data.howItWorks) renderHowItWorks(data.howItWorks);
+    if (data.whatsapp) renderWhatsapp(data.whatsapp);
     if (data.ebooks) renderEbooks(data.ebooks);
     if (data.cta) renderCta(data.cta);
     if (data.footer) renderFooter(data.footer);
   }
 
+  /* ---------- Lang toggle wiring ---------- */
+  function wireCaLangTabs() {
+    document.querySelectorAll(".lang-tab").forEach(function (tab) {
+      const active = tab.getAttribute("data-lang") === caLang;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-pressed", String(active));
+      tab.addEventListener("click", function () {
+        setCaLang(tab.getAttribute("data-lang"));
+      });
+    });
+  }
+
   /* ---------- Init ---------- */
   async function init() {
+    wireCaLangTabs();
     const cached = readCache();
-    if (cached) {
-      renderAll(cached);
-    }
+    if (cached) renderAll(cached);
     try {
       const fresh = await apiFetch("/homepage");
       renderAll(fresh);
