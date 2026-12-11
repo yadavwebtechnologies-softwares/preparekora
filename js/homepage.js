@@ -56,6 +56,11 @@
   if (caLang !== "en" && caLang !== "as") caLang = "en";
   let caData = null;
 
+  function applyCaLangClass() {
+    document.body.classList.toggle("lang-as", caLang === "as");
+    document.body.classList.toggle("lang-en", caLang === "en");
+  }
+
   function setCaLang(lang) {
     if (lang !== "en" && lang !== "as") return;
     caLang = lang;
@@ -65,12 +70,25 @@
       t.classList.toggle("is-active", active);
       t.setAttribute("aria-pressed", String(active));
     });
+    applyCaLangClass();
     if (caData) renderCurrentAffairs(caData);
   }
 
   function pickLang(enVal, asVal) {
     if (caLang === "as" && asVal && String(asVal).trim()) return asVal;
     return enVal || "";
+  }
+
+  /* ---------- Assamese font (admin-controlled) ---------- */
+  async function loadAssameseFont() {
+    try {
+      const settings = await apiFetch("/settings");
+      const font = settings && settings.assameseFont === "rangmon" ? "rangmon" : "jyotirupa";
+      document.body.classList.remove("font-as-jyotirupa", "font-as-rangmon");
+      document.body.classList.add("font-as-" + font);
+    } catch (e) {
+      document.body.classList.add("font-as-jyotirupa");
+    }
   }
 
   /* ---------- Hero ---------- */
@@ -186,40 +204,43 @@
     });
   }
 
-  /* ---------- Current Affairs (bilingual) ---------- */
+  /* ---------- Current Affairs (bilingual, dates row optional) ---------- */
   function renderCurrentAffairs(data) {
     if (!data) return;
     caData = data;
-    const datesRow = $id("caDatesRow");
+
+    const datesRow = $id("caDatesRow"); // may be null
     const cardsGrid = $id("caCardsGrid");
-    if (!datesRow || !cardsGrid) return;
+    if (!cardsGrid) return;
 
     const dates = Array.isArray(data.dates) ? data.dates : [];
     const activeDate = data.activeDate || (dates[0] && dates[0].date) || "";
 
-    datesRow.innerHTML = "";
-    dates.forEach(function (d) {
-      if (!d || !d.date) return;
-      const a = document.createElement("a");
-      a.href = "#";
-      a.setAttribute("data-date", d.date);
-      if (d.date === activeDate) a.className = "on";
+    if (datesRow) {
+      datesRow.innerHTML = "";
+      dates.forEach(function (d) {
+        if (!d || !d.date) return;
+        const a = document.createElement("a");
+        a.href = "#";
+        a.setAttribute("data-date", d.date);
+        if (d.date === activeDate) a.className = "on";
 
-      const label = pickLang(d.label || d.date, d.labelAs);
-      a.appendChild(document.createTextNode(label));
+        const label = pickLang(d.label || d.date, d.labelAs);
+        a.appendChild(document.createTextNode(label));
 
-      const small = document.createElement("small");
-      small.textContent = pickLang(d.dateLabel || "", d.dateLabelAs);
-      a.appendChild(small);
+        const small = document.createElement("small");
+        small.textContent = pickLang(d.dateLabel || "", d.dateLabelAs);
+        a.appendChild(small);
 
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        datesRow.querySelectorAll("a").forEach(function (x) { x.classList.remove("on"); });
-        a.classList.add("on");
-        renderCACards(cardsGrid, d.cards || []);
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          datesRow.querySelectorAll("a").forEach(function (x) { x.classList.remove("on"); });
+          a.classList.add("on");
+          renderCACards(cardsGrid, d.cards || []);
+        });
+        datesRow.appendChild(a);
       });
-      datesRow.appendChild(a);
-    });
+    }
 
     const activeGroup = dates.find(function (d) { return d.date === activeDate; });
     renderCACards(cardsGrid, activeGroup ? (activeGroup.cards || []) : []);
@@ -323,7 +344,7 @@
     });
   }
 
-  /* ---------- Why PrepareKora (mini cards) ---------- */
+  /* ---------- Why PrepareKora ---------- */
   function renderWhy(items) {
     const grid = $id("whyGrid");
     if (!grid || !Array.isArray(items)) return;
@@ -375,7 +396,7 @@
     }
   }
 
-  /* ---------- Ebooks / Guides ---------- */
+  /* ---------- Ebooks ---------- */
   function renderEbooks(ebooks) {
     const grid = $id("ebooksGrid");
     if (!grid || !Array.isArray(ebooks)) return;
@@ -479,7 +500,10 @@
 
   /* ---------- Init ---------- */
   async function init() {
+    applyCaLangClass();
     wireCaLangTabs();
+    loadAssameseFont();
+
     const cached = readCache();
     if (cached) renderAll(cached);
     try {
