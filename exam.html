@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Exam — PrepareKora</title>
+<meta name="description" content="Mock tests, previous year papers and study materials for competitive exams in Assam.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="PrepareKora home">
+      Prepare<span>Kora</span>
+    </a>
+    <input type="checkbox" id="menu">
+    <label class="burger" for="menu">Menu</label>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="current-affairs.html">Current Affairs</a></li>
+        <li><a href="index.html#subjects">Subjects</a></li>
+        <li><a href="index.html#tests">Mock Tests</a></li>
+        <li><a href="index.html#ebooks">Ebooks</a></li>
+        <li><a href="find-us.html" class="more">Contact</a></li>
+        <li><a href="index.html#login" class="cta" id="signInBtn" data-open-login>Sign in</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="exam-page">
+
+  <!-- Loading -->
+  <div class="exam-loading" id="examLoading">
+    <div class="spinner"></div>
+    <p>Loading exam details…</p>
+  </div>
+
+  <!-- Error -->
+  <div class="exam-error" id="examError" hidden>
+    <h1>Exam not found</h1>
+    <p>The exam you're looking for doesn't exist or may have been removed.</p>
+    <a class="btn btn-primary" href="index.html#categories">Browse all exams</a>
+  </div>
+
+  <!-- Content -->
+  <div id="examContent" hidden>
+
+    <!-- 1. EXAM HEADER -->
+    <section class="exam-hero">
+      <div class="wrap">
+        <div class="exam-hero-inner">
+          <div class="exam-hero-icon" id="examIcon">AP</div>
+          <div class="exam-hero-text">
+            <span class="exam-hero-eyebrow" id="examEyebrow">Exam</span>
+            <h1 id="examName">Exam name</h1>
+            <p id="examDescription"></p>
+          </div>
+        </div>
+        <div class="exam-stats" id="examStats"></div>
+      </div>
+    </section>
+
+    <!-- 2. CHOOSE EXAM -->
+    <section class="exam-choose">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Choose your exam</h2>
+            <p>Switch to another exam to see its papers, mocks and resources.</p>
+          </div>
+        </div>
+        <div class="cats" id="examChooser"></div>
+      </div>
+    </section>
+
+    <!-- 3. PREVIOUS YEAR PAPERS -->
+    <section class="exam-papers" id="examPapersSection">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Previous year papers</h2>
+            <p>Downloadable question papers — free and premium.</p>
+          </div>
+        </div>
+        <div class="papers-list" id="examPapersList"></div>
+        <div class="empty-state" id="examPapersEmpty" hidden>No previous year papers available yet.</div>
+      </div>
+    </section>
+
+    <!-- 4. RELATED MOCK TESTS -->
+    <section class="exam-tests" id="examTestsSection">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Related mock tests</h2>
+            <p>Timed papers with instant scoring and analysis.</p>
+          </div>
+          <a class="more" href="index.html#tests">All tests</a>
+        </div>
+        <div class="cards" id="examTestsGrid"></div>
+        <div class="empty-state" id="examTestsEmpty" hidden>No mock tests available yet.</div>
+      </div>
+    </section>
+
+    <!-- 5. STUDY MATERIALS & RESOURCES -->
+    <section class="exam-resources" id="examResourcesSection">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Study materials &amp; resources</h2>
+            <p>Syllabus, books, notes and reference material.</p>
+          </div>
+        </div>
+        <div class="resources-grid" id="examResourcesGrid"></div>
+        <div class="empty-state" id="examResourcesEmpty" hidden>No resources available yet.</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="footer-brand-col">
+        <h4>PrepareKora</h4>
+        <p>Current affairs, mock tests and ebooks for competitive exams in Assam and across India.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="current-affairs.html">Current affairs</a></li>
+          <li><a href="index.html#subjects">Subjects</a></li>
+          <li><a href="index.html#tests">Mock tests</a></li>
+          <li><a href="index.html#ebooks">Ebooks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="find-us.html">Contact</a></li>
+          <li><a href="premium.html">Premium</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      © <span id="year">2026</span> PrepareKora. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="js/exam-page.js"></script>
+
+</body>
+</html>
