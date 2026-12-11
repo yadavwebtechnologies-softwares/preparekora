@@ -1,0 +1,156 @@
+/* =========================================================
+   PrepareKora.in — Palette Override
+   Load AFTER style.css on admin.html, dashboard.html, test.html,
+   about.html, disclaimer.html, find-us.html, ebook.html
+   ========================================================= */
+
+:root {
+  /* New design tokens */
+  --amber: #E9A23B;
+  --plum: #512C46;
+  --plum-soft: #76556D;
+  --ivory: #FFF9F0;
+  --cream: #F5EBDD;
+  --rose: #C98E91;
+  --charcoal: #38343A;
+  --taupe: #817781;
+  --ink: #242126;
+
+  /* Remap existing variables to new palette */
+  --background: #FFF9F0;
+  --surface: #F5EBDD;
+  --surface-soft: #FCF7F0;
+  --text: #38343A;
+  --muted: #716B72;
+  --border: #E8DED4;
+  --accent: #512C46;
+  --radius: 8px;
+
+  --gradient-plum: linear-gradient(135deg, #512C46 0%, #76556D 100%);
+  --gradient-warm: linear-gradient(115deg, #E9A23B 0%, #D99A70 48%, #C98E91 100%);
+}
+
+/* Base typography */
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: Inter, "Aptos", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header { background: rgba(255, 249, 240, .94); backdrop-filter: blur(16px); border-bottom-color: rgba(232, 222, 212, .86); }
+.brand-main { color: #171717; }
+.brand-in { color: #89848A; }
+.desktop-nav a { color: #5E5860; }
+.desktop-nav a:hover { color: var(--plum); }
+
+/* Icon buttons */
+.icon-button:hover { background: var(--surface-soft); border-color: var(--border); }
+
+/* Primary button — plum gradient */
+.btn { background: #FFFEFC; border-color: #D9C9D0; color: var(--plum); font-weight: 650; }
+.btn:hover { background: rgba(81, 44, 70, .05); border-color: var(--plum); }
+.btn-primary { background: var(--gradient-plum); border-color: transparent; color: var(--ivory); }
+.btn-primary:hover { background: linear-gradient(135deg, #6B3A5E 0%, #8A647F 100%); border-color: transparent; }
+
+/* Cards */
+.card { background: var(--surface-soft); border-color: rgba(226, 215, 207, .9); }
+
+/* Page heading */
+.page-heading h1 { color: var(--charcoal); }
+.page-heading p { color: var(--muted); }
+.eyebrow { color: var(--plum); }
+
+/* Form controls */
+.form-input { background: #FFFEFC; border-color: #DED3D0; color: var(--charcoal); }
+.form-input:focus { border-color: var(--plum); box-shadow: 0 0 0 3px rgba(81, 44, 70, .12); }
+.form-label { color: #514A53; }
+
+/* Test cards (homepage archive) */
+.test-card { background: var(--surface-soft); border-color: var(--border); }
+.test-card:hover { border-color: var(--rose); box-shadow: 0 5px 18px rgba(56, 37, 48, .06); }
+.date-badge { background: var(--surface); border-color: var(--border); }
+.test-title { color: var(--charcoal); }
+.test-publisher, .test-meta { color: var(--muted); }
+
+/* Search overlay */
+.search-box { background: var(--surface-soft); border-color: var(--border); }
+#searchInput { color: var(--charcoal); }
+
+/* Status badges — no green/red per new brief */
+.status-badge.published { background: var(--plum); color: var(--ivory); }
+.status-badge.draft { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+/* Live dot — amber instead of red */
+.live-dot { background: var(--amber); }
+.live-pill { background: var(--surface-soft); border-color: var(--border); }
+.live-pill.is-failed { border-color: var(--rose); }
+.live-pill.is-failed .live-count { color: #7C4E59; }
+
+/* Review badges — semantic remap (no red/green) */
+.review-badge.correct { color: var(--plum); background: rgba(81, 44, 70, .08); border: 1px solid var(--plum); }
+.review-badge.wrong { color: #7C4E59; background: rgba(201, 142, 145, .16); border: 1px solid var(--rose); }
+.review-badge.skipped { color: var(--taupe); background: var(--surface); border: 1px solid var(--border); }
+.review-option.is-correct { background: rgba(81, 44, 70, .06); border-color: var(--plum); }
+.review-option.is-wrong { background: rgba(201, 142, 145, .10); border-color: var(--rose); }
+.review-tag.correct-tag { color: var(--plum); }
+.review-tag.wrong-tag { color: #7C4E59; }
+
+/* Exam engine — timer warning to amber */
+.timer.is-warning { background: var(--plum); border-color: var(--plum); color: var(--ivory); }
+
+/* Exam options */
+.option { background: var(--surface-soft); border-color: var(--border); }
+.option:hover { border-color: var(--rose); background: var(--surface); }
+.option.is-selected { background: rgba(81, 44, 70, .06); border-color: var(--plum); }
+
+/* Question palette */
+.palette-btn { background: var(--surface-soft); border-color: var(--border); color: var(--charcoal); }
+.palette-btn.is-visited { background: var(--surface); }
+.palette-btn.is-answered { background: var(--plum); border-color: var(--plum); color: var(--ivory); }
+.palette-btn.is-marked::after { background: var(--amber); }
+
+/* Results */
+.score-value { color: var(--plum); }
+.progress { background: var(--surface); border-color: var(--border); }
+.progress span { background: var(--gradient-plum); }
+
+/* Admin tabs */
+.admin-tab { color: var(--muted); }
+.admin-tab.is-active { background: var(--surface-soft); color: var(--plum); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+
+/* Admin test cards */
+.admin-test-card { background: var(--surface-soft); border-color: var(--border); }
+.admin-test-card:hover { border-color: var(--rose); box-shadow: 0 5px 18px rgba(56, 37, 48, .06); }
+
+/* Editor */
+.editor-card, .editor-question { background: var(--surface-soft); border-color: var(--border); }
+.editor-option { background: var(--surface-soft); border-color: var(--border); }
+.editor-option.is-answer { border-color: var(--plum); background: rgba(81, 44, 70, .06); }
+.editor-option-radio:checked { background: var(--plum); border-color: var(--plum); }
+
+/* Toasts — plum success, rose error */
+.toast { background: var(--plum); color: var(--ivory); }
+.toast.error { background: #7C4E59; }
+
+/* Modal */
+.modal { background: var(--surface-soft); border-color: var(--border); }
+.modal h2 { color: var(--charcoal); }
+
+/* Pagination */
+.pagination-btn { background: var(--surface-soft); border-color: var(--border); color: var(--plum); }
+.pagination-btn:hover:not(:disabled) { background: var(--surface); border-color: var(--rose); }
+
+/* Footer */
+.footer { background: #302934; border-top-color: transparent; }
+.footer-brand, .footer-copy { color: rgba(255, 249, 240, .68); }
+.footer-links a { color: rgba(255, 249, 240, .67); }
+.footer-links a:hover { color: #F5C77F; }
+
+/* Loading spinner */
+.spinner { border-color: var(--border); border-top-color: var(--plum); }
+
+/* Analytics chart override (JS uses #222 hardcoded — CSS can't fix bars directly, but canvas colors can be updated in JS later) */
