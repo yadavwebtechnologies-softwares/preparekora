@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Daily Current Affairs — PrepareKora</title>
+<meta name="description" content="All daily current affairs for ADRE, APSC, SSC and Railway exams — in English and Assamese.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yadavwebtechnologies-softwares.github.io/preparekora/current-affairs.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="PrepareKora home">
+      Prepare<span>Kora</span>
+    </a>
+    <input type="checkbox" id="menu">
+    <label class="burger" for="menu">Menu</label>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="current-affairs.html" class="is-active">Current Affairs</a></li>
+        <li><a href="index.html#subjects">Subjects</a></li>
+        <li><a href="index.html#tests">Mock Tests</a></li>
+        <li><a href="index.html#ebooks">Ebooks</a></li>
+        <li><a href="find-us.html" class="more">Contact</a></li>
+        <li><a href="index.html#login" class="cta" id="signInBtn" data-open-login>Sign in</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="ca-archive-page">
+  <div class="wrap">
+
+    <a class="reader-back" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+      Back to home
+    </a>
+
+    <div class="ca-archive-head">
+      <div class="ca-archive-head-text">
+        <h1>Daily Current Affairs</h1>
+        <p>Short, exam-focused notes. Updated every day.</p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Content language" id="caLangToggle">
+        <button class="lang-tab is-active" type="button" data-lang="en">English</button>
+        <button class="lang-tab" type="button" data-lang="as">অসমীয়া</button>
+      </div>
+    </div>
+
+    <div class="ca-archive-loading" id="caArchiveLoading">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="ca-archive-error" id="caArchiveError" hidden>
+      <p>Could not load articles. Please try again.</p>
+      <button class="btn btn-secondary" type="button" id="caArchiveRetry">Retry</button>
+    </div>
+
+    <div class="ca-archive-grid" id="caArchiveGrid"></div>
+
+    <div class="empty-state" id="caArchiveEmpty" hidden>
+      No articles available yet.
+    </div>
+
+    <nav class="pagination" id="caArchivePagination" aria-label="Article pages" hidden>
+      <button class="pagination-btn" id="caArchivePrev" type="button">Previous</button>
+      <span class="pagination-info" id="caArchivePageInfo"></span>
+      <button class="pagination-btn" id="caArchiveNext" type="button">Next</button>
+    </nav>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="footer-brand-col">
+        <h4>PrepareKora</h4>
+        <p>Current affairs, mock tests and ebooks for competitive exams in Assam and across India.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="current-affairs.html">Current affairs</a></li>
+          <li><a href="index.html#subjects">Subjects</a></li>
+          <li><a href="index.html#tests">Mock tests</a></li>
+          <li><a href="index.html#ebooks">Ebooks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="find-us.html">Contact</a></li>
+          <li><a href="premium.html">Premium</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      © <span id="year">2026</span> PrepareKora. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="js/current-affairs.js"></script>
+
+</body>
+</html>
