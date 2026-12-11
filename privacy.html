@@ -1,257 +1,404 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Privacy Policy — PrepareKora.in</title>
-<meta name="description" content="PrepareKora Privacy Notice — what personal data we process, why, how it is handled, and how you can exercise your privacy rights.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://yadavwebtechnologies-softwares.github.io/preparekora/privacy.html">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PrepareKora — Privacy Notice and Policy explaining how personal data is collected, used, stored and protected.">
+  <title>Privacy Policy — PrepareKora</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="PrepareKora home">
-      Prepare<span>Kora</span>
+<header class="header">
+  <div class="header-inner">
+
+    <a class="brand" href="index.html" aria-label="PrepareKora home">
+      <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
     </a>
-    <input type="checkbox" id="menu">
-    <label class="burger" for="menu">Menu</label>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#daily">Current Affairs</a></li>
-        <li><a href="index.html#tests">Mock Tests</a></li>
-        <li><a href="index.html#ebooks">Ebooks</a></li>
-        <li><a href="find-us.html" class="more">Contact</a></li>
-        <li><a href="index.html#login" class="cta">Sign in</a></li>
-      </ul>
+
+    <nav class="desktop-nav" aria-label="Desktop navigation">
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle" id="desktopAboutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="desktopAboutMenu">
+          <span data-i18n="navAbout">About</span>
+          <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="nav-dropdown-menu" id="desktopAboutMenu" aria-hidden="true">
+          <a href="about.html" data-i18n="navAbout">About</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="premium.html">Premium Plans</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+        </div>
+      </div>
+      <a href="admin.html">Administrator</a>
     </nav>
+
+    <div class="nav-actions">
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+      </div>
+
+      <button
+        class="icon-button"
+        id="searchOpen"
+        type="button"
+        aria-label="Search mock tests"
+        aria-haspopup="dialog"
+        aria-controls="searchOverlay"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+      </button>
+
+      <button
+        class="icon-button"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="menuPanel"
+      >
+        <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h16"></path>
+        </svg>
+      </button>
+
+    </div>
+
+    <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle" id="mobileAboutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobileAboutMenu">
+          <span data-i18n="navAbout">About</span>
+          <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="nav-dropdown-menu" id="mobileAboutMenu" aria-hidden="true">
+          <a href="about.html" data-i18n="navAbout">About</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="premium.html">Premium Plans</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+        </div>
+      </div>
+      <a href="admin.html">Administrator</a>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+      </div>
+    </nav>
+
   </div>
 </header>
 
-<main class="legal-page">
-  <div class="wrap">
+  <main class="page-container legal-content">
 
-    <header class="legal-header">
+    <section class="page-heading">
       <h1>Privacy Policy</h1>
-      <p class="legal-subtitle">This Privacy Notice explains what personal data PrepareKora processes, why it is used, how it is handled, and how you can exercise your privacy rights.</p>
-      <p class="legal-subtitle" style="margin-top:14px;font-size:14px;">
-        Related pages: <a href="disclaimer.html" style="color:var(--ink);text-decoration:underline">Disclaimer</a> · <a href="terms.html" style="color:var(--ink);text-decoration:underline">Terms of Service</a>
+      <p>This Privacy Notice explains what personal data PrepareKora processes, why it is used, how it is handled, and how you can exercise your privacy rights.</p>
+    </section>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <p class="muted-text">
+        Related pages: <a href="disclaimer.html">Disclaimer</a> · <a href="terms.html">Terms of Service</a>
       </p>
-      <p class="legal-subtitle" style="margin-top:14px;font-size:13px;color:var(--muted);">
-        Effective date: 30 November 2026 · Last updated: 30 November 2026
+      <p class="muted-text" style="margin-top: 8px;">
+        <strong>Effective date:</strong> 30 November 2026<br>
+        <strong>Last updated:</strong> 30 November 2026
       </p>
-    </header>
-
-    <div class="legal-content">
-
-      <section class="legal-section">
-        <h2>1. Personal data we collect</h2>
-        <h3>What we process</h3>
-        <p>The personal data processed depends on whether you use PrepareKora as a guest or create a registered account.</p>
-        <p><strong>Guest test details</strong> — a name is required before a guest user starts an available free test. An optional WhatsApp/mobile number may also be provided. We do not independently verify the name or telephone number. Guest users are not required to provide an email address or date of birth through the current guest test flow.</p>
-        <p><strong>Registered account details</strong> — registration may involve your name, email address, optional WhatsApp/mobile number, authentication details and information associated with your Firebase or Google sign-in account. Firebase Authentication handles password authentication. Your password is not stored in our Firebase Realtime Database.</p>
-        <p><strong>Date of birth and adult declaration</strong> — during account registration, you enter your date of birth so that the system can calculate and check whether you meet the 18+ account eligibility requirement. The current registration process sends the date of birth to our backend for this check but does not save it in the new student profile or age-declaration record. We retain the resulting adult self-declaration, its version and acceptance time, rather than the date of birth itself. The declaration is not independent identity verification.</p>
-        <p><strong>Privacy and Terms acceptance records</strong> — for registered accounts, we record whether you accepted the Privacy Notice and Terms, the applicable notice and Terms versions, the language selected and the acceptance time.</p>
-        <p><strong>Test information</strong> — this may include the test identifier and title, selected answers, score, time taken, submission date and time, and test-session or integrity information needed to operate the test, display results, maintain available test history and apply test restrictions.</p>
-        <p><strong>Premium and eBook requests</strong> — when you make a request, we may process the selected plan or eBook, request details, account information, contact details, request status, approval or rejection information and access-validity information. Payment verification is handled manually through WhatsApp and the relevant UPI/payment service. The Website does not currently provide an integrated payment gateway.</p>
-        <p><strong>Communications and support information</strong> — information you voluntarily provide when contacting us about a test issue, feedback, account problem, privacy request, Premium request or other support matter.</p>
-        <p><strong>Technical information</strong> — hosting, authentication, database and infrastructure providers may process technical information such as IP address, browser or device information, request information and security-related metadata when you access their services. The information collected depends on the provider and its applicable policies.</p>
-        <p>If you send payment screenshots, transaction references or other payment information through WhatsApp, that information is also processed by WhatsApp and the relevant payment service under their own terms and privacy policies. Do not send passwords, UPI PINs, card PINs, OTPs or banking security credentials to us.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>2. How and where data is stored</h2>
-        <h3>Storage, providers and transfers</h3>
-        <p>PrepareKora uses Firebase Authentication to manage account authentication and Firebase Realtime Database for relevant account, consent, test, submission and request records. Cloudflare Workers support backend API requests, server-side processing and access-control operations. The static Website is hosted through GitHub Pages. These services may process technical or personal information as needed to operate the Website and its features.</p>
-        <p>Personal data is transmitted over HTTPS when communicating with the relevant services through their secure endpoints. Protected backend operations use authentication and server-side authorisation controls, including an administrator allowlist for restricted administrative operations. Administrative access is intended to be limited to authorised administrator accounts.</p>
-        <p>Firebase/Google, Cloudflare, GitHub and other configured providers may process or store information in India or in other countries depending on their infrastructure, service configuration and applicable terms. We do not represent that all personal data is stored exclusively in India. Any transfer of personal data outside India is subject to applicable Indian law and government restrictions.</p>
-        <p>Each external provider may have its own privacy policy, security practices and retention arrangements. WhatsApp and payment services are separate services that you may choose to use when communicating with us or making a manual payment.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>3. Why we process personal data</h2>
-        <h3>Purposes</h3>
-        <p>We process personal data for the following specific purposes, depending on the feature you choose to use:</p>
-        <p><strong>Account creation and authentication:</strong> your name, email, authentication information and optional contact number are used to create, authenticate and manage your account, maintain your profile and provide account-related services.</p>
-        <p><strong>Adult eligibility:</strong> the date of birth you enter during registration is processed to calculate and check whether you meet the 18+ account eligibility requirement. The resulting adult declaration is recorded for the purpose of documenting that check.</p>
-        <p><strong>Mock test delivery and results:</strong> test identifiers, answers, scores, names, timestamps and related attempt information are used to deliver tests, record submissions, calculate results, display results and generate downloadable result images.</p>
-        <p><strong>Test history, integrity and access control:</strong> relevant account, submission and session information is used to provide available test history, maintain test records, detect or respond to test-session violations, and apply configured test-access or daily-quota restrictions.</p>
-        <p><strong>Premium and eBook administration:</strong> relevant account and request information is used to receive and review requests, verify manual payments when applicable, record approval or rejection, manage subscription or access validity and provide the requested service.</p>
-        <p><strong>Support and communication:</strong> contact details and information you provide are used to respond to questions, resolve test or account issues, handle requests and communicate about a service you have requested.</p>
-        <p><strong>Translation, explanations and hints:</strong> text submitted for translation, and relevant test-question and answer context needed to generate explanations or hints, may be processed by the translation or AI service configured through our backend.</p>
-        <p><strong>Security and legal obligations:</strong> relevant information may be processed to protect the Website and its users, investigate suspected misuse or security incidents, enforce applicable terms, respond to lawful requests and comply with legal obligations.</p>
-        <p>We do not use account names, email addresses or WhatsApp numbers for advertising or promotional marketing. Optional WhatsApp details are used for service-related communication, such as test issues, feedback or a request you initiated.</p>
-        <p>Personal data is processed where you provide consent for the specified purpose or where another ground permitted by applicable law allows the processing. We do not intend to collect personal data that is unnecessary for the relevant feature.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>4. Who may receive or access your data</h2>
-        <h3>Recipients and access</h3>
-        <p><strong>You:</strong> after submitting a test, you can view the result screen. The downloadable result image displays the name and score supplied for that attempt. Registered users may access account and test-history information through the features available in their account.</p>
-        <p><strong>Authorised PrepareKora administrator:</strong> the current operator and administrator is Yadav Subba. Administrator access is used for test operations, account support, submission review and Premium/eBook administration. There are currently no independent teacher-publisher accounts with separate access to student personal data.</p>
-        <p><strong>Firebase/Google:</strong> processes authentication information and relevant database records needed to provide Firebase Authentication and Realtime Database services.</p>
-        <p><strong>Cloudflare:</strong> processes requests and information needed to provide backend API and infrastructure services.</p>
-        <p><strong>GitHub:</strong> provides static Website hosting through GitHub Pages and may process technical request information associated with hosting and delivery.</p>
-        <p><strong>Configured AI and translation providers:</strong> may receive relevant question text, answer context or text submitted for translation when you use the corresponding explanation, hint or translation feature. Account identity and contact details are not intended to be included in these content-processing requests.</p>
-        <p><strong>WhatsApp and payment providers:</strong> receive information that you choose to send directly through those services, such as messages, payment screenshots or transaction references. Their processing is governed by their own terms and privacy policies.</p>
-        <p>We do not make test submissions publicly searchable or intentionally expose them to other students through the Website. If you download or share a result image, the name and score displayed in that image may be seen by anyone with whom you share it.</p>
-        <p>We may disclose personal data to a competent authority, court, regulator or other person when disclosure is required or authorised by applicable law, or when necessary to establish, exercise or defend a legal claim.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>5. Data retention and deletion</h2>
-        <h3>How long we keep data</h3>
-        <p>We retain personal data for as long as it is reasonably required for the specific purpose for which it was collected, to provide the requested service, to resolve a request or dispute, or to comply with an applicable legal obligation. Information should not be retained longer than necessary for the relevant purpose unless a longer period is required or permitted by law.</p>
-        <p>There is currently no single automatic time-based deletion schedule covering every category of PrepareKora record. Test submissions may remain associated with the relevant test until the test and its associated records are deleted or a valid deletion request is processed. When an administrator deletes a test, the associated test data and submissions are deleted from the Firebase Database.</p>
-        <p>Registered account information is retained while the account remains active or until a deletion request is completed, subject to information that must be retained for a lawful purpose. A registered user can delete an account through Student Dashboard → Settings → Danger Zone → Delete Account by entering the current password and confirming the action.</p>
-        <p>When an account is deleted, the Firebase Authentication account and account-private information associated with it are deleted through the account-deletion process. Certain platform-wide test submission records may be retained in de-identified form after the account link is removed, where necessary to preserve test records or for another lawful purpose. We do not treat information as anonymous merely because an account has been deleted if the remaining information can still identify you.</p>
-        <p>Records independently held by WhatsApp, banks, UPI/payment providers, hosting providers or other service providers are subject to their respective retention policies and legal obligations. Deleting your PrepareKora account does not automatically delete messages, payment records or copies that you or another person has already downloaded or shared outside PrepareKora.</p>
-        <p>Where an applicable law requires a record to be retained, we may retain that information for the required period and restrict its use to the relevant lawful purpose.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>6. Sharing, sale and disclosure</h2>
-        <h3>Our policy</h3>
-        <p>We do not sell, rent or trade personal data. We do not share names, email addresses or WhatsApp numbers with unrelated parties for their advertising or marketing.</p>
-        <p>Information may be made available to the service providers identified in Section 4 to the extent needed to host the Website, authenticate users, store records, operate backend services, provide requested translations or generate explanations and hints. Some providers may process information under their own service terms and privacy policies.</p>
-        <p>We may also disclose information where required or authorised by law, in response to a lawful request, or where necessary to protect users, investigate suspected misuse, enforce applicable terms or establish, exercise or defend legal claims.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>7. Browser storage and website technologies</h2>
-        <h3>Local storage and cookies</h3>
-        <p>PrepareKora uses browser storage to support website functions. Depending on the features you use, this may include your language preference, cached translated content, limited cached account or profile information, authentication or session tokens, and test-session or interruption state.</p>
-        <p>Browser storage is kept on the device and browser profile you use. A person who can access your unlocked browser profile may also be able to access information stored there. Sign out when using a shared device and avoid sharing your browser profile. Clearing browser storage may sign you out, remove cached information or reset your language preference.</p>
-        <p>The earlier page-visit counter and analytics feature has been removed from the current Website and is not used as a current PrepareKora feature. We do not use Google Analytics, Google Tag Manager or advertising networks for website analytics or targeted advertising.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>8. AI-generated explanations, hints and translation</h2>
-        <h3>Third-party processing</h3>
-        <p>Some post-result explanations and in-test hints are generated through an AI service configured through our backend. To produce the requested response, the relevant question text, answer options and answer context, such as the correct answer and selected answer, may be sent to the configured AI provider.</p>
-        <p>Your name, email address, WhatsApp number and date of birth are not intended to be included in these question-and-answer prompts. The current PrepareKora backend does not intentionally save the AI prompts or generated explanation responses in the Firebase Realtime Database. The external AI provider may process information under its own terms, retention practices and privacy policy, which PrepareKora does not independently control.</p>
-        <p>When you request a translation, the text to be translated may be sent through our backend to the translation service configured for that feature. We use the text needed to provide the requested translation. The processing and retention practices of that external service are governed by its applicable terms and policies.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>9. Your privacy rights and how to exercise them</h2>
-        <h3>Your rights</h3>
-        <p>Subject to applicable law and its requirements, you may make a request concerning your personal data, including the following:</p>
-        <p><strong>Access:</strong> request a summary of the personal data being processed about you and information about the processing activities.</p>
-        <p><strong>Information about sharing:</strong> request the identities of other Data Fiduciaries and Data Processors with whom your personal data has been shared, together with a description of the data shared, subject to applicable legal exceptions.</p>
-        <p><strong>Correction and completion:</strong> request correction of inaccurate or misleading personal data and completion of incomplete information.</p>
-        <p><strong>Updating:</strong> request that outdated personal data be updated.</p>
-        <p><strong>Erasure:</strong> request deletion of personal data where the purpose has been served or where erasure is otherwise available under applicable law. Information may be retained where necessary for a lawful purpose or legal obligation.</p>
-        <p><strong>Consent withdrawal:</strong> withdraw consent where processing is based on consent. Withdrawal does not make earlier lawful processing invalid, but we must stop the relevant consent-based processing within a reasonable time unless another lawful basis permits it. Some account or website features may no longer be available after withdrawal.</p>
-        <p><strong>Grievance redressal:</strong> raise a privacy-related complaint or grievance with us through the contact details in Section 13.</p>
-        <p><strong>Nomination:</strong> nominate another individual to exercise your rights in the event of your death or incapacity, in the manner permitted by applicable law and rules.</p>
-        <p>To make a request, email <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a> from the email address associated with your account, where possible. Use the subject line "Privacy Request" and explain the request. Include your registered email address, account identifier or other details needed to identify the relevant account or test submission. Guest users should provide their test name, test identifier or other available submission details. We may request reasonable information to verify your identity before acting on a request. Do not include your password, OTP, UPI PIN or other security credentials.</p>
-        <p>You can currently update your name and mobile/WhatsApp number through Student Dashboard → Settings. Email-address changes are not currently supported through the Dashboard. The date of birth used for the registration age check is not retained in the current profile and is not an editable profile field.</p>
-        <p>To request withdrawal of consent, email us from your registered email address with the subject "Privacy Consent Withdrawal". Identify the consent you want to withdraw. We will review the request and take the steps required by applicable law. The current withdrawal request route is email; an in-account withdrawal control is not currently available.</p>
-        <p>We will acknowledge and address privacy grievances within a reasonable period. The Digital Personal Data Protection Rules, 2025 prescribe a grievance-response period that must not exceed ninety days. We will follow the applicable statutory period when that requirement applies.</p>
-        <p>If you are not satisfied after raising your grievance with us, you may approach the Data Protection Board of India through the process made available under applicable law. Information about the Board is available at <a href="https://dpbi.gov.in" target="_blank" rel="noopener">dpbi.gov.in</a>. The general DPDP Act complaint and inquiry provisions are scheduled to commence on 13 May 2027; check the Board's official website for the process in force at the time of your complaint.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>10. Children's privacy and age eligibility</h2>
-        <h3>Age restrictions</h3>
-        <p>Registered account creation through the current process is restricted to individuals who declare that they are at least 18 years old. During registration, the date of birth entered by the user is checked by the backend to determine whether the user meets this requirement. The current process records an adult self-declaration and its version and acceptance time; it does not independently verify identity using government-issued identification or another independent age-verification source.</p>
-        <p>The guest free-test flow currently asks for a name and may ask for an optional WhatsApp/mobile number, but it does not ask for a date of birth or independently verify age. Therefore, the Website cannot confirm the age of a guest user through that flow. The service is intended for adult users, and individuals under 18 should not create an account or submit personal data through the Website.</p>
-        <p>The current guest flow does not provide a verifiable parent or guardian consent process for children. If we become aware that personal data relating to a child has been submitted, we will review the circumstances and take appropriate steps to stop or restrict processing and erase the information where required by applicable law, unless retention is legally required.</p>
-        <p>A parent or lawful guardian who believes that a child has submitted personal data through PrepareKora may contact us using the email address in Section 13.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>11. Data security and personal data breaches</h2>
-        <h3>Security measures</h3>
-        <p>We take steps intended to protect personal data against unauthorised access, disclosure, alteration, loss or misuse. The measures used in the current service include Firebase Authentication for account authentication, server-side authentication and authorisation controls for protected backend operations, an administrator allowlist for restricted administrative operations, and HTTPS for transmission between the Website and supported services.</p>
-        <p>We continue to review our technical and organisational safeguards, including access restrictions, database permissions, service-provider arrangements, security monitoring, backups and data-retention practices. We do not claim that every type of record is protected by every possible security measure, and no website, network or storage system can be guaranteed to be completely secure.</p>
-        <p>If we become aware of a personal data breach, we will take appropriate steps to investigate, contain and mitigate the incident, and provide notifications to affected individuals and relevant authorities in the form and within the time required by applicable law and rules.</p>
-        <p>You should keep your account password confidential, sign out when using a shared device, avoid sharing authentication codes and contact us if you suspect unauthorised access to your account.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>12. Changes to this Privacy Policy</h2>
-        <h3>Updates</h3>
-        <p>We may update this Privacy Policy when the Website, its features, data-processing activities, service providers or applicable legal requirements change. The latest effective date and last-updated date will be displayed near the beginning of this page. Where a change requires renewed notice or consent under applicable law, we will take the required steps before continuing the affected processing.</p>
-        <p>You should review this page periodically to understand how PrepareKora handles personal data.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>13. Contact and grievance redressal</h2>
-        <h3>Reach us</h3>
-        <p>For privacy questions, access or correction requests, consent withdrawal, deletion requests, or privacy-related complaints, contact:</p>
-
-        <div class="legal-contact-grid">
-          <div class="legal-contact-row">
-            <span class="legal-contact-label">Email</span>
-            <span class="legal-contact-value"><a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a></span>
-          </div>
-          <div class="legal-contact-row">
-            <span class="legal-contact-label">Privacy / Grievance</span>
-            <span class="legal-contact-value">Yadav Subba</span>
-          </div>
-          <div class="legal-contact-row">
-            <span class="legal-contact-label">Operator</span>
-            <span class="legal-contact-value">Yadav Web Technologies, an unregistered business/project name operated by Yadav Subba.</span>
-          </div>
-        </div>
-
-        <p style="margin-top:20px;">When contacting us, use the email address associated with your account where possible and provide enough information to identify the relevant account, test or request. Do not send passwords, OTPs, UPI PINs or other security credentials.</p>
-        <p>We will review privacy-related communications and respond within the period required by applicable law. Where the DPDP grievance-response requirement applies, the response period will not exceed ninety days.</p>
-      </section>
-
     </div>
-  </div>
-</main>
 
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div class="footer-brand-col">
-        <h4>PrepareKora</h4>
-        <p>Current affairs, mock tests and ebooks for competitive exams in Assam and across India.</p>
-      </div>
-      <div>
-        <h4>Learn</h4>
-        <ul>
-          <li><a href="index.html#daily">Current affairs</a></li>
-          <li><a href="index.html#subjects">Subjects</a></li>
-          <li><a href="index.html#tests">Mock tests</a></li>
-          <li><a href="index.html#ebooks">Ebooks</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="terms.html">Terms</a></li>
-          <li><a href="disclaimer.html">Disclaimer</a></li>
-          <li><a href="refund-policy.html">Refund Policy</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="find-us.html">Contact</a></li>
-          <li><a href="premium.html">Premium</a></li>
-        </ul>
-      </div>
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">1. Personal data we collect</h2>
+      <p class="muted-text">
+        The personal data processed depends on whether you use PrepareKora as a guest or create a registered account.
+      </p>
+      <ul class="rules" style="margin: 12px 0 0; padding-left: 18px;">
+        <li><strong>Guest test details</strong> — a name is required before a guest user starts an available free test. An optional WhatsApp/mobile number may also be provided. We do not independently verify the name or telephone number. Guest users are not required to provide an email address or date of birth through the current guest test flow.</li>
+        <li><strong>Registered account details</strong> — registration may involve your name, email address, optional WhatsApp/mobile number, authentication details and information associated with your Firebase or Google sign-in account. Firebase Authentication handles password authentication. Your password is not stored in our Firebase Realtime Database.</li>
+        <li><strong>Date of birth and adult declaration</strong> — during account registration, you enter your date of birth so that the system can calculate and check whether you meet the 18+ account eligibility requirement. The current registration process sends the date of birth to our backend for this check but does not save it in the new student profile or age-declaration record. We retain the resulting adult self-declaration, its version and acceptance time, rather than the date of birth itself. The declaration is not independent identity verification.</li>
+        <li><strong>Privacy and Terms acceptance records</strong> — for registered accounts, we record whether you accepted the Privacy Notice and Terms, the applicable notice and Terms versions, the language selected and the acceptance time.</li>
+        <li><strong>Test information</strong> — this may include the test identifier and title, selected answers, score, time taken, submission date and time, and test-session or integrity information needed to operate the test, display results, maintain available test history and apply test restrictions.</li>
+        <li><strong>Premium and eBook requests</strong> — when you make a request, we may process the selected plan or eBook, request details, account information, contact details, request status, approval or rejection information and access-validity information. Payment verification is handled manually through WhatsApp and the relevant UPI/payment service. The Website does not currently provide an integrated payment gateway.</li>
+        <li><strong>Communications and support information</strong> — information you voluntarily provide when contacting us about a test issue, feedback, account problem, privacy request, Premium request or other support matter.</li>
+        <li><strong>Technical information</strong> — hosting, authentication, database and infrastructure providers may process technical information such as IP address, browser or device information, request information and security-related metadata when you access their services. The information collected depends on the provider and its applicable policies.</li>
+      </ul>
+      <p class="muted-text" style="margin-top: 12px;">
+        If you send payment screenshots, transaction references or other payment information through WhatsApp, that information is also processed by WhatsApp and the relevant payment service under their own terms and privacy policies. Do not send passwords, UPI PINs, card PINs, OTPs or banking security credentials to us.
+      </p>
     </div>
-    <div class="copy">
-      © <span id="year">2026</span> PrepareKora. All rights reserved.
-    </div>
-  </div>
-</footer>
 
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">2. How and where data is stored</h2>
+      <p class="muted-text">
+        PrepareKora uses Firebase Authentication to manage account authentication and Firebase Realtime Database for relevant account, consent, test, submission and request records. Cloudflare Workers support backend API requests, server-side processing and access-control operations. The static Website is hosted through GitHub Pages. These services may process technical or personal information as needed to operate the Website and its features.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Personal data is transmitted over HTTPS when communicating with the relevant services through their secure endpoints. Protected backend operations use authentication and server-side authorisation controls, including an administrator allowlist for restricted administrative operations. Administrative access is intended to be limited to authorised administrator accounts.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Firebase/Google, Cloudflare, GitHub and other configured providers may process or store information in India or in other countries depending on their infrastructure, service configuration and applicable terms. We do not represent that all personal data is stored exclusively in India. Any transfer of personal data outside India is subject to applicable Indian law and government restrictions.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Each external provider may have its own privacy policy, security practices and retention arrangements. WhatsApp and payment services are separate services that you may choose to use when communicating with us or making a manual payment.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">3. Why we process personal data</h2>
+      <p class="muted-text">
+        We process personal data for the following specific purposes, depending on the feature you choose to use:
+      </p>
+      <ul class="rules" style="margin: 12px 0 0; padding-left: 18px;">
+        <li><strong>Account creation and authentication:</strong> your name, email, authentication information and optional contact number are used to create, authenticate and manage your account, maintain your profile and provide account-related services.</li>
+        <li><strong>Adult eligibility:</strong> the date of birth you enter during registration is processed to calculate and check whether you meet the 18+ account eligibility requirement. The resulting adult declaration is recorded for the purpose of documenting that check.</li>
+        <li><strong>Mock test delivery and results:</strong> test identifiers, answers, scores, names, timestamps and related attempt information are used to deliver tests, record submissions, calculate results, display results and generate downloadable result images.</li>
+        <li><strong>Test history, integrity and access control:</strong> relevant account, submission and session information is used to provide available test history, maintain test records, detect or respond to test-session violations, and apply configured test-access or daily-quota restrictions.</li>
+        <li><strong>Premium and eBook administration:</strong> relevant account and request information is used to receive and review requests, verify manual payments when applicable, record approval or rejection, manage subscription or access validity and provide the requested service.</li>
+        <li><strong>Support and communication:</strong> contact details and information you provide are used to respond to questions, resolve test or account issues, handle requests and communicate about a service you have requested.</li>
+        <li><strong>Translation, explanations and hints:</strong> text submitted for translation, and relevant test-question and answer context needed to generate explanations or hints, may be processed by the translation or AI service configured through our backend.</li>
+        <li><strong>Security and legal obligations:</strong> relevant information may be processed to protect the Website and its users, investigate suspected misuse or security incidents, enforce applicable terms, respond to lawful requests and comply with legal obligations.</li>
+      </ul>
+      <p class="muted-text" style="margin-top: 12px;">
+        We do not use account names, email addresses or WhatsApp numbers for advertising or promotional marketing. Optional WhatsApp details are used for service-related communication, such as test issues, feedback or a request you initiated.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Personal data is processed where you provide consent for the specified purpose or where another ground permitted by applicable law allows the processing. We do not intend to collect personal data that is unnecessary for the relevant feature.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">4. Who may receive or access your data</h2>
+      <ul class="rules" style="margin: 0; padding-left: 18px;">
+        <li><strong>You:</strong> after submitting a test, you can view the result screen. The downloadable result image displays the name and score supplied for that attempt. Registered users may access account and test-history information through the features available in their account.</li>
+        <li><strong>Authorised PrepareKora administrator:</strong> the current operator and administrator is Yadav Subba. Administrator access is used for test operations, account support, submission review and Premium/eBook administration. There are currently no independent teacher-publisher accounts with separate access to student personal data.</li>
+        <li><strong>Firebase/Google:</strong> processes authentication information and relevant database records needed to provide Firebase Authentication and Realtime Database services.</li>
+        <li><strong>Cloudflare:</strong> processes requests and information needed to provide backend API and infrastructure services.</li>
+        <li><strong>GitHub:</strong> provides static Website hosting through GitHub Pages and may process technical request information associated with hosting and delivery.</li>
+        <li><strong>Configured AI and translation providers:</strong> may receive relevant question text, answer context or text submitted for translation when you use the corresponding explanation, hint or translation feature. Account identity and contact details are not intended to be included in these content-processing requests.</li>
+        <li><strong>WhatsApp and payment providers:</strong> receive information that you choose to send directly through those services, such as messages, payment screenshots or transaction references. Their processing is governed by their own terms and privacy policies.</li>
+      </ul>
+      <p class="muted-text" style="margin-top: 12px;">
+        We do not make test submissions publicly searchable or intentionally expose them to other students through the Website. If you download or share a result image, the name and score displayed in that image may be seen by anyone with whom you share it.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        We may disclose personal data to a competent authority, court, regulator or other person when disclosure is required or authorised by applicable law, or when necessary to establish, exercise or defend a legal claim.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">5. Data retention and deletion</h2>
+      <p class="muted-text">
+        We retain personal data for as long as it is reasonably required for the specific purpose for which it was collected, to provide the requested service, to resolve a request or dispute, or to comply with an applicable legal obligation. Information should not be retained longer than necessary for the relevant purpose unless a longer period is required or permitted by law.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        There is currently no single automatic time-based deletion schedule covering every category of PrepareKora record. Test submissions may remain associated with the relevant test until the test and its associated records are deleted or a valid deletion request is processed. When an administrator deletes a test, the associated test data and submissions are deleted from the Firebase Database.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Registered account information is retained while the account remains active or until a deletion request is completed, subject to information that must be retained for a lawful purpose. A registered user can delete an account through Student Dashboard → Settings → Danger Zone → Delete Account by entering the current password and confirming the action.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        When an account is deleted, the Firebase Authentication account and account-private information associated with it are deleted through the account-deletion process. Certain platform-wide test submission records may be retained in de-identified form after the account link is removed, where necessary to preserve test records or for another lawful purpose. We do not treat information as anonymous merely because an account has been deleted if the remaining information can still identify you.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Records independently held by WhatsApp, banks, UPI/payment providers, hosting providers or other service providers are subject to their respective retention policies and legal obligations. Deleting your PrepareKora account does not automatically delete messages, payment records or copies that you or another person has already downloaded or shared outside PrepareKora.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Where an applicable law requires a record to be retained, we may retain that information for the required period and restrict its use to the relevant lawful purpose.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">6. Sharing, sale and disclosure</h2>
+      <p class="muted-text">
+        We do not sell, rent or trade personal data. We do not share names, email addresses or WhatsApp numbers with unrelated parties for their advertising or marketing.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Information may be made available to the service providers identified in Section 4 to the extent needed to host the Website, authenticate users, store records, operate backend services, provide requested translations or generate explanations and hints. Some providers may process information under their own service terms and privacy policies.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        We may also disclose information where required or authorised by law, in response to a lawful request, or where necessary to protect users, investigate suspected misuse, enforce applicable terms or establish, exercise or defend legal claims.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">7. Browser storage and website technologies</h2>
+      <p class="muted-text">
+        PrepareKora uses browser storage to support website functions. Depending on the features you use, this may include your language preference, cached translated content, limited cached account or profile information, authentication or session tokens, and test-session or interruption state.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Browser storage is kept on the device and browser profile you use. A person who can access your unlocked browser profile may also be able to access information stored there. Sign out when using a shared device and avoid sharing your browser profile. Clearing browser storage may sign you out, remove cached information or reset your language preference.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        The earlier page-visit counter and analytics feature has been removed from the current Website and is not used as a current PrepareKora feature. We do not use Google Analytics, Google Tag Manager or advertising networks for website analytics or targeted advertising.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">8. AI-generated explanations, hints and translation</h2>
+      <p class="muted-text">
+        Some post-result explanations and in-test hints are generated through an AI service configured through our backend. To produce the requested response, the relevant question text, answer options and answer context, such as the correct answer and selected answer, may be sent to the configured AI provider.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        Your name, email address, WhatsApp number and date of birth are not intended to be included in these question-and-answer prompts. The current PrepareKora backend does not intentionally save the AI prompts or generated explanation responses in the Firebase Realtime Database. The external AI provider may process information under its own terms, retention practices and privacy policy, which PrepareKora does not independently control.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        When you request a translation, the text to be translated may be sent through our backend to the translation service configured for that feature. We use the text needed to provide the requested translation. The processing and retention practices of that external service are governed by its applicable terms and policies.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">9. Your privacy rights and how to exercise them</h2>
+      <p class="muted-text">
+        Subject to applicable law and its requirements, you may make a request concerning your personal data, including the following:
+      </p>
+      <ul class="rules" style="margin: 12px 0 12px; padding-left: 18px;">
+        <li><strong>Access:</strong> request a summary of the personal data being processed about you and information about the processing activities.</li>
+        <li><strong>Information about sharing:</strong> request the identities of other Data Fiduciaries and Data Processors with whom your personal data has been shared, together with a description of the data shared, subject to applicable legal exceptions.</li>
+        <li><strong>Correction and completion:</strong> request correction of inaccurate or misleading personal data and completion of incomplete information.</li>
+        <li><strong>Updating:</strong> request that outdated personal data be updated.</li>
+        <li><strong>Erasure:</strong> request deletion of personal data where the purpose has been served or where erasure is otherwise available under applicable law. Information may be retained where necessary for a lawful purpose or legal obligation.</li>
+        <li><strong>Consent withdrawal:</strong> withdraw consent where processing is based on consent. Withdrawal does not make earlier lawful processing invalid, but we must stop the relevant consent-based processing within a reasonable time unless another lawful basis permits it. Some account or website features may no longer be available after withdrawal.</li>
+        <li><strong>Grievance redressal:</strong> raise a privacy-related complaint or grievance with us through the contact details in Section 13.</li>
+        <li><strong>Nomination:</strong> nominate another individual to exercise your rights in the event of your death or incapacity, in the manner permitted by applicable law and rules.</li>
+      </ul>
+      <p class="muted-text">
+        To make a request, email <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a> from the email address associated with your account, where possible. Use the subject line "Privacy Request" and explain the request. Include your registered email address, account identifier or other details needed to identify the relevant account or test submission. Guest users should provide their test name, test identifier or other available submission details. We may request reasonable information to verify your identity before acting on a request. Do not include your password, OTP, UPI PIN or other security credentials.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        You can currently update your name and mobile/WhatsApp number through Student Dashboard → Settings. Email-address changes are not currently supported through the Dashboard. The date of birth used for the registration age check is not retained in the current profile and is not an editable profile field.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        To request withdrawal of consent, email us from your registered email address with the subject "Privacy Consent Withdrawal". Identify the consent you want to withdraw. We will review the request and take the steps required by applicable law. The current withdrawal request route is email; an in-account withdrawal control is not currently available.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        We will acknowledge and address privacy grievances within a reasonable period. The Digital Personal Data Protection Rules, 2025 prescribe a grievance-response period that must not exceed ninety days. We will follow the applicable statutory period when that requirement applies.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        If you are not satisfied after raising your grievance with us, you may approach the Data Protection Board of India through the process made available under applicable law. Information about the Board is available at <a href="https://dpbi.gov.in/" target="_blank" rel="noopener">dpbi.gov.in</a>. The general DPDP Act complaint and inquiry provisions are scheduled to commence on 13 May 2027; check the Board's official website for the process in force at the time of your complaint.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">10. Children's privacy and age eligibility</h2>
+      <p class="muted-text">
+        Registered account creation through the current process is restricted to individuals who declare that they are at least 18 years old. During registration, the date of birth entered by the user is checked by the backend to determine whether the user meets this requirement. The current process records an adult self-declaration and its version and acceptance time; it does not independently verify identity using government-issued identification or another independent age-verification source.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        The guest free-test flow currently asks for a name and may ask for an optional WhatsApp/mobile number, but it does not ask for a date of birth or independently verify age. Therefore, the Website cannot confirm the age of a guest user through that flow. The service is intended for adult users, and individuals under 18 should not create an account or submit personal data through the Website.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        The current guest flow does not provide a verifiable parent or guardian consent process for children. If we become aware that personal data relating to a child has been submitted, we will review the circumstances and take appropriate steps to stop or restrict processing and erase the information where required by applicable law, unless retention is legally required.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        A parent or lawful guardian who believes that a child has submitted personal data through PrepareKora may contact us using the email address in Section 13.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">11. Data security and personal data breaches</h2>
+      <p class="muted-text">
+        We take steps intended to protect personal data against unauthorised access, disclosure, alteration, loss or misuse. The measures used in the current service include Firebase Authentication for account authentication, server-side authentication and authorisation controls for protected backend operations, an administrator allowlist for restricted administrative operations, and HTTPS for transmission between the Website and supported services.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        We continue to review our technical and organisational safeguards, including access restrictions, database permissions, service-provider arrangements, security monitoring, backups and data-retention practices. We do not claim that every type of record is protected by every possible security measure, and no website, network or storage system can be guaranteed to be completely secure.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        If we become aware of a personal data breach, we will take appropriate steps to investigate, contain and mitigate the incident, and provide notifications to affected individuals and relevant authorities in the form and within the time required by applicable law and rules.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        You should keep your account password confidential, sign out when using a shared device, avoid sharing authentication codes and contact us if you suspect unauthorised access to your account.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">12. Changes to this Privacy Policy</h2>
+      <p class="muted-text">
+        We may update this Privacy Policy when the Website, its features, data-processing activities, service providers or applicable legal requirements change. The latest effective date and last-updated date will be displayed near the beginning of this page. Where a change requires renewed notice or consent under applicable law, we will take the required steps before continuing the affected processing.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        You should review this page periodically to understand how PrepareKora handles personal data.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">13. Contact and grievance redressal</h2>
+      <p class="muted-text">
+        For privacy questions, access or correction requests, consent withdrawal, deletion requests, or privacy-related complaints, contact:
+        <br>
+        <strong>Email:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a>
+        <br>
+        <strong>Privacy and Grievance Contact:</strong> Yadav Subba
+        <br>
+        <strong>Operator:</strong> Yadav Web Technologies, an unregistered business/project name operated by Yadav Subba.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        When contacting us, use the email address associated with your account where possible and provide enough information to identify the relevant account, test or request. Do not send passwords, OTPs, UPI PINs or other security credentials.
+      </p>
+      <p class="muted-text" style="margin-top: 12px;">
+        We will review privacy-related communications and respond within the period required by applicable law. Where the DPDP grievance-response requirement applies, the response period will not exceed ninety days.
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-brand">PrepareKora.in</a>
+      <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/translation.js"></script>
+  <script src="js/nav-dropdown.js"></script>
+  <script>
+    (function () {
+      const y = document.getElementById("currentYear");
+      if (y) y.textContent = new Date().getFullYear();
+      const menuToggle = document.getElementById("menuToggle");
+      const menuPanel = document.getElementById("menuPanel");
+      const menuIcon = document.getElementById("menuIcon");
+      const hamburgerSVG = '<path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>';
+      const closeSVG = '<path d="m6 6 12 12"></path><path d="M18 6 6 18"></path>';
+      function closeMenu() {
+        if (!menuPanel || !menuToggle || !menuIcon) return;
+        menuPanel.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuIcon.innerHTML = hamburgerSVG;
+      }
+      if (menuToggle && menuPanel && menuIcon) {
+        menuToggle.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (menuPanel.classList.contains("open")) closeMenu();
+          else { menuPanel.classList.add("open"); menuToggle.setAttribute("aria-expanded", "true"); menuIcon.innerHTML = closeSVG; }
+        });
+        document.addEventListener("click", function (e) {
+          if (menuPanel.classList.contains("open") && !menuPanel.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+        });
+        menuPanel.querySelectorAll("a").forEach(function (link) { link.addEventListener("click", closeMenu); });
+      }
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+    })();
+  </script>
+
+  <script src="js/firebase-loader.js"></script>
+  <script src="js/student-auth.js"></script>
+  <script src="js/login-modal.js"></script>
 
 </body>
 </html>

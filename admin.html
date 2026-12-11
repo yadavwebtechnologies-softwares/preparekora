@@ -1,652 +1,808 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="PrepareKora.in — Admin dashboard.">
-<title>Admin — PrepareKora.in</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PrepareKora.in — Admin dashboard.">
+  <title>Admin — PrepareKora.in</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<!-- ============================================================
-     ADMIN LAYOUT: SIDEBAR + CONTENT
-     ============================================================ -->
-
-<!-- Loading screen -->
-<section id="adminLoading" class="admin-loading-screen">
-  <div class="spinner"></div>
-</section>
-
-<!-- Login screen -->
-<section id="loginScreen" class="admin-login-screen" hidden>
-  <div class="admin-login-card">
-    <p class="eyebrow">Admin login</p>
-    <h1>Sign in to manage your tests.</h1>
-    <form id="loginForm" novalidate>
-      <div class="form-field">
-        <label for="loginUser" class="form-label">Username</label>
-        <input id="loginUser" type="email" class="form-input" autocomplete="username" maxlength="100">
-      </div>
-      <div class="form-field">
-        <label for="loginPass" class="form-label">Password</label>
-        <input id="loginPass" type="password" class="form-input" autocomplete="current-password" maxlength="200">
-        <p class="form-error" id="loginError" hidden></p>
-      </div>
-      <div class="form-actions">
-        <button class="btn btn-primary" id="loginSubmit" type="submit">Sign in</button>
-      </div>
-    </form>
-  </div>
-</section>
-
-<!-- Dashboard: sidebar + content -->
-<section id="dashboardScreen" class="admin-dashboard" hidden>
-
-  <!-- ==================== SIDEBAR ==================== -->
-  <aside class="admin-sidebar" aria-label="Admin navigation">
-    <div class="admin-sidebar-brand">
-      <a href="index.html" class="admin-brand">Prepare<span>Kora</span></a>
-      <p class="admin-brand-sub">Admin panel</p>
-    </div>
-
-    <nav class="admin-sidebar-nav" aria-label="Admin sections">
-      <a href="#tests" class="admin-nav-link is-active" data-tab="tests">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        <span>My tests</span>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="PrepareKora home">
+        <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
       </a>
-      <a href="#users" class="admin-nav-link" data-tab="users">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-        <span>Users</span>
-      </a>
-      <a href="#live" class="admin-nav-link" data-tab="live">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-8 4 16 2-8h6"/></svg>
-        <span>Live</span>
-      </a>
-      <a href="#premium" class="admin-nav-link" data-tab="premium">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 10l6-1z"/></svg>
-        <span>Premium</span>
-      </a>
-      <a href="#ebooks" class="admin-nav-link" data-tab="ebooks">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 4v16"/></svg>
-        <span>Ebooks</span>
-      </a>
-      <a href="#current-affairs" class="admin-nav-link" data-tab="current-affairs">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
-        <span>Current Affairs</span>
-      </a>
-      <a href="#categories" class="admin-nav-link" data-tab="categories">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
-        <span>Exam Categories</span>
-      </a>
-      <a href="#settings" class="admin-nav-link" data-tab="settings">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>Settings</span>
-      </a>
-    </nav>
-
-    <div class="admin-sidebar-footer">
-      <span class="admin-name-tag">
-        <strong id="adminDisplayName">—</strong>
-      </span>
-      <button class="btn btn-sm" id="signOutBtn" type="button">Sign out</button>
-    </div>
-  </aside>
-
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="admin-content">
-
-    <!-- ========== TESTS PANEL ========== -->
-    <div id="panelTests" class="admin-panel">
-      <div class="admin-panel-header">
-        <div>
-          <h1>My tests</h1>
-          <p class="admin-panel-sub">Create, edit and publish mock tests.</p>
+      <nav class="desktop-nav" aria-label="Desktop navigation">
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+        <a href="admin.html">Administrator</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
         </div>
+        <button
+          class="icon-button"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="menuPanel"
+        >
+          <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+        <a href="admin.html">Administrator</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main class="page-container">
+    <!-- LOADING -->
+    <section id="adminLoading">
+      <div class="loading-state">
+        <div class="spinner"></div>
+      </div>
+    </section>
+    <!-- LOGIN -->
+    <section id="loginScreen" hidden>
+      <div class="card login-card">
+        <p class="eyebrow" data-i18n="adminLogin">Admin login</p>
+        <h1 data-i18n="adminLoginSub">Sign in to manage your tests.</h1>
+        <form id="loginForm" novalidate style="margin-top: 20px;">
+          <div class="form-field">
+            <label for="loginUser" class="form-label" data-i18n="username">Username</label>
+            <input id="loginUser" type="email" class="form-input" autocomplete="username" maxlength="100">
+          </div>
+          <div class="form-field">
+            <label for="loginPass" class="form-label" data-i18n="password">Password</label>
+            <input id="loginPass" type="password" class="form-input" autocomplete="current-password" maxlength="200">
+            <p class="form-error" id="loginError" hidden></p>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="loginSubmit" type="submit" data-i18n="signIn">Sign in</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- DASHBOARD -->
+    <section id="dashboardScreen" hidden>
+      <div class="admin-header">
+        <h1 data-i18n="dashboard">Dashboard</h1>
         <div class="admin-header-actions">
-          <div class="search-input-wrap">
+          <span class="admin-name-tag">
+            <strong id="adminDisplayName">—</strong>
+          </span>
+          <button class="btn btn-sm" id="signOutBtn" type="button" data-i18n="signOut">Sign out</button>
+        </div>
+      </div>
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab is-active" id="tabTests" type="button" role="tab" aria-selected="true" data-i18n="myTests">My tests</button>
+        <button class="admin-tab" id="tabUsers" type="button" role="tab" aria-selected="false">Users</button>
+        <button class="admin-tab" id="tabLive" type="button" role="tab" aria-selected="false">Live</button>
+        <button class="admin-tab" id="tabPremium" type="button" role="tab" aria-selected="false">Premium</button>
+        <button class="admin-tab" id="tabEbooks" type="button" role="tab" aria-selected="false">Ebooks</button>
+        <button class="admin-tab" id="tabSettings" type="button" role="tab" aria-selected="false" data-i18n="settings">Settings</button>
+      </div>
+      <!-- MY TESTS PANEL -->
+      <div id="panelTests">
+        <div class="live-pill-row">
+          <div class="live-pill" id="livePill">
+            <span class="live-dot is-idle" aria-hidden="true"></span>
+            <span class="live-count">0 live now</span>
+            <span class="live-updated"></span>
+            <button class="btn btn-sm live-refresh" id="liveRefreshBtn" type="button" aria-label="Refresh live count">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+                <path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"></path>
+                <path d="M3 21v-5h5"></path>
+              </svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div class="admin-header-actions" style="margin-bottom: 16px; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <div class="search-input-wrap" style="flex: 1; min-width: 200px; max-width: 320px;">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="10.8" cy="10.8" r="6.8"></circle>
               <path d="m16 16 4.5 4.5"></path>
             </svg>
             <input type="search" id="testsSearchInput" placeholder="Search tests..." autocomplete="off" aria-label="Search tests">
           </div>
-          <button class="btn btn-primary btn-sm" id="newTestBtn" type="button">New test</button>
+          <button class="btn btn-primary btn-sm" id="newTestBtn" type="button" data-i18n="newTest">New test</button>
+        </div>
+        <div id="testsLoading" class="loading-overlay is-hidden" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+        <div id="testsEmpty" class="empty-state" hidden data-i18n="noTests">No tests yet. Create your first test.</div>
+        <div class="admin-test-list" id="testsList" hidden></div>
+        <nav class="pagination" id="testsPagination" aria-label="Tests pages" hidden>
+          <button class="pagination-btn" id="testsPrev" type="button" data-i18n="prevPage">Previous</button>
+          <span class="pagination-info" id="testsPageInfo"></span>
+          <button class="pagination-btn" id="testsNext" type="button" data-i18n="nextPage">Next</button>
+        </nav>
+      </div>
+
+      <!-- LIVE ANALYTICS PANEL -->
+      <div id="panelLive" hidden>
+        <div class="live-pill-row">
+          <div class="live-pill" id="anPill">
+            <span class="live-dot is-idle" aria-hidden="true"></span>
+            <span class="live-count" id="anLiveCount">0 live tabs</span>
+            <span class="live-updated" id="anUpdated"></span>
+            <button class="btn btn-sm live-refresh" id="anRefreshBtn" type="button" aria-label="Refresh analytics">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+                <path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"></path>
+                <path d="M3 21v-5h5"></path>
+              </svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div class="loading-overlay is-hidden" id="anLoading" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+        <div class="an-grid">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Active pages</h2></div>
+            <div id="anPages"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Devices</h2></div>
+            <div id="anDevices"></div>
+          </div>
+        </div>
+        <div class="an-grid">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Language</h2></div>
+            <div id="anLanguages"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Recent events</h2></div>
+            <div id="anEvents"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 16px;">
+          <div class="card-head">
+            <h2 class="card-title">Today</h2>
+            <p class="card-sub" id="anTodaySub">—</p>
+          </div>
+          <div class="an-today-row" id="anToday"></div>
+          <div class="an-chart-wrap">
+            <canvas class="an-chart-canvas" id="anChartCanvas" width="800" height="120"></canvas>
+          </div>
         </div>
       </div>
 
-      <div class="live-pill-row">
-        <div class="live-pill" id="livePill">
-          <span class="live-dot is-idle" aria-hidden="true"></span>
-          <span class="live-count">0 live now</span>
-          <span class="live-updated"></span>
-          <button class="btn btn-sm live-refresh" id="liveRefreshBtn" type="button" aria-label="Refresh live count">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg>
-            Refresh
-          </button>
-        </div>
-      </div>
-
-      <div id="testsLoading" class="loading-overlay is-hidden" aria-hidden="true"><div class="spinner"></div></div>
-      <div id="testsEmpty" class="empty-state" hidden>No tests yet. Create your first test.</div>
-      <div class="admin-test-list" id="testsList" hidden></div>
-      <nav class="pagination" id="testsPagination" aria-label="Tests pages" hidden>
-        <button class="pagination-btn" id="testsPrev" type="button">Previous</button>
-        <span class="pagination-info" id="testsPageInfo"></span>
-        <button class="pagination-btn" id="testsNext" type="button">Next</button>
-      </nav>
-    </div>
-
-    <!-- ========== USERS PANEL ========== -->
-    <div id="panelUsers" class="admin-panel" hidden>
-      <div class="admin-panel-header">
-        <div>
-          <h1>Users</h1>
-          <p class="admin-panel-sub">Manage student accounts.</p>
-        </div>
-        <div class="admin-header-actions">
-          <div class="search-input-wrap">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      <!-- USERS PANEL -->
+      <div id="panelUsers" hidden>
+        <div class="admin-header-actions" style="margin-bottom: 16px; gap: 8px; flex-wrap: wrap;">
+          <div class="search-input-wrap" style="flex: 1; min-width: 200px; max-width: 320px;">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg>
             <input type="search" id="usersSearchInput" placeholder="Search by name, email, or WhatsApp" autocomplete="off" aria-label="Search users">
           </div>
-          <select id="usersStatusFilter" class="form-input" style="max-width: 160px; height: 38px;">
+          <select id="usersStatusFilter" class="form-input" style="max-width: 160px; height: 43px;">
             <option value="">All users</option>
             <option value="active">Active only</option>
             <option value="disabled">Disabled only</option>
             <option value="new">New (last 24h)</option>
           </select>
         </div>
-      </div>
-      <div class="loading-overlay is-hidden" id="usersLoading" aria-hidden="true"><div class="spinner"></div></div>
-      <div class="empty-state" id="usersEmpty" hidden>No users yet.</div>
-      <div class="submissions-table-wrap" id="usersTableWrap" hidden>
-        <table class="submissions-table">
-          <thead>
-            <tr><th>Name</th><th>Email</th><th>WhatsApp</th><th>Joined</th><th>Status</th><th>Actions</th></tr>
-          </thead>
-          <tbody id="usersTableBody"></tbody>
-        </table>
-      </div>
-      <nav class="pagination" id="usersPagination" aria-label="Users pages" hidden>
-        <button class="pagination-btn" id="usersPrev" type="button">Previous</button>
-        <span class="pagination-info" id="usersPageInfo"></span>
-        <button class="pagination-btn" id="usersNext" type="button">Next</button>
-      </nav>
-    </div>
-
-    <!-- ========== LIVE PANEL ========== -->
-    <div id="panelLive" class="admin-panel" hidden>
-      <div class="admin-panel-header">
-        <div>
-          <h1>Live analytics</h1>
-          <p class="admin-panel-sub">Real-time activity on the site.</p>
+        <div class="loading-overlay is-hidden" id="usersLoading" aria-hidden="true">
+          <div class="spinner"></div>
         </div>
-      </div>
-      <div class="live-pill-row">
-        <div class="live-pill" id="anPill">
-          <span class="live-dot is-idle" aria-hidden="true"></span>
-          <span class="live-count" id="anLiveCount">0 live tabs</span>
-          <span class="live-updated" id="anUpdated"></span>
-          <button class="btn btn-sm live-refresh" id="anRefreshBtn" type="button" aria-label="Refresh analytics">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg>
-            Refresh
-          </button>
+        <div class="empty-state" id="usersEmpty" hidden>No users yet.</div>
+        <div class="submissions-table-wrap" id="usersTableWrap" hidden>
+          <table class="submissions-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>WhatsApp</th>
+                <th>Joined</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
         </div>
-      </div>
-      <div class="loading-overlay is-hidden" id="anLoading" aria-hidden="true"><div class="spinner"></div></div>
-      <div class="an-grid">
-        <div class="card"><div class="card-head"><h2 class="card-title">Active pages</h2></div><div id="anPages"></div></div>
-        <div class="card"><div class="card-head"><h2 class="card-title">Devices</h2></div><div id="anDevices"></div></div>
-      </div>
-      <div class="an-grid">
-        <div class="card"><div class="card-head"><h2 class="card-title">Language</h2></div><div id="anLanguages"></div></div>
-        <div class="card"><div class="card-head"><h2 class="card-title">Recent events</h2></div><div id="anEvents"></div></div>
-      </div>
-      <div class="card" style="margin-top: 16px;">
-        <div class="card-head"><h2 class="card-title">Today</h2><p class="card-sub" id="anTodaySub">—</p></div>
-        <div class="an-today-row" id="anToday"></div>
-        <div class="an-chart-wrap"><canvas class="an-chart-canvas" id="anChartCanvas" width="800" height="120"></canvas></div>
-      </div>
-    </div>
-
-    <!-- ========== PREMIUM PANEL ========== -->
-    <div id="panelPremium" class="admin-panel" hidden>
-      <div class="admin-panel-header">
-        <div>
-          <h1>Premium</h1>
-          <p class="admin-panel-sub">Review premium requests and manage members.</p>
-        </div>
-        <div class="admin-header-actions">
-          <a href="premium-settings.html" class="btn btn-sm">Premium settings</a>
-        </div>
+        <nav class="pagination" id="usersPagination" aria-label="Users pages" hidden>
+          <button class="pagination-btn" id="usersPrev" type="button">Previous</button>
+          <span class="pagination-info" id="usersPageInfo"></span>
+          <button class="pagination-btn" id="usersNext" type="button">Next</button>
+        </nav>
       </div>
 
-      <div class="admin-tabs" role="tablist">
-        <button class="admin-tab is-active" id="premTabPending" type="button" role="tab" aria-selected="true">Pending</button>
-        <button class="admin-tab" id="premTabRejected" type="button" role="tab" aria-selected="false">Rejected</button>
-        <button class="admin-tab" id="premTabMembers" type="button" role="tab" aria-selected="false">Members</button>
-      </div>
-
-      <div id="premMembersControls" style="display:none; margin-bottom:14px;">
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:end;">
-          <div class="form-field" style="flex:1; min-width:200px;">
-            <label class="form-label" for="premMembersSearch">Search members</label>
-            <input type="search" class="form-input" id="premMembersSearch" placeholder="Search name, email, WhatsApp or UID..." maxlength="100">
-          </div>
-          <div class="form-field" style="min-width:150px;">
-            <label class="form-label" for="premMembersFilter">Status</label>
-            <select class="form-input" id="premMembersFilter">
-              <option value="all">All members</option>
-              <option value="active">Active</option>
-              <option value="expired">Expired</option>
-            </select>
-          </div>
+      <!-- SETTINGS PANEL -->
+      <div id="panelSettings" hidden>
+        <div class="loading-overlay is-hidden" id="settingsLoading" aria-hidden="true">
+          <div class="spinner"></div>
         </div>
-      </div>
-
-      <div class="loading-overlay is-hidden" id="premLoading" aria-hidden="true"><div class="spinner"></div></div>
-      <div class="empty-state" id="premEmpty" hidden>No requests.</div>
-      <div class="submissions-table-wrap" id="premTableWrap" hidden>
-        <table class="submissions-table">
-          <thead><tr id="premTableHead"></tr></thead>
-          <tbody id="premTableBody"></tbody>
-        </table>
-      </div>
-      <div id="premMembersPagination" style="display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:14px;">
-        <span id="premMembersPageInfo" class="form-hint"></span>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-sm" id="premMembersPrev" type="button">Previous</button>
-          <button class="btn btn-sm" id="premMembersNext" type="button">Next</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========== EBOOKS PANEL ========== -->
-    <div id="panelEbooks" class="admin-panel" hidden>
-      <div class="admin-panel-header">
-        <div>
-          <h1>Ebooks</h1>
-          <p class="admin-panel-sub">Manage ebooks and guidebooks.</p>
-        </div>
-        <div class="admin-header-actions">
-          <button class="btn btn-primary btn-sm" id="ebookNewBtn" type="button">+ New Ebook</button>
-        </div>
-      </div>
-
-      <div id="ebookListPanel">
-        <div class="empty-state" id="ebookListEmpty" hidden>No ebooks yet.</div>
-        <div id="ebookListWrap"></div>
-      </div>
-
-      <div id="ebookEditPanel" hidden>
-        <div class="admin-panel-header">
-          <div>
-            <h1 id="ebookEditorHeading">Edit Ebook</h1>
-          </div>
-          <div class="admin-header-actions">
-            <button class="btn btn-sm" id="ebookBackBtn" type="button">Back to List</button>
-            <button class="btn btn-primary btn-sm" id="ebookSaveBtn" type="button">Save</button>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom: 14px;">
-          <div class="editor-grid-2">
-            <div class="form-field"><label class="form-label">ID (unique, a-z 0-9 - _)</label><input class="form-input" id="ebookFieldId" type="text" maxlength="60"></div>
-            <div class="form-field"><label class="form-label">Slug (optional)</label><input class="form-input" id="ebookFieldSlug" type="text" maxlength="80"></div>
-          </div>
-          <div class="form-field"><label class="form-label">Title</label><input class="form-input" id="ebookFieldTitle" type="text" maxlength="200"></div>
-          <div class="form-field"><label class="form-label">Description</label><textarea class="form-textarea" id="ebookFieldDesc" style="min-height:100px;" maxlength="5000"></textarea></div>
-          <div class="editor-grid-2" style="grid-template-columns: 1fr 1fr 1fr;">
-            <div class="form-field"><label class="form-label">Price (₹)</label><input class="form-input" id="ebookFieldPrice" type="number" min="0" step="1"></div>
-            <div class="form-field"><label class="form-label">Original Price (₹)</label><input class="form-input" id="ebookFieldOrigPrice" type="number" min="0" step="1"></div>
-            <div class="form-field"><label class="form-label">Display Order</label><input class="form-input" id="ebookFieldOrder" type="number" min="0" step="1"></div>
-          </div>
-          <div class="form-field"><label class="form-label">Category (optional)</label><input class="form-input" id="ebookFieldCategory" type="text" maxlength="60" placeholder="e.g. ADRE, APSC"></div>
-        </div>
-
-        <div class="card" style="margin-bottom: 14px;">
-          <div class="card-head"><h2 class="card-title">Cover Image</h2></div>
-          <p class="form-hint" style="margin: 0 0 10px;">JPG/PNG/WebP · Max 120 KB. Path auto: <code>assets/images/ebooks/&lt;filename&gt;</code></p>
-          <div class="form-field"><label class="form-label">Filename</label><input class="form-input" id="ebookFieldCoverName" type="text" placeholder="e.g. adre-guide.jpg" maxlength="60"></div>
-          <div class="form-field"><label class="form-label">Upload file</label><input type="file" id="ebookCoverFile" accept="image/jpeg,image/png,image/webp"><p class="form-hint" id="ebookUploadProgress"></p></div>
-          <div class="form-field"><label class="form-label">Cover path (auto-filled after upload)</label><input class="form-input" id="ebookFieldCover" type="text" maxlength="300" readonly></div>
-          <div id="ebookCoverPreview" style="margin-top: 10px;"></div>
-        </div>
-
-        <div class="card" style="margin-bottom: 14px;">
-          <div class="card-head">
-            <h2 class="card-title">Content Sections</h2>
-            <button class="btn btn-sm" id="ebookAddSectionBtn" type="button">+ Add Section</button>
-          </div>
-          <div id="ebookSectionsWrap"></div>
-        </div>
-
-        <p class="form-error" id="ebookEditorError" hidden></p>
-      </div>
-    </div>
-
-    <!-- ========== CURRENT AFFAIRS PANEL ========== -->
-    <div id="panelCurrentAffairs" class="admin-panel" hidden>
-      <div class="admin-panel-header">
-        <div>
-          <h1>Current Affairs</h1>
-          <p class="admin-panel-sub">Add daily current affairs cards.</p>
-        </div>
-        <div class="admin-header-actions">
-          <button class="btn btn-primary btn-sm" id="caNewBtn" type="button">+ New Card</button>
-        </div>
-      </div>
-      <div class="ca-layout">
-        <aside class="ca-calendar" id="caCalendar" aria-label="Date picker"></aside>
-        <div class="ca-cards-area">
-          <div class="loading-overlay is-hidden" id="caLoading" aria-hidden="true"><div class="spinner"></div></div>
-          <div class="empty-state" id="caEmpty" hidden>No cards for this date.</div>
-          <div id="caCardsList"></div>
-        </div>
-      </div>
-
-      <div id="caEditPanel" class="ca-edit-panel" hidden>
-        <div class="admin-panel-header">
-          <h1 id="caEditorHeading">New Card</h1>
-          <div class="admin-header-actions">
-            <button class="btn btn-sm" id="caBackBtn" type="button">Back to List</button>
-            <button class="btn btn-primary btn-sm" id="caSaveBtn" type="button">Save</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="editor-grid-2">
-            <div class="form-field"><label class="form-label">Date</label><input class="form-input" id="caFieldDate" type="date"></div>
-            <div class="form-field"><label class="form-label">Badge type</label>
-              <select class="form-input" id="caFieldBadgeType">
-                <option value="">None</option>
-                <option value="red">Red (Top story)</option>
-                <option value="gold">Gold (Editorial)</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-field"><label class="form-label">Badge text</label><input class="form-input" id="caFieldBadge" type="text" maxlength="40"></div>
-          <div class="form-field"><label class="form-label">Title</label><input class="form-input" id="caFieldTitle" type="text" maxlength="200"></div>
-          <div class="form-field"><label class="form-label">Description</label><textarea class="form-textarea" id="caFieldDescription" style="min-height:80px;" maxlength="500"></textarea></div>
-          <div class="form-field"><label class="form-label">Content</label><textarea class="form-textarea" id="caFieldContent" style="min-height:200px;" maxlength="8000"></textarea></div>
-          <div class="editor-grid-2">
-            <div class="form-field"><label class="form-label">Read time</label><input class="form-input" id="caFieldReadTime" type="text" placeholder="e.g. 5 min read" maxlength="30"></div>
-            <div class="form-field"><label class="form-label">Link (optional)</label><input class="form-input" id="caFieldHref" type="text" maxlength="300"></div>
-          </div>
-          <div class="form-field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="caFieldWide" style="width:18px;height:18px;accent-color:var(--accent);"> <span>Wide card (spans 2 columns)</span></label></div>
-          <div class="form-field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="caFieldPublished" style="width:18px;height:18px;accent-color:var(--accent);"> <span>Published</span></label></div>
-          <p class="form-error" id="caEditorError" hidden></p>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========== EXAM CATEGORIES PANEL ========== -->
-    <div id="panelCategories" class="admin-panel" hidden>
-      <div class="admin-panel-header">
-        <div>
-          <h1>Exam Categories</h1>
-          <p class="admin-panel-sub">Configure the 6 exam categories shown on the homepage.</p>
-        </div>
-        <div class="admin-header-actions">
-          <button class="btn btn-primary btn-sm" id="catAddBtn" type="button">+ Add Category</button>
-        </div>
-      </div>
-      <div class="loading-overlay is-hidden" id="catLoading" aria-hidden="true"><div class="spinner"></div></div>
-      <div id="catList"></div>
-      <p class="form-error" id="catError" hidden></p>
-      <div class="form-actions">
-        <button class="btn btn-primary" id="catSaveBtn" type="button">Save</button>
-      </div>
-    </div>
-
-    <!-- ========== SETTINGS PANEL ========== -->
-    <div id="panelSettings" class="admin-panel" hidden>
-      <div class="admin-panel-header">
-        <div>
-          <h1>Settings</h1>
-          <p class="admin-panel-sub">Site configuration and preferences.</p>
-        </div>
-      </div>
-
-      <div class="loading-overlay is-hidden" id="settingsLoading" aria-hidden="true"><div class="spinner"></div></div>
-
-      <div class="card" style="max-width: 520px;">
-        <h2 style="margin: 0 0 12px; font-size: 17px;">Daily test quota</h2>
-        <p class="form-hint" style="margin: 0 0 14px;">How many non-free tests a logged-in free user can attempt per day (resets midnight IST). Free tests remain unlimited.</p>
-        <div class="form-field">
-          <label class="form-label" for="trialQuotaInput">Tests per day per user</label>
-          <input id="trialQuotaInput" type="number" class="form-input" min="0" max="20" step="1" value="1">
-        </div>
-        <div class="form-actions">
-          <button class="btn btn-primary" id="saveTrialQuotaBtn" type="button">Save</button>
-        </div>
-        <p class="form-error" id="trialQuotaError" hidden></p>
-      </div>
-
-      <div class="card" style="max-width: 520px; margin-top: 16px;">
-        <h2 style="margin: 0 0 12px; font-size: 17px;">Assamese website font</h2>
-        <p class="form-hint" style="margin: 0 0 14px;">Choose the font used for Assamese text throughout PrepareKora. English text remains unchanged.</p>
-        <div class="form-field">
-          <label class="form-label" for="assameseFontSelect">Select Assamese font</label>
-          <select id="assameseFontSelect" class="form-input">
-            <option value="jyotirupa">Jyotirupa</option>
-            <option value="rangmon">Rangmon</option>
-          </select>
-          <div id="assameseFontPreview" style="margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 18px;">অসমৰ প্ৰস্তুতি আৰু শিক্ষা</div>
-        </div>
-        <div class="form-actions">
-          <button class="btn btn-primary" id="saveAssameseFontBtn" type="button">Save font</button>
-        </div>
-        <p class="form-error" id="assameseFontError" hidden></p>
-      </div>
-
-      <div class="card" style="max-width: 520px; margin-top: 16px;">
-        <h2 style="margin: 0 0 12px; font-size: 17px;">Display name</h2>
-        <form id="settingsForm" novalidate>
+        <div class="card" style="max-width: 480px;">
+          <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">Daily test quota</h2>
+          <p class="form-hint" style="margin: 0 0 14px;">How many non-free tests a logged-in free user can attempt per day (resets midnight IST). Free tests remain unlimited. Re-attempts of the same test on the same day do not count.</p>
           <div class="form-field">
-            <label for="displayNameInput" class="form-label">Display name</label>
-            <input id="displayNameInput" type="text" class="form-input" maxlength="60">
-            <p class="form-hint">Prefix "Sir" is added automatically on test cards.</p>
-            <p class="form-error" id="displayNameError" hidden></p>
+            <label class="form-label" for="trialQuotaInput">Tests per day per user</label>
+            <input id="trialQuotaInput" type="number" class="form-input" min="0" max="20" step="1" value="1">
           </div>
           <div class="form-actions">
-            <button class="btn btn-primary" id="saveNameBtn" type="submit">Save</button>
+            <button class="btn btn-primary" id="saveTrialQuotaBtn" type="button">Save</button>
           </div>
-        </form>
-      </div>
-    </div>
-
-  </main>
-</section>
-
-<!-- ============================================================
-     EDITOR SCREEN (full-width, replaces dashboard)
-     ============================================================ -->
-<section id="editorScreen" class="admin-dashboard admin-editor" hidden>
-  <aside class="admin-sidebar">
-    <div class="admin-sidebar-brand">
-      <a href="#" id="editorBackBtn" class="admin-brand">← Back to tests</a>
-    </div>
-    <div class="admin-sidebar-footer">
-      <span class="admin-name-tag"><strong id="editorAdminName">—</strong></span>
-    </div>
-  </aside>
-  <main class="admin-content">
-    <div class="admin-panel-header">
-      <h1 id="editorHeading">New test</h1>
-      <div class="admin-header-actions">
-        <button class="btn btn-sm" id="saveDraftBtn" type="button">Save draft</button>
-        <button class="btn btn-primary btn-sm" id="publishBtn" type="button">Publish now</button>
-      </div>
-    </div>
-    <div class="editor-layout">
-      <div class="editor-card">
-        <h2>Test details</h2>
-        <div class="editor-grid-2">
-          <div class="form-field"><label for="editorTitle" class="form-label">Test title</label><input id="editorTitle" type="text" class="form-input" maxlength="200"></div>
-          <div class="form-field"><label for="editorMinutes" class="form-label">Duration (minutes)</label><input id="editorMinutes" type="number" class="form-input" min="1" max="180" step="1"></div>
+          <p class="form-error" id="trialQuotaError" hidden></p>
         </div>
-        <div class="form-field" style="margin-top: 12px;">
-          <label for="editorExam" class="form-label">Exam (optional)</label>
-          <input id="editorExam" type="text" class="form-input" maxlength="30" placeholder="e.g. ADRE, APSC, Assam Police">
-          <p class="form-hint">Shown as a badge on the test card.</p>
+                <div class="card" style="max-width: 480px; margin-top: 16px;">
+
+          <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">
+            Assamese Website Font
+          </h2>
+
+          <p class="form-hint" style="margin: 0 0 14px;">
+            Choose the font used for Assamese text throughout PrepareKora.
+            English text will remain unchanged.
+          </p>
+
+          <div class="form-field">
+            <label class="form-label" for="assameseFontSelect">
+              Select Assamese font
+            </label>
+
+            <select id="assameseFontSelect" class="form-input">
+              <option value="jyotirupa">Jyotirupa</option>
+              <option value="rangmon">Rangmon</option>
+            </select>
+
+            <div id="assameseFontPreview"
+                 style="margin-top: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 18px; font-weight: 400;">
+              অসমৰ প্ৰস্তুতি আৰু শিক্ষা
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary"
+                    id="saveAssameseFontBtn"
+                    type="button">
+              Save Font
+            </button>
+          </div>
+
+          <p class="form-error" id="assameseFontError" hidden></p>
+
         </div>
-        <label class="form-field" style="margin-top: 16px; display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
-          <input id="editorHideResult" type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0;">
-          <div><span class="form-label" style="margin: 0;">Hide result page after submit</span><p class="form-hint" style="margin: 4px 0 0;">Students see a "submitted" message instead of their score.</p></div>
-        </label>
-      </div>
-      <div class="editor-card">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;">
-          <h2 style="margin: 0;">Questions</h2>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn btn-sm" id="importJsonBtn" type="button">Import JSON</button>
-            <button class="btn btn-sm" id="addQuestionBtn" type="button">Add question</button>
+        <div class="card" style="max-width: 480px; margin-top: 16px;">
+          <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">Premium Profile Style</h2>
+          <p class="form-hint" style="margin: 0 0 14px;">Colors for premium user profile icon, text shimmer, and avatar ring.</p>
+          <div class="form-field">
+            <label class="form-label">Mode</label>
+            <div style="display: flex; gap: 10px;">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="radio" name="premMode" value="auto" checked>
+                <span style="font-size: 13px;">Auto (by day)</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="radio" name="premMode" value="manual">
+                <span style="font-size: 13px;">Manual</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Preview</label>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);">
+              <span id="premPreviewAvatar" style="width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 600; background: #222222; color: #ffffff;">P</span>
+              <span id="premPreviewName" style="font-size: 14px; font-weight: 600;">Premium User</span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Manual colors (3 hex)</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="color" id="premColor1" style="width: 60px; height: 40px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;" value="#FFD700">
+              <input type="color" id="premColor2" style="width: 60px; height: 40px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;" value="#FFF8DC">
+              <input type="color" id="premColor3" style="width: 60px; height: 40px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;" value="#DAA520">
+            </div>
+            <p class="form-hint">Used only in Manual mode.</p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="premSpeedSelect">Animation speed</label>
+            <select id="premSpeedSelect" class="form-input" style="max-width: 200px;">
+              <option value="slow">Slow (8s)</option>
+              <option value="medium" selected>Medium (4s)</option>
+              <option value="fast">Fast (2s)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="premPalette">Palette</label>
+            <select id="premPalette" class="form-input" style="max-width: 260px;">
+              <option value="gold">Gold (premium classic)</option>
+              <option value="rainbow">Rainbow (vibrant)</option>
+              <option value="ocean">Ocean (blue waves)</option>
+              <option value="sunset">Sunset (orange-pink)</option>
+              <option value="forest">Forest (green)</option>
+              <option value="candy">Candy (pink-purple)</option>
+              <option value="custom">Custom (use colors above)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="premRotationEnabled" checked style="width: 18px; height: 18px; accent-color: var(--accent);">
+              <span style="font-size: 13px; font-weight: 500;">Enable color rotation</span>
+            </label>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="premRotationSpeed">Rotation speed (seconds per cycle)</label>
+            <input type="number" id="premRotationSpeed" class="form-input" min="1" max="20" step="1" value="4" style="max-width: 120px;">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="premTransitionSpeed">Transition smoothness (0.2 – 3 s)</label>
+            <input type="number" id="premTransitionSpeed" class="form-input" min="0.2" max="3" step="0.1" value="0.8" style="max-width: 120px;">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="premIntensity">Intensity (0.5 – 2.0)</label>
+            <input type="range" id="premIntensity" min="0.5" max="2" step="0.1" value="1" style="width: 100%; max-width: 260px;">
+            <span id="premIntensityVal" style="font-size: 12px; color: var(--muted);">1.0</span>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="savePremStyleBtn" type="button">Save Style</button>
+          </div>
+          <p class="form-error" id="premStyleError" hidden></p>
+        </div>
+        <div class="card" style="max-width: 480px; margin-top: 16px;">
+          <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">Premium Expiry Notifications</h2>
+          <p class="form-hint" style="margin: 0 0 14px;">Show a renew banner on the student dashboard before premium expires.</p>
+          <div class="form-field">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="premNotifEnabled" style="width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer;">
+              <span style="font-size: 13px; font-weight: 500;">Enable expiry notifications</span>
+            </label>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="premNotifAdvance">Advance notice (days)</label>
+            <input type="number" id="premNotifAdvance" class="form-input" min="1" max="30" step="1" value="3" style="max-width: 120px;">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="premNotifMax">Max alerts per day</label>
+            <input type="number" id="premNotifMax" class="form-input" min="1" max="10" step="1" value="1" style="max-width: 120px;">
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="savePremNotifBtn" type="button">Save Notifications</button>
+          </div>
+          <p class="form-error" id="premNotifError" hidden></p>
+        </div>
+        <div class="card" style="max-width: 480px; margin-top: 16px;">
+          <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">Premium Customization</h2>
+          <p class="form-hint" style="margin: 0 0 14px;">Edit premium plans, prices, WhatsApp number, and payment instructions from a dedicated page.</p>
+          <div class="form-actions">
+            <a href="premium-settings.html" class="btn btn-primary">Open Premium Customization</a>
           </div>
         </div>
-        <div id="questionsContainer"></div>
-        <p class="form-error" id="editorError" hidden></p>
+        <div class="card" style="max-width: 480px; margin-top: 16px;">
+          <h2 style="margin: 0 0 16px; font-size: 15px; font-weight: 600;">
+            <span data-i18n="displayName">Display name</span>
+          </h2>
+          <form id="settingsForm" novalidate>
+            <div class="form-field">
+              <label for="displayNameInput" class="form-label" data-i18n="displayName">Display name</label>
+              <input id="displayNameInput" type="text" class="form-input" maxlength="60">
+              <p class="form-hint">Prefix "Sir" is added automatically on test cards and result images.</p>
+              <p class="form-error" id="displayNameError" hidden></p>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="saveNameBtn" type="submit" data-i18n="save">Save</button>
+            </div>
+          </form>
+        </div>
       </div>
-    </div>
-  </main>
-</section>
 
-<!-- ============================================================
-     SUBMISSIONS SCREEN
-     ============================================================ -->
-<section id="submissionsScreen" class="admin-dashboard admin-editor" hidden>
-  <aside class="admin-sidebar">
-    <div class="admin-sidebar-brand">
-      <a href="#" id="submissionsBackBtn" class="admin-brand">← Back to tests</a>
-    </div>
-  </aside>
-  <main class="admin-content">
-    <div class="admin-panel-header">
-      <h1 id="submissionsHeading">Submissions</h1>
-    </div>
-    <div class="admin-tabs">
-      <button class="admin-tab is-active" id="tabSubmitted" type="button">Submitted</button>
-      <button class="admin-tab" id="tabPending" type="button">Pending</button>
-    </div>
-    <div id="panelSubmitted">
-      <div class="loading-overlay is-hidden" id="submittedLoading" aria-hidden="true"><div class="spinner"></div></div>
-      <div class="empty-state" id="submittedEmpty" hidden>No submissions yet.</div>
-      <div class="submissions-table-wrap" id="submittedTableWrap" hidden>
-        <table class="submissions-table">
-          <thead><tr><th>Name</th><th>Score</th><th>%</th><th>Time</th><th>Date</th></tr></thead>
-          <tbody id="submittedTableBody"></tbody>
-        </table>
+            <!-- EBOOKS PANEL -->
+      <div id="panelEbooks" hidden>
+
+        <div id="ebookListPanel">
+          <div class="admin-header-actions" style="margin-bottom: 14px;">
+            <button class="btn btn-primary btn-sm" id="ebookNewBtn" type="button">+ New Ebook</button>
+          </div>
+          <div class="empty-state" id="ebookListEmpty" hidden>No ebooks yet.</div>
+          <div id="ebookListWrap"></div>
+        </div>
+
+        <div id="ebookEditPanel" hidden>
+          <div class="admin-header">
+            <h1 id="ebookEditorHeading">Edit Ebook</h1>
+            <div class="admin-header-actions">
+              <button class="btn btn-sm" id="ebookBackBtn" type="button">Back to List</button>
+              <button class="btn btn-primary btn-sm" id="ebookSaveBtn" type="button">Save</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 14px;">
+            <div class="editor-grid-2">
+              <div class="form-field">
+                <label class="form-label">ID (unique, a-z 0-9 - _)</label>
+                <input class="form-input" id="ebookFieldId" type="text" maxlength="60">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Slug (optional)</label>
+                <input class="form-input" id="ebookFieldSlug" type="text" maxlength="80">
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Title</label>
+              <input class="form-input" id="ebookFieldTitle" type="text" maxlength="200">
+            </div>
+            <div class="form-field">
+              <label class="form-label">Description</label>
+              <textarea class="form-input" id="ebookFieldDesc" style="height: auto; min-height: 100px; padding: 10px 12px; font-size: 13px; line-height: 1.55; resize: vertical;" maxlength="5000"></textarea>
+            </div>
+            <div class="editor-grid-2" style="grid-template-columns: 1fr 1fr 1fr;">
+              <div class="form-field">
+                <label class="form-label">Price (₹)</label>
+                <input class="form-input" id="ebookFieldPrice" type="number" min="0" step="1">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Original Price (₹)</label>
+                <input class="form-input" id="ebookFieldOrigPrice" type="number" min="0" step="1">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Display Order</label>
+                <input class="form-input" id="ebookFieldOrder" type="number" min="0" step="1">
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Category (optional)</label>
+              <input class="form-input" id="ebookFieldCategory" type="text" maxlength="60" placeholder="e.g. ADRE, APSC">
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 14px;">
+            <div class="card-head">
+              <h2 class="card-title">Cover Image</h2>
+            </div>
+            <p class="form-hint" style="margin: 0 0 10px;">JPG/PNG/WebP · Max 120 KB. Path auto: <code>assets/images/ebooks/&lt;filename&gt;</code></p>
+            <div class="form-field">
+              <label class="form-label">Filename</label>
+              <input class="form-input" id="ebookFieldCoverName" type="text" placeholder="e.g. adre-guide.jpg" maxlength="60">
+            </div>
+            <div class="form-field">
+              <label class="form-label">Upload file</label>
+              <input type="file" id="ebookCoverFile" accept="image/jpeg,image/png,image/webp">
+              <p class="form-hint" id="ebookUploadProgress"></p>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Cover path (auto-filled after upload)</label>
+              <input class="form-input" id="ebookFieldCover" type="text" maxlength="300" readonly>
+            </div>
+            <div id="ebookCoverPreview" style="margin-top: 10px;"></div>
+          </div>
+
+          <div class="card" style="margin-bottom: 14px;">
+            <div class="card-head">
+              <h2 class="card-title">Content Sections</h2>
+              <button class="btn btn-sm" id="ebookAddSectionBtn" type="button">+ Add Section</button>
+            </div>
+            <div id="ebookSectionsWrap"></div>
+          </div>
+
+          <p class="form-error" id="ebookEditorError" hidden></p>
+        </div>
+
       </div>
-      <nav class="pagination" id="submittedPagination" hidden>
-        <button class="pagination-btn" id="submittedPrev" type="button">Previous</button>
-        <span class="pagination-info" id="submittedPageInfo"></span>
-        <button class="pagination-btn" id="submittedNext" type="button">Next</button>
-      </nav>
-    </div>
-    <div id="panelPending" hidden>
-      <div class="loading-overlay is-hidden" id="pendingLoading" aria-hidden="true"><div class="spinner"></div></div>
-      <div class="empty-state" id="pendingEmpty" hidden>No pending attempts.</div>
-      <div class="submissions-table-wrap" id="pendingTableWrap" hidden>
-        <table class="submissions-table">
-          <thead><tr><th>Name</th><th>Status</th><th>Started</th><th>Elapsed</th></tr></thead>
-          <tbody id="pendingTableBody"></tbody>
-        </table>
-      </div>
-      <nav class="pagination" id="pendingPagination" hidden>
-        <button class="pagination-btn" id="pendingPrev" type="button">Previous</button>
-        <span class="pagination-info" id="pendingPageInfo"></span>
-        <button class="pagination-btn" id="pendingNext" type="button">Next</button>
-      </nav>
-    </div>
-  </main>
-</section>
 
-<!-- ============================================================
-     ANALYSIS SCREEN
-     ============================================================ -->
-<section id="analysisScreen" class="admin-dashboard admin-editor" hidden>
-  <aside class="admin-sidebar">
-    <div class="admin-sidebar-brand">
-      <a href="#" id="analysisBackBtn" class="admin-brand">← Back to tests</a>
-    </div>
-  </aside>
-  <main class="admin-content">
-    <div class="loading-overlay is-hidden" id="analysisLoading" aria-hidden="true"><div class="spinner"></div></div>
-    <div class="admin-panel-header">
-      <h1 id="analysisHeading">Analysis</h1>
-      <div class="admin-header-actions">
-        <button class="btn btn-sm" id="analysisExportBtn" type="button">Download CSV</button>
-      </div>
-    </div>
-    <div class="analysis-overview" id="analysisOverview">
-      <div class="analysis-stat"><strong id="anStatSubs">0</strong><span>Submissions</span></div>
-      <div class="analysis-stat"><strong id="anStatAvg">0%</strong><span>Avg score</span></div>
-      <div class="analysis-stat"><strong id="anStatPass">0%</strong><span>Pass rate</span></div>
-      <div class="analysis-stat"><strong id="anStatTime">00:00</strong><span>Avg time</span></div>
-    </div>
-    <div class="analysis-section"><h2 class="analysis-section-title">Score distribution</h2><div id="analysisBuckets"></div></div>
-    <div class="analysis-section"><h2 class="analysis-section-title">Top performers</h2><div id="analysisTopPerformers"></div></div>
-    <div class="analysis-section"><h2 class="analysis-section-title">Toughest 5 questions</h2><div id="analysisToughest"></div></div>
-    <div class="analysis-section">
-      <h2 class="analysis-section-title">All questions</h2>
-      <div id="analysisQuestions"></div>
-      <nav class="pagination" id="analysisPagination" hidden>
-        <button class="pagination-btn" id="analysisPrev" type="button">Previous</button>
-        <span class="pagination-info" id="analysisPageInfo"></span>
-        <button class="pagination-btn" id="analysisNext" type="button">Next</button>
-      </nav>
-    </div>
-  </main>
-</section>
+      <!-- PREMIUM PANEL -->
+      <div id="panelPremium" hidden>
+      <div class="admin-tabs" role="tablist" style="margin-bottom: 16px;">
+          <button class="admin-tab is-active" id="premTabPending" type="button" role="tab" aria-selected="true">Pending</button>
+          <button class="admin-tab" id="premTabRejected" type="button" role="tab" aria-selected="false">Rejected</button>
+          <button class="admin-tab" id="premTabMembers" type="button" role="tab" aria-selected="false">Members</button>
+        </div>
+        <div class="loading-overlay is-hidden" id="premLoading" aria-hidden="true"><div class="spinner"></div></div>
+        <!-- Premium members search and filter -->
+<div id="premMembersControls" style="display:none; margin-bottom:14px;">
+  <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:end;">
 
-<!-- ============================================================
-     MODALS
-     ============================================================ -->
-
-<!-- Logout -->
-<div class="modal-overlay" id="logoutOverlay" role="dialog" aria-modal="true" aria-labelledby="logoutTitle" aria-hidden="true">
-  <div class="modal">
-    <h2 id="logoutTitle">Sign out?</h2>
-    <p class="muted-text">Are you sure you want to sign out of the admin panel?</p>
-    <div class="modal-actions">
-      <button class="btn" id="logoutCancel" type="button">Cancel</button>
-      <button class="btn btn-primary" id="logoutConfirm" type="button">Sign out</button>
+    <div class="form-field" style="flex:1; min-width:200px;">
+      <label class="form-label" for="premMembersSearch">Search members</label>
+      <input
+        type="search"
+        class="form-input"
+        id="premMembersSearch"
+        placeholder="Search name, email, WhatsApp or UID..."
+        maxlength="100"
+      >
     </div>
+
+    <div class="form-field" id="premMembersFilterWrap" style="min-width:150px;">
+      <label class="form-label" for="premMembersFilter">Status</label>
+      <select class="form-input" id="premMembersFilter">
+        <option value="all">All members</option>
+        <option value="active">Active</option>
+        <option value="expired">Expired</option>
+      </select>
+    </div>
+
   </div>
 </div>
+        <div class="empty-state" id="premEmpty" hidden>No requests.</div>
+        <div class="submissions-table-wrap" id="premTableWrap" hidden>
+          <table class="submissions-table">
+            <thead><tr id="premTableHead"></tr></thead>
+            <tbody id="premTableBody"></tbody>
+          </table>
+        </div>
+        <div id="premMembersPagination"
+     style="display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:14px;">
 
-<!-- Analysis: who chose what -->
-<div class="modal-overlay" id="analysisUsersOverlay" role="dialog" aria-modal="true" aria-labelledby="analysisUsersTitle" aria-hidden="true">
-  <div class="modal analysis-users-modal">
-    <h2 id="analysisUsersTitle">Who chose what</h2>
-    <p class="muted-text" id="analysisUsersSub"></p>
-    <div class="form-field" style="margin-top: 12px;"><input type="search" id="analysisUsersSearch" class="form-input" placeholder="Search name..." autocomplete="off"></div>
-    <div id="analysisUsersBody" class="analysis-users-body"></div>
-    <div class="modal-actions"><button class="btn" id="analysisUsersClose" type="button">Close</button></div>
+  <span id="premMembersPageInfo" class="form-hint"></span>
+
+  <div style="display:flex; gap:8px;">
+    <button class="btn btn-sm" id="premMembersPrev" type="button">
+      Previous
+    </button>
+    <button class="btn btn-sm" id="premMembersNext" type="button">
+      Next
+    </button>
   </div>
 </div>
+      </div>
+    </section>
 
-<!-- Generic confirm -->
-<div class="modal-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
-  <div class="modal">
-    <h2 id="confirmTitle">Are you sure?</h2>
-    <p class="muted-text" id="confirmMessage"></p>
-    <div class="modal-actions">
-      <button class="btn" id="confirmCancel" type="button">Cancel</button>
-      <button class="btn btn-primary" id="confirmOk" type="button">Confirm</button>
+    <!-- EDITOR -->
+    <section id="editorScreen" hidden>
+      <div class="admin-header">
+        <h1 id="editorHeading">New test</h1>
+        <div class="admin-header-actions">
+          <button class="btn btn-sm" id="editorBackBtn" type="button" data-i18n="backToTests">Back to tests</button>
+        </div>
+      </div>
+      <div class="editor-actions editor-actions-top">
+        <button class="btn btn-sm" id="saveDraftBtn" type="button" data-i18n="saveDraft">Save draft</button>
+        <button class="btn btn-primary btn-sm" id="publishBtn" type="button" data-i18n="publishNow">Publish now</button>
+      </div>
+      <div class="editor-layout">
+        <div class="editor-card">
+          <h2>Test details</h2>
+          <div class="editor-grid-2">
+            <div class="form-field">
+              <label for="editorTitle" class="form-label" data-i18n="testTitle">Test title</label>
+              <input id="editorTitle" type="text" class="form-input" maxlength="200">
+            </div>
+            <div class="form-field">
+              <label for="editorMinutes" class="form-label" data-i18n="durationMinutes">Duration (minutes)</label>
+              <input id="editorMinutes" type="number" class="form-input" min="1" max="180" step="1">
+            </div>
+          </div>
+          <div class="form-field" style="margin-top: 12px;">
+            <label for="editorExam" class="form-label">Exam (optional)</label>
+            <input id="editorExam" type="text" class="form-input" maxlength="30" placeholder="e.g. ADRE, APSC, Assam Police">
+            <p class="form-hint">Shown as a badge on the test card. Leave blank for no badge.</p>
+          </div>
+          <label class="form-field" style="margin-top: 16px; display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+            <input id="editorHideResult" type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0;">
+            <div>
+              <span class="form-label" style="margin: 0;">Hide result page after submit</span>
+              <p class="form-hint" style="margin: 4px 0 0;">Students will see a "submitted, wait for WhatsApp group" message instead of their score. Admin still sees score in Submissions.</p>
+            </div>
+          </label>
+        </div>
+        <div class="editor-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;">
+            <h2 style="margin: 0;">Questions</h2>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-sm" id="importJsonBtn" type="button">Import JSON</button>
+              <button class="btn btn-sm" id="addQuestionBtn" type="button" data-i18n="addQuestion">Add question</button>
+            </div>
+          </div>
+          <div id="questionsContainer"></div>
+          <p class="form-error" id="editorError" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMISSIONS -->
+    <section id="submissionsScreen" hidden>
+      <div class="admin-header">
+        <h1 id="submissionsHeading">Submissions</h1>
+        <div class="admin-header-actions">
+          <button class="btn btn-sm" id="submissionsBackBtn" type="button">Back to tests</button>
+        </div>
+      </div>
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab is-active" id="tabSubmitted" type="button" role="tab" aria-selected="true">Submitted</button>
+        <button class="admin-tab" id="tabPending" type="button" role="tab" aria-selected="false">Pending</button>
+      </div>
+      <div id="panelSubmitted">
+        <div class="loading-overlay is-hidden" id="submittedLoading" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+        <div class="empty-state" id="submittedEmpty" hidden>No submissions yet.</div>
+        <div class="submissions-table-wrap" id="submittedTableWrap" hidden>
+          <table class="submissions-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Score</th>
+                <th>%</th>
+                <th>Time</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="submittedTableBody"></tbody>
+          </table>
+        </div>
+        <nav class="pagination" id="submittedPagination" aria-label="Submitted pages" hidden>
+          <button class="pagination-btn" id="submittedPrev" type="button" data-i18n="prevPage">Previous</button>
+          <span class="pagination-info" id="submittedPageInfo"></span>
+          <button class="pagination-btn" id="submittedNext" type="button" data-i18n="nextPage">Next</button>
+        </nav>
+      </div>
+      <div id="panelPending" hidden>
+        <div class="loading-overlay is-hidden" id="pendingLoading" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+        <div class="empty-state" id="pendingEmpty" hidden>No pending attempts.</div>
+        <div class="submissions-table-wrap" id="pendingTableWrap" hidden>
+          <table class="submissions-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Started</th>
+                <th>Elapsed</th>
+              </tr>
+            </thead>
+            <tbody id="pendingTableBody"></tbody>
+          </table>
+        </div>
+        <nav class="pagination" id="pendingPagination" aria-label="Pending pages" hidden>
+          <button class="pagination-btn" id="pendingPrev" type="button" data-i18n="prevPage">Previous</button>
+          <span class="pagination-info" id="pendingPageInfo"></span>
+          <button class="pagination-btn" id="pendingNext" type="button" data-i18n="nextPage">Next</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ANALYSIS -->
+    <section id="analysisScreen" hidden>
+      <div class="loading-overlay is-hidden" id="analysisLoading" aria-hidden="true">
+        <div class="spinner"></div>
+      </div>
+      <div class="admin-header">
+        <h1 id="analysisHeading">Analysis</h1>
+        <div class="admin-header-actions">
+          <button class="btn btn-sm" id="analysisExportBtn" type="button">Download CSV</button>
+          <button class="btn btn-sm" id="analysisBackBtn" type="button">Back to tests</button>
+        </div>
+      </div>
+      <div class="analysis-overview" id="analysisOverview">
+        <div class="analysis-stat"><strong id="anStatSubs">0</strong><span>Submissions</span></div>
+        <div class="analysis-stat"><strong id="anStatAvg">0%</strong><span>Avg score</span></div>
+        <div class="analysis-stat"><strong id="anStatPass">0%</strong><span>Pass rate</span></div>
+        <div class="analysis-stat"><strong id="anStatTime">00:00</strong><span>Avg time</span></div>
+      </div>
+      <div class="analysis-section">
+        <h2 class="analysis-section-title">Score distribution</h2>
+        <div id="analysisBuckets"></div>
+      </div>
+      <div class="analysis-section">
+        <h2 class="analysis-section-title">Top performers</h2>
+        <div id="analysisTopPerformers"></div>
+      </div>
+      <div class="analysis-section">
+        <h2 class="analysis-section-title">Toughest 5 questions</h2>
+        <div id="analysisToughest"></div>
+      </div>
+      <div class="analysis-section">
+        <h2 class="analysis-section-title">All questions</h2>
+        <div id="analysisQuestions"></div>
+        <nav class="pagination" id="analysisPagination" aria-label="Questions pages" hidden>
+          <button class="pagination-btn" id="analysisPrev" type="button">Previous</button>
+          <span class="pagination-info" id="analysisPageInfo"></span>
+          <button class="pagination-btn" id="analysisNext" type="button">Next</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+<!---Footer-->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-brand">PrepareKora.in</a>
+      <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+      </nav>
+    </div>
+  </footer>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- LOGOUT CONFIRM MODAL -->
+  <div
+    class="modal-overlay"
+    id="logoutOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="logoutTitle"
+    aria-hidden="true">
+    <div class="modal">
+      <h2 id="logoutTitle">Sign out?</h2>
+      <p class="muted-text">Are you sure you want to sign out of the admin panel?</p>
+      <div class="modal-actions">
+        <button class="btn" id="logoutCancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="logoutConfirm" type="button">Sign out</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- JSON import -->
-<div class="modal-overlay" id="importOverlay" role="dialog" aria-modal="true" aria-labelledby="importTitle" aria-hidden="true">
-  <div class="modal import-modal">
-    <h2 id="importTitle">Import questions from JSON</h2>
-    <p class="muted-text">Paste a question array or a full test object. Every entry is validated before import.</p>
-    <details class="import-format" open>
-      <summary>JSON format</summary>
-      <pre class="import-format-code">General MCQ
+  <!-- WHO CHOSE WHAT MODAL -->
+  <div
+    class="modal-overlay"
+    id="analysisUsersOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="analysisUsersTitle"
+    aria-hidden="true">
+    <div class="modal analysis-users-modal">
+      <h2 id="analysisUsersTitle">Who chose what</h2>
+      <p class="muted-text" id="analysisUsersSub"></p>
+      <div class="form-field" style="margin-top: 12px;">
+        <input type="search" id="analysisUsersSearch" class="form-input" placeholder="Search name..." autocomplete="off">
+      </div>
+      <div id="analysisUsersBody" class="analysis-users-body"></div>
+      <div class="modal-actions">
+        <button class="btn" id="analysisUsersClose" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC CONFIRM MODAL -->
+  <div
+    class="modal-overlay"
+    id="confirmOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmTitle"
+    aria-hidden="true">
+    <div class="modal">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p class="muted-text" id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button class="btn" id="confirmCancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="confirmOk" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON IMPORT MODAL -->
+  <div
+    class="modal-overlay"
+    id="importOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="importTitle"
+    aria-hidden="true">
+    <div class="modal import-modal">
+      <h2 id="importTitle">Import questions from JSON</h2>
+      <p class="muted-text">Paste a question array or a full test object. Every entry is validated before import.</p>
+      <details class="import-format" open>
+        <summary>JSON format</summary>
+        <pre class="import-format-code">General MCQ
 { "q": "Capital of Assam?", "options": ["Guwahati", "Dispur", "Jorhat", "Tezpur"], "answer": 1 }
 
 With direction (optional)
@@ -654,35 +810,38 @@ With direction (optional)
 
 Full test wrapper (optional)
 { "title": "Mock Test 1", "exam": "ADRE", "minutes": 30, "questions": [ ... ] }</pre>
-      <ul class="import-rules">
-        <li>q — required, English text</li>
-        <li>options — exactly 4 strings</li>
-        <li>answer — 0 to 3 (A=0, B=1, C=2, D=3)</li>
-        <li>hint — optional, English text (auto-translated to Assamese)</li>
-        <li>direction — optional, instruction shown above the question (max 500 chars)</li>
-        <li>exam — optional (test wrapper only), e.g. ADRE, APSC, Assam Police</li>
-      </ul>
-    </details>
-    <div class="form-field" style="margin-top: 16px;">
-      <label for="importInput" class="form-label">JSON</label>
-      <textarea id="importInput" class="import-textarea" rows="8" spellcheck="false" autocomplete="off" placeholder='[ { "q": "...", "options": ["","","",""], "answer": 0 } ]'></textarea>
-      <p class="form-error" id="importError" hidden></p>
-    </div>
-    <div class="modal-actions">
-      <button class="btn" id="importCancel" type="button">Cancel</button>
-      <button class="btn btn-primary" id="importConfirm" type="button">Import</button>
+
+        <ul class="import-rules">
+          <li>q — required, English text</li>
+          <li>options — exactly 4 strings</li>
+          <li>answer — 0 to 3 (A=0, B=1, C=2, D=3)</li>
+          <li>hint — optional, English text (auto-translated to Assamese)</li>
+          <li>direction — optional, instruction shown above the question (max 500 chars)</li>
+          <li>exam — optional (test wrapper only), e.g. ADRE, APSC, Assam Police</li>
+        </ul>
+      </details>
+      <div class="form-field" style="margin-top: 16px;">
+        <label for="importInput" class="form-label">JSON</label>
+        <textarea
+          id="importInput"
+          class="import-textarea"
+          rows="8"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder='[ { "q": "...", "options": ["","","",""], "answer": 0 } ]'
+        ></textarea>
+        <p class="form-error" id="importError" hidden></p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="importCancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="importConfirm" type="button">Import</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- Toast -->
-<div class="toast-container" id="toastContainer"></div>
-
-<!-- ============================================================
-     SCRIPTS
-     ============================================================ -->
-<script src="js/admin-session.js"></script>
-<script src="js/admin.js"></script>
+  <script src="js/translation.js"></script>
+  <script src="js/admin-session.js"></script>
+  <script src="js/admin.js"></script>
 
 </body>
 </html>
