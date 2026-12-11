@@ -7,51 +7,61 @@
   <meta name="theme-color" content="#FFF9F0">
   <title>Current Affairs | PrepareKora.in</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="integration.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="PrepareKora.in home">
-      <span class="brand-name">PrepareKora</span><span class="brand-domain">.in</span>
-    </a>
+    <a class="brand" href="index.html" aria-label="PrepareKora.in home"><span class="brand-name">PrepareKora</span><span class="brand-domain">.in</span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a class="nav-link" href="index.html" data-i18n="navHome">Home</a>
-      <a class="nav-link" href="mock-test.html" data-i18n="navMockTests">Mock Tests</a>
-      <a class="nav-link" href="current-affairs.html" aria-current="page" data-i18n="navCurrentAffairs">Current Affairs</a>
-      <a class="nav-link" href="e-books.html" data-i18n="navEbooks">E-Books</a>
-      <a class="nav-link" href="legal-notes.html" data-i18n="navLegalNotes">Legal Notes</a>
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="mock-test.html">Mock Tests</a>
+      <a class="nav-link" href="current-affairs.html" aria-current="page">Current Affairs</a>
+      <a class="nav-link" href="e-books.html">E-Books</a>
+      <a class="nav-link" href="legal-notes.html">Legal Notes</a>
     </nav>
     <div class="account-actions" aria-label="Account options">
-      <a class="button button-outline button-small" href="#" data-auth-action="signin" data-i18n="signIn">Sign In</a>
-      <a class="button button-small" href="#" data-auth-action="signup" data-i18n="createAccount">Create Account</a>
+      <div class="header-extras">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+        </div>
+      </div>
+      <a class="button button-outline button-small" href="#" id="signInBtn">Sign In</a>
+      <a class="button button-small" href="#" id="createAccountBtn">Create Account</a>
     </div>
     <input class="menu-toggle" type="checkbox" id="mobile-menu" aria-label="Toggle navigation menu">
     <label class="menu-button" for="mobile-menu" aria-label="Open navigation menu"><span></span><span></span><span></span></label>
     <nav class="mobile-nav" aria-label="Mobile navigation">
-      <a class="nav-link" href="index.html" data-i18n="navHome">Home</a>
-      <a class="nav-link" href="mock-test.html" data-i18n="navMockTests">Mock Tests</a>
-      <a class="nav-link" href="current-affairs.html" aria-current="page" data-i18n="navCurrentAffairs">Current Affairs</a>
-      <a class="nav-link" href="e-books.html" data-i18n="navEbooks">E-Books</a>
-      <a class="nav-link" href="legal-notes.html" data-i18n="navLegalNotes">Legal Notes</a>
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="mock-test.html">Mock Tests</a>
+      <a class="nav-link" href="current-affairs.html" aria-current="page">Current Affairs</a>
+      <a class="nav-link" href="e-books.html">E-Books</a>
+      <a class="nav-link" href="legal-notes.html">Legal Notes</a>
+      <div class="mobile-extras">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+        </div>
+      </div>
       <div class="mobile-account">
-        <a class="button button-outline button-small" href="#" data-auth-action="signin" data-i18n="signIn">Sign In</a>
-        <a class="button button-small" href="#" data-auth-action="signup" data-i18n="createAccount">Create Account</a>
+        <a class="button button-outline button-small" href="#" id="mobileSignInBtn">Sign In</a>
+        <a class="button button-small" href="#" id="mobileCreateBtn">Create Account</a>
       </div>
     </nav>
   </div>
 </header>
 
 <main>
-
 <section class="page-hero">
   <div class="container page-hero-inner">
     <div>
-      <p class="eyebrow" data-i18n="caHeroEyebrow">Read · Understand · Revise</p>
-      <h1 class="page-title" data-i18n="caHeroTitle">Current affairs, with context that stays with you.</h1>
-      <p class="page-lead" data-i18n="caHeroLead">Explore important developments through concise explainers, clear takeaways and topic-wise reading.</p>
+      <p class="eyebrow">Read · Understand · Revise</p>
+      <h1 class="page-title">Current affairs, with context that stays with you.</h1>
+      <p class="page-lead">Explore important developments through concise explainers, clear takeaways and topic-wise reading.</p>
     </div>
-    <div class="page-hero-note" data-i18n="caHeroNote">A useful current-affairs habit connects the headline with the bigger picture.</div>
+    <div class="page-hero-note">A useful current-affairs habit connects the headline with the bigger picture.</div>
   </div>
 </section>
 
@@ -59,16 +69,20 @@
   <div class="container">
     <div class="section-heading">
       <div>
-        <p class="eyebrow" data-i18n="caFeaturedEyebrow">Editor's selection</p>
-        <h2 class="section-title" data-i18n="caFeaturedTitle">Featured this week</h2>
-        <p class="section-description" data-i18n="caFeaturedDesc">A longer read to help connect public institutions, policy and everyday life.</p>
+        <p class="eyebrow">Editor's selection</p>
+        <h2 class="section-title">Featured this week</h2>
+        <p class="section-description">A longer read to help connect public institutions, policy and everyday life.</p>
       </div>
     </div>
-    <div id="caFeaturedLoading" class="loading-state">
-      <div class="spinner"></div>
-      <span>Loading featured article…</span>
+    <div id="featuredCASlot">
+      <div class="featured-article-placeholder">
+        <div>
+          <span class="badge badge-amber">Coming soon</span>
+          <h3>Current affairs explainers are being prepared.</h3>
+          <p>Fresh, structured reading for exam preparation — arriving shortly. Check back soon.</p>
+        </div>
+      </div>
     </div>
-    <div id="caFeatured"></div>
   </div>
 </section>
 
@@ -76,32 +90,56 @@
   <div class="container">
     <div class="section-heading">
       <div>
-        <p class="eyebrow" data-i18n="caLatestEyebrow">Explore by topic</p>
-        <h2 class="section-title" data-i18n="caLatestTitle">Latest updates</h2>
-        <p class="section-description" data-i18n="caLatestDesc">Browse the latest reading across important general-studies themes.</p>
+        <p class="eyebrow">Explore by topic</p>
+        <h2 class="section-title">Latest updates</h2>
+        <p class="section-description">Browse the latest reading across important general-studies themes.</p>
       </div>
     </div>
-    <nav class="category-list" aria-label="Current affairs categories" id="caCategories">
-      <a class="category-link active" href="#" data-cat="">All topics</a>
+
+    <nav class="category-list" id="caCategoryList" aria-label="Current affairs categories">
+      <a class="category-link active" href="#" data-category="">All topics</a>
+      <a class="category-link" href="#" data-category="National">National</a>
+      <a class="category-link" href="#" data-category="Assam & Northeast">Assam &amp; Northeast</a>
+      <a class="category-link" href="#" data-category="Economy">Economy</a>
+      <a class="category-link" href="#" data-category="Environment">Environment</a>
+      <a class="category-link" href="#" data-category="Science & Technology">Science &amp; Technology</a>
+      <a class="category-link" href="#" data-category="International">International</a>
     </nav>
-    <div id="caLatestLoading" class="loading-state">
-      <div class="spinner"></div>
-      <span>Loading latest articles…</span>
+
+    <div class="grid grid-3 mt-24" id="caGrid">
+      <article class="card article-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-cover"></div>
+        <div class="article-content">
+          <div class="skeleton-line sk-short"></div>
+          <div class="skeleton-line sk-title"></div>
+          <div class="skeleton-line"></div>
+        </div>
+      </article>
+      <article class="card article-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-cover"></div>
+        <div class="article-content">
+          <div class="skeleton-line sk-short"></div>
+          <div class="skeleton-line sk-title"></div>
+          <div class="skeleton-line"></div>
+        </div>
+      </article>
+      <article class="card article-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-cover"></div>
+        <div class="article-content">
+          <div class="skeleton-line sk-short"></div>
+          <div class="skeleton-line sk-title"></div>
+          <div class="skeleton-line"></div>
+        </div>
+      </article>
     </div>
-    <div id="caLatestEmpty" class="empty-state" hidden>
-      <div class="empty-icon" aria-hidden="true">!</div>
+
+    <div class="empty-state" id="caEmpty" hidden>
+      <div class="empty-icon" aria-hidden="true">○</div>
       <h3>No articles yet</h3>
-      <p>New current-affairs content is being added. Check back soon for fresh explainers.</p>
+      <p>Current affairs articles are being prepared. Check back soon for fresh, structured reading.</p>
     </div>
-    <div class="grid grid-3 mt-24" id="caLatest" hidden></div>
-    <nav class="pagination" id="caPagination" aria-label="Articles pages" hidden>
-      <button class="pagination-btn" id="caPrev" type="button">Previous</button>
-      <span class="pagination-info" id="caPageInfo"></span>
-      <button class="pagination-btn" id="caNext" type="button">Next</button>
-    </nav>
   </div>
 </section>
-
 </main>
 
 <footer class="site-footer">
@@ -109,40 +147,22 @@
     <div class="footer-grid">
       <div>
         <a class="footer-brand" href="index.html" aria-label="PrepareKora.in home"><span class="brand-name">PrepareKora</span><span class="brand-domain">.in</span></a>
-        <p class="footer-description" data-i18n="footerDesc">A focused learning space for aspirants preparing with clarity, consistency and confidence. Explore practice tests, current affairs and useful study resources.</p>
+        <p class="footer-description">A focused learning space for aspirants preparing with clarity, consistency and confidence. Explore practice tests, current affairs and useful study resources.</p>
       </div>
       <div>
-        <h2 class="footer-heading" data-i18n="footerExplore">Explore</h2>
-        <div class="footer-links">
-          <a href="index.html" data-i18n="navHome">Home</a>
-          <a href="mock-test.html" data-i18n="navMockTests">Mock Tests</a>
-          <a href="current-affairs.html" data-i18n="navCurrentAffairs">Current Affairs</a>
-          <a href="e-books.html" data-i18n="navEbooks">E-Books</a>
-        </div>
+        <h2 class="footer-heading">Explore</h2>
+        <div class="footer-links"><a href="index.html">Home</a><a href="mock-test.html">Mock Tests</a><a href="current-affairs.html">Current Affairs</a><a href="e-books.html">E-Books</a></div>
       </div>
       <div>
-        <h2 class="footer-heading" data-i18n="footerResources">Resources</h2>
-        <div class="footer-links">
-          <a href="current-affairs.html" data-i18n="footerDailyUpdates">Daily Updates</a>
-          <a href="mock-test.html" data-i18n="footerPracticeSets">Practice Sets</a>
-          <a href="e-books.html" data-i18n="footerStudyGuides">Study Guides</a>
-          <a href="legal-notes.html#disclaimer" data-i18n="footerImportantNotice">Important Notice</a>
-        </div>
+        <h2 class="footer-heading">Resources</h2>
+        <div class="footer-links"><a href="current-affairs.html">Daily Updates</a><a href="mock-test.html">Practice Sets</a><a href="e-books.html">Study Guides</a><a href="legal-notes.html#disclaimer">Important Notice</a></div>
       </div>
       <div>
-        <h2 class="footer-heading" data-i18n="footerInformation">Information</h2>
-        <div class="footer-links">
-          <a href="about.html" data-i18n="footerAbout">About PrepareKora</a>
-          <a href="legal-notes.html#terms" data-i18n="footerTerms">Terms of Use</a>
-          <a href="legal-notes.html#privacy" data-i18n="footerPrivacy">Privacy Policy</a>
-          <a href="legal-notes.html#copyright" data-i18n="footerCopyright">Copyright</a>
-        </div>
+        <h2 class="footer-heading">Information</h2>
+        <div class="footer-links"><a href="legal-notes.html#about">About PrepareKora</a><a href="legal-notes.html#terms">Terms of Use</a><a href="legal-notes.html#privacy">Privacy Policy</a><a href="legal-notes.html#copyright">Copyright</a><a href="admin.html">Administrator</a></div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="currentYear">2026</span> PrepareKora.in. <span data-i18n="allRightsReserved">All rights reserved.</span></span>
-      <span><span data-i18n="builtFor">Built for purposeful preparation</span> · <a href="legal-notes.html" data-i18n="legalPolicies">Legal &amp; policies</a></span>
-    </div>
+    <div class="footer-bottom"><span>© <span id="currentYear">2026</span> PrepareKora.in. All rights reserved.</span><span>Built for purposeful preparation · <a href="legal-notes.html">Legal &amp; policies</a></span></div>
   </div>
 </footer>
 
@@ -150,30 +170,7 @@
 <script src="js/firebase-loader.js"></script>
 <script src="js/student-auth.js"></script>
 <script src="js/login-modal.js"></script>
-<script src="js/analytics.js"></script>
-<script>
-  (function () {
-    var y = document.getElementById("currentYear");
-    if (y && !y.textContent) y.textContent = new Date().getFullYear();
-    document.querySelectorAll("[data-auth-action]").forEach(function (el) {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        try {
-          document.dispatchEvent(new CustomEvent("pk:open-login-modal", {
-            detail: { mode: el.getAttribute("data-auth-action") }
-          }));
-        } catch (err) {}
-      });
-    });
-    var mobileNav = document.querySelector(".mobile-nav");
-    var menuToggle = document.getElementById("mobile-menu");
-    if (mobileNav && menuToggle) {
-      mobileNav.addEventListener("click", function (e) {
-        if (e.target.closest("a")) menuToggle.checked = false;
-      });
-    }
-  })();
-</script>
 <script src="js/current-affairs.js"></script>
+<script src="js/analytics.js"></script>
 </body>
 </html>
