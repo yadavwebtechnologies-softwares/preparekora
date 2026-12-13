@@ -95,7 +95,8 @@
         <button class="admin-tab" id="tabUsers" type="button" role="tab" aria-selected="false">Users</button>
         <button class="admin-tab" id="tabLive" type="button" role="tab" aria-selected="false">Live</button>
         <button class="admin-tab" id="tabPremium" type="button" role="tab" aria-selected="false">Premium</button>
-        <button class="admin-tab" id="tabEbooks" type="button" role="tab" aria-selected="false">Ebooks</button>
+<button class="admin-tab" id="tabEbooks" type="button" role="tab" aria-selected="false">Ebooks</button>
+        <button class="admin-tab" id="tabHome" type="button" role="tab" aria-selected="false">Home</button>
         <button class="admin-tab" id="tabSettings" type="button" role="tab" aria-selected="false" data-i18n="settings">Settings</button>
       </div>
       <!-- MY TESTS PANEL -->
@@ -505,6 +506,18 @@
 
       </div>
 
+      <!-- HOME CONTENT PANEL (new) -->
+      <div id="panelHome" hidden>
+        <div class="admin-tabs" role="tablist" style="margin-bottom:16px;">
+          <button class="admin-tab is-active" data-home-tab="orgs" type="button" role="tab" aria-selected="true">Organizations</button>
+          <button class="admin-tab" data-home-tab="ca" type="button" role="tab" aria-selected="false">Current Affairs</button>
+          <button class="admin-tab" data-home-tab="subjects" type="button" role="tab" aria-selected="false">Subjects</button>
+          <button class="admin-tab" data-home-tab="exams" type="button" role="tab" aria-selected="false">Exams</button>
+          <button class="admin-tab" data-home-tab="general" type="button" role="tab" aria-selected="false">General</button>
+        </div>
+        <div id="homeContentArea"></div>
+      </div>
+
       <!-- PREMIUM PANEL -->
       <div id="panelPremium" hidden>
       <div class="admin-tabs" role="tablist" style="margin-bottom: 16px;">
@@ -842,6 +855,7 @@ Full test wrapper (optional)
   <script src="js/translation.js"></script>
   <script src="js/admin-session.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/admin-home.js"></script>
 
 </body>
 </html>
