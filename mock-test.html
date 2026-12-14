@@ -71,25 +71,21 @@
     /* Timer smooth color transition */
     .timer { transition: background .25s ease, color .25s ease, border-color .25s ease; }
 
-    /* Smooth modal popups — override global display:none with visibility toggle */
-    .modal-overlay {
-      display: flex !important;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity .18s ease, visibility .18s ease;
+    /* Smooth modal popups — animate on .open only */
+    @keyframes pkModalFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes pkModalPopIn {
+      from { opacity: 0; transform: scale(.94) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
     }
     .modal-overlay.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-    .modal-overlay .modal {
-      transform: scale(.94) translateY(8px);
-      transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+      display: flex;
+      animation: pkModalFadeIn .18s ease both;
     }
     .modal-overlay.open .modal {
-      transform: scale(1) translateY(0);
+      animation: pkModalPopIn .22s cubic-bezier(.2, .8, .2, 1) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -97,7 +93,8 @@
       .review-item, #startScreen:not([hidden]) .start-card,
       #nameScreen:not([hidden]) .start-card, #submittedScreen:not([hidden]) .start-card,
       #testScreen:not([hidden]) .exam-grid, #resultScreen:not([hidden]) .result-card,
-      #resultScreen:not([hidden]) .score-value, #resultScreen:not([hidden]) .stat {
+      #resultScreen:not([hidden]) .score-value, #resultScreen:not([hidden]) .stat,
+      .modal-overlay.open, .modal-overlay.open .modal {
         animation: none !important;
       }
     }
