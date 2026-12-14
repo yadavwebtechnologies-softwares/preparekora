@@ -1,170 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Exam — PrepareKora</title>
-<meta name="description" content="Mock tests, previous year papers and study materials for competitive exams in Assam.">
-<meta name="robots" content="index, follow">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PrepareKora — Exam-wise mock tests.">
+  <title>Exam — PrepareKora.in</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="PrepareKora home">
-      Prepare<span>Kora</span>
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="PrepareKora home">
+      <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
     </a>
-    <input type="checkbox" id="menu">
-    <label class="burger" for="menu">Menu</label>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="current-affairs.html">Current Affairs</a></li>
-        <li><a href="index.html#subjects">Subjects</a></li>
-        <li><a href="index.html#tests">Mock Tests</a></li>
-        <li><a href="index.html#ebooks">Ebooks</a></li>
-        <li><a href="find-us.html" class="more">Contact</a></li>
-        <li><a href="index.html#login" class="cta" id="signInBtn" data-open-login>Sign in</a></li>
-      </ul>
+    <nav class="desktop-nav" aria-label="Desktop navigation">
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle" id="desktopAboutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="desktopAboutMenu">
+          <span data-i18n="navAbout">About</span>
+          <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="nav-dropdown-menu" id="desktopAboutMenu" aria-hidden="true">
+          <a href="about.html" data-i18n="navAbout">About</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="premium.html">Premium Plans</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+        </div>
+      </div>
+      <a href="admin.html">Administrator</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+      </div>
+      <button class="icon-button" id="searchOpen" type="button" aria-label="Search mock tests" aria-haspopup="dialog" aria-controls="searchOverlay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      </button>
+      <button class="icon-button" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuPanel">
+        <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+      </button>
+    </div>
+    <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle" id="mobileAboutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobileAboutMenu">
+          <span data-i18n="navAbout">About</span>
+          <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="nav-dropdown-menu" id="mobileAboutMenu" aria-hidden="true">
+          <a href="about.html" data-i18n="navAbout">About</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="premium.html">Premium Plans</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+        </div>
+      </div>
+      <a href="admin.html">Administrator</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+      </div>
     </nav>
   </div>
 </header>
 
-<main class="exam-page">
+<main class="page-container">
 
-  <!-- Loading -->
-  <div class="exam-loading" id="examLoading">
+  <section id="examLoading" class="loading-state">
     <div class="spinner"></div>
-    <p>Loading exam details…</p>
-  </div>
+    <span data-i18n="loading">Loading…</span>
+  </section>
 
-  <!-- Error -->
-  <div class="exam-error" id="examError" hidden>
-    <h1>Exam not found</h1>
-    <p>The exam you're looking for doesn't exist or may have been removed.</p>
-    <a class="btn btn-primary" href="index.html#categories">Browse all exams</a>
-  </div>
-
-  <!-- Content -->
-  <div id="examContent" hidden>
-
-    <!-- 1. EXAM HEADER -->
-    <section class="exam-hero">
-      <div class="wrap">
-        <div class="exam-hero-inner">
-          <div class="exam-hero-icon" id="examIcon">AP</div>
-          <div class="exam-hero-text">
-            <span class="exam-hero-eyebrow" id="examEyebrow">Exam</span>
-            <h1 id="examName">Exam name</h1>
-            <p id="examDescription"></p>
-          </div>
-        </div>
-        <div class="exam-stats" id="examStats"></div>
+  <section id="examNotFound" hidden>
+    <div class="card start-card" style="text-align:center;">
+      <p class="eyebrow">404</p>
+      <h1 data-i18n="testNotFound">Exam not found</h1>
+      <p class="muted-text" style="margin-bottom:20px;">The exam you are looking for does not exist or was removed.</p>
+      <div class="form-actions" style="justify-content:center;">
+        <a class="btn btn-primary" href="index.html" data-i18n="backToHome">Back to home</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 2. CHOOSE EXAM -->
-    <section class="exam-choose">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>Choose your exam</h2>
-            <p>Switch to another exam to see its papers, mocks and resources.</p>
-          </div>
-        </div>
-        <div class="cats" id="examChooser"></div>
-      </div>
-    </section>
+  <section id="examContent" hidden>
+    <div id="examHero" class="page-heading" style="margin-bottom:32px;"></div>
 
-    <!-- 3. PREVIOUS YEAR PAPERS -->
-    <section class="exam-papers" id="examPapersSection">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>Previous year papers</h2>
-            <p>Downloadable question papers — free and premium.</p>
-          </div>
-        </div>
-        <div class="papers-list" id="examPapersList"></div>
-        <div class="empty-state" id="examPapersEmpty" hidden>No previous year papers available yet.</div>
-      </div>
-    </section>
+    <div id="examEmpty" class="empty-state" hidden>
+      <p style="margin-bottom:0;font-size:14px;">No mock tests available for this exam yet.</p>
+    </div>
 
-    <!-- 4. RELATED MOCK TESTS -->
-    <section class="exam-tests" id="examTestsSection">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>Related mock tests</h2>
-            <p>Timed papers with instant scoring and analysis.</p>
-          </div>
-          <a class="more" href="index.html#tests">All tests</a>
-        </div>
-        <div class="cards" id="examTestsGrid"></div>
-        <div class="empty-state" id="examTestsEmpty" hidden>No mock tests available yet.</div>
-      </div>
-    </section>
+    <div id="examTestArchive">
+      <div class="loading-overlay is-hidden" id="examTestsLoading" aria-hidden="true"><div class="spinner"></div></div>
 
-    <!-- 5. STUDY MATERIALS & RESOURCES -->
-    <section class="exam-resources" id="examResourcesSection">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2>Study materials &amp; resources</h2>
-            <p>Syllabus, books, notes and reference material.</p>
-          </div>
-        </div>
-        <div class="resources-grid" id="examResourcesGrid"></div>
-        <div class="empty-state" id="examResourcesEmpty" hidden>No resources available yet.</div>
-      </div>
-    </section>
+      <section class="archive-section" data-group="free" hidden>
+        <h2 class="archive-heading" data-i18n="freeTests">Free Tests</h2>
+        <div class="test-list" id="examFreeTests"></div>
+      </section>
 
-  </div>
+      <section class="archive-section" data-group="today" hidden>
+        <h2 class="archive-heading" data-i18n="today">Today</h2>
+        <div class="test-list" id="examTodayTests"></div>
+      </section>
+
+      <section class="archive-section" data-group="yesterday" hidden>
+        <h2 class="archive-heading" data-i18n="yesterday">Yesterday</h2>
+        <div class="test-list" id="examYesterdayTests"></div>
+      </section>
+
+      <section class="archive-section" data-group="earlier" hidden>
+        <h2 class="archive-heading" data-i18n="earlier">Earlier</h2>
+        <div class="test-list" id="examEarlierTests"></div>
+      </section>
+
+      <nav class="pagination" id="examEarlierPagination" aria-label="Earlier tests pages" hidden>
+        <button class="pagination-btn" id="examEarlierPrev" type="button" data-i18n="Previous">Previous</button>
+        <span class="pagination-info" id="examEarlierPageInfo"></span>
+        <button class="pagination-btn" id="examEarlierNext" type="button" data-i18n="Next">Next</button>
+      </nav>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div class="footer-brand-col">
-        <h4>PrepareKora</h4>
-        <p>Current affairs, mock tests and ebooks for competitive exams in Assam and across India.</p>
-      </div>
-      <div>
-        <h4>Learn</h4>
-        <ul>
-          <li><a href="current-affairs.html">Current affairs</a></li>
-          <li><a href="index.html#subjects">Subjects</a></li>
-          <li><a href="index.html#tests">Mock tests</a></li>
-          <li><a href="index.html#ebooks">Ebooks</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="terms.html">Terms</a></li>
-          <li><a href="disclaimer.html">Disclaimer</a></li>
-          <li><a href="refund-policy.html">Refund Policy</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="find-us.html">Contact</a></li>
-          <li><a href="premium.html">Premium</a></li>
-        </ul>
-      </div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand-wrap">
+      <a href="index.html" class="footer-brand">PrepareKora.in</a>
+      <p class="footer-tagline">A focused space for exam preparation.</p>
     </div>
-    <div class="copy">
-      © <span id="year">2026</span> PrepareKora. All rights reserved.
-    </div>
+    <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
   </div>
 </footer>
 
-<script src="js/exam-page.js"></script>
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search mock tests" aria-hidden="true">
+  <div class="search-box">
+    <div class="search-top">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input type="search" id="searchInput" placeholder="Search tests or teachers..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Search tests or teachers">
+      </div>
+      <button id="searchClose" type="button" aria-label="Close search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <div class="search-empty" data-i18n="searchHint">Search for a mock test or teacher.</div>
+    </div>
+  </div>
+</div>
 
+<script src="js/translation.js"></script>
+<script src="js/nav-dropdown.js"></script>
+<script src="js/firebase-loader.js"></script>
+<script src="js/student-auth.js"></script>
+<script src="js/login-modal.js"></script>
+<script src="js/exam-page.js"></script>
+<script src="js/analytics.js"></script>
 </body>
 </html>
