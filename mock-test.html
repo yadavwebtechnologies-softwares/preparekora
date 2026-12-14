@@ -7,57 +7,136 @@
   <meta name="description" content="PrepareKora.in — Take a mock test and check your score.">
   <title>Mock Test — PrepareKora.in</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* ═══ Mock-test page-specific smooth transitions ═══ */
+
+    /* Option cascade-in when question changes */
+    @keyframes pkOptIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .options .option {
+      animation: pkOptIn .28s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    .options .option:nth-child(1) { animation-delay: 0ms; }
+    .options .option:nth-child(2) { animation-delay: 50ms; }
+    .options .option:nth-child(3) { animation-delay: 100ms; }
+    .options .option:nth-child(4) { animation-delay: 150ms; }
+
+    /* Direction box fade-in when shown */
+    @keyframes pkDirIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .q-direction:not([hidden]) { animation: pkDirIn .22s ease both; }
+    .hint-content:not([hidden]) { animation: pkDirIn .22s ease both; }
+
+    /* Screen-enter fade */
+    @keyframes pkScreenIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    #startScreen:not([hidden]) .start-card,
+    #nameScreen:not([hidden]) .start-card,
+    #submittedScreen:not([hidden]) .start-card { animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both; }
+    #testScreen:not([hidden]) .exam-grid { animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both; }
+    #resultScreen:not([hidden]) .result-card { animation: pkScreenIn .35s cubic-bezier(.2, .8, .2, 1) both; }
+
+    /* Result score pop */
+    @keyframes pkScoreIn {
+      0%   { opacity: 0; transform: scale(.8); }
+      60%  { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    #resultScreen:not([hidden]) .score-value { animation: pkScoreIn .5s cubic-bezier(.2, .8, .2, 1) both; }
+
+    /* Result stats cascade */
+    @keyframes pkStatIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    #resultScreen:not([hidden]) .stat { animation: pkStatIn .3s ease both; }
+    #resultScreen:not([hidden]) .stat:nth-child(1) { animation-delay: .05s; }
+    #resultScreen:not([hidden]) .stat:nth-child(2) { animation-delay: .10s; }
+    #resultScreen:not([hidden]) .stat:nth-child(3) { animation-delay: .15s; }
+    #resultScreen:not([hidden]) .stat:nth-child(4) { animation-delay: .20s; }
+
+    /* Review items fade in */
+    @keyframes pkReviewIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .review-item { animation: pkReviewIn .28s ease both; }
+
+    /* Timer smooth color transition */
+    .timer { transition: background .25s ease, color .25s ease, border-color .25s ease; }
+
+    /* Smooth modal popups — override global display:none with visibility toggle */
+    .modal-overlay {
+      display: flex !important;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .18s ease, visibility .18s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-overlay .modal {
+      transform: scale(.94) translateY(8px);
+      transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+    }
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .options .option, .q-direction:not([hidden]), .hint-content:not([hidden]),
+      .review-item, #startScreen:not([hidden]) .start-card,
+      #nameScreen:not([hidden]) .start-card, #submittedScreen:not([hidden]) .start-card,
+      #testScreen:not([hidden]) .exam-grid, #resultScreen:not([hidden]) .result-card,
+      #resultScreen:not([hidden]) .score-value, #resultScreen:not([hidden]) .stat {
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
   <header class="header">
     <div class="header-inner">
-
       <a class="brand" href="index.html" aria-label="PrepareKora home">
         <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
       </a>
-
       <nav class="desktop-nav" aria-label="Desktop navigation">
         <a href="about.html" data-i18n="navAbout">About</a>
         <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
         <a href="admin.html">Administrator</a>
       </nav>
-
       <div class="nav-actions">
-
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
           <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
         </div>
-
-        <button
-          class="icon-button"
-          id="menuToggle"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="menuPanel"
-        >
+        <button class="icon-button" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuPanel">
           <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 7h16"></path>
             <path d="M4 12h16"></path>
             <path d="M4 17h16"></path>
           </svg>
         </button>
-
       </div>
-
       <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
         <a href="about.html" data-i18n="navAbout">About</a>
         <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
         <a href="admin.html">Administrator</a>
-
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
           <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
         </div>
       </nav>
-
     </div>
   </header>
 
@@ -89,9 +168,7 @@
       <div class="card start-card">
         <p class="eyebrow">404</p>
         <h1 data-i18n="testNotFound">Test not found</h1>
-        <p class="muted-text" data-i18n="testNotFoundSub">
-          The test you are looking for does not exist or was removed.
-        </p>
+        <p class="muted-text" data-i18n="testNotFoundSub">The test you are looking for does not exist or was removed.</p>
         <div class="form-actions">
           <a class="btn btn-primary" href="index.html" data-i18n="backToHome">Back to home</a>
         </div>
@@ -101,13 +178,9 @@
     <!-- START -->
     <section id="startScreen" hidden>
       <div class="card start-card">
-
         <p class="eyebrow" data-i18n="mockTestEyebrow">Mock Test</p>
-
         <h1 id="startTitle">—</h1>
-
         <p class="muted-text" id="startPublisher">—</p>
-
         <div class="meta-row">
           <div class="meta-item">
             <span class="meta-value" id="startQuestions">0</span>
@@ -122,76 +195,41 @@
             <span class="meta-label" data-i18n="marks">Marks</span>
           </div>
         </div>
-
         <ul class="rules">
           <li data-i18n="rule1">Each question carries 1 mark.</li>
           <li data-i18n="rule2">There is no negative marking.</li>
           <li data-i18n="rule3">The test is submitted automatically when the timer ends.</li>
         </ul>
-
-        <button class="btn btn-primary" id="startBtn" type="button" data-i18n="startTest">
-          Start Test
-        </button>
-
+        <button class="btn btn-primary" id="startBtn" type="button" data-i18n="startTest">Start Test</button>
       </div>
     </section>
 
     <!-- NAME FORM -->
     <section id="nameScreen" hidden>
       <div class="card start-card">
-
         <p class="eyebrow" data-i18n="almostThere">Almost there</p>
-
         <h1 data-i18n="enterDetails">Enter your details</h1>
-
         <p class="muted-text" id="nameTestInfo">—</p>
-
         <form id="nameForm" novalidate style="margin-top: 20px;">
-
           <div class="form-field">
             <label for="userName" class="form-label">
               <span data-i18n="yourName">Your name</span>
               <span class="form-required" aria-hidden="true">*</span>
             </label>
-            <input
-              id="userName"
-              type="text"
-              class="form-input"
-              autocomplete="name"
-              maxlength="60"
-              aria-describedby="nameError"
-            >
+            <input id="userName" type="text" class="form-input" autocomplete="name" maxlength="60" aria-describedby="nameError">
             <p class="form-error" id="nameError" hidden></p>
           </div>
-
           <div class="form-field">
-            <label for="userWhatsApp" class="form-label" data-i18n="yourWhatsApp">
-              WhatsApp number (optional)
-            </label>
-            <input
-              id="userWhatsApp"
-              type="tel"
-              class="form-input"
-              autocomplete="tel"
-              maxlength="15"
-              inputmode="numeric"
-              aria-describedby="waHint waError"
-            >
-            <p class="form-hint" id="waHint" data-i18n="whatsAppHint">
-              Only used by the publisher if needed.
-            </p>
+            <label for="userWhatsApp" class="form-label" data-i18n="yourWhatsApp">WhatsApp number (optional)</label>
+            <input id="userWhatsApp" type="tel" class="form-input" autocomplete="tel" maxlength="15" inputmode="numeric" aria-describedby="waHint waError">
+            <p class="form-hint" id="waHint" data-i18n="whatsAppHint">Only used by the publisher if needed.</p>
             <p class="form-error" id="waError" hidden></p>
           </div>
-
           <div class="form-actions">
             <button class="btn" id="backToStartBtn" type="button" data-i18n="back">Back</button>
-            <button class="btn btn-primary" id="beginTestBtn" type="submit" data-i18n="beginTest">
-              Begin test
-            </button>
+            <button class="btn btn-primary" id="beginTestBtn" type="submit" data-i18n="beginTest">Begin test</button>
           </div>
-
         </form>
-
       </div>
     </section>
 
@@ -203,9 +241,7 @@
           <p class="exam-title" id="examTitle">—</p>
           <p class="exam-sub" id="examSub">—</p>
         </div>
-
         <div class="exam-bar-right">
-
           <div class="timer" id="timer" role="timer" aria-live="off">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="13" r="8"></circle>
@@ -214,50 +250,30 @@
             </svg>
             <span id="timerText">00:00</span>
           </div>
-
-          <button class="btn btn-sm only-mobile" id="paletteToggle" type="button" data-i18n="paletteBtn">
-            Questions
-          </button>
-
-          <button class="btn btn-primary btn-sm" id="submitBtn" type="button" data-i18n="submitTest">
-            Submit test
-          </button>
-
+          <button class="btn btn-sm only-mobile" id="paletteToggle" type="button" data-i18n="paletteBtn">Questions</button>
+          <button class="btn btn-primary btn-sm" id="submitBtn" type="button" data-i18n="submitTest">Submit test</button>
         </div>
       </div>
 
       <div class="exam-grid">
 
         <div class="question-panel">
-
           <div class="q-head">
             <span class="q-number" id="qNumber">—</span>
             <span class="q-status" id="qStatus">—</span>
           </div>
           <div class="q-direction" id="qDirection" hidden></div>
-
           <h2 class="q-text" id="qText">—</h2>
-
           <fieldset class="options" id="optionsFieldset">
             <legend class="sr-only" id="optionsLegend" data-i18n="optionsLegend">Answer options</legend>
           </fieldset>
-
           <div class="q-actions">
-            <button class="btn btn-sm" id="markBtn" type="button" data-i18n="markForReview">
-              Mark for review
-            </button>
-            <button class="btn btn-sm" id="clearBtn" type="button" data-i18n="clearResponse">
-              Clear response
-            </button>
+            <button class="btn btn-sm" id="markBtn" type="button" data-i18n="markForReview">Mark for review</button>
+            <button class="btn btn-sm" id="clearBtn" type="button" data-i18n="clearResponse">Clear response</button>
             <span class="spacer"></span>
-            <button class="btn btn-sm" id="prevBtn" type="button" data-i18n="previous">
-              Previous
-            </button>
-            <button class="btn btn-primary btn-sm" id="nextBtn" type="button" data-i18n="next">
-              Next
-            </button>
+            <button class="btn btn-sm" id="prevBtn" type="button" data-i18n="previous">Previous</button>
+            <button class="btn btn-primary btn-sm" id="nextBtn" type="button" data-i18n="next">Next</button>
           </div>
-
           <div class="hint-block" id="hintBlock" hidden>
             <div class="hint-btn-row">
               <button class="btn btn-sm" id="hintBtn" type="button" data-i18n="showHint">Show Hint</button>
@@ -268,28 +284,19 @@
               <div class="hint-as" id="hintAs"></div>
             </div>
           </div>
-
         </div>
 
         <aside class="palette-panel" id="palettePanel" aria-label="Question palette">
-
           <div class="palette-head">
             <h2 data-i18n="paletteTitle">Questions</h2>
-            <button
-              class="icon-button"
-              id="paletteClose"
-              type="button"
-              aria-label="Close question palette"
-            >
+            <button class="icon-button" id="paletteClose" type="button" aria-label="Close question palette">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 6 12 12"></path>
                 <path d="M18 6 6 18"></path>
               </svg>
             </button>
           </div>
-
           <div class="palette-grid" id="paletteGrid"></div>
-
           <div class="legend">
             <div class="legend-item">
               <span class="legend-dot answered"></span>
@@ -308,11 +315,9 @@
               <span data-i18n="legendCurrent">Current</span>
             </div>
           </div>
-
         </aside>
 
       </div>
-
     </section>
 
     <!-- SUBMITTED (hideResult mode) -->
@@ -320,9 +325,7 @@
       <div class="card start-card">
         <p class="eyebrow" data-i18n="submittedEyebrow">Submitted</p>
         <h1 data-i18n="submittedTitle">Exam submitted</h1>
-        <p class="muted-text" data-i18n="submittedBody">
-          Your exam paper has been submitted. Kindly wait for your result in the concerned WhatsApp group.
-        </p>
+        <p class="muted-text" data-i18n="submittedBody">Your exam paper has been submitted. Kindly wait for your result in the concerned WhatsApp group.</p>
         <div class="form-actions">
           <a class="btn btn-primary" href="index.html" data-i18n="backToHome">Back to home</a>
         </div>
@@ -332,11 +335,8 @@
     <!-- RESULT -->
     <section id="resultScreen" hidden>
       <div class="card result-card">
-
         <p class="eyebrow" data-i18n="resultEyebrow">Result</p>
-
         <h1 id="resultTitle">—</h1>
-
         <p class="muted-text" id="resultPublisher">—</p>
 
         <div class="score-block">
@@ -369,18 +369,13 @@
         </div>
 
         <div class="result-actions">
-          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download">
-            Download result
-          </button>
-          <button class="btn" id="reviewBtn" type="button" data-i18n="reviewAnswers">
-            Review answers
-          </button>
+          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download">Download result</button>
+          <button class="btn" id="reviewBtn" type="button" data-i18n="reviewAnswers">Review answers</button>
           <button class="btn" id="retakeBtn" type="button" data-i18n="retake">Retake</button>
           <a class="btn" href="index.html" data-i18n="home">Home</a>
         </div>
 
         <div id="reviewContainer" hidden></div>
-
       </div>
     </section>
 
@@ -389,11 +384,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <a href="index.html" class="footer-brand">PrepareKora.in</a>
-
-      <div class="footer-copy">
-        © <span id="currentYear"></span> PrepareKora.in
-      </div>
-
+      <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="about.html" data-i18n="navAbout">About</a>
         <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
@@ -403,17 +394,10 @@
 
   <div class="palette-backdrop" id="paletteBackdrop" hidden></div>
 
-  <div
-    class="modal-overlay"
-    id="confirmOverlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="confirmTitle"
-    aria-hidden="true"
-  >
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
     <div class="modal">
       <h2 id="confirmTitle" data-i18n="confirmTitle">Submit test?</h2>
-
       <div class="modal-stats">
         <div class="modal-stat">
           <strong id="confirmAnswered">0</strong>
@@ -428,7 +412,6 @@
           <span data-i18n="confirmMarked">Marked</span>
         </div>
       </div>
-
       <div class="modal-actions">
         <button class="btn" id="confirmCancel" type="button" data-i18n="cancel">Cancel</button>
         <button class="btn btn-primary" id="confirmSubmit" type="button" data-i18n="confirmYes">Submit</button>
@@ -436,17 +419,9 @@
     </div>
   </div>
 
-  <!-- INTERRUPTION MODAL -->
-  <div
-    class="modal-overlay"
-    id="interruptOverlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="interruptTitle"
-    aria-hidden="true"
-  >
+  <!-- INTERRUPT MODAL -->
+  <div class="modal-overlay" id="interruptOverlay" role="dialog" aria-modal="true" aria-labelledby="interruptTitle" aria-hidden="true">
     <div class="modal interrupt-modal">
-
       <div class="modal-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
           <path d="M12 9v4"></path>
@@ -454,40 +429,18 @@
           <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
         </svg>
       </div>
-
       <h2 id="interruptTitle" data-i18n="interruptTitle">Test Interrupted</h2>
-
-      <p class="muted-text" data-i18n="interruptBody">
-        You left the test screen. Please stay on the test page.
-      </p>
-
+      <p class="muted-text" data-i18n="interruptBody">You left the test screen. Please stay on the test page.</p>
       <p class="modal-warn-count" id="interruptWarnCount"></p>
-
       <div class="modal-actions">
-        <button
-          class="btn btn-primary"
-          id="resumeBtn"
-          type="button"
-          data-i18n="resumeTest"
-        >
-          Resume test
-        </button>
+        <button class="btn btn-primary" id="resumeBtn" type="button" data-i18n="resumeTest">Resume test</button>
       </div>
-
     </div>
   </div>
 
-  <!-- TERMINATION MODAL -->
-  <div
-    class="modal-overlay"
-    id="terminateOverlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="terminateTitle"
-    aria-hidden="true"
-  >
+  <!-- TERMINATE MODAL -->
+  <div class="modal-overlay" id="terminateOverlay" role="dialog" aria-modal="true" aria-labelledby="terminateTitle" aria-hidden="true">
     <div class="modal interrupt-modal">
-
       <div class="modal-icon modal-icon-danger" aria-hidden="true">
         <svg viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="9"></circle>
@@ -495,25 +448,19 @@
           <path d="m9 9 6 6"></path>
         </svg>
       </div>
-
       <h2 id="terminateTitle" data-i18n="terminatedTitle">Test Terminated</h2>
-
-      <p class="muted-text" data-i18n="terminatedBody">
-        You have exceeded the allowed limit for leaving the test screen.
-        You cannot restart this test in this session.
-      </p>
-
+      <p class="muted-text" data-i18n="terminatedBody">You have exceeded the allowed limit for leaving the test screen. You cannot restart this test in this session.</p>
       <p class="modal-warn-count" id="terminateRemaining"></p>
-
     </div>
   </div>
+
   <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
 
   <script src="js/translation.js"></script>
   <script src="js/firebase-loader.js"></script>
   <script src="js/student-auth.js"></script>
   <script src="js/login-modal.js"></script>
-  <script src="js/mock-test.js"></script>>
+  <script src="js/mock-test.js"></script>
   <script src="js/analytics.js"></script>
 </body>
 </html>
