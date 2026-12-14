@@ -309,42 +309,35 @@
     if (area) TABS[name](area);
   }
   document.addEventListener("click", e => {
-    // Sub-tab click (Organizations/Current Affairs/...)
     const sub = e.target.closest("[data-home-tab]");
     if (sub) { setSub(sub.getAttribute("data-home-tab")); return; }
-
-    // Main Home tab click
     const homeTab = e.target.closest("#tabHome");
     if (homeTab) {
       const ph = $("panelHome");
       if (!ph) return;
-
-      // Hide all other dashboard panels
       ["panelTests","panelUsers","panelLive","panelPremium","panelEbooks","panelSettings"].forEach(id => {
         const p = document.getElementById(id);
         if (p) p.hidden = true;
       });
-
-      // Show Home panel
       ph.hidden = false;
-
-      // Deactivate other main tabs, activate Home
-      document.querySelectorAll(".admin-tabs > .admin-tab").forEach(t => {
+      document.querySelectorAll(".admin-tab[id]").forEach(t => {
         if (t.hasAttribute("data-home-tab")) return;
         const active = t.id === "tabHome";
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", String(active));
       });
-
       setSub(cur);
       return;
     }
-
-    // Any OTHER main tab clicked — hide Home panel
     const otherTab = e.target.closest(".admin-tab[id]");
     if (otherTab && otherTab.id !== "tabHome" && !otherTab.hasAttribute("data-home-tab")) {
       const ph = $("panelHome");
       if (ph) ph.hidden = true;
+      const tabHome = document.getElementById("tabHome");
+      if (tabHome) {
+        tabHome.classList.remove("is-active");
+        tabHome.setAttribute("aria-selected", "false");
+      }
     }
   });
 })();
