@@ -8,6 +8,25 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
     }[c]));
   }
+    function renderOrgs(orgs) {
+    const section = $("homeOrgsSection");
+    const grid = $("homeOrgsGrid");
+    if (!section || !grid) return;
+    if (!Array.isArray(orgs) || orgs.length === 0) { section.hidden = true; return; }
+    grid.innerHTML = orgs.map(org => {
+      const initial = (org.name || "?").charAt(0).toUpperCase();
+      return '<div class="exam-card">' +
+        '<div class="exam-icon">' + esc(initial) + '</div>' +
+        '<div class="exam-info">' +
+          '<h3 class="exam-name">' + esc(org.name) + '</h3>' +
+          (org.subtitle ? '<p class="exam-meta">' + esc(org.subtitle) + '</p>' : '') +
+        '</div>' +
+      '</div>';
+    }).join("");
+    section.hidden = false;
+  }
+
+  function renderExams(exams) {
 
   function renderExams(exams) {
     const section = $("homeExamsSection");
@@ -99,6 +118,7 @@
       if (!res.ok) return;
       const data = await res.json();
       if (!data) return;
+      renderOrgs(data.organizations);
       renderExams(data.exams);
       renderCA(data.currentAffairs);
       renderSubjects(data.subjects);
