@@ -8,7 +8,8 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
     }[c]));
   }
-    function renderOrgs(orgs) {
+
+  function renderOrgs(orgs) {
     const section = $("homeOrgsSection");
     const grid = $("homeOrgsGrid");
     if (!section || !grid) return;
@@ -25,8 +26,6 @@
     }).join("");
     section.hidden = false;
   }
-
-  function renderExams(exams) {
 
   function renderExams(exams) {
     const section = $("homeExamsSection");
