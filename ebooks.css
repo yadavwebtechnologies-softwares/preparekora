@@ -786,3 +786,126 @@
     transition: none;
   }
 }
+/* ═══════════════════════════════════════════════════════════
+   NEW EBOOK CARD DESIGN — mobile horizontal / desktop grid
+   Overrides earlier .pk-ebook-card rules
+   ═══════════════════════════════════════════════════════════ */
+
+#ebooksHomeGrid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 14px !important;
+}
+
+#ebooksHomeGrid > .pk-ebook-card {
+  display: grid !important;
+  grid-template-columns: 90px minmax(0, 1fr) !important;
+  gap: 14px !important;
+  padding: 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  background: #fff !important;
+  text-decoration: none !important;
+  color: var(--text) !important;
+  transition: all 0.2s ease !important;
+  align-items: start !important;
+  min-height: 0 !important;
+}
+
+#ebooksHomeGrid > .pk-ebook-card:hover {
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transform: translateY(-1px) !important;
+}
+
+#ebooksHomeGrid .pk-ebook-cover {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  background: var(--surface) !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  color: var(--muted) !important;
+  border: 1px solid var(--border) !important;
+}
+
+#ebooksHomeGrid .pk-ebook-cover img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+#ebooksHomeGrid .pk-ebook-card-body {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+#ebooksHomeGrid .pk-ebook-card-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: var(--text) !important;
+  overflow-wrap: anywhere !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+#ebooksHomeGrid .pk-ebook-features {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: var(--muted) !important;
+  line-height: 1.6 !important;
+}
+
+#ebooksHomeGrid .pk-ebook-features li {
+  padding-left: 14px !important;
+  position: relative !important;
+}
+
+#ebooksHomeGrid .pk-ebook-features li::before {
+  content: "•" !important;
+  position: absolute !important;
+  left: 2px !important;
+  color: var(--accent) !important;
+}
+
+#ebooksHomeGrid .pk-ebook-price-row {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+}
+
+#ebooksHomeGrid .pk-ebook-price {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+}
+
+#ebooksHomeGrid .pk-ebook-price-original {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+  text-decoration: line-through !important;
+}
+
+@media (max-width: 640px) {
+  #ebooksHomeGrid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  #ebooksHomeGrid > .pk-ebook-card {
+    grid-template-columns: 100px minmax(0, 1fr) !important;
+    padding: 12px !important;
+    gap: 12px !important;
+  }
+}
