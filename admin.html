@@ -350,7 +350,21 @@
                   <div class="form-field"><label class="form-label">Original Price (₹)</label><input class="form-input" id="ebookFieldOrigPrice" type="number" min="0" step="1"></div>
                   <div class="form-field"><label class="form-label">Display Order</label><input class="form-input" id="ebookFieldOrder" type="number" min="0" step="1"></div>
                 </div>
-                <div class="form-field"><label class="form-label">Category (optional)</label><input class="form-input" id="ebookFieldCategory" type="text" maxlength="60" placeholder="e.g. ADRE, APSC"></div>
+<div class="form-field"><label class="form-label">Category (optional)</label><input class="form-input" id="ebookFieldCategory" type="text" maxlength="60" placeholder="e.g. ADRE, APSC"></div>
+              </div>
+              <div class="card" style="margin-bottom:14px;">
+                <div class="card-head"><h2 class="card-title">What's Included + Sample</h2></div>
+                <div class="form-field">
+                  <label class="form-label" for="ebookFieldFeatures">What's Included (one per line)</label>
+                  <textarea class="form-input" id="ebookFieldFeatures" style="height:auto;min-height:110px;padding:10px 12px;font-size:13px;line-height:1.55;resize:vertical;" placeholder="Complete mock tests&#10;Detailed solutions&#10;Exam strategy guide"></textarea>
+                  <p class="form-hint">Each line appears as a bullet on the ebook detail page.</p>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="ebookFieldSampleUrl">Sample Download URL</label>
+                  <input class="form-input" id="ebookFieldSampleUrl" type="url" maxlength="500" placeholder="https://drive.google.com/...">
+                  <p class="form-hint">Full URL to sample PDF. Leave blank to hide the download button.</p>
+                </div>
+              </div>
               </div>
               <div class="card" style="margin-bottom:14px;">
                 <div class="card-head"><h2 class="card-title">Cover Image</h2></div>
