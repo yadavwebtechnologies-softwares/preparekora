@@ -98,6 +98,68 @@
         animation: none !important;
       }
     }
+        /* ═══════════════════════════════════════════════════════
+       EXAM LAYOUT HARDENING — high-specificity overrides
+       Forces correct 2-column layout regardless of style.css
+       ═══════════════════════════════════════════════════════ */
+    #testScreen { width: 100%; }
+
+    #testScreen .exam-bar {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    #testScreen .exam-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) 280px !important;
+      gap: 20px !important;
+      align-items: start !important;
+      width: 100% !important;
+      box-sizing: border-box;
+    }
+
+    #testScreen .exam-grid > .question-panel {
+      min-width: 0 !important;
+      width: 100% !important;
+      box-sizing: border-box;
+    }
+
+    #testScreen .exam-grid > .palette-panel {
+      min-width: 0 !important;
+      box-sizing: border-box;
+      position: sticky;
+      top: 88px;
+      align-self: start;
+    }
+
+    /* ─── Tablet / Mobile: single column, palette slides in from right ─── */
+    @media (max-width: 900px) {
+      #testScreen .exam-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      #testScreen .exam-grid > .palette-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(320px, 86vw) !important;
+        transform: translateX(101%);
+        transition: transform .22s ease;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, .10);
+        border-radius: 0;
+        border: 0;
+        border-left: 1px solid var(--border);
+        z-index: 160;
+        overflow-y: auto;
+        padding: 18px;
+      }
+      #testScreen .exam-grid > .palette-panel.open {
+        transform: translateX(0);
+      }
+      #testScreen .exam-grid > .palette-panel #paletteClose {
+        display: grid;
+      }
+    }
   </style>
 </head>
 <body>
