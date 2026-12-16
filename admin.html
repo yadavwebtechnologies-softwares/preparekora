@@ -84,6 +84,7 @@
             <button class="admin-tab" id="tabPremium" type="button" role="tab" aria-selected="false">Premium</button>
             <button class="admin-tab" id="tabEbooks" type="button" role="tab" aria-selected="false">Ebooks</button>
             <button class="admin-tab" id="tabHome" type="button" role="tab" aria-selected="false">Home</button>
+            <button class="admin-tab" id="tabCurrentAffairs" type="button" role="tab" aria-selected="false">Current Affairs</button>
             <button class="admin-tab" id="tabSettings" type="button" role="tab" aria-selected="false" data-i18n="settings">Settings</button>
           </nav>
           <div class="admin-sidebar-foot">
@@ -414,6 +415,24 @@
               </table>
             </div>
           </div>
+                  <!-- CURRENT AFFAIRS WORKSPACE (new) -->
+          <div id="panelCurrentAffairs" hidden>
+            <div class="admin-header">
+              <h1>Current Affairs Workspace</h1>
+              <div class="admin-header-actions">
+                <button class="btn btn-primary btn-sm" id="caNewBtn" type="button">+ New Entry</button>
+              </div>
+            </div>
+            <div class="loading-overlay is-hidden" id="caLoading" aria-hidden="true"><div class="spinner"></div></div>
+            <div class="empty-state" id="caEmpty" hidden>No Current Affairs entries yet.</div>
+            <div class="admin-test-list" id="caList" hidden></div>
+            <nav class="pagination" id="caPagination" aria-label="Current Affairs pages" hidden>
+              <button class="pagination-btn" id="caPrev" type="button">Previous</button>
+              <span class="pagination-info" id="caPageInfo"></span>
+              <button class="pagination-btn" id="caNext" type="button">Next</button>
+            </nav>
+          </div>
+
 
           <!-- HOME CONTENT PANEL (new) -->
           <div id="panelHome" hidden>
@@ -430,6 +449,62 @@
         </div><!-- /admin-main -->
       </div><!-- /admin-layout -->
     </section>
+        <!-- CURRENT AFFAIRS EDITOR -->
+    <section id="caEditorScreen" hidden>
+      <div class="admin-header">
+        <h1 id="caEditorHeading">New Current Affairs</h1>
+        <div class="admin-header-actions">
+          <button class="btn btn-sm" id="caEditorBackBtn" type="button">Back to list</button>
+          <button class="btn btn-sm" id="caSaveDraftBtn" type="button">Save draft</button>
+          <button class="btn btn-primary btn-sm" id="caPublishBtn" type="button">Publish</button>
+        </div>
+      </div>
+      <div class="editor-layout">
+        <div class="editor-card">
+          <h2>Entry details</h2>
+          <div class="form-field">
+            <label class="form-label" for="caFieldTitleEn">English title</label>
+            <input class="form-input" id="caFieldTitleEn" type="text" maxlength="200" placeholder="English headline">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="caFieldTitleAs">Assamese title (অসমীয়া শিৰোনাম)</label>
+            <input class="form-input" id="caFieldTitleAs" type="text" maxlength="200" placeholder="অসমীয়া শিৰোনাম">
+          </div>
+          <div class="editor-grid-2">
+            <div class="form-field">
+              <label class="form-label" for="caFieldCategory">Category</label>
+              <select class="form-input" id="caFieldCategory">
+                <option value="assam">Assam</option>
+                <option value="national">National</option>
+                <option value="international">International</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="caFieldOrder">Display order</label>
+              <input class="form-input" id="caFieldOrder" type="number" min="0" max="999" step="1" value="0">
+            </div>
+          </div>
+        </div>
+        <div class="editor-card">
+          <h2>English content</h2>
+          <div class="form-field">
+            <label class="form-label" for="caFieldBodyEn">Core body (English)</label>
+            <textarea class="form-input" id="caFieldBodyEn" style="height:auto;min-height:260px;padding:12px 14px;font-size:13px;line-height:1.65;resize:vertical;" placeholder="Write the full English content here..."></textarea>
+            <p class="form-hint">Full content body — displayed on the public detail page. Leave blank to hide English version.</p>
+          </div>
+        </div>
+        <div class="editor-card">
+          <h2>Assamese content</h2>
+          <div class="form-field">
+            <label class="form-label" for="caFieldBodyAs">Core body (অসমীয়া)</label>
+            <textarea class="form-input" id="caFieldBodyAs" style="height:auto;min-height:260px;padding:12px 14px;font-size:13px;line-height:1.65;resize:vertical;" placeholder="সম্পূৰ্ণ অসমীয়া সমল ইয়াত লিখক..."></textarea>
+            <p class="form-hint">Full Assamese body. Manually written — no auto-translation.</p>
+          </div>
+        </div>
+        <p class="form-error" id="caEditorError" hidden></p>
+      </div>
+    </section>
+
 
     <!-- EDITOR SCREEN -->
     <section id="editorScreen" hidden>
@@ -681,5 +756,6 @@ Full test wrapper (optional)
   <script src="js/admin-session.js"></script>
   <script src="js/admin.js"></script>
   <script src="js/admin-home.js"></script>
+  <script src="js/admin-current-affairs.js"></script>
 </body>
 </html>
