@@ -180,10 +180,10 @@
     const description = ex.description || "";
 
     hero.innerHTML =
-      '<h1 style="margin:0 0 10px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15;">' + esc(ex.displayName || ex.name) + '</h1>' +
-      (subtitle ? '<p style="margin:0 0 8px;color:var(--text-2);font-size:15px;font-weight:600;">' + esc(subtitle) + '</p>' : '') +
-      (description ? '<p style="margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.6;max-width:720px;">' + esc(description) + '</p>' : '') +
-      '<p style="margin:0;color:var(--muted);font-size:13px;font-weight:600;">' + count + ' test' + (count === 1 ? "" : "s") + ' available</p>';
+      '<h1 class="exam-hero-title">' + esc(ex.displayName || ex.name) + '</h1>' +
+      (subtitle ? '<p class="exam-hero-subtitle">' + esc(subtitle) + '</p>' : '') +
+      (description ? '<p class="exam-hero-description">' + esc(description) + '</p>' : '') +
+      '<p class="exam-hero-count">' + count + ' test' + (count === 1 ? "" : "s") + ' available</p>';
   }
 
   async function loadExam() {
