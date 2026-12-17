@@ -4,11 +4,8 @@
   const API_BASE = (function () {
     const host = window.location.hostname;
     const isLocal =
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "0.0.0.0" ||
-      host === "" ||
-      host.endsWith(".local");
+      host === "localhost" || host === "127.0.0.1" ||
+      host === "0.0.0.0" || host === "" || host.endsWith(".local");
 
     return isLocal
       ? "http://localhost:8787/api"
@@ -33,8 +30,13 @@
   const requestButton = document.getElementById("ebookRequestButton");
   const sampleContent = document.getElementById("ebookSampleContent");
   const sampleNote = document.getElementById("ebookSampleNote");
+  const sampleBtn = document.getElementById("ebookSampleBtn");
+  const sampleMissing = document.getElementById("ebookSampleMissing");
   const descriptionPanel = document.getElementById("ebookDescriptionPanel");
+  const includedPanel = document.getElementById("ebookIncludedPanel");
   const samplePanel = document.getElementById("ebookSamplePanel");
+  const featuresList = document.getElementById("ebookFeaturesList");
+  const featuresEmpty = document.getElementById("ebookFeaturesEmpty");
   const tabButtons = Array.from(document.querySelectorAll("[data-ebook-tab]"));
   const metaDescription = document.querySelector('meta[name="description"]');
   const canonical = document.querySelector('link[rel="canonical"]');
@@ -97,6 +99,7 @@
   }
 
   function renderCover(book) {
+    if (!coverWrap) return;
     coverWrap.replaceChildren();
 
     const src = safeImageURL(book.coverPath);
@@ -169,6 +172,7 @@
   }
 
   function renderOutline(sections) {
+    if (!outlineEl) return;
     outlineEl.replaceChildren();
     const headings = (Array.isArray(sections) ? sections : []).filter(function (section) {
       return section && (section.type === "h2" || section.type === "h3") &&
@@ -192,22 +196,60 @@
     outlineEl.appendChild(list);
   }
 
+  function renderFeatures(features) {
+    if (!featuresList) return;
+    featuresList.replaceChildren();
+
+    const list = Array.isArray(features)
+      ? features.filter(function (f) { return typeof f === "string" && f.trim().length > 0; })
+      : [];
+
+    if (list.length === 0) {
+      if (featuresEmpty) featuresEmpty.hidden = false;
+      return;
+    }
+
+    if (featuresEmpty) featuresEmpty.hidden = true;
+
+    list.forEach(function (f) {
+      featuresList.appendChild(makeElement("li", "", f.trim()));
+    });
+  }
+
+  function renderSampleDownload(sampleUrl) {
+    if (!sampleBtn) return;
+    const raw = String(sampleUrl || "").trim();
+    const valid = /^https?:\/\//i.test(raw);
+
+    if (valid) {
+      sampleBtn.setAttribute("href", raw);
+      sampleBtn.hidden = false;
+      if (sampleMissing) sampleMissing.hidden = true;
+    } else {
+      sampleBtn.hidden = true;
+      if (sampleMissing) sampleMissing.hidden = false;
+    }
+  }
+
   function renderSample(sections) {
+    if (!sampleContent) return;
     sampleContent.replaceChildren();
     const available = Array.isArray(sections) ? sections : [];
     const selected = available.slice(0, state.sampleSections);
 
     if (selected.length === 0) {
-      sampleNote.textContent = "A sample preview has not been added for this ebook yet.";
+      if (sampleNote) sampleNote.textContent = "A sample preview has not been added for this ebook yet.";
       sampleContent.appendChild(makeElement("p", "ebook-purchase-note",
         "Please contact PrepareKora for sample availability."));
       return;
     }
 
-    sampleNote.textContent =
-      "This preview shows the first " + selected.length +
-      " content section" + (selected.length === 1 ? "" : "s") +
-      " saved for this ebook. The complete resource is requested separately.";
+    if (sampleNote) {
+      sampleNote.textContent =
+        "This preview shows the first " + selected.length +
+        " content section" + (selected.length === 1 ? "" : "s") +
+        " saved for this ebook. The complete resource is requested separately.";
+    }
 
     selected.forEach(function (section) {
       const block = renderContentBlock(section);
@@ -221,7 +263,8 @@
   }
 
   function activateTab(tabName, updateHash) {
-    const selected = tabName === "sample" ? "sample" : "description";
+    const valid = ["description", "included", "sample"];
+    const selected = valid.indexOf(tabName) !== -1 ? tabName : "description";
 
     tabButtons.forEach(function (button) {
       const active = button.getAttribute("data-ebook-tab") === selected;
@@ -229,12 +272,15 @@
       button.tabIndex = active ? 0 : -1;
     });
 
-    descriptionPanel.hidden = selected !== "description";
-    samplePanel.hidden = selected !== "sample";
+    if (descriptionPanel) descriptionPanel.hidden = selected !== "description";
+    if (includedPanel) includedPanel.hidden = selected !== "included";
+    if (samplePanel) samplePanel.hidden = selected !== "sample";
 
     if (updateHash) {
-      const nextURL = window.location.pathname + window.location.search +
-        (selected === "sample" ? "#sample" : "#description");
+      const hash = selected === "description" ? "#description"
+        : selected === "included" ? "#included"
+        : "#sample";
+      const nextURL = window.location.pathname + window.location.search + hash;
       window.history.replaceState(null, "", nextURL);
     }
   }
@@ -248,28 +294,37 @@
     const price = Number(book.price) || 0;
     const originalPrice = Number(book.originalPrice) || 0;
 
-    titleEl.textContent = title;
-    categoryEl.textContent = category;
+    if (titleEl) titleEl.textContent = title;
+    if (categoryEl) categoryEl.textContent = category;
+
     const shortDescription = description.length > 220
       ? description.slice(0, 217).trimEnd() + "..."
       : description;
-    descriptionEl.textContent = shortDescription || "A description for this ebook has not been added yet.";
+
+    if (descriptionEl) descriptionEl.textContent = shortDescription || "A description for this ebook has not been added yet.";
+
     const longDescription = document.getElementById("ebookDescriptionLong");
     if (longDescription) longDescription.textContent = description || "A description for this ebook has not been added yet.";
+
     const breadcrumbTitle = document.getElementById("ebookBreadcrumbTitle");
     if (breadcrumbTitle) breadcrumbTitle.textContent = title;
-    priceEl.textContent = formatPrice(price);
 
-    if (originalPrice > price && price >= 0) {
-      originalPriceEl.hidden = false;
-      originalPriceEl.textContent = formatPrice(originalPrice);
-    } else {
-      originalPriceEl.hidden = true;
-      originalPriceEl.textContent = "";
+    if (priceEl) priceEl.textContent = formatPrice(price);
+
+    if (originalPriceEl) {
+      if (originalPrice > price && price >= 0) {
+        originalPriceEl.hidden = false;
+        originalPriceEl.textContent = formatPrice(originalPrice);
+      } else {
+        originalPriceEl.hidden = true;
+        originalPriceEl.textContent = "";
+      }
     }
 
     renderCover(book);
     renderOutline(book.sections);
+    renderFeatures(book.features);
+    renderSampleDownload(book.sampleUrl);
     renderSample(book.sections);
 
     document.title = title + " | PrepareKora Ebooks";
@@ -288,7 +343,11 @@
     if (detail) detail.hidden = false;
     if (pageState) pageState.hidden = true;
 
-    activateTab(window.location.hash === "#sample" ? "sample" : "description", false);
+    const hash = window.location.hash;
+    const initialTab = hash === "#sample" ? "sample"
+      : hash === "#included" ? "included"
+      : "description";
+    activateTab(initialTab, false);
   }
 
   async function loadWhatsAppConfig() {
@@ -354,10 +413,8 @@
     if (viewSample) {
       viewSample.addEventListener("click", function () {
         activateTab("sample", true);
-        document.getElementById("ebookDetailContent").scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
+        const content = document.getElementById("ebookDetailContent");
+        if (content) content.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
 
