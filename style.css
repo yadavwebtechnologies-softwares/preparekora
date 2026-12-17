@@ -1112,3 +1112,34 @@ p{margin:0}
     padding: 0 8px;
   }
 }
+/* ═══════════════════════════════════════════════════════════
+   CA admin + mobile CA visibility fixes
+   ═══════════════════════════════════════════════════════════ */
+
+/* Admin: prevent action buttons from being clipped */
+.admin-main { overflow: visible !important; }
+
+/* CA workspace buttons — same style as tests panel */
+#panelCurrentAffairs .admin-test-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+#panelCurrentAffairs .admin-test-actions .btn { white-space: nowrap; }
+#panelCurrentAffairs .admin-test-card { overflow: visible; }
+
+/* CA editor screen — safe layout */
+#caEditorScreen .admin-header { flex-wrap: wrap; }
+#caEditorScreen .admin-header-actions { flex-wrap: wrap; gap: 8px; }
+
+/* Mobile: ensure homepage CA shows */
+@media (max-width: 900px) {
+  .home-two-col { grid-template-columns: 1fr !important; }
+  .home-side-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+  .home-ca-section:not([hidden]),
+  .home-subjects-section:not([hidden]),
+  .home-whatsapp-section:not([hidden]) {
+    display: block !important;
+  }
+  .home-ca-list { display: flex !important; flex-direction: column !important; }
+}
