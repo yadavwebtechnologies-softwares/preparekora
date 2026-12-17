@@ -3140,7 +3140,7 @@ var anTickerId = null;
         return;
       }
     } else {
-      ebookEditing = { id: "", title: "", slug: "", description: "", price: 0, originalPrice: 0, category: "", coverPath: "", sections: [], displayOrder: 0 };
+           ebookEditing = { id: "", title: "", slug: "", description: "", price: 0, originalPrice: 0, category: "", coverPath: "", features: [], sampleUrl: "", sections: [], displayOrder: 0 };
       if (heading) heading.textContent = "New Ebook";
     }
     renderEbookEditor();
@@ -3159,6 +3159,10 @@ var anTickerId = null;
     $id("ebookFieldCategory").value = e.category || "";
     $id("ebookFieldCover").value = e.coverPath || "";
     $id("ebookFieldOrder").value = Number(e.displayOrder) || 0;
+    const featuresEl = $id("ebookFieldFeatures");
+    const sampleEl = $id("ebookFieldSampleUrl");
+    if (featuresEl) featuresEl.value = Array.isArray(e.features) ? e.features.join("\n") : "";
+    if (sampleEl) sampleEl.value = e.sampleUrl || "";
     renderEbookSections();
     renderEbookCoverPreview();
   }
@@ -3266,6 +3270,11 @@ var anTickerId = null;
   async function saveEbook() {
     const errEl = $id("ebookEditorError");
     if (errEl) errEl.hidden = true;
+    const featuresEl = $id("ebookFieldFeatures");
+    const sampleEl = $id("ebookFieldSampleUrl");
+    const featuresArr = (featuresEl ? featuresEl.value : "")
+      .split("\n").map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+    const sampleUrlVal = (sampleEl ? sampleEl.value : "").trim();
     const payload = {
       id: $id("ebookFieldId").value.trim(),
       title: $id("ebookFieldTitle").value.trim(),
@@ -3276,6 +3285,8 @@ var anTickerId = null;
       category: $id("ebookFieldCategory").value.trim(),
       coverPath: $id("ebookFieldCover").value.trim(),
       displayOrder: Number($id("ebookFieldOrder").value) || 0,
+      features: featuresArr,
+      sampleUrl: sampleUrlVal,
       sections: ebookEditing.sections || []
     };
     if (!payload.id || !payload.title) {
