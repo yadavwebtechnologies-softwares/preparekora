@@ -530,12 +530,17 @@
             }).join("") + '</ul>'
           : '';
 
+        const viewBtn = '<span class="pk-ebook-view-btn">View →</span>';
         const priceHtml = e.originalPrice > e.price
           ? '<div class="pk-ebook-price-row">' +
               '<span class="pk-ebook-price">₹' + e.price + '</span>' +
               '<span class="pk-ebook-price-original">₹' + e.originalPrice + '</span>' +
+              viewBtn +
             '</div>'
-          : '<div class="pk-ebook-price-row"><span class="pk-ebook-price">₹' + e.price + '</span></div>';
+          : '<div class="pk-ebook-price-row">' +
+              '<span class="pk-ebook-price">₹' + e.price + '</span>' +
+              viewBtn +
+            '</div>';
 
         card.innerHTML = cover +
           '<div class="pk-ebook-card-body">' +
