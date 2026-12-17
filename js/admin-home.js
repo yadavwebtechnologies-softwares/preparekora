@@ -162,37 +162,6 @@
     });
   }
 
-  async function loadCA(target) {
-    loading(target);
-    try {
-      const res = await api("/admin/home/current-affairs");
-      const items = Array.isArray(res.items) ? res.items : [];
-      let html = sectionHeader("Current Affairs", "homeNewCA", "+ New Update", items.length);
-      html += items.length === 0 ? '<div class="empty-state" style="padding:24px;">No updates yet.</div>' : items.map(it => itemCard(it, it.title, it.subtitle, it.active !== false)).join("");
-      target.innerHTML = html;
-      $("homeNewCA").addEventListener("click", () => editCA(target, null));
-      target.querySelectorAll('[data-action="edit"]').forEach(b => b.addEventListener("click", () => editCA(target, items.find(x => x.id === b.getAttribute("data-id")))));
-      target.querySelectorAll('[data-action="delete"]').forEach(b => b.addEventListener("click", () => del(target, "current-affairs", b.getAttribute("data-id"), loadCA)));
-    } catch (e) { errTpl(target, e.message || "Load failed"); }
-  }
-  function editCA(target, item) {
-    const isNew = !item;
-    const d = item || { title: "", subtitle: "", url: "", category: "assam", order: 0, active: true };
-    const html = field("Title", "hCATitle", d.title, { maxlength: 80 }) +
-      field("Subtitle", "hCASub", d.subtitle, { maxlength: 200 }) +
-      field("URL (optional)", "hCAUrl", d.url, { maxlength: 500 }) +
-      select("Category", "hCACat", d.category, [{ value: "assam", label: "Assam" }, { value: "national", label: "National" }, { value: "international", label: "International" }]) +
-      field("Order", "hCAOrder", d.order, { type: "number", min: 0, max: 999 }) +
-      checkbox("Active", "hCAActive", d.active !== false);
-    openModal(isNew ? "New Update" : "Edit Update", html, async () => {
-      const p = { title: $("hCATitle").value.trim(), subtitle: $("hCASub").value.trim(), url: $("hCAUrl").value.trim(), category: $("hCACat").value, order: Number($("hCAOrder").value) || 0, active: $("hCAActive").checked };
-      if (isNew) await api("/admin/home/current-affairs", { method: "POST", body: JSON.stringify(p) });
-      else await api("/admin/home/current-affairs/" + encodeURIComponent(item.id), { method: "PUT", body: JSON.stringify(p) });
-      toast("Saved", "success");
-      loadCA(target);
-    });
-  }
-
   async function loadSubjects(target) {
     loading(target);
     try {
@@ -295,7 +264,7 @@
     } catch (e) { toast(e.message || "Delete failed", "error"); }
   }
 
-  const TABS = { orgs: loadOrgs, ca: loadCA, subjects: loadSubjects, exams: loadExams, general: loadGeneral };
+  const TABS = { orgs: loadOrgs, subjects: loadSubjects, exams: loadExams, general: loadGeneral };
   let cur = "orgs";
   function setSub(name) {
     if (!TABS[name]) return;
