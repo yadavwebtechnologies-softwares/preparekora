@@ -279,13 +279,15 @@
   display: block;
   width: 100%;
   max-width: 190px;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  aspect-ratio: 210 / 297;
+  object-fit: contain;
   overflow: hidden;
   border: 1px solid #e7e7e7;
   border-radius: 6px;
-  background: #fff;
+  background: #f7f7f7;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+  padding: 4px;
+  box-sizing: border-box;
 }
 
 .ebook-detail-cover-fallback {
