@@ -8,6 +8,10 @@
   <title>Admin — PrepareKora.in</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin-module-layout.css">
+  <link rel="stylesheet" href="ebook-fixes.css">
+  <link rel="stylesheet" href="current-affairs-fixes.css">
+  <link rel="stylesheet" href="home-fixes.css">
 </head>
 <body>
   <header class="header">
@@ -346,12 +350,12 @@
                 </div>
                 <div class="form-field"><label class="form-label">Title</label><input class="form-input" id="ebookFieldTitle" type="text" maxlength="200"></div>
                 <div class="form-field"><label class="form-label">Description</label><textarea class="form-input" id="ebookFieldDesc" style="height:auto;min-height:100px;padding:10px 12px;font-size:13px;line-height:1.55;resize:vertical;" maxlength="5000"></textarea></div>
-                <div class="editor-grid-2" style="grid-template-columns:1fr 1fr 1fr;">
+                <div class="editor-grid-2" style="grid-template-columns:repeat(3, minmax(0, 1fr)) !important;">
                   <div class="form-field"><label class="form-label">Price (₹)</label><input class="form-input" id="ebookFieldPrice" type="number" min="0" step="1"></div>
                   <div class="form-field"><label class="form-label">Original Price (₹)</label><input class="form-input" id="ebookFieldOrigPrice" type="number" min="0" step="1"></div>
                   <div class="form-field"><label class="form-label">Display Order</label><input class="form-input" id="ebookFieldOrder" type="number" min="0" step="1"></div>
                 </div>
-<div class="form-field"><label class="form-label">Category (optional)</label><input class="form-input" id="ebookFieldCategory" type="text" maxlength="60" placeholder="e.g. ADRE, APSC"></div>
+                <div class="form-field"><label class="form-label">Category (optional)</label><input class="form-input" id="ebookFieldCategory" type="text" maxlength="60" placeholder="e.g. ADRE, APSC"></div>
               </div>
               <div class="card" style="margin-bottom:14px;">
                 <div class="card-head"><h2 class="card-title">What's Included + Sample</h2></div>
@@ -365,7 +369,6 @@
                   <input class="form-input" id="ebookFieldSampleUrl" type="url" maxlength="500" placeholder="https://drive.google.com/...">
                   <p class="form-hint">Full URL to sample PDF. Leave blank to hide the download button.</p>
                 </div>
-              </div>
               </div>
               <div class="card" style="margin-bottom:14px;">
                 <div class="card-head"><h2 class="card-title">Cover Image</h2></div>
@@ -415,7 +418,8 @@
               </table>
             </div>
           </div>
-                  <!-- CURRENT AFFAIRS WORKSPACE (new) -->
+
+          <!-- CURRENT AFFAIRS WORKSPACE -->
           <div id="panelCurrentAffairs" hidden>
             <div class="admin-header">
               <h1>Current Affairs Workspace</h1>
@@ -433,8 +437,7 @@
             </nav>
           </div>
 
-
-          <!-- HOME CONTENT PANEL (new) -->
+          <!-- HOME CONTENT PANEL -->
           <div id="panelHome" hidden>
             <div class="admin-tabs" role="tablist" style="margin-bottom:16px;">
               <button class="admin-tab is-active" data-home-tab="orgs" type="button" role="tab" aria-selected="true">Organizations</button>
@@ -448,7 +451,8 @@
         </div><!-- /admin-main -->
       </div><!-- /admin-layout -->
     </section>
-        <!-- CURRENT AFFAIRS EDITOR -->
+
+    <!-- CURRENT AFFAIRS EDITOR -->
     <section id="caEditorScreen" hidden>
       <div class="admin-header">
         <h1 id="caEditorHeading">New Current Affairs</h1>
@@ -503,7 +507,6 @@
         <p class="form-error" id="caEditorError" hidden></p>
       </div>
     </section>
-
 
     <!-- EDITOR SCREEN -->
     <section id="editorScreen" hidden>
@@ -705,7 +708,7 @@ Full test wrapper (optional)
     </div>
   </div>
 
-  <!-- Sidebar + Ebooks-tab inline handler -->
+  <!-- Sidebar + tab coordination inline handler -->
   <script>
     (function () {
       var sidebar = document.getElementById("adminSidebar");
@@ -722,11 +725,11 @@ Full test wrapper (optional)
         window.addEventListener("resize", function () { if (window.innerWidth > 900) closeSidebar(); });
       }
 
-      // Ebooks tab wiring (admin.js has no handler for #tabEbooks)
+      // Ebooks tab wiring
       var tabEbooks = document.getElementById("tabEbooks");
       if (tabEbooks) {
         tabEbooks.addEventListener("click", function () {
-          ["panelTests","panelUsers","panelLive","panelPremium","panelHome","panelSettings"].forEach(function (id) {
+          ["panelTests","panelUsers","panelLive","panelPremium","panelHome","panelSettings","panelCurrentAffairs"].forEach(function (id) {
             var p = document.getElementById(id);
             if (p) p.hidden = true;
           });
@@ -738,6 +741,7 @@ Full test wrapper (optional)
             t.setAttribute("aria-selected", String(active));
           });
         });
+
         ["tabTests","tabUsers","tabLive","tabPremium","tabHome","tabSettings"].forEach(function (id) {
           var b = document.getElementById(id);
           if (b) b.addEventListener("click", function () {
@@ -745,6 +749,13 @@ Full test wrapper (optional)
             if (eb) eb.hidden = true;
             tabEbooks.classList.remove("is-active");
             tabEbooks.setAttribute("aria-selected", "false");
+            var ca = document.getElementById("panelCurrentAffairs");
+            if (ca) ca.hidden = true;
+            var caTab = document.getElementById("tabCurrentAffairs");
+            if (caTab) {
+              caTab.classList.remove("is-active");
+              caTab.setAttribute("aria-selected", "false");
+            }
           });
         });
       }
