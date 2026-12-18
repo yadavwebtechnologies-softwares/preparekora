@@ -424,8 +424,10 @@
       const a = document.createElement("a");
       a.className = "search-result";
       a.href = "mock-test.html?test=" + encodeURIComponent(test.id);
+      const srTitle = (window.PK && window.PK.lang === "as" && test.titleAs && String(test.titleAs).trim())
+        ? test.titleAs : test.title;
       a.innerHTML = `
-        <div class="search-result-title">${escapeHTML(test.title)}</div>
+        <div class="search-result-title">${escapeHTML(srTitle)}</div>
         <div class="search-result-meta">
           ${escapeHTML(t("byLine", { name: test.publisherName || "—" }))}
           &nbsp;·&nbsp;
