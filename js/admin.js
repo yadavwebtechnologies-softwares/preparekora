@@ -2026,8 +2026,7 @@ toast("Assamese font saved", "success");
 
   const BANNED_KEYS = [
     "numericAnswer", "tolerance",
-    "explanation", "explanationLatex", "explanationImageBase64",
-    "qAs", "optionsAs"
+    "explanationLatex", "explanationImageBase64"
   ];
 
   function setImportError(msg) {
