@@ -514,6 +514,65 @@
       tosContactProject: "<strong>Project / business name:</strong> PrepareKora · Yadav Web Technologies (currently an unregistered startup/business name).",
       tosS14P2: "For privacy-related requests, consent withdrawal or complaints, please refer to the <a href=\"privacy.html\">Privacy Policy</a> for the applicable contact procedure.",
 
+      // DISCLAIMER PAGE — ENGLISH
+disclaimerPageTitle: "Disclaimer — PrepareKora",
+disclaimerHeading: "Disclaimer",
+disclaimerIntro: "Important information about exam practice, educational content, and use of PrepareKora.",
+disclaimerRelatedPages: 'Related pages: <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a>',
+disclaimerEffectiveLabel: "Effective date:",
+disclaimerEffectiveDate: "30 November 2026",
+disclaimerUpdatedLabel: "Last updated:",
+disclaimerUpdatedDate: "30 November 2026",
+
+disclaimerS1Heading: "1. Educational purpose only",
+disclaimerS1P1: "PrepareKora provides mock tests, practice questions, study materials, translations and related learning features to support exam preparation. All materials are intended for general educational and practice purposes only. They are not a substitute for official examination notifications, prescribed syllabuses, textbooks, professional instruction, or guidance issued by the relevant recruiting or examination authority. Use of the Website does not create any guarantee of academic, examination or employment success.",
+
+disclaimerS2Heading: "2. No government affiliation or endorsement",
+disclaimerS2P1: "PrepareKora is an independent exam-preparation platform operated by Yadav Subba under the PrepareKora project name. It is not owned, operated, authorised, sponsored, affiliated with or endorsed by the Government of India, the Government of Assam, or any recruiting board, examination authority, police department, staff selection body, railway authority or other government organisation. Names of examinations, departments and authorities are used only to identify the examinations for which practice materials may be relevant. Any official names, marks, logos or trademarks belong to their respective owners. Their appearance or mention does not imply an official association with PrepareKora.",
+
+disclaimerS3Heading: "3. Official notifications and examination information",
+disclaimerS3P1: "Examination dates, eligibility conditions, vacancies, application procedures, syllabuses, selection stages, examination patterns and recruitment details may change without notice. We make reasonable efforts to provide useful practice information, but we do not guarantee that all information is complete, current or free from error. Always verify important information directly from the official website, notification or communication issued by the relevant examination or recruiting authority before making an application, payment or other important decision.",
+
+disclaimerS4Heading: "4. Questions, answers and study materials",
+disclaimerS4P1: "Tests, questions, answer options, answer keys and study materials available on PrepareKora are prepared, selected and managed by the platform's authorised administrators. We make efforts to review and improve the materials, but questions, options, answers, explanations, translations or references may contain mistakes, ambiguity, omissions or outdated information. Content may be corrected, updated, unpublished or removed when necessary.",
+disclaimerS4P2: "A practice question or answer should not be treated as the sole or final source of information for an important examination decision. Users should cross-check important facts and answers with official notifications, prescribed study materials and other reliable sources.",
+
+disclaimerS5Heading: "5. AI-generated hints, explanations and translations",
+disclaimerS5P1: "Some in-test hints and post-test explanations may be generated with the assistance of an AI service configured through the Website's backend. AI-generated content may be incomplete, misleading, inconsistent or incorrect and may not reflect an official answer key or the position of an examination authority.",
+disclaimerS5P2: "Some text may also be processed through a configured translation service to provide content in another language. Translations may not fully preserve the original meaning, technical terminology or examination-specific context.",
+disclaimerS5P3: "AI-generated explanations, hints and translations are provided only as additional learning aids. They should not be treated as official examination guidance, professional advice or guaranteed correct answers. Independently verify important information before relying on it.",
+disclaimerS5P4: 'Further information about the processing of content by AI and translation services is provided in the <a href="privacy.html">Privacy Policy</a>.',
+
+disclaimerS6Heading: "6. Mock-test scores and examination outcomes",
+disclaimerS6P1: "A score or result displayed after a mock test reflects your performance in that particular practice attempt under the conditions of that test. It is not an official examination result, verified merit position, prediction of your future score or guarantee of qualification, selection, employment, admission or any other outcome.",
+disclaimerS6P2: "Actual examination outcomes depend on the official examination process, assessment criteria, eligibility requirements, competition, preparation and other factors outside our control. A high or low mock-test score should not be treated as a reliable prediction of your final examination performance.",
+
+disclaimerS7Heading: "7. Premium access and digital materials",
+disclaimerS7P1: "Premium access, eBooks and other paid digital services are subject to the applicable plan description, price, validity period and access conditions communicated at the time of the request. These details may change for future requests.",
+disclaimerS7P2: "Premium and eBook requests are currently handled through a manual WhatsApp-based process and the relevant payment service. Opening or generating a pre-filled WhatsApp message does not itself send a request, complete a payment or activate access. You must send the message and follow the stated payment instructions.",
+disclaimerS7P3: "Access is granted only after the administrator checks the relevant request and verifies the payment. Manual verification and activation may take time and are not guaranteed to be immediate. Users should review the plan details, validity and payment instructions before making a payment.",
+disclaimerS7P4: "Payments are generally non-refundable once made, except where a refund or other remedy is required by applicable law or expressly approved by us. Nothing in this section removes any statutory consumer right or remedy that may apply.",
+
+disclaimerS8Heading: "8. External websites and third-party services",
+disclaimerS8P1: "PrepareKora uses or may link to third-party services for Website hosting, authentication, database storage, backend operations, communication, payment verification, AI-assisted features and translation. These may include GitHub, Firebase/Google, Cloudflare, WhatsApp, UPI/payment providers and configured AI or translation providers.",
+disclaimerS8P2: "External websites and services are operated by their respective providers and may have their own terms, privacy policies, availability conditions and data-handling practices. We do not control their independent systems or policies. A link, service integration or reference does not necessarily mean that PrepareKora endorses every product, statement or service offered by that provider.",
+      disclaimerS8P3: 'Users should review the relevant provider\'s terms and privacy information before using an external service or submitting information to it. Details about third-party processing of personal data through PrepareKora are explained in the <a href="privacy.html">Privacy Policy</a>. ',
+disclaimerS9Heading: "9. Website availability and technical interruptions",
+disclaimerS9P1: "We make reasonable efforts to keep PrepareKora available, but uninterrupted or error-free operation cannot be guaranteed. Access may be affected by maintenance, software updates, network connectivity, device or browser compatibility, hosting or service-provider failures, security incidents or other circumstances beyond our reasonable control.",
+disclaimerS9P2: "Technical interruptions may affect test loading, saving, submission, result generation or other Website features. Users should allow sufficient time to complete a test and should not assume that an interrupted attempt will always be recoverable. If a technical problem affects your account or test, contact us with the relevant details so that we can review the issue.",
+disclaimerS9P3: "Nothing in this section removes any remedy or legal responsibility that applies under applicable law.",
+
+disclaimerS10Heading: "10. Limitation and applicable rights",
+disclaimerS10P1: "Information and learning materials on PrepareKora are provided for educational and practice purposes. Users are responsible for verifying official examination information and independently assessing whether practice material is suitable for their preparation. To the extent permitted by applicable law, we are not responsible for decisions made solely on the basis of unverified practice content, AI-generated material, translations, mock-test scores or information that should have been checked with an official source.",
+disclaimerS10P2: "Nothing in this Disclaimer or the Website's other terms is intended to exclude or restrict liability, consumer rights, privacy rights, statutory remedies or any other legal protection that cannot lawfully be excluded or restricted. In the event of any conflict with a mandatory legal requirement, the applicable law will prevail.",
+
+disclaimerS11Heading: "11. Contact",
+disclaimerS11Intro: "For questions, content concerns or clarification about this Disclaimer:",
+disclaimerContactGrievance: "<strong>Grievance Contact:</strong> Yadav Subba",
+disclaimerContactRole: "<strong>Role:</strong> Privacy and Website Grievance Contact",
+disclaimerContactEmail: '<strong>Email:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a>',
+disclaimerContactPlatform: "<strong>Platform:</strong> PrepareKora · Yadav Web Technologies (currently an unregistered business/project name operated by Yadav Subba).",
+disclaimerS11Privacy: 'For requests relating to personal data, consent withdrawal, account deletion or privacy complaints, please also refer to the <a href="privacy.html">Privacy Policy</a>.",
       // New admin + ebook + exam additions
       adminUsers: "Users",
       adminLive: "Live",
@@ -1059,8 +1118,392 @@
       privacyContactInstructions: "আমাৰ সৈতে যোগাযোগ কৰাৰ সময়ত সম্ভৱ হ'লে আপোনাৰ একাউণ্টৰ সৈতে জড়িত ইমেইল ঠিকনা ব্যৱহাৰ কৰক আৰু সংশ্লিষ্ট একাউণ্ট, টেষ্ট বা অনুৰোধ চিনাক্ত কৰিব পৰাকৈ পৰ্যাপ্ত তথ্য দিয়ক। পাছৱৰ্ড, OTP, UPI PIN বা আন সুৰক্ষা-সম্পৰ্কীয় গোপন তথ্য নপঠিয়াব।",
       privacyContactResponse: "আমি গোপনীয়তা-সম্পৰ্কীয় যোগাযোগসমূহ পৰ্যালোচনা কৰিম আৰু প্ৰযোজ্য আইনে নিৰ্ধাৰণ কৰা সময়সীমাৰ ভিতৰত উত্তৰ দিম। DPDP-ৰ অভিযোগ-উত্তৰ সম্পৰ্কীয় বিধান প্ৰযোজ্য হ'লে উত্তৰ দিয়াৰ সময়সীমা নব্বৈ দিনতকৈ অধিক নহ'ব。",
 
+  // DISCLAIMER PAGE — ASSAMESE
+disclaimerPageTitle: "অস্বীকৃতি — PrepareKora",
+disclaimerHeading: "অস্বীকৃতি",
+disclaimerIntro: "পৰীক্ষাৰ অনুশীলন, শিক্ষামূলক বিষয়বস্তু আৰু PrepareKora ব্যৱহাৰৰ বিষয়ে গুৰুত্বপূৰ্ণ তথ্য।",
+disclaimerRelatedPages: 'সম্পৰ্কিত পৃষ্ঠা: <a href="terms.html">সেৱাৰ চৰ্তাৱলী</a> · <a href="privacy.html">গোপনীয়তা নীতি</a>',
+disclaimerEffectiveLabel: "কাৰ্যকৰী হোৱাৰ তাৰিখ:",
+disclaimerEffectiveDate: "৩০ নৱেম্বৰ ২০২৬",
+disclaimerUpdatedLabel: "শেষবাৰৰ বাবে আপডেট কৰা হৈছে:",
+disclaimerUpdatedDate: "৩০ নৱেম্বৰ ২০২৬",
 
+disclaimerS1Heading: "১. কেৱল শিক্ষামূলক উদ্দেশ্যৰ বাবে",
+disclaimerS1P1: "PrepareKora-ই পৰীক্ষাৰ প্ৰস্তুতিত সহায় কৰিবলৈ মক টেষ্ট, অনুশীলনী প্ৰশ্ন, অধ্যয়ন সামগ্ৰী, অনুবাদ আৰু ইয়াৰ সৈতে জড়িত শিক্ষণ সুবিধা প্ৰদান কৰে। সকলো সামগ্ৰী কেৱল সাধাৰণ শিক্ষামূলক আৰু অনুশীলনৰ উদ্দেশ্যে প্ৰদান কৰা হয়। এইবোৰ চৰকাৰী পৰীক্ষাৰ জাননী, নিৰ্ধাৰিত পাঠ্যক্ৰম, পাঠ্যপুথি, পেছাদাৰী প্ৰশিক্ষণ অথবা সংশ্লিষ্ট নিযুক্তি বা পৰীক্ষা কৰ্তৃপক্ষই জাৰি কৰা নিৰ্দেশনাৰ বিকল্প নহয়। এই ৱেবছাইট ব্যৱহাৰ কৰিলে শৈক্ষিক, পৰীক্ষা বা কৰ্মসংস্থাপন সম্পৰ্কীয় সফলতাৰ কোনো নিশ্চয়তা সৃষ্টি নহয়।",
+
+disclaimerS2Heading: "২. চৰকাৰৰ সৈতে কোনো সম্পৰ্ক বা অনুমোদন নাই",
+disclaimerS2P1: "PrepareKora হৈছে Yadav Subba-ই PrepareKora প্ৰকল্পৰ নামত পৰিচালনা কৰা এটা স্বতন্ত্ৰ পৰীক্ষা-প্ৰস্তুতি মঞ্চ। ইয়াৰ মালিকানা বা পৰিচালনা ভাৰত চৰকাৰ, অসম চৰকাৰ, অথবা কোনো নিযুক্তি ব'ৰ্ড, পৰীক্ষা কৰ্তৃপক্ষ, আৰক্ষী বিভাগ, কৰ্মচাৰী বাছনি সংস্থা, ৰে'লৱে কৰ্তৃপক্ষ বা আন কোনো চৰকাৰী সংস্থাৰ অধীনত নহয়। এই মঞ্চ কোনো এনে সংস্থাৰ দ্বাৰা অনুমোদিত, পৃষ্ঠপোষকতাপ্ৰাপ্ত, সংযুক্ত বা সমৰ্থিত নহয়। পৰীক্ষা, বিভাগ আৰু কৰ্তৃপক্ষৰ নাম কেৱল কোনবোৰ পৰীক্ষাৰ বাবে অনুশীলনী সামগ্ৰী প্ৰাসংগিক হ'ব পাৰে সেয়া চিনাক্ত কৰিবলৈ ব্যৱহাৰ কৰা হয়। যিকোনো চৰকাৰী নাম, চিহ্ন, ল'গ' বা ট্ৰেডমাৰ্কৰ অধিকাৰ সংশ্লিষ্ট মালিকৰ। এইবোৰৰ উল্লেখ বা উপস্থিতিয়ে PrepareKora-ৰ সৈতে কোনো চৰকাৰী সম্পৰ্ক থকাৰ ইংগিত নিদিয়ে।",
+
+disclaimerS3Heading: "৩. চৰকাৰী জাননী আৰু পৰীক্ষা সম্পৰ্কীয় তথ্য",
+disclaimerS3P1: "পৰীক্ষাৰ তাৰিখ, যোগ্যতাৰ চৰ্ত, খালী পদ, আবেদন প্ৰক্ৰিয়া, পাঠ্যক্ৰম, বাছনিৰ পৰ্যায়, পৰীক্ষাৰ আৰ্হি আৰু নিযুক্তি সম্পৰ্কীয় বিৱৰণ আগতীয়া জাননী নিদিয়াকৈ সলনি হ'ব পাৰে। আমি উপযোগী অনুশীলনী তথ্য প্ৰদান কৰিবলৈ যুক্তিসংগত প্ৰচেষ্টা কৰোঁ, কিন্তু সকলো তথ্য সম্পূৰ্ণ, শেহতীয়া বা ভুলমুক্ত হোৱাৰ নিশ্চয়তা নিদিওঁ। আবেদন, পেমেণ্ট বা আন কোনো গুৰুত্বপূৰ্ণ সিদ্ধান্ত লোৱাৰ আগতে সংশ্লিষ্ট পৰীক্ষা বা নিযুক্তি কৰ্তৃপক্ষৰ চৰকাৰী ৱেবছাইট, জাননী বা যোগাযোগৰ পৰা গুৰুত্বপূৰ্ণ তথ্য সদায় পোনপটীয়াকৈ পৰীক্ষা কৰিব।",
+
+disclaimerS4Heading: "৪. প্ৰশ্ন, উত্তৰ আৰু অধ্যয়ন সামগ্ৰী",
+disclaimerS4P1: "PrepareKora-ত উপলব্ধ টেষ্ট, প্ৰশ্ন, উত্তৰৰ বিকল্প, উত্তৰসূচী আৰু অধ্যয়ন সামগ্ৰী মঞ্চৰ অনুমোদিত প্ৰশাসকসকলে প্ৰস্তুত, নিৰ্বাচন আৰু পৰিচালনা কৰে। আমি এই সামগ্ৰীসমূহ পৰ্যালোচনা আৰু উন্নত কৰাৰ প্ৰচেষ্টা কৰোঁ, কিন্তু প্ৰশ্ন, বিকল্প, উত্তৰ, ব্যাখ্যা, অনুবাদ বা তথ্যসূত্ৰত ভুল, অস্পষ্টতা, বাদ পৰা তথ্য অথবা পুৰণি তথ্য থাকিব পাৰে। প্ৰয়োজন অনুসৰি বিষয়বস্তু সংশোধন, আপডেট, প্ৰকাশৰ পৰা আঁতৰোৱা বা মচি পেলোৱা হ'ব পাৰে।",
+disclaimerS4P2: "কোনো গুৰুত্বপূৰ্ণ পৰীক্ষা সম্পৰ্কীয় সিদ্ধান্তৰ বাবে অনুশীলনী প্ৰশ্ন বা উত্তৰক তথ্যৰ একমাত্ৰ বা চূড়ান্ত উৎস হিচাপে গ্ৰহণ কৰা উচিত নহয়। ব্যৱহাৰকাৰীসকলে গুৰুত্বপূৰ্ণ তথ্য আৰু উত্তৰ চৰকাৰী জাননী, নিৰ্ধাৰিত অধ্যয়ন সামগ্ৰী আৰু আন নিৰ্ভৰযোগ্য উৎসৰ সৈতে মিলাই পৰীক্ষা কৰা উচিত।",
+
+disclaimerS5Heading: "৫. AI-ৰ দ্বাৰা সৃষ্টি কৰা ইংগিত, ব্যাখ্যা আৰু অনুবাদ",
+disclaimerS5P1: "কিছুমান টেষ্টৰ সময়ত দিয়া ইংগিত আৰু টেষ্টৰ পিছত দিয়া ব্যাখ্যা ৱেবছাইটৰ বেকএণ্ডৰ জৰিয়তে সংযোগ কৰা AI সেৱাৰ সহায়ত সৃষ্টি কৰা হ'ব পাৰে। AI-ৰ দ্বাৰা সৃষ্টি কৰা বিষয়বস্তু অসম্পূৰ্ণ, বিভ্ৰান্তিকৰ, অসংগত বা ভুল হ'ব পাৰে আৰু ই চৰকাৰী উত্তৰসূচী বা পৰীক্ষা কৰ্তৃপক্ষৰ স্থিতিৰ সৈতে মিল নাথাকিবও পাৰে।",
+disclaimerS5P2: "আন এটা ভাষাত বিষয়বস্তু প্ৰদান কৰিবলৈ কিছুমান লিখিত পাঠ সংযোগ কৰা অনুবাদ সেৱাৰ জৰিয়তেও প্ৰক্ৰিয়াকৰণ কৰা হ'ব পাৰে। অনুবাদে মূল অৰ্থ, কাৰিকৰী পৰিভাষা বা পৰীক্ষা-নিৰ্দিষ্ট প্ৰসংগ সম্পূৰ্ণৰূপে অক্ষুণ্ণ নাৰাখিবও পাৰে।",
+disclaimerS5P3: "AI-ৰ দ্বাৰা সৃষ্টি কৰা ব্যাখ্যা, ইংগিত আৰু অনুবাদ কেৱল অতিৰিক্ত শিক্ষণ সহায়ক হিচাপেহে প্ৰদান কৰা হয়। এইবোৰক চৰকাৰী পৰীক্ষা-নিৰ্দেশনা, পেছাদাৰী পৰামৰ্শ বা নিশ্চিতভাৱে শুদ্ধ উত্তৰ হিচাপে গ্ৰহণ কৰা উচিত নহয়। কোনো গুৰুত্বপূৰ্ণ তথ্যৰ ওপৰত নিৰ্ভৰ কৰাৰ আগতে নিজে পৰীক্ষা কৰি ল'ব।",
+disclaimerS5P4: 'AI আৰু অনুবাদ সেৱাৰ জৰিয়তে বিষয়বস্তু প্ৰক্ৰিয়াকৰণৰ বিষয়ে অধিক তথ্য <a href="privacy.html">গোপনীয়তা নীতি</a>-ত দিয়া হৈছে।',
+
+disclaimerS6Heading: "৬. মক টেষ্টৰ নম্বৰ আৰু পৰীক্ষাৰ ফলাফল",
+disclaimerS6P1: "মক টেষ্টৰ পিছত প্ৰদৰ্শিত নম্বৰ বা ফলাফলে সেই নিৰ্দিষ্ট অনুশীলনী প্ৰচেষ্টাত, সেই টেষ্টৰ চৰ্ত অনুসৰি আপোনাৰ প্ৰদৰ্শন প্ৰতিফলিত কৰে। ই কোনো চৰকাৰী পৰীক্ষাৰ ফলাফল, প্ৰমাণিত মেধা-স্থান, ভৱিষ্যতৰ নম্বৰৰ পূৰ্বানুমান অথবা উত্তীৰ্ণ হোৱা, বাছনি, চাকৰি, নামভৰ্তি বা আন কোনো ফলাফলৰ নিশ্চয়তা নহয়।",
+disclaimerS6P2: "প্ৰকৃত পৰীক্ষাৰ ফলাফল চৰকাৰী পৰীক্ষা প্ৰক্ৰিয়া, মূল্যায়নৰ মানদণ্ড, যোগ্যতাৰ চৰ্ত, প্ৰতিযোগিতা, প্ৰস্তুতি আৰু আমাৰ নিয়ন্ত্ৰণৰ বাহিৰৰ আন কাৰকৰ ওপৰত নিৰ্ভৰ কৰে। মক টেষ্টত পোৱা বেছি বা কম নম্বৰক প্ৰকৃত পৰীক্ষাত আপোনাৰ চূড়ান্ত প্ৰদৰ্শনৰ নিৰ্ভৰযোগ্য পূৰ্বানুমান হিচাপে গণ্য কৰা উচিত নহয়।",
+
+disclaimerS7Heading: "৭. Premium সুবিধা আৰু ডিজিটেল সামগ্ৰী",
+disclaimerS7P1: "Premium সুবিধা, eBook আৰু আন পেইড ডিজিটেল সেৱাসমূহ অনুৰোধ কৰাৰ সময়ত জনোৱা প্ৰযোজ্য প্লেনৰ বিৱৰণ, মূল্য, বৈধতাৰ সময়সীমা আৰু প্ৰৱেশৰ চৰ্তৰ অধীনত প্ৰদান কৰা হয়। ভৱিষ্যতৰ অনুৰোধৰ বাবে এই বিৱৰণসমূহ সলনি হ'ব পাৰে।",
+disclaimerS7P2: "বৰ্তমান Premium আৰু eBook-ৰ অনুৰোধসমূহ WhatsApp-ভিত্তিক এটা হাতেকলমে প্ৰক্ৰিয়া আৰু সংশ্লিষ্ট পেমেণ্ট সেৱাৰ জৰিয়তে পৰিচালনা কৰা হয়। আগতীয়াকৈ পূৰণ কৰা WhatsApp বাৰ্তা খোলা বা সৃষ্টি কৰিলেই অনুৰোধ পঠিওৱা, পেমেণ্ট সম্পূৰ্ণ কৰা বা প্ৰৱেশাধিকাৰ সক্ৰিয় কৰা নহয়। আপুনি নিজে বাৰ্তাটো পঠিয়াব লাগিব আৰু দিয়া পেমেণ্ট নিৰ্দেশনা অনুসৰণ কৰিব লাগিব।",
+disclaimerS7P3: "প্ৰশাসকে সংশ্লিষ্ট অনুৰোধ পৰীক্ষা আৰু পেমেণ্ট নিশ্চিত কৰাৰ পিছতহে প্ৰৱেশাধিকাৰ প্ৰদান কৰা হয়। হাতেকলমে পৰীক্ষা আৰু সক্ৰিয়কৰণত সময় লাগিব পাৰে আৰু এয়া তৎক্ষণাৎ সম্পন্ন হ'ব বুলি নিশ্চয়তা নাই। পেমেণ্ট কৰাৰ আগতে ব্যৱহাৰকাৰীসকলে প্লেনৰ বিৱৰণ, বৈধতা আৰু পেমেণ্ট নিৰ্দেশনা পৰ্যালোচনা কৰা উচিত।",
+disclaimerS7P4: "সাধাৰণতে পেমেণ্ট কৰাৰ পিছত ধন ঘূৰাই দিয়া নহয়, যদিহে প্ৰযোজ্য আইনে ধন ঘূৰাই দিয়া বা আন কোনো প্ৰতিকাৰৰ দাবী নকৰে অথবা আমি স্পষ্টভাৱে অনুমোদন নকৰোঁ। এই শাখাৰ কোনো কথাই প্ৰযোজ্য হ'ব পৰা গ্ৰাহকৰ কোনো বিধিগত অধিকাৰ বা প্ৰতিকাৰ আঁতৰাই নিদিয়ে।",
+
+disclaimerS8Heading: "৮. বাহ্যিক ৱেবছাইট আৰু তৃতীয় পক্ষৰ সেৱা",
+disclaimerS8P1: "ৱেবছাইট হ'ষ্টিং, প্ৰমাণীকৰণ, ডেটাবেছ সংৰক্ষণ, বেকএণ্ডৰ কাম-কাজ, যোগাযোগ, পেমেণ্ট পৰীক্ষা, AI-সহায়ক সুবিধা আৰু অনুবাদৰ বাবে PrepareKora-ই তৃতীয় পক্ষৰ সেৱা ব্যৱহাৰ কৰে বা সেই সেৱাসমূহৰ লিংক প্ৰদান কৰিব পাৰে। ইয়াৰ ভিতৰত GitHub, Firebase/Google, Cloudflare, WhatsApp, UPI/পেমেণ্ট সেৱা প্ৰদানকাৰী আৰু সংযোগ কৰা AI বা অনুবাদ সেৱা প্ৰদানকাৰী থাকিব পাৰে।",
+disclaimerS8P2: "বাহ্যিক ৱেবছাইট আৰু সেৱাসমূহ সংশ্লিষ্ট সেৱা প্ৰদানকাৰীয়ে পৰিচালনা কৰে আৰু সেইবোৰৰ নিজা চৰ্তাৱলী, গোপনীয়তা নীতি, উপলব্ধতাৰ চৰ্ত আৰু তথ্য পৰিচালনাৰ পদ্ধতি থাকিব পাৰে। আমি তেওঁলোকৰ স্বতন্ত্ৰ ব্যৱস্থা বা নীতি নিয়ন্ত্ৰণ নকৰোঁ। কোনো লিংক, সেৱাৰ সংযোগ বা উল্লেখে সেই প্ৰদানকাৰীয়ে আগবঢ়োৱা প্ৰতিটো সামগ্ৰী, বক্তব্য বা সেৱাক PrepareKora-ই সমৰ্থন কৰে বুলি অৱশ্যেই নুবুজায়।",
+disclaimerS8P3: 'বাহ্যিক সেৱা ব্যৱহাৰ কৰাৰ বা তাত তথ্য জমা দিয়াৰ আগতে ব্যৱহাৰকাৰীসকলে সংশ্লিষ্ট প্ৰদানকাৰীৰ চৰ্তাৱলী আৰু গোপনীয়তা সম্পৰ্কীয় তথ্য পৰ্যালোচনা কৰা উচিত। PrepareKora-ৰ জৰিয়তে তৃতীয় পক্ষই ব্যক্তিগত তথ্য প্ৰক্ৰিয়াকৰণ কৰাৰ বিৱৰণ <a href="privacy.html">গোপনীয়তা নীতি</a>-ত ব্যাখ্যা কৰা হৈছে।',
+
+disclaimerS9Heading: "৯. ৱেবছাইটৰ উপলব্ধতা আৰু কাৰিকৰী বিঘিনি",
+disclaimerS9P1: "PrepareKora উপলব্ধ কৰি ৰাখিবলৈ আমি যুক্তিসংগত প্ৰচেষ্টা কৰোঁ, কিন্তু বাধাহীন বা ভুলমুক্ত কাৰ্যক্ষমতাৰ নিশ্চয়তা দিব নোৱাৰোঁ। ৰক্ষণাবেক্ষণ, ছফ্টৱেৰ আপডেট, নেটৱৰ্ক সংযোগ, ডিভাইচ বা ব্ৰাউজাৰৰ সামঞ্জস্যতা, হ'ষ্টিং বা সেৱা প্ৰদানকাৰীৰ বিফলতা, সুৰক্ষা-সম্পৰ্কীয় ঘটনা অথবা আমাৰ যুক্তিসংগত নিয়ন্ত্ৰণৰ বাহিৰৰ আন পৰিস্থিতিয়ে প্ৰৱেশাধিকাৰত প্ৰভাৱ পেলাব পাৰে।",
+disclaimerS9P2: "কাৰিকৰী বিঘিনিয়ে টেষ্ট লোড কৰা, সংৰক্ষণ কৰা, জমা দিয়া, ফলাফল সৃষ্টি কৰা অথবা ৱেবছাইটৰ আন সুবিধাত প্ৰভাৱ পেলাব পাৰে। ব্যৱহাৰকাৰীসকলে এটা টেষ্ট সম্পূৰ্ণ কৰিবলৈ পৰ্যাপ্ত সময় ৰাখিব লাগে আৰু বিঘিনি ঘটা প্ৰচেষ্টা সদায় পুনৰুদ্ধাৰ কৰিব পৰা যাব বুলি ধৰি ল'ব নালাগে। কাৰিকৰী সমস্যাই আপোনাৰ একাউণ্ট বা টেষ্টত প্ৰভাৱ পেলালে, সমস্যাটো পৰ্যালোচনা কৰিব পৰাকৈ সংশ্লিষ্ট বিৱৰণসহ আমাৰ সৈতে যোগাযোগ কৰিব।",
+disclaimerS9P3: "এই শাখাৰ কোনো কথাই প্ৰযোজ্য আইনৰ অধীনত উপলব্ধ কোনো প্ৰতিকাৰ বা আইনী দায়িত্ব আঁতৰাই নিদিয়ে।",
+
+disclaimerS10Heading: "১০. দায়বদ্ধতাৰ সীমাবদ্ধতা আৰু প্ৰযোজ্য অধিকাৰ",
+disclaimerS10P1: "PrepareKora-ৰ তথ্য আৰু শিক্ষণ সামগ্ৰী শিক্ষামূলক আৰু অনুশীলনৰ উদ্দেশ্যে প্ৰদান কৰা হয়। চৰকাৰী পৰীক্ষাৰ তথ্য পৰীক্ষা কৰা আৰু অনুশীলনী সামগ্ৰী নিজৰ প্ৰস্তুতিৰ বাবে উপযুক্ত হয় নে নহয় সেয়া নিজে মূল্যায়ন কৰাৰ দায়িত্ব ব্যৱহাৰকাৰীৰ। প্ৰযোজ্য আইনে অনুমতি দিয়া পৰিসৰলৈকে, কেৱল অপৰীক্ষিত অনুশীলনী বিষয়বস্তু, AI-ৰ দ্বাৰা সৃষ্টি কৰা সামগ্ৰী, অনুবাদ, মক টেষ্টৰ নম্বৰ অথবা চৰকাৰী উৎসৰ পৰা পৰীক্ষা কৰা উচিত হোৱা তথ্যৰ ওপৰত ভিত্তি কৰি লোৱা সিদ্ধান্তৰ বাবে আমি দায়ী নহওঁ।",
+disclaimerS10P2: "এই অস্বীকৃতি বা ৱেবছাইটৰ আন চৰ্তাৱলীৰ কোনো কথাই এনে দায়বদ্ধতা, গ্ৰাহকৰ অধিকাৰ, গোপনীয়তাৰ অধিকাৰ, বিধিগত প্ৰতিকাৰ অথবা আন কোনো আইনী সুৰক্ষা বাদ দিয়া বা সীমিত কৰাৰ উদ্দেশ্য নাৰাখে, যিবোৰ আইন অনুসৰি বাদ দিব বা সীমিত কৰিব নোৱাৰি। কোনো বাধ্যতামূলক আইনী বিধানৰ সৈতে সংঘাত হ'লে প্ৰযোজ্য আইনেই প্ৰাধান্য পাব।",
+
+disclaimerS11Heading: "১১. যোগাযোগ",
+disclaimerS11Intro: "এই অস্বীকৃতিৰ বিষয়ে প্ৰশ্ন, বিষয়বস্তু সম্পৰ্কীয় উদ্বেগ বা স্পষ্টীকৰণৰ বাবে:",
+disclaimerContactGrievance: "<strong>অভিযোগৰ যোগাযোগ ব্যক্তি:</strong> Yadav Subba",
+disclaimerContactRole: "<strong>ভূমিকা:</strong> গোপনীয়তা আৰু ৱেবছাইট-সম্পৰ্কীয় অভিযোগৰ যোগাযোগ ব্যক্তি",
+disclaimerContactEmail: '<strong>ইমেইল:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a>',
+disclaimerContactPlatform: "<strong>মঞ্চ:</strong> PrepareKora · Yadav Web Technologies (বৰ্তমান Yadav Subba-ই পৰিচালনা কৰা এটা অনিবন্ধিত ব্যৱসায়/প্ৰকল্পৰ নাম)।",
+disclaimerS11Privacy: 'ব্যক্তিগত তথ্য, সন্মতি প্ৰত্যাহাৰ, একাউণ্ট মচি পেলোৱা বা গোপনীয়তা সম্পৰ্কীয় অভিযোগৰ অনুৰোধৰ বাবে <a href="privacy.html">গোপনীয়তা নীতি</a>-ও চাওক।',
+// REFUND POLICY — ASSAMESE
+refundPageTitle: "ধন ঘূৰাই দিয়াৰ নীতি — PrepareKora",
+refundHeading: "ধন ঘূৰাই দিয়াৰ নীতি",
+refundIntro: "Premium সুবিধা আৰু eBook-ৰ পেমেণ্ট সম্পৰ্কীয় গুৰুত্বপূৰ্ণ তথ্য।",
+refundRelatedPages: 'সম্পৰ্কিত পৃষ্ঠা: <a href="terms.html">সেৱাৰ চৰ্তাৱলী</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="disclaimer.html">অস্বীকৃতি</a>',
+refundEffectiveLabel: "কাৰ্যকৰী হোৱাৰ তাৰিখ:",
+refundEffectiveDate: "৩০ নৱেম্বৰ ২০২৬",
+
+refundS1Heading: "১. এই নীতিৰ পৰিসৰ",
+refundS1P1: "এই ধন ঘূৰাই দিয়াৰ নীতি PrepareKora-ৰ জৰিয়তে আগবঢ়োৱা পেইড Premium প্ৰৱেশাধিকাৰ প্লেন আৰু eBook ক্ৰয়ৰ ক্ষেত্ৰত প্ৰযোজ্য। বিনামূলীয়া মক টেষ্টৰ বাবে পেমেণ্টৰ প্ৰয়োজন নহয় আৰু এই নীতি সেইবোৰৰ ক্ষেত্ৰত প্ৰযোজ্য নহয়। প্লেনৰ নাম, মূল্য, সুবিধা আৰু বৈধতাৰ সময়সীমা সলনি হ'ব পাৰে আৰু ক্ৰয় সম্পূৰ্ণ কৰাৰ আগতে সেই বিষয়ে জনোৱা হ'ব।",
+
+refundS2Heading: "২. পেমেণ্ট আৰু অনুৰোধৰ প্ৰক্ৰিয়া",
+refundS2P1: "Premium-ৰ অনুৰোধ আৰু eBook ক্ৰয় বৰ্তমান WhatsApp-ৰ জৰিয়তে হাতেকলমে পৰিচালনা কৰা হয়। এই ক্ৰয়সমূহৰ বাবে PrepareKora-ত বৰ্তমান কোনো সংহত অনলাইন পেমেণ্ট গেটৱে ব্যৱহাৰ কৰা নহয়। আপুনি Premium প্লেন বাছনি কৰিলে, ৱেবছাইটে আপোনাৰ নাম আৰু ইমেইলৰ দৰে অনুৰোধৰ বিৱৰণসহ এটা WhatsApp বাৰ্তা প্ৰস্তুত কৰিব পাৰে। আপুনি নিজে সেই বাৰ্তাটো পঠিয়াব লাগিব আৰু পৰিচালকে জনোৱা পেমেণ্ট নিৰ্দেশনা অনুসৰণ কৰিব লাগিব। eBook-ৰ অনুৰোধ আৰু পেমেণ্টৰ নিৰ্দেশনাও WhatsApp-ৰ জৰিয়তে পৰিচালনা কৰা হয়।",
+refundS2P2: "আগতে পূৰণ কৰা বাৰ্তা স্বয়ংক্ৰিয়ভাৱে পঠিওৱা নহয়, ই নিজে ক্ৰয় সম্পূৰ্ণ নকৰে আৰু পেমেণ্টৰ প্ৰমাণো নহয়। পেমেণ্ট কৰাৰ আগতে আপোনাক জনোৱা প্লেন বা eBook, মূল্য, সুবিধা, বৈধতা আৰু আন ক্ৰয়-সম্পৰ্কীয় বিৱৰণ পৰীক্ষা কৰক। পাছৱৰ্ড, OTP, UPI PIN বা বেংকিং সুৰক্ষা-সম্পৰ্কীয় তথ্য পঠিয়াব নালাগে।",
+
+refundS3Heading: "৩. Premium পেমেণ্ট পৰীক্ষা আৰু সক্ৰিয়কৰণ",
+refundS3P1: "WhatsApp বাৰ্তা সৃষ্টি কৰিলেই বা পেমেণ্ট আৰম্ভ কৰিলেই Premium প্ৰৱেশাধিকাৰ স্বয়ংক্ৰিয়ভাৱে সক্ৰিয় নহয়। পৰিচালকে পেমেণ্ট হাতেকলমে পৰীক্ষা কৰি অনুৰোধটো অনুমোদন কৰিব লাগিব। সক্ৰিয়কৰণত সময় লাগিব পাৰে আৰু ই তৎক্ষণাৎ নহ'বও পাৰে। প্ৰযোজ্য Premium সুবিধা আৰু বৈধতা অনুমোদিত প্লেনৰ বাবে নিশ্চিত কৰা চৰ্ত অনুসৰিহে হ'ব। আপুনি নিশ্চিতকৰণ লাভ নকৰালৈকে আৰু আপোনাৰ একাউণ্টত প্ৰৱেশাধিকাৰ দেখা নোপোৱালৈকে Premium সক্ৰিয় হৈছে বুলি ধৰি নল'ব।",
+
+refundS4Heading: "৪. Premium পেমেণ্ট — ধন ঘূৰাই দিয়াৰ চৰ্ত",
+refundS4P1: "কেৱল আপোনাৰ মত সলনি হোৱা, সেৱাটো ব্যৱহাৰ নকৰাৰ সিদ্ধান্ত লোৱা, বৈধতাৰ সময়সীমাৰ কেৱল কিছু অংশ ব্যৱহাৰ কৰা, উপলব্ধ টেষ্টৰ প্ৰৱেশাধিকাৰ ব্যৱহাৰ নকৰা অথবা প্ৰস্তুতিৰ পৰিকল্পনা সলনি কৰাৰ কাৰণে Premium পেমেণ্ট সাধাৰণতে ঘূৰাই দিয়া নহয়। পেমেণ্ট কৰাৰ আগতে আপোনাক নিশ্চিত কৰা প্লেনৰ বিৱৰণ, মূল্য, সুবিধা আৰু বৈধতা পৰ্যালোচনা কৰক।",
+refundS4P2: "এই নীতিয়ে প্ৰযোজ্য আইনৰ অধীনত প্ৰয়োজনীয় ধন ঘূৰাই দিয়া, সংশোধন, পেমেণ্ট ওলোটোৱা বা আন প্ৰতিকাৰ বাদ নিদিয়ে। ধন ঘূৰাই দিয়া বা পেমেণ্ট সম্পৰ্কীয় অভিযোগসমূহ প্ৰযোজ্য গ্ৰাহক-সুৰক্ষা বিধান অনুসৰি পৰ্যালোচনা কৰা হ'ব।",
+
+refundS5Heading: "৫. eBook ক্ৰয় — ধন ঘূৰাই দিয়াৰ চৰ্ত",
+refundS5P1: "কেৱল আপোনাৰ মত সলনি হোৱা, eBook-টো আৰু নিবিচৰা অথবা ইয়াক ব্যৱহাৰ নকৰাৰ সিদ্ধান্ত লোৱাৰ কাৰণে eBook ক্ৰয়ৰ ধন সাধাৰণতে ঘূৰাই দিয়া নহয়। পেমেণ্ট সম্পূৰ্ণ কৰাৰ আগতে eBook-ৰ শিৰোনাম, মূল্য, বিৱৰণ আৰু উপলব্ধ নমুনা পৰীক্ষা কৰক। উপলব্ধ নমুনা ঐচ্ছিক।",
+refundS5P2: "এই নীতিয়ে প্ৰযোজ্য আইনৰ অধীনত প্ৰয়োজনীয় প্ৰতিকাৰ সীমিত নকৰে, য'ত প্ৰকৃত সমস্যাৰ ভিতৰত সামগ্ৰী লাভ নকৰা, বিৱৰণৰ সৈতে গুৰুত্বপূৰ্ণ অমিল, ত্ৰুটিপূৰ্ণ ডিজিটেল বিষয়বস্তু অথবা সেৱাৰ ত্ৰুটি অন্তৰ্ভুক্ত হ'ব পাৰে।",
+
+refundS6Heading: "৬. ভুল, ডুপ্লিকেট বা পৰীক্ষা নোহোৱা পেমেণ্ট",
+refundS6P1: "আপুনি যদি ভুল পৰিমাণৰ ধন পৰিশোধ কৰা বুলি, একেটা পেমেণ্ট দুবাৰ কৰা বুলি অথবা পেমেণ্টটো সঠিকভাৱে চিনাক্ত কৰা হোৱা নাই বুলি ভাবে, তেন্তে ইমেইল বা WhatsApp-ৰ জৰিয়তে আমাৰ সৈতে যোগাযোগ কৰক। ক্ৰয়ৰ প্ৰকাৰ, সংশ্লিষ্ট প্লেন বা eBook, পেমেণ্টৰ তাৰিখ আৰু পৰিমাণ, লগতে উপলব্ধ লেনদেনৰ ৰেফাৰেন্স বা প্ৰমাণ অন্তৰ্ভুক্ত কৰক। পাছৱৰ্ড, OTP, UPI PIN বা আন সুৰক্ষা-সম্পৰ্কীয় তথ্য অন্তৰ্ভুক্ত নকৰিব।",
+refundS6P2: "আমি তথ্যসমূহ পৰ্যালোচনা কৰি উপলব্ধ ৰেকৰ্ডৰ সৈতে পেমেণ্ট মিলাই চাম। পেমেণ্ট নিশ্চিত কৰাৰ পিছতহে প্ৰৱেশাধিকাৰ প্ৰদান কৰা হ'ব। প্ৰযোজ্য আইনে প্ৰয়োজন কৰিলে অথবা অনুৰোধটো পৰ্যালোচনা কৰি গ্ৰহণ কৰাৰ পিছত যিকোনো সংশোধন, পেমেণ্ট ওলোটোৱা বা ধন ঘূৰাই দিয়াৰ ব্যৱস্থা কৰা হ'ব।",
+
+refundS7Heading: "৭. সক্ৰিয়কৰণ, প্ৰৱেশাধিকাৰ বা ডেলিভাৰী সম্পৰ্কীয় সমস্যা",
+refundS7P1: "আপুনি পেমেণ্ট কৰাৰ পিছতো যদি Premium প্ৰৱেশাধিকাৰ সক্ৰিয় হোৱা নাই, অথবা eBook ক্ৰয়ৰ ক্ষেত্ৰত কোনো সমস্যা হৈছে, তেন্তে ক্ৰয়ৰ বিৱৰণ আৰু পেমেণ্টৰ ৰেফাৰেন্সসহ আমাৰ সৈতে যোগাযোগ কৰক। আমি অনুৰোধটো পৰ্যালোচনা কৰিম আৰু উপযুক্ত ক্ষেত্ৰত প্ৰযোজ্য আইন অনুসৰি সংশোধনী ব্যৱস্থা গ্ৰহণ কৰিম অথবা আন প্ৰতিকাৰ প্ৰদান কৰিম। হাতেকলমে পৰীক্ষাৰ বাবে পলম হ'ব পাৰে, কিন্তু ইয়াৰ ফলত প্ৰযোজ্য আইনৰ অধীনত আপোনাৰ উপলব্ধ অধিকাৰ বা প্ৰতিকাৰ আঁতৰাই নিদিয়ে।",
+
+refundS8Heading: "৮. গ্ৰাহকৰ অধিকাৰ",
+refundS8P1: "এই ধন ঘূৰাই দিয়াৰ নীতিৰ কোনো কথাই আইন অনুসৰি বাদ দিব, সীমিত কৰিব বা ত্যাগ কৰাব নোৱাৰা কোনো গ্ৰাহকৰ অধিকাৰ বা প্ৰতিকাৰ বাদ, সীমিত বা ত্যাগ নকৰে। প্ৰযোজ্য আইনৰ অধীনত ধন ঘূৰাই দিয়া বা আন প্ৰতিকাৰ গ্ৰহণ কৰা হ'লে অথবা বাধ্যতামূলক হ'লে, প্ৰযোজ্য আইনী সময়সীমাৰ ভিতৰত আৰু উপযুক্ত পদ্ধতিৰে সেয়া প্ৰক্ৰিয়াকৰণ কৰা হ'ব। এই নীতি সেৱাৰ চৰ্তাৱলী আৰু ভাৰতৰ প্ৰযোজ্য আইনৰ সৈতে একেলগে পঢ়িব লাগিব।",
+
+refundS9Heading: "৯. যোগাযোগ আৰু অভিযোগ বিষয়ক বিষয়া",
+refundS9Intro: "পেমেণ্ট, Premium সক্ৰিয়কৰণ, eBook বা ধন ঘূৰাই দিয়াৰ সৈতে জড়িত সমস্যাৰ বাবে পৰিচালকৰ সৈতে যোগাযোগ কৰক:",
+refundContactOperator: "<strong>পৰিচালক:</strong> Yadav Subba",
+refundContactGrievance: "<strong>গোপনীয়তা আৰু অভিযোগৰ যোগাযোগ ব্যক্তি:</strong> Yadav Subba",
+refundContactEmail: '<strong>ইমেইল:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a>',
+refundContactWhatsApp: '<strong>WhatsApp / মোবাইল:</strong> <a href="https://wa.me/917896579939" target="_blank" rel="noopener">+91 7896579939</a>',
+refundS9OperatorNote: "PrepareKora হৈছে Yadav Subba-ই স্বতন্ত্ৰভাৱে পৰিচালনা কৰা এটা অনলাইন প্ৰকল্প। Yadav Web Technologies হৈছে পৰিচালকে ব্যৱহাৰ কৰা এটা অনিবন্ধিত প্ৰকল্পৰ নাম আৰু ই পৃথকভাৱে অন্তৰ্ভুক্ত কোনো কোম্পানী বা আইনী সত্তা নহয়।",
+refundS9ComplaintNote: "গ্ৰাহকৰ অভিযোগসমূহ স্বীকাৰ কৰা হ'ব আৰু প্ৰযোজ্য আইনে নিৰ্ধাৰণ কৰা সময়সীমাৰ ভিতৰত সমাধানৰ ব্যৱস্থা কৰা হ'ব। সংশ্লিষ্ট অনুৰোধ বা পেমেণ্ট চিনাক্ত কৰিব পৰাকৈ পৰ্যাপ্ত তথ্য প্ৰদান কৰক। সংবেদনশীল সুৰক্ষা-সম্পৰ্কীয় তথ্য পঠিয়াব নালাগে।",
+      // CONTACT PAGE — ASSAMESE
+contactPageTitle: "যোগাযোগ — PrepareKora",
+contactHeading: "আমাৰ সৈতে যোগাযোগ কৰক",
+contactIntro: "আপোনাৰ প্ৰশ্ন, সহায়ৰ অনুৰোধ, মতামত, গোপনীয়তা সম্পৰ্কীয় অনুৰোধ বা অভিযোগ পঠিয়াওক।",
+
+contactFormEyebrow: "যোগাযোগৰ ফৰ্ম",
+contactFormTitle: "আমি আপোনাক কেনেকৈ সহায় কৰিব পাৰোঁ?",
+contactFormIntro: "প্ৰাসংগিক শ্ৰেণীটো বাছনি কৰি আপোনাৰ অনুৰোধৰ বিৱৰণ দিয়ক। আমাৰ যোগাযোগৰ ইমেইল ঠিকনালৈ প্ৰস্তুত কৰা এটা বাৰ্তাসহ আপোনাৰ ইমেইল এপ খোল খাব। বাৰ্তাটো পৰ্যালোচনা কৰি পঠিয়াবলৈ Send টিপক। এই ফৰ্মে পটভূমিত পোনপটীয়াকৈ কোনো তথ্য প্ৰেৰণ নকৰে।",
+
+contactNameLabel: "আপোনাৰ নাম",
+contactNamePlaceholder: "আপোনাৰ নাম লিখক",
+contactEmailLabel: "আপোনাৰ ইমেইল",
+contactEmailPlaceholder: "আপোনাৰ ইমেইল ঠিকনা লিখক",
+contactTopicLabel: "আপোনাৰ বাৰ্তাটো কিহৰ বিষয়ে?",
+contactTopicDefault: "এটা শ্ৰেণী বাছনি কৰক",
+contactTopicGeneral: "সাধাৰণ অনুসন্ধান",
+contactTopicTechnical: "কাৰিকৰী সহায় বা একাউণ্টত প্ৰৱেশ",
+contactTopicTest: "টেষ্ট, প্ৰশ্ন বা উত্তৰ সম্পৰ্কীয় প্ৰতিবেদন",
+contactTopicPremium: "Premium প্লেন বা eBook পেমেণ্ট/প্ৰৱেশাধিকাৰ",
+contactTopicPrivacy: "গোপনীয়তা বা ব্যক্তিগত তথ্যৰ অনুৰোধ",
+contactTopicGrievance: "অভিযোগ বা গ্ৰাহকৰ অভিযোগ",
+contactTopicBusiness: "ব্যৱসায় বা সহযোগিতা",
+contactTopicHintDefault: "আপোনাৰ অনুৰোধৰ সৈতে আটাইতকৈ মিল থকা বিকল্পটো বাছনি কৰক।",
+
+contactHintGeneral: "PrepareKora সম্পৰ্কীয় সাধাৰণ প্ৰশ্নৰ বাবে।",
+contactHintTechnical: "কোনটো পৃষ্ঠা, ডিভাইচ/ব্ৰাউজাৰ আৰু কি সমস্যা হৈছে সেয়া উল্লেখ কৰক। আপোনাৰ পাছৱৰ্ড বা OTP অন্তৰ্ভুক্ত নকৰিব।",
+contactHintTest: "টেষ্টৰ শিৰোনাম আৰু প্ৰশ্নৰ নম্বৰ উল্লেখ কৰক। আপোনাৰ মতে কি ভুল হৈছে সেয়া বুজাই লিখক।",
+contactHintPremium: "বাছনি কৰা প্লেন বা eBook আৰু পেমেণ্ট/অনুৰোধৰ ৰেফাৰেন্স উল্লেখ কৰক। কাৰ্ড বা বেংকিং পাছৱৰ্ড পঠিয়াব নালাগে।",
+contactHintPrivacy: "তথ্য বা একাউণ্ট সম্পৰ্কীয় অনুৰোধটো বৰ্ণনা কৰক। আপোনাৰ একাউণ্ট চিনাক্ত কৰিবলৈ প্ৰয়োজনীয় তথ্যখিনিহে অন্তৰ্ভুক্ত কৰক।",
+contactHintGrievance: "সমস্যাটো, সংশ্লিষ্ট তাৰিখ আৰু পৰ্যালোচনাৰ বাবে থকা যিকোনো ৰেফাৰেন্স নম্বৰ স্পষ্টকৈ উল্লেখ কৰক।",
+contactHintBusiness: "আপোনাৰ প্ৰস্তাৱটো আৰু উত্তৰ দিয়াৰ উপযুক্ত উপায়টো চমুকৈ বৰ্ণনা কৰক।",
+
+contactReferenceLabel: "টেষ্টৰ শিৰোনাম বা ৰেফাৰেন্স",
+contactOptional: "(ঐচ্ছিক)",
+contactReferencePlaceholder: "টেষ্টৰ শিৰোনাম, লেনদেনৰ ৰেফাৰেন্স বা আন প্ৰাসংগিক বিৱৰণ দিয়ক",
+contactMessageLabel: "আপোনাৰ বাৰ্তা",
+contactMessagePlaceholder: "আপোনাৰ অনুৰোধৰ বিষয়ে বিতংভাৱে লিখক...",
+contactContinueButton: "ইমেইললৈ আগবাঢ়ক",
+contactFormNote: "এই ফৰ্মে আপোনাৰ পৰ্যালোচনা আৰু প্ৰেৰণৰ বাবে এটা ইমেইল প্ৰস্তুত কৰে। পাছৱৰ্ড, OTP, UPI PIN, কাৰ্ডৰ বিৱৰণ বা বেংকিং সুৰক্ষা-সম্পৰ্কীয় তথ্য অন্তৰ্ভুক্ত নকৰিব।",
+
+contactWhatsAppEyebrow: "WhatsApp",
+contactWhatsAppTitle: "চমু প্ৰশ্ন",
+contactWhatsAppText: "PrepareKora সম্পৰ্কীয় চমু প্ৰশ্নৰ বাবে আপুনি +91 7896579939 নম্বৰত WhatsApp-ৰ জৰিয়তে পৰিচালকৰ সৈতে যোগাযোগ কৰিব পাৰে। গোপনীয়তা সম্পৰ্কীয় অনুৰোধ, ব্যক্তিগত তথ্যৰ বিষয়, বিতং প্ৰতিবেদন বা আনুষ্ঠানিক অভিযোগৰ বাবে যোগাযোগৰ ফৰ্ম বা ইমেইল ব্যৱহাৰ কৰক। পাছৱৰ্ড, OTP, UPI PIN বা বেংকিং সুৰক্ষা-সম্পৰ্কীয় তথ্য পঠিয়াব নালাগে।",
+contactOpenWhatsApp: "WhatsApp খোলক",
+
+contactCommunityEyebrow: "সমূহ",
+contactCommunityTitle: "আন পৰীক্ষাৰ্থীৰ সৈতে যোগদান কৰক",
+contactCommunityText: "টেষ্টৰ ঘোষণা, আলোচনা আৰু সহ-পৰীক্ষাৰ্থীৰ সহায়ৰ বাবে PrepareKora-ৰ শিক্ষাৰ্থী সমূহত যোগদান কৰক। সমূহসমূহ ব্যক্তিগত সহায়ৰ চেনেলৰ পৰা পৃথক। সমূহৰ আন সদস্যসকলে আপোনাৰ WhatsApp প্ৰ'ফাইলৰ তথ্য আৰু ফোন নম্বৰ দেখা পাব পাৰে। সমূহত ব্যক্তিগত একাউণ্টৰ বিৱৰণ, গোপনীয় নথি, পেমেণ্টৰ তথ্য বা সংবেদনশীল তথ্য ভাগ-বতৰা নকৰিব।",
+contactJoinCommunity: "সমূহত যোগদান কৰক",
+
+contactOperatorEyebrow: "পৰিচালক আৰু অভিযোগৰ যোগাযোগ",
+contactOperatorTitle: "PrepareKora",
+contactOperatorLabel: "পৰিচালক:",
+contactGrievanceLabel: "গোপনীয়তা আৰু অভিযোগৰ যোগাযোগ ব্যক্তি:",
+contactContactEmailLabel: "ইমেইল:",
+contactContactWhatsAppLabel: "WhatsApp / মোবাইল:",
+contactOperatorNote: "PrepareKora হৈছে Yadav Subba-ই স্বতন্ত্ৰভাৱে পৰিচালনা কৰা এটা অনলাইন প্ৰকল্প। Yadav Web Technologies হৈছে পৰিচালকে ব্যৱহাৰ কৰা এটা অনিবন্ধিত প্ৰকল্পৰ নাম; ই পৃথকভাৱে অন্তৰ্ভুক্ত কোনো কোম্পানী বা আইনী সত্তা নহয়। এয়া এটা অনলাইন প্ৰকল্প আৰু বৰ্তমান জনসাধাৰণৰ বাবে কোনো কাৰ্যালয়লৈ আহি পোনপটীয়াকৈ যোগাযোগৰ ব্যৱস্থা নাই।",
+contactPrivacyRequestsNote: "গোপনীয়তা সম্পৰ্কীয় অনুৰোধ আৰু অভিযোগৰ বাবে যোগাযোগৰ ফৰ্ম বা ইমেইল ব্যৱহাৰ কৰক। আমি প্ৰযোজ্য আইনে নিৰ্ধাৰণ কৰা সময়সীমাৰ ভিতৰত অনুৰোধসমূহ পৰ্যালোচনা আৰু নিষ্পত্তি কৰিম।",
+
+contactMailSubjectPrefix: "PrepareKora যোগাযোগ: ",
+contactMailGreeting: "নমস্কাৰ,",
+contactMailNameLabel: "নাম:",
+contactMailReplyLabel: "উত্তৰৰ ইমেইল:",
+contactMailCategoryLabel: "শ্ৰেণী:",
+contactMailReferenceLabel: "ৰেফাৰেন্স:",
+contactMailNotProvided: "প্ৰদান কৰা হোৱা নাই",
+contactMailMessageLabel: "বাৰ্তা:",
+contactMailFooter: "PrepareKora যোগাযোগ ফৰ্মৰ জৰিয়তে প্ৰেৰণ কৰা হৈছে।",
+
+      // PREMIUM PLANS PAGE — ASSAMESE
+premiumPlansPageTitle: "Premium প্লেনসমূহ — PrepareKora",
+premiumPlansHeading: "Premium প্লেনসমূহ",
+premiumPlansIntro: "আপোনাৰ প্ৰস্তুতিৰ সময়সূচীৰ সৈতে মিল থকা এটা প্লেন বাছনি কৰক। Starter আৰু Standard প্লেনত প্ৰতিদিনে দুটা মক টেষ্টৰ সুবিধা আছে, আনহাতে Pro প্লেনে ৩১ দিনৰ বাবে সীমাহীন মক টেষ্টৰ প্ৰৱেশাধিকাৰ দিয়ে।",
+
+// Starter Plan
+premiumPlansStarterName: "Starter প্লেন",
+premiumPlansStarterDuration: "সাপ্তাহিক প্ৰৱেশাধিকাৰ · ৭ দিন",
+premiumPlansOneTimePayment: "এবাৰৰ পেমেণ্ট",
+premiumPlansStarterDescription: "পৰীক্ষাৰ প্ৰস্তুতিত মনোনিৱেশ কৰিবলৈ এটা হ্ৰস্বম্যাদী প্লেন। সাত দিনৰ বাবে প্ৰতিদিনে দুটা মক টেষ্টৰ সুবিধাৰে দৈনিক অনুশীলন কৰক।",
+
+// Standard Plan
+premiumPlansStandardName: "Standard প্লেন",
+premiumPlansStandardDuration: "বৰ্ধিত প্ৰৱেশাধিকাৰ · ২১ দিন",
+premiumPlansStandardDescription: "একেই দৈনিক মক টেষ্টৰ সুবিধাৰে প্ৰস্তুতিৰ বাবে অধিক সময় লাভ কৰক। তিনি সপ্তাহ ধৰি নিয়মীয়াকৈ অনুশীলন কৰক।",
+
+// Pro Plan
+premiumPlansProName: "Pro প্লেন",
+premiumPlansProDuration: "সীমাহীন প্ৰৱেশাধিকাৰ · ৩১ দিন",
+premiumPlansRecommended: "পৰামৰ্শিত",
+premiumPlansProDescription: "৩১ দিনৰ বাবে সীমাহীন মক টেষ্টৰ প্ৰৱেশাধিকাৰ লাভ কৰক। প্ৰতিদিনে কোনো টেষ্টৰ সীমা নোহোৱাকৈ যিমানবাৰ ইচ্ছা অনুশীলন কৰক।",
+
+// Plan features and actions
+premiumPlansFeatureHeading: "ইয়াত কি কি অন্তৰ্ভুক্ত আছে",
+premiumPlansFeatureAvailableTests: "উপলব্ধ মক টেষ্টসমূহৰ প্ৰৱেশাধিকাৰ",
+premiumPlansFeatureUnlimitedDaily: "প্ৰতিদিনে সীমাহীন মক টেষ্ট",
+premiumPlansFeature7Days: "৭ দিনৰ প্ৰৱেশাধিকাৰ",
+premiumPlansFeature21Days: "২১ দিনৰ প্ৰৱেশাধিকাৰ",
+premiumPlansFeatureUnlimitedAttempts: "সীমাহীন টেষ্ট প্ৰচেষ্টা",
+premiumPlansValidityLabel: "প্লেনৰ বৈধতা",
+premiumPlansStarterValidity: "৭ দিন",
+premiumPlansStandardValidity: "২১ দিন",
+premiumPlansProValidity: "৩১ দিন",
+premiumPlansClickHere: "ইয়াত ক্লিক কৰক",
+
+// Shared Premium Benefits
+premiumPlansBenefitsHeading: "আপোনাৰ প্ৰস্তুতিৰ প্ৰৱেশাধিকাৰ বাছনি কৰক",
+premiumPlansBenefitDailyTitle: "দৈনিক মক টেষ্টৰ প্ৰৱেশাধিকাৰ",
+premiumPlansBenefitDailyText: "Starter আৰু Standard প্লেনত প্ৰতিদিনে সীমাহীন মক টেষ্টৰ সুবিধা অন্তৰ্ভুক্ত আছে।",
+premiumPlansBenefitUnlimitedTitle: "Pro-ৰ সৈতে সীমাহীন প্ৰৱেশাধিকাৰ",
+premiumPlansBenefitUnlimitedText: "Pro প্লেনে ৩১ দিনৰ বাবে সীমাহীন মক টেষ্টৰ প্ৰৱেশাধিকাৰ প্ৰদান কৰে।",
+premiumPlansBenefitFlexibleTitle: "নমনীয় প্ৰস্তুতি",
+premiumPlansBenefitFlexibleText: "আপোনাৰ পৰীক্ষাৰ প্ৰস্তুতিৰ সময়সূচীৰ সৈতে মিল থকা প্লেনৰ সময়সীমা বাছনি কৰক।",
+
+// Payment Information
+premiumPlansPaymentHeading: "সহজ আৰু স্বচ্ছ মূল্য নিৰ্ধাৰণ:",
+premiumPlansPaymentChoice: "আপোনাৰ পছন্দৰ প্লেনটো বাছনি কৰি এবাৰতে পেমেণ্ট কৰক।",
+premiumPlansPaymentStarterStandard: "Starter আৰু Standard প্লেনত প্ৰতিদিনে সীমাহীন মক টেষ্টৰ সুবিধা আছে।",
+premiumPlansPaymentPro: "Pro প্লেনে ৩১ দিনৰ বাবে সীমাহীন মক টেষ্টৰ প্ৰৱেশাধিকাৰ প্ৰদান কৰে।",
+      // REFUND POLICY — ENGLISH
+refundPageTitle: "Refund Policy — PrepareKora",
+refundHeading: "Refund Policy",
+refundIntro: "Important information about payments for Premium access and eBooks.",
+refundRelatedPages: 'Related pages: <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="disclaimer.html">Disclaimer</a>',
+refundEffectiveLabel: "Effective date:",
+refundEffectiveDate: "30 November 2026",
+
+refundS1Heading: "1. Scope of this policy",
+refundS1P1: "This Refund Policy applies to paid Premium access plans and eBook purchases offered through PrepareKora. Free mock tests do not require payment and are not covered by this policy. Plan names, prices, benefits, and validity periods may change and will be communicated before a purchase is completed.",
+
+refundS2Heading: "2. How payments and requests work",
+refundS2P1: "Premium requests and eBook purchases are handled manually through WhatsApp. PrepareKora does not currently use an integrated online payment gateway for these purchases. When you choose a Premium plan, the Website may prepare a WhatsApp message containing request details such as your name and email. You must send that message yourself and follow the payment instructions communicated by the operator. eBook requests and payment instructions are also handled through WhatsApp.",
+refundS2P2: "A pre-filled message is not sent automatically, does not itself complete a purchase, and is not proof of payment. Before paying, check the plan or eBook, price, benefits, validity, and other purchase details communicated to you. Do not send passwords, OTPs, UPI PINs, or banking security credentials.",
+
+refundS3Heading: "3. Premium payment verification and activation",
+refundS3P1: "Premium access is not activated automatically when a WhatsApp message is generated or when you initiate a payment. The operator must manually verify the payment and approve the request. Activation may take time and may not be instant. The applicable Premium benefits and validity are those confirmed for the plan approved. Do not assume that Premium access has started until you receive confirmation and the access is visible in your account.",
+
+refundS4Heading: "4. Premium payments — refund conditions",
+refundS4P1: "A Premium payment is not routinely refundable merely because you change your mind, decide not to use the service, use only part of the validity period, do not use the available test access, or change your preparation plans. Please review the plan details, price, benefits, and validity confirmed to you before making payment.",
+refundS4P2: "This policy does not exclude refunds, corrections, reversals, or other remedies required under applicable law. Refund or payment complaints will be reviewed in accordance with applicable consumer-protection requirements.",
+
+refundS5Heading: "5. eBook purchases — refund conditions",
+refundS5P1: "An eBook purchase is not routinely refundable merely because you change your mind, no longer want the eBook, or decide not to use it. Check the eBook title, price, description, and any sample made available before completing payment. Any available sample is optional.",
+refundS5P2: "This policy does not restrict remedies required under applicable law, including where a genuine issue concerns non-delivery, material mismatch with the description, defective digital content, or deficiency in the service.",
+
+refundS6Heading: "6. Incorrect, duplicate, or unverified payments",
+refundS6P1: "If you believe that you paid the wrong amount, made a duplicate payment, or that a payment has not been correctly identified, contact us by email or WhatsApp. Include the purchase type, the plan or eBook involved, the date and amount of payment, and the available transaction reference or proof. Do not include passwords, OTPs, UPI PINs, or other security credentials.",
+refundS6P2: "We will review the information and check the payment against the available records. Access will be granted only after payment is verified. Any correction, reversal, or refund will be handled where required by applicable law or after the request has been reviewed and accepted.",
+
+refundS7Heading: "7. Activation, access, or delivery concerns",
+refundS7P1: "If your payment has been made but Premium access is not activated, or you encounter an issue with an eBook purchase, contact us with your purchase details and payment reference. We will review the request and, where appropriate, take corrective action or provide another remedy in accordance with applicable law. Manual verification can cause a delay, but it does not remove any rights or remedies available to you under applicable law.",
+
+refundS8Heading: "8. Consumer rights",
+refundS8P1: "Nothing in this Refund Policy excludes, restricts, or waives any consumer right or remedy that cannot lawfully be excluded, restricted, or waived. Where a refund or other remedy is accepted or required under applicable law, it will be processed within the applicable legal timeframe and through an appropriate method. This policy must be read together with the Terms of Service and applicable laws of India.",
+
+refundS9Heading: "9. Contact and grievance officer",
+refundS9Intro: "For payment, Premium activation, eBook, or refund-related concerns, contact the operator:",
+refundContactOperator: "<strong>Operator:</strong> Yadav Subba",
+refundContactGrievance: "<strong>Privacy and Grievance Contact:</strong> Yadav Subba",
+refundContactEmail: '<strong>Email:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a>',
+refundContactWhatsApp: '<strong>WhatsApp / Mobile:</strong> <a href="https://wa.me/917896579939" target="_blank" rel="noopener">+91 7896579939</a>',
+refundS9OperatorNote: "PrepareKora is an independently operated online project maintained by Yadav Subba. Yadav Web Technologies is an unregistered project name used by the operator and is not a separate incorporated company or legal entity.",
+refundS9ComplaintNote: "Consumer complaints will be acknowledged and addressed within the timelines prescribed by applicable law. Please provide enough information for us to identify the relevant request or payment. Do not send sensitive security credentials.",
+      // CONTACT PAGE — ENGLISH
+contactPageTitle: "Contact — PrepareKora",
+contactHeading: "Contact Us",
+contactIntro: "Send your question, support request, feedback, privacy request, or complaint.",
+
+contactFormEyebrow: "Contact form",
+contactFormTitle: "How can we help?",
+contactFormIntro: "Choose the relevant category and describe your request. Your email app will open with a prepared message addressed to our contact email. Review the message and press Send to submit it. This form does not send information directly in the background.",
+
+contactNameLabel: "Your name",
+contactNamePlaceholder: "Enter your name",
+contactEmailLabel: "Your email",
+contactEmailPlaceholder: "Enter your email address",
+contactTopicLabel: "What is your message about?",
+contactTopicDefault: "Select a category",
+contactTopicGeneral: "General enquiry",
+contactTopicTechnical: "Technical support or account access",
+contactTopicTest: "Test, question, or answer report",
+contactTopicPremium: "Premium plan or eBook payment/access",
+contactTopicPrivacy: "Privacy or personal data request",
+contactTopicGrievance: "Grievance or consumer complaint",
+contactTopicBusiness: "Business or collaboration",
+contactTopicHintDefault: "Select the option that best matches your request.",
+
+contactHintGeneral: "For general questions about PrepareKora.",
+contactHintTechnical: "Mention the page, device/browser, and what happened. Do not include your password or OTP.",
+contactHintTest: "Include the test title and question number. Explain what you believe is incorrect.",
+contactHintPremium: "Include the selected plan or eBook and any payment/request reference. Do not send card or banking passwords.",
+contactHintPrivacy: "Describe the data or account-related request. Include only details needed to identify your account.",
+contactHintGrievance: "Clearly describe the issue, relevant date, and any reference number so it can be reviewed.",
+contactHintBusiness: "Briefly describe your proposal and the best way to reply.",
+
+contactReferenceLabel: "Test title or reference",
+contactOptional: "(optional)",
+contactReferencePlaceholder: "Add a test title, transaction reference, or other relevant detail",
+contactMessageLabel: "Your message",
+contactMessagePlaceholder: "Describe your request in detail...",
+contactContinueButton: "Continue to email",
+contactFormNote: "This form prepares an email for you to review and send. Do not include passwords, OTPs, UPI PINs, card details, or banking security credentials.",
+
+contactWhatsAppEyebrow: "WhatsApp",
+contactWhatsAppTitle: "Quick questions",
+contactWhatsAppText: "For brief questions about PrepareKora, you can contact the operator through WhatsApp at +91 7896579939. For privacy requests, personal-data matters, detailed reports, or formal grievances, please use the contact form or email. Avoid sending passwords, OTPs, UPI PINs, or banking security credentials.",
+contactOpenWhatsApp: "Open WhatsApp",
+
+contactCommunityEyebrow: "Community",
+contactCommunityTitle: "Join other aspirants",
+contactCommunityText: "Join the PrepareKora student community for test announcements, discussions, and peer support. Community groups are separate from private support channels. Other group participants may be able to see your WhatsApp profile information and phone number. Do not share personal account details, private documents, payment information, or sensitive data in the group.",
+contactJoinCommunity: "Join community",
+
+contactOperatorEyebrow: "Operator and grievance contact",
+contactOperatorTitle: "PrepareKora",
+contactOperatorLabel: "Operator:",
+contactGrievanceLabel: "Privacy and Grievance Contact:",
+contactContactEmailLabel: "Email:",
+contactContactWhatsAppLabel: "WhatsApp / Mobile:",
+contactOperatorNote: "PrepareKora is an independently operated online project maintained by Yadav Subba. Yadav Web Technologies is an unregistered project name used by the operator; it is not a separate incorporated company or legal entity. This is an online project, and no public walk-in office is currently provided.",
+contactPrivacyRequestsNote: "For privacy requests and grievances, please use the contact form or email. We will review and handle requests within the time limits required by applicable law.",
+
+contactMailSubjectPrefix: "PrepareKora Contact: ",
+contactMailGreeting: "Hello,",
+contactMailNameLabel: "Name:",
+contactMailReplyLabel: "Reply email:",
+contactMailCategoryLabel: "Category:",
+contactMailReferenceLabel: "Reference:",
+contactMailNotProvided: "Not provided",
+contactMailMessageLabel: "Message:",
+contactMailFooter: "Sent using the PrepareKora contact form.",
+
+      // PREMIUM PLANS PAGE — ENGLISH
+premiumPlansPageTitle: "Premium Plans — PrepareKora",
+premiumPlansHeading: "Premium Plans",
+premiumPlansIntro: "Choose a plan that fits your preparation schedule. Starter and Standard plans provide two mock tests per day, while the Pro plan unlocks unlimited mock test access for 31 Days.",
+
+// Starter Plan
+premiumPlansStarterName: "Starter Plan",
+premiumPlansStarterDuration: "Weekly Access · 7 Days",
+premiumPlansOneTimePayment: "One-time payment",
+premiumPlansStarterDescription: "A short-term plan for focused exam preparation. Practise daily with access to two mock tests every day for seven days.",
+
+// Standard Plan
+premiumPlansStandardName: "Standard Plan",
+premiumPlansStandardDuration: "Extended Access · 21 Days",
+premiumPlansStandardDescription: "Get more time to prepare with the same daily mock test allowance. Practise consistently for three weeks.",
+
+// Pro Plan
+premiumPlansProName: "Pro Plan",
+premiumPlansProDuration: "Unlimited Access · 31 Days",
+premiumPlansRecommended: "Recommended",
+premiumPlansProDescription: "Enjoy 31 Days of unlimited mock test access. Practise as many times as you want without any daily test limit.",
+
+// Plan features and actions
+premiumPlansFeatureHeading: "What's included",
+premiumPlansFeatureAvailableTests: "Access to available mock tests",
+premiumPlansFeatureUnlimitedDaily: "Unlimited mock tests every day",
+premiumPlansFeature7Days: "7 days of access",
+premiumPlansFeature21Days: "21 days of access",
+premiumPlansFeatureUnlimitedAttempts: "Unlimited test attempts",
+premiumPlansValidityLabel: "Plan validity",
+premiumPlansStarterValidity: "7 Days",
+premiumPlansStandardValidity: "21 Days",
+premiumPlansProValidity: "31 Days",
+premiumPlansClickHere: "Click here",
+
+// Shared Premium Benefits
+premiumPlansBenefitsHeading: "Choose Your Preparation Access",
+premiumPlansBenefitDailyTitle: "Daily Mock Test Access",
+premiumPlansBenefitDailyText: "Starter and Standard plans include Unlimited mock tests every day.",
+premiumPlansBenefitUnlimitedTitle: "Unlimited Access with Pro",
+premiumPlansBenefitUnlimitedText: "Pro plan provides unlimited mock test access for 31 Days.",
+premiumPlansBenefitFlexibleTitle: "Flexible Preparation",
+premiumPlansBenefitFlexibleText: "Choose a plan duration that suits your exam preparation schedule.",
+
+// Payment Information
+premiumPlansPaymentHeading: "Simple and transparent pricing:",
+premiumPlansPaymentChoice: "Choose your preferred plan and make a single payment.",
+premiumPlansPaymentStarterStandard: "Starter and Standard plans provide Unlimited mock tests every day.",
+premiumPlansPaymentPro: "The Pro plan provides unlimited mock test access for 31 Days.",
       // New admin + ebook + exam additions
+      
       adminUsers: "ব্যৱহাৰকাৰী",
       adminLive: "লাইভ",
       adminPremium: "প্ৰিমিয়াম",
