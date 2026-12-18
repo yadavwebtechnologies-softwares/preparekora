@@ -1201,3 +1201,28 @@ p{margin:0}
   }
   .home-ca-list { display: flex !important; flex-direction: column !important; }
 }
+/* ═══════════════════════════════════════════════════════════
+   Assamese typography — reduce layout shift
+   ═══════════════════════════════════════════════════════════ */
+
+/* Slightly taller line-height for Assamese glyphs to prevent collisions */
+html[lang="as"] body { line-height: 1.6; }
+html[lang="as"] h1,
+html[lang="as"] h2,
+html[lang="as"] h3 { line-height: 1.35; }
+html[lang="as"] .test-title,
+html[lang="as"] .admin-test-title { line-height: 1.45; }
+html[lang="as"] .q-text { line-height: 1.6; }
+html[lang="as"] .option-text { line-height: 1.55; }
+html[lang="as"] .btn { line-height: 1.3; }
+
+/* Prevent Assamese text wrap issues in buttons */
+html[lang="as"] .btn,
+html[lang="as"] .exam-badge,
+html[lang="as"] .free-chip { white-space: nowrap; }
+
+/* Test card: ensure title doesn't overflow with longer Assamese titles */
+html[lang="as"] .test-title {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
