@@ -592,13 +592,22 @@
         <div class="editor-card">
           <h2>Test details</h2>
           <div class="editor-grid-2">
-            <div class="form-field"><label for="editorTitle" class="form-label" data-i18n="testTitle">Test title</label><input id="editorTitle" type="text" class="form-input" maxlength="200"></div>
+            <div class="form-field"><label for="editorTitle" class="form-label" data-i18n="testTitle">Test title (English)</label><input id="editorTitle" type="text" class="form-input" maxlength="200"></div>
             <div class="form-field"><label for="editorMinutes" class="form-label" data-i18n="durationMinutes">Duration (minutes)</label><input id="editorMinutes" type="number" class="form-input" min="1" max="180" step="1"></div>
           </div>
           <div class="form-field" style="margin-top:12px;">
-            <label for="editorExam" class="form-label">Exam (optional)</label>
+            <label for="editorTitleAs" class="form-label">Test title (অসমীয়া — optional)</label>
+            <input id="editorTitleAs" type="text" class="form-input" maxlength="200" placeholder="অসমীয়া শিৰোনাম">
+            <p class="form-hint">Shown when user switches to Assamese. Leave blank to fall back to English.</p>
+          </div>
+          <div class="form-field" style="margin-top:12px;">
+            <label for="editorExam" class="form-label">Exam (optional — English)</label>
             <input id="editorExam" type="text" class="form-input" maxlength="30" placeholder="e.g. ADRE, APSC, Assam Police">
             <p class="form-hint">Shown as a badge. Must match exam name in Home → Exams.</p>
+          </div>
+          <div class="form-field" style="margin-top:12px;">
+            <label for="editorExamAs" class="form-label">Exam name (অসমীয়া — optional)</label>
+            <input id="editorExamAs" type="text" class="form-input" maxlength="30" placeholder="যেনে: ADRE, APSC">
           </div>
           <label class="form-field" style="margin-top:16px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
             <input id="editorHideResult" type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex-shrink:0;">
