@@ -311,7 +311,21 @@
               <h2 style="margin:0 0 12px;font-size:15px;font-weight:700;">Premium Customization</h2>
               <div class="form-actions"><a href="premium-settings.html" class="btn btn-primary">Open Premium Customization</a></div>
             </div>
-
+                        <div class="card" style="max-width:520px;margin-top:16px;">
+              <h2 style="margin:0 0 12px;font-size:15px;font-weight:700;">Ebook WhatsApp Settings</h2>
+              <p class="form-hint" style="margin:0 0 14px;">Number and message template for the "Buy via WhatsApp" button on ebook detail pages.</p>
+              <div class="form-field">
+                <label class="form-label" for="ebookWhatsappNumber">WhatsApp number (10-15 digits, country code, no +)</label>
+                <input id="ebookWhatsappNumber" type="text" class="form-input" maxlength="15" placeholder="917896579939">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="ebookWhatsappTemplate">Message template</label>
+                <textarea id="ebookWhatsappTemplate" class="form-input" style="height:auto;min-height:180px;padding:10px 12px;font-size:13px;line-height:1.6;resize:vertical;" maxlength="2000" placeholder="Hi, I want to purchase..."></textarea>
+                <p class="form-hint">Placeholders: <code>{ebookName}</code>, <code>{medium}</code>, <code>{price}</code>, <code>{name}</code>, <code>{email}</code>, <code>{whatsapp}</code></p>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" id="saveEbookWhatsappBtn" type="button">Save WhatsApp Settings</button></div>
+              <p class="form-error" id="ebookWhatsappError" hidden></p>
+            </div>
             <div class="card" style="max-width:520px;margin-top:16px;">
               <h2 style="margin:0 0 16px;font-size:15px;font-weight:700;" data-i18n="displayName">Display name</h2>
               <form id="settingsForm" novalidate>
@@ -356,6 +370,60 @@
                   <div class="form-field"><label class="form-label">Display Order</label><input class="form-input" id="ebookFieldOrder" type="number" min="0" step="1"></div>
                 </div>
                 <div class="form-field"><label class="form-label">Category (optional)</label><input class="form-input" id="ebookFieldCategory" type="text" maxlength="60" placeholder="e.g. ADRE, APSC"></div>
+              </div>
+                            <div class="card" style="margin-bottom:14px;">
+                <div class="card-head"><h2 class="card-title">PDF Options &amp; Pricing</h2></div>
+                <p class="form-hint" style="margin:0 0 12px;">Set price per PDF medium. Check "Available" to show that option to customers.</p>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                  <div style="padding:12px;border:1px solid var(--border);border-radius:8px;">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:10px;">
+                      <input type="checkbox" id="ebookFieldAssameseAvail" style="width:18px;height:18px;accent-color:var(--accent);">
+                      <span style="font-size:13px;font-weight:600;">Assamese PDF available</span>
+                    </label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                      <div class="form-field" style="margin:0;">
+                        <label class="form-label">Price (₹)</label>
+                        <input class="form-input" id="ebookFieldAssamesePrice" type="number" min="0" step="1">
+                      </div>
+                      <div class="form-field" style="margin:0;">
+                        <label class="form-label">Original Price (₹)</label>
+                        <input class="form-input" id="ebookFieldAssameseOrig" type="number" min="0" step="1">
+                      </div>
+                    </div>
+                  </div>
+                  <div style="padding:12px;border:1px solid var(--border);border-radius:8px;">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:10px;">
+                      <input type="checkbox" id="ebookFieldEnglishAvail" style="width:18px;height:18px;accent-color:var(--accent);">
+                      <span style="font-size:13px;font-weight:600;">English PDF available</span>
+                    </label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                      <div class="form-field" style="margin:0;">
+                        <label class="form-label">Price (₹)</label>
+                        <input class="form-input" id="ebookFieldEnglishPrice" type="number" min="0" step="1">
+                      </div>
+                      <div class="form-field" style="margin:0;">
+                        <label class="form-label">Original Price (₹)</label>
+                        <input class="form-input" id="ebookFieldEnglishOrig" type="number" min="0" step="1">
+                      </div>
+                    </div>
+                  </div>
+                  <div style="padding:12px;border:1px solid var(--border);border-radius:8px;">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:10px;">
+                      <input type="checkbox" id="ebookFieldComboAvail" style="width:18px;height:18px;accent-color:var(--accent);">
+                      <span style="font-size:13px;font-weight:600;">Combo Pack available (both PDFs)</span>
+                    </label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                      <div class="form-field" style="margin:0;">
+                        <label class="form-label">Combo Price (₹)</label>
+                        <input class="form-input" id="ebookFieldComboPrice" type="number" min="0" step="1">
+                      </div>
+                      <div class="form-field" style="margin:0;">
+                        <label class="form-label">Combo Original Price (₹)</label>
+                        <input class="form-input" id="ebookFieldComboOrig" type="number" min="0" step="1">
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
               <div class="card" style="margin-bottom:14px;">
                 <div class="card-head"><h2 class="card-title">What's Included + Sample</h2></div>
