@@ -218,11 +218,14 @@
       field("Display name", "hExamDisplay", d.displayName, { maxlength: 80 }) +
       field("Subtitle", "hExamSub", d.subtitle, { maxlength: 200 }) +
       area("Description", "hExamDesc", d.description, { maxlength: 1000, rows: 3 }) +
+      field("Display name (অসমীয়া)", "hExamDisplayAs", d.displayNameAs, { maxlength: 80 }) +
+      field("Subtitle (অসমীয়া)", "hExamSubAs", d.subtitleAs, { maxlength: 200 }) +
+      area("Description (অসমীয়া)", "hExamDescAs", d.descriptionAs, { maxlength: 1000, rows: 3 }) +
       field("Icon key", "hExamIcon", d.icon, { maxlength: 120 }) +
       field("Order", "hExamOrder", d.order, { type: "number", min: 0, max: 999 }) +
       checkbox("Active", "hExamActive", d.active !== false);
     openModal(isNew ? "New Exam" : "Edit Exam", html, async () => {
-      const p = { name: $("hExamName").value.trim(), displayName: $("hExamDisplay").value.trim(), subtitle: $("hExamSub").value.trim(), description: $("hExamDesc").value.trim(), icon: $("hExamIcon").value.trim(), order: Number($("hExamOrder").value) || 0, active: $("hExamActive").checked };
+      const p = { name: $("hExamName").value.trim(), displayName: $("hExamDisplay").value.trim(), subtitle: $("hExamSub").value.trim(), description: $("hExamDesc").value.trim(), displayNameAs: $("hExamDisplayAs")?.value.trim() || "", subtitleAs: $("hExamSubAs")?.value.trim() || "", descriptionAs: $("hExamDescAs")?.value.trim() || "", icon: $("hExamIcon").value.trim(), order: Number($("hExamOrder").value) || 0, active: $("hExamActive").checked };
       if (isNew) await api("/admin/home/exams", { method: "POST", body: JSON.stringify(p) });
       else await api("/admin/home/exams/" + encodeURIComponent(item.id), { method: "PUT", body: JSON.stringify(p) });
       toast("Saved", "success");
