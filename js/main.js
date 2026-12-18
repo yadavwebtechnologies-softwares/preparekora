@@ -542,9 +542,21 @@
               viewBtn +
             '</div>';
 
+        // Badges from ebook.badges or defaults
+        const badges = [];
+        if (e.badges && typeof e.badges === "object") {
+          if (e.badges.instant) badges.push('<span class="pk-ebook-badge instant">⚡ ' + escapeHTML(e.badges.instant) + '</span>');
+          if (e.badges.offline) badges.push('<span class="pk-ebook-badge offline">✓ ' + escapeHTML(e.badges.offline) + '</span>');
+        } else {
+          badges.push('<span class="pk-ebook-badge instant">⚡ Instant Delivery</span>');
+          badges.push('<span class="pk-ebook-badge offline">✓ Offline Forever</span>');
+        }
+        const badgesHtml = '<div class="pk-ebook-badges">' + badges.join('') + '</div>';
+
         card.innerHTML = cover +
           '<div class="pk-ebook-card-body">' +
             '<div class="pk-ebook-card-title">' + escapeHTML(e.title) + '</div>' +
+            badgesHtml +
             features +
             priceHtml +
           '</div>';
