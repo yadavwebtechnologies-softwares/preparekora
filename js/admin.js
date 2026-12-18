@@ -1014,13 +1014,21 @@ toast("Assamese font saved", "success");
         id: res.test.id,
         status: res.test.status,
         title: res.test.title,
+        titleAs: typeof res.test.titleAs === "string" ? res.test.titleAs : "",
         minutes: res.test.minutes,
         exam: typeof res.test.exam === "string" ? res.test.exam : "",
+        examAs: typeof res.test.examAs === "string" ? res.test.examAs : "",
         hideResult: res.test.hideResult === true,
         questions: (res.test.questions || []).map(function (q) {
         const out = { q: q.q, options: q.options.slice(), answer: q.answer, hint: "", direction: "" };
         if (typeof q.hint === "string" && q.hint.trim()) out.hint = q.hint;
         if (typeof q.direction === "string" && q.direction.trim()) out.direction = q.direction;
+        if (typeof q.qAs === "string" && q.qAs.trim()) out.qAs = q.qAs;
+        if (Array.isArray(q.optionsAs) && q.optionsAs.length === 4) out.optionsAs = q.optionsAs.slice();
+        if (typeof q.hintAs === "string" && q.hintAs.trim()) out.hintAs = q.hintAs;
+        if (typeof q.directionAs === "string" && q.directionAs.trim()) out.directionAs = q.directionAs;
+        if (typeof q.explanation === "string" && q.explanation.trim()) out.explanation = q.explanation;
+        if (typeof q.explanationAs === "string" && q.explanationAs.trim()) out.explanationAs = q.explanationAs;
         if (q.type === "math" || q.type === "reasoning") out.type = q.type;
         if (typeof q.latex === "string" && q.latex.length) out.latex = q.latex;
         if (typeof q.imageBase64 === "string" && q.imageBase64.indexOf("data:image/") === 0) {
@@ -1037,7 +1045,7 @@ toast("Assamese font saved", "success");
     }
   }
   function blankQuestion() {
-    return { q: "", options: ["", "", "", ""], answer: 0, hint: "", direction: "" };
+    return { q: "", options: ["", "", "", ""], answer: 0, hint: "", direction: "", qAs: "", optionsAs: ["", "", "", ""], hintAs: "", directionAs: "" };
   }
 
   function renderEditor() {
@@ -1048,6 +1056,10 @@ toast("Assamese font saved", "success");
     $id("editorMinutes").value = state.editing.minutes || 10;
     const examEl = $id("editorExam");
     if (examEl) examEl.value = state.editing.exam || "";
+    const titleAsEl = $id("editorTitleAs");
+    if (titleAsEl) titleAsEl.value = state.editing.titleAs || "";
+    const examAsEl = $id("editorExamAs");
+    if (examAsEl) examAsEl.value = state.editing.examAs || "";
     const hideResultEl = $id("editorHideResult");
     if (hideResultEl) hideResultEl.checked = state.editing.hideResult === true;
     $id("editorError").hidden = true;
@@ -1106,6 +1118,21 @@ toast("Assamese font saved", "success");
       const dirLabel = document.createElement("label");
       dirLabel.className = "form-label";
       dirLabel.textContent = "Direction (optional — shown above the question)";
+            const dirAsField = document.createElement("div");
+      dirAsField.className = "form-field";
+      dirAsField.style.marginTop = "10px";
+      const dirAsLabel = document.createElement("label");
+      dirAsLabel.className = "form-label";
+      dirAsLabel.textContent = "Direction (অসমীয়া — optional)";
+      const dirAsInput = document.createElement("textarea");
+      dirAsInput.className = "form-textarea";
+      dirAsInput.rows = 2;
+      dirAsInput.maxLength = 500;
+      dirAsInput.value = question.directionAs || "";
+      dirAsInput.addEventListener("input", function () { question.directionAs = dirAsInput.value; });
+      dirAsField.appendChild(dirAsLabel);
+      dirAsField.appendChild(dirAsInput);
+      block.appendChild(dirAsField);
 
       const dirInput = document.createElement("textarea");
       dirInput.className = "form-textarea";
@@ -1124,18 +1151,34 @@ toast("Assamese font saved", "success");
 
       const qLabel = document.createElement("label");
       qLabel.className = "form-label";
-      qLabel.textContent = "Question";
+      qLabel.textContent = "Question (English)";
 
       const qInput = document.createElement("textarea");
       qInput.className = "form-textarea";
       qInput.rows = 2;
       qInput.value = question.q;
-      qInput.placeholder = "Type the question";
+      qInput.placeholder = "Type the question in English";
       qInput.addEventListener("input", function () { question.q = qInput.value; });
 
       qField.appendChild(qLabel);
       qField.appendChild(qInput);
       block.appendChild(qField);
+
+      // Assamese question
+      const qAsField = document.createElement("div");
+      qAsField.className = "form-field";
+      const qAsLabel = document.createElement("label");
+      qAsLabel.className = "form-label";
+      qAsLabel.textContent = "Question (অসমীয়া — optional)";
+      const qAsInput = document.createElement("textarea");
+      qAsInput.className = "form-textarea";
+      qAsInput.rows = 2;
+      qAsInput.value = question.qAs || "";
+      qAsInput.placeholder = "অসমীয়াত প্ৰশ্ন লিখক (ঐচ্ছিক)";
+      qAsInput.addEventListener("input", function () { question.qAs = qAsInput.value; });
+      qAsField.appendChild(qAsLabel);
+      qAsField.appendChild(qAsInput);
+      block.appendChild(qAsField);
 
       const optLabel = document.createElement("div");
       optLabel.className = "form-label";
@@ -1145,7 +1188,35 @@ toast("Assamese font saved", "success");
 
       const optWrap = document.createElement("div");
       optWrap.className = "editor-options";
+            // Assamese options label
+      const optAsLabel = document.createElement("div");
+      optAsLabel.className = "form-label";
+      optAsLabel.style.marginTop = "18px";
+      optAsLabel.textContent = "Options — Assamese (অসমীয়া — optional, leave blank to use English)";
+      block.appendChild(optAsLabel);
 
+      const optAsWrap = document.createElement("div");
+      optAsWrap.className = "editor-options";
+      question.options.forEach(function (_, oi) {
+        const row = document.createElement("div");
+        row.className = "editor-option";
+        const key = document.createElement("span");
+        key.className = "editor-option-key";
+        key.textContent = "ABCD".charAt(oi);
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "editor-option-input";
+        input.placeholder = "অসমীয়া বিকল্প " + "ABCD".charAt(oi);
+        if (!Array.isArray(question.optionsAs)) question.optionsAs = ["", "", "", ""];
+        input.value = question.optionsAs[oi] || "";
+        input.addEventListener("input", function () { question.optionsAs[oi] = input.value; });
+        row.appendChild(key);
+        row.appendChild(input);
+        optAsWrap.appendChild(row);
+      });
+      block.appendChild(optAsWrap);
+
+      question.options.forEach(function (_, oi) {
       question.options.forEach(function (_, oi) {
         const row = document.createElement("div");
         row.className = "editor-option" + (question.answer === oi ? " is-answer" : "");
@@ -1188,19 +1259,37 @@ toast("Assamese font saved", "success");
 
       const hintLabel = document.createElement("label");
       hintLabel.className = "form-label";
-      hintLabel.textContent = "Hint (optional — English, auto-translated to Assamese)";
+      hintLabel.textContent = "Hint (English)";
 
       const hintInput = document.createElement("textarea");
       hintInput.className = "form-textarea";
       hintInput.rows = 2;
       hintInput.maxLength = 500;
-      hintInput.placeholder = "One-line conceptual hint. Do not reveal the answer.";
+      hintInput.placeholder = "One-line conceptual hint in English";
       hintInput.value = question.hint || "";
       hintInput.addEventListener("input", function () { question.hint = hintInput.value; });
 
       hintField.appendChild(hintLabel);
       hintField.appendChild(hintInput);
       block.appendChild(hintField);
+
+      // Assamese hint
+      const hintAsField = document.createElement("div");
+      hintAsField.className = "form-field";
+      hintAsField.style.marginTop = "10px";
+      const hintAsLabel = document.createElement("label");
+      hintAsLabel.className = "form-label";
+      hintAsLabel.textContent = "Hint (অসমীয়া — optional)";
+      const hintAsInput = document.createElement("textarea");
+      hintAsInput.className = "form-textarea";
+      hintAsInput.rows = 2;
+      hintAsInput.maxLength = 500;
+      hintAsInput.placeholder = "অসমীয়াত সূত্ৰ (ঐচ্ছিক)";
+      hintAsInput.value = question.hintAs || "";
+      hintAsInput.addEventListener("input", function () { question.hintAs = hintAsInput.value; });
+      hintAsField.appendChild(hintAsLabel);
+      hintAsField.appendChild(hintAsInput);
+      block.appendChild(hintAsField);
 
       container.appendChild(block);
     });
@@ -1224,6 +1313,10 @@ toast("Assamese font saved", "success");
     const minutes = Number($id("editorMinutes").value);
     const examEl = $id("editorExam");
     const exam = examEl ? examEl.value.trim() : "";
+          const titleAsEl = $id("editorTitleAs");
+    const titleAs = titleAsEl ? titleAsEl.value.trim() : "";
+    const examAsEl = $id("editorExamAs");
+    const examAs = examAsEl ? examAsEl.value.trim() : "";
     const hideResultEl = $id("editorHideResult");
     const hideResult = !!(hideResultEl && hideResultEl.checked);
     if (!title) return { error: "Test title is required" };
@@ -1250,10 +1343,32 @@ toast("Assamese font saved", "success");
         if (raw.direction.trim().length > 500) return { error: "Question " + (i + 1) + ": direction too long (max 500 chars)" };
         cleaned.direction = raw.direction.trim();
       }
+            if (typeof raw.qAs === "string" && raw.qAs.trim()) {
+        if (raw.qAs.length > 2000) return { error: "Question " + (i + 1) + ": Assamese text too long" };
+        cleaned.qAs = raw.qAs.trim();
+      }
+      if (Array.isArray(raw.optionsAs) && raw.optionsAs.length === 4) {
+        const cleanedAs = raw.optionsAs.map(function (o) { return String(o || "").trim().slice(0, 500); });
+        if (cleanedAs.some(function (o) { return o.length > 0; })) cleaned.optionsAs = cleanedAs;
+      }
+      if (typeof raw.hintAs === "string" && raw.hintAs.trim()) {
+        if (raw.hintAs.trim().length > 500) return { error: "Question " + (i + 1) + ": Assamese hint too long" };
+        cleaned.hintAs = raw.hintAs.trim();
+      }
+      if (typeof raw.directionAs === "string" && raw.directionAs.trim()) {
+        if (raw.directionAs.trim().length > 500) return { error: "Question " + (i + 1) + ": Assamese direction too long" };
+        cleaned.directionAs = raw.directionAs.trim();
+      }
+      if (typeof raw.explanation === "string" && raw.explanation.trim()) {
+        cleaned.explanation = raw.explanation.trim().slice(0, 3000);
+      }
+      if (typeof raw.explanationAs === "string" && raw.explanationAs.trim()) {
+        cleaned.explanationAs = raw.explanationAs.trim().slice(0, 3000);
+      }
       questions.push(cleaned);
     }
     if (questions.length === 0) return { error: "Add at least one question" };
-    return { payload: { title: title, minutes: minutes, exam: exam, hideResult: hideResult, questions: questions } };
+    return { payload: { title: title, titleAs: titleAs, minutes: minutes, exam: exam, examAs: examAs, hideResult: hideResult, questions: questions } };
   }
 
   async function saveEditor(action) {
