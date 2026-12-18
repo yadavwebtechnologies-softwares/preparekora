@@ -203,27 +203,31 @@
     <div id="ebooksHomeGrid" class="ebook-home-grid" aria-live="polite"></div>
   </section>
 
-  <!-- About (full width) -->
-  <section class="home-about-section" aria-labelledby="homeAboutHeading">
-    <div class="about-topline">
-      <span class="about-label">ABOUT THE PLATFORM</span>
-      <span class="about-rule" aria-hidden="true"></span>
+<!-- About (full width) -->
+<section class="home-about-section" aria-labelledby="homeAboutHeading">
+  <div class="about-topline">
+    <span class="about-label" data-i18n="homeAboutLabel">ABOUT THE PLATFORM</span>
+    <span class="about-rule" aria-hidden="true"></span>
+  </div>
+
+  <div class="about-content">
+    <div class="about-heading-wrap">
+      <h2 id="homeAboutHeading" data-i18n="homeAboutHeading">About PrepareKora.in</h2>
+      <p class="about-lead" data-i18n="homeAboutLead">A simple place to practise, learn and prepare with confidence.</p>
     </div>
-    <div class="about-content">
-      <div class="about-heading-wrap">
-        <h2 id="homeAboutHeading">About PrepareKora.in</h2>
-        <p class="about-lead">A simple place to practise, learn and prepare with confidence.</p>
-      </div>
-      <div class="about-copy">
-        <p>PrepareKora is an online mock-test platform designed to support students preparing for competitive examinations such as ADRE, Assam Police, SSC and Railway exams. Students can explore available mock tests, practise questions and review their performance after submitting a test.</p>
-        <p>The platform supports Assamese and English, helping students practise in a language they are comfortable with. Our aim is to make exam preparation straightforward and accessible.</p>
-      </div>
+
+    <div class="about-copy">
+      <p data-i18n="homeAboutP1">PrepareKora is an online mock-test platform designed to support students preparing for competitive examinations such as ADRE, Assam Police, SSC and Railway exams. Students can explore available mock tests, practise questions and review their performance after submitting a test.</p>
+
+      <p data-i18n="homeAboutP2">The platform supports Assamese and English, helping students practise in a language they are comfortable with. Our aim is to make exam preparation straightforward and accessible.</p>
     </div>
-    <div class="about-bottom-line">
-      <span class="about-check" aria-hidden="true">✓</span>
-      <span>Focused practice. Clear experience. Better preparation.</span>
-    </div>
-  </section>
+  </div>
+
+  <div class="about-bottom-line">
+    <span class="about-check" aria-hidden="true">✓</span>
+    <span data-i18n="homeAboutBottomLine">Focused practice. Clear experience. Better preparation.</span>
+  </div>
+</section>
 
 </main>
 
@@ -231,14 +235,18 @@
   <div class="footer-inner">
     <div class="footer-brand-wrap">
       <a href="index.html" class="footer-brand">PrepareKora.in</a>
-      <p class="footer-tagline">A focused space for exam preparation.</p>
+      <p class="footer-tagline" data-i18n="homeFooterTagline">A focused space for exam preparation.</p>
     </div>
+
     <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
-    <nav class="footer-links" aria-label="Footer navigation">
+
+    <nav class="footer-links"
+         aria-label="Footer navigation"
+         data-i18n-aria-label="homeFooterNavAria">
       <a href="about.html" data-i18n="navAbout">About</a>
       <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="privacy.html" data-i18n="privacyWord">Privacy</a>
+      <a href="terms.html" data-i18n="termsWord">Terms</a>
     </nav>
   </div>
 </footer>
