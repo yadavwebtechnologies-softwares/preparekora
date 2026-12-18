@@ -622,18 +622,51 @@
       return results;
     },
 
-    setLang: function (newLang) {
+    setLang: async function (newLang) {
       if (newLang !== "en" && newLang !== "as") return;
       if (newLang === this.lang) return;
 
+      const body = document.body;
+
+      // Wait for the target font to load BEFORE switching — prevents reflow jump
+      if (newLang === "as") {
+        try {
+          if (document.fonts && document.fonts.load) {
+            const fontKey = (document.documentElement.dataset.assameseFont === "rangmon") ? "Rangmon" : "Jyotirupa";
+            await Promise.race([
+              document.fonts.load('16px "' + fontKey + '"'),
+              new Promise(function (r) { setTimeout(r, 800); })
+            ]);
+          }
+        } catch (e) {}
+        if (!document.documentElement.dataset.assameseFont) {
+          document.documentElement.dataset.assameseFont = "jyotirupa";
+        }
+      }
+
+      // Fade out
+      if (body) {
+        body.classList.add("pk-assamese-font-transition");
+        body.classList.add("pk-assamese-font-hidden");
+      }
+
+      await new Promise(function (r) { setTimeout(r, 150); });
+
       this.lang = newLang;
-      try { localStorage.setItem("pk_lang", newLang); } catch (e) { /* ignore */ }
+      try { localStorage.setItem("pk_lang", newLang); } catch (e) {}
 
       applyAll();
 
       document.dispatchEvent(new CustomEvent("pk:langchange", {
         detail: { lang: newLang }
       }));
+
+      // Fade in
+      await new Promise(function (r) { setTimeout(r, 30); });
+      if (body) {
+        body.classList.remove("pk-assamese-font-hidden");
+        setTimeout(function () { body.classList.remove("pk-assamese-font-transition"); }, 250);
+      }
     },
 
     clearCache: function () {
@@ -703,9 +736,7 @@ async function loadAssameseFontPreference() {
   }
 }
 
-window.PK_APPLY_ASSAMESE_FONT = applyAssameseFontPreference;
 
-loadAssameseFontPreference();
 
   function applyAll() {
     document.documentElement.lang = PK.lang;
