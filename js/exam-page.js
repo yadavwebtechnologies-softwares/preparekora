@@ -57,8 +57,11 @@
     const card = document.createElement("article");
     card.className = "test-card";
 
-    const examBadge = (test && typeof test.exam === "string" && test.exam.trim())
-      ? '<span class="exam-badge">' + esc(test.exam.trim()) + '</span>' : "";
+    const useAs = (window.PK && window.PK.lang === "as");
+    const examText = (useAs && test.examAs && String(test.examAs).trim())
+      ? test.examAs
+      : (test && typeof test.exam === "string" ? test.exam.trim() : "");
+    const examBadge = examText ? '<span class="exam-badge">' + esc(examText) + '</span>' : "";
 
     const freeChip = (test && test.isFree === true)
       ? '<span class="free-chip">' + esc(t("freeTest")) + '</span>' : "";
@@ -72,7 +75,7 @@
         '<span class="date-month">' + esc(dateParts.month) + '</span>' +
       '</div>' +
       '<div class="test-info">' +
-        '<h3 class="test-title">' + esc(test.title) + '</h3>' +
+        '<h3 class="test-title">' + esc((useAs && test.titleAs && String(test.titleAs).trim()) ? test.titleAs : test.title) + '</h3>' +
         '<p class="test-publisher">' + esc(t("byLine", { name: test.publisherName || "—" })) + '</p>' +
         '<div class="test-meta">' +
           examBadge + " " + freeChip +
@@ -179,10 +182,17 @@
     const subtitle = ex.subtitle || "";
     const description = ex.description || "";
 
+    const useAs = (window.PK && window.PK.lang === "as");
+    const dispName = useAs && ex.displayNameAs && String(ex.displayNameAs).trim()
+      ? ex.displayNameAs : (ex.displayName || ex.name);
+    const sub = useAs && ex.subtitleAs && String(ex.subtitleAs).trim()
+      ? ex.subtitleAs : subtitle;
+    const desc = useAs && ex.descriptionAs && String(ex.descriptionAs).trim()
+      ? ex.descriptionAs : description;
     hero.innerHTML =
-      '<h1 class="exam-hero-title">' + esc(ex.displayName || ex.name) + '</h1>' +
-      (subtitle ? '<p class="exam-hero-subtitle">' + esc(subtitle) + '</p>' : '') +
-      (description ? '<p class="exam-hero-description">' + esc(description) + '</p>' : '') +
+      '<h1 class="exam-hero-title">' + esc(dispName) + '</h1>' +
+      (sub ? '<p class="exam-hero-subtitle">' + esc(sub) + '</p>' : '') +
+      (desc ? '<p class="exam-hero-description">' + esc(desc) + '</p>' : '') +
       '<p class="exam-hero-count">' + count + ' test' + (count === 1 ? "" : "s") + ' available</p>';
   }
 
