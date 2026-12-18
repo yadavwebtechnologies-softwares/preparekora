@@ -107,29 +107,33 @@
       <div class="ebook-detail-grid">
         <div class="ebook-detail-cover-panel" id="ebookCoverWrap" aria-label="Ebook cover"></div>
 
-        <div class="ebook-detail-info">
-          <span class="ebook-detail-category" id="ebookCategory">Ebook</span>
-          <h1 class="ebook-detail-title" id="ebookTitle">Ebook title</h1>
-          <p class="ebook-detail-description" id="ebookDescription"></p>
-          <div class="ebook-detail-outline" id="ebookOutline"></div>
-        </div>
+
 
         <aside class="ebook-purchase-panel" aria-label="Ebook price and request">
-          <p class="ebook-purchase-label">PRICE</p>
-          <p class="ebook-purchase-price" id="ebookPrice">—</p>
-          <p class="ebook-purchase-original" id="ebookOriginalPrice" hidden></p>
+          <p class="ebook-purchase-label">AVAILABLE FORMATS</p>
+          <div class="ebook-mediums" id="ebookMediums">
+            <!-- Populated by JS -->
+          </div>
           <div class="ebook-purchase-divider"></div>
-          <p class="ebook-purchase-note">
-            Request this ebook through WhatsApp. Payment and access or delivery instructions are confirmed manually.
-          </p>
-          <button class="ebook-action-button" id="ebookRequestButton" type="button" disabled>
-            Request via WhatsApp
+          <div class="ebook-customer-form" id="ebookCustomerForm">
+            <h3>Your details</h3>
+            <input type="text" id="custName" placeholder="Your name" maxlength="60" autocomplete="name" required>
+            <input type="email" id="custEmail" placeholder="Your email" maxlength="100" autocomplete="email" required>
+            <input type="tel" id="custWhatsApp" placeholder="Your WhatsApp number (10-15 digits)" maxlength="15" inputmode="numeric" autocomplete="tel" required>
+          </div>
+          <button class="ebook-buy-btn" id="ebookBuyBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.8Z"/>
+              <path d="M9 8.2c.4 2.6 2.3 4.5 5 5l1.2-1.2 2 1.1-.5 2c-4.5 1.2-9-3.3-8.1-7.8"/>
+            </svg>
+            Buy via WhatsApp
           </button>
-          <button class="ebook-action-button ebook-secondary-button" id="ebookViewSample" type="button">
+          <p class="ebook-buy-hint" id="ebookBuyHint">Select a format and fill your details to continue</p>
+          <button class="ebook-action-button ebook-secondary-button" id="ebookViewSample" type="button" style="margin-top:10px;">
             View Sample
           </button>
           <p class="ebook-policy-note">
-            Requests are not automatic purchases. See the <a href="refund-policy.html">Refund Policy</a>.
+            You'll be redirected to WhatsApp with your order details. Admin will deliver the PDF directly.
           </p>
         </aside>
       </div>
