@@ -745,7 +745,10 @@
     clearInterruptState();
 
     showScreen("test");
-    examTitle.textContent = state.translatedTitle || state.publicTest.title;
+    const titleAs = (window.PK && window.PK.lang === "as" && state.publicTest.titleAs && String(state.publicTest.titleAs).trim())
+      ? state.publicTest.titleAs
+      : "";
+    examTitle.textContent = titleAs || state.translatedTitle || state.publicTest.title;
     renderQuestion(true);
     renderPalette();
     updateNavSummary();
@@ -775,10 +778,13 @@
     qNumber.textContent = t("questionOf", { n: index + 1, total: pt.questions.length });
     qStatus.textContent = statusFor(index);
 
-    const hasDirection = !!(question.direction && String(question.direction).trim());
+    const useAsDir = (window.PK && window.PK.lang === "as");
+    const dirText = (useAsDir && question.directionAs && String(question.directionAs).trim())
+      ? question.directionAs.trim()
+      : (question.direction && String(question.direction).trim() ? question.direction.trim() : "");
     if (qDirection) {
-      if (hasDirection) {
-        qDirection.textContent = question.direction.trim();
+      if (dirText) {
+        qDirection.textContent = dirText;
         qDirection.hidden = false;
       } else {
         qDirection.textContent = "";
@@ -786,7 +792,12 @@
       }
     }
 
-    qText.textContent = question.q;
+    const useAs = (window.PK && window.PK.lang === "as");
+    const qTextVal = (useAs && question.qAs && String(question.qAs).trim()) ? question.qAs : question.q;
+    const optTexts = (useAs && Array.isArray(question.optionsAs) && question.optionsAs.length === question.options.length)
+      ? question.optionsAs
+      : question.options;
+    qText.textContent = qTextVal;
     optionsFieldset.replaceChildren();
 
     const selected = hasAnswer(index) ? state.answers[index] : null;
@@ -821,7 +832,7 @@
       });
     };
 
-    buildOptions(question.options);
+    buildOptions(optTexts);
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === pt.questions.length - 1;
     updateMarkButton();
