@@ -148,16 +148,22 @@
     const card = document.createElement("article");
     card.className = "test-card";
 
-    const examBadge = (test && typeof test.exam === "string" && test.exam.trim())
-      ? '<span class="exam-badge">' + escapeHTML(test.exam.trim()) + '</span>'
-      : "";
+    const startLabel = t("start");
+    const startHref = "mock-test.html?test=" + encodeURIComponent(test.id);
 
+    const titleText = (window.PK && window.PK.lang === "as" && test.titleAs && String(test.titleAs).trim())
+      ? test.titleAs
+      : test.title;
+    const examText = (window.PK && window.PK.lang === "as" && test.examAs && String(test.examAs).trim())
+      ? test.examAs
+      : (test && typeof test.exam === "string" ? test.exam.trim() : "");
+
+    const examBadge = examText
+      ? '<span class="exam-badge">' + escapeHTML(examText) + '</span>'
+      : "";
     const freeChip = isTestFree(test)
       ? '<span class="free-chip">' + escapeHTML(t("freeTest")) + '</span>'
       : "";
-
-    const startLabel = t("start");
-    const startHref = "mock-test.html?test=" + encodeURIComponent(test.id);
 
     card.innerHTML = `
       <div class="date-badge" aria-hidden="true">
@@ -166,7 +172,7 @@
       </div>
 
       <div class="test-info">
-        <h3 class="test-title">${escapeHTML(test.title)}</h3>
+        <h3 class="test-title">${escapeHTML(titleText)}</h3>
         <p class="test-publisher">${escapeHTML(
           t("byLine", { name: test.publisherName || "—" })
         )}</p>
@@ -180,7 +186,7 @@
 
       <a class="start-button"
          href="${startHref}"
-         aria-label="${escapeHTML(startLabel)} ${escapeHTML(test.title)}">
+         aria-label="${escapeHTML(startLabel)} ${escapeHTML(titleText)}">
         ${escapeHTML(startLabel)}
       </a>
     `;
