@@ -3163,6 +3163,19 @@ var anTickerId = null;
     const sampleEl = $id("ebookFieldSampleUrl");
     if (featuresEl) featuresEl.value = Array.isArray(e.features) ? e.features.join("\n") : "";
     if (sampleEl) sampleEl.value = e.sampleUrl || "";
+        const pdf = e.pdfOptions || {};
+    const pa = pdf.assamese || {};
+    const pe = pdf.english || {};
+    const pc = pdf.combo || {};
+    if ($id("ebookFieldAssameseAvail")) $id("ebookFieldAssameseAvail").checked = pa.available === true;
+    if ($id("ebookFieldAssamesePrice")) $id("ebookFieldAssamesePrice").value = Number(pa.price) || 0;
+    if ($id("ebookFieldAssameseOrig")) $id("ebookFieldAssameseOrig").value = Number(pa.originalPrice) || 0;
+    if ($id("ebookFieldEnglishAvail")) $id("ebookFieldEnglishAvail").checked = pe.available === true;
+    if ($id("ebookFieldEnglishPrice")) $id("ebookFieldEnglishPrice").value = Number(pe.price) || 0;
+    if ($id("ebookFieldEnglishOrig")) $id("ebookFieldEnglishOrig").value = Number(pe.originalPrice) || 0;
+    if ($id("ebookFieldComboAvail")) $id("ebookFieldComboAvail").checked = pc.available === true;
+    if ($id("ebookFieldComboPrice")) $id("ebookFieldComboPrice").value = Number(pc.price) || 0;
+    if ($id("ebookFieldComboOrig")) $id("ebookFieldComboOrig").value = Number(pc.originalPrice) || 0;
     renderEbookSections();
     renderEbookCoverPreview();
   }
@@ -3287,6 +3300,23 @@ var anTickerId = null;
       displayOrder: Number($id("ebookFieldOrder").value) || 0,
       features: featuresArr,
       sampleUrl: sampleUrlVal,
+      pdfOptions: {
+        assamese: {
+          available: $id("ebookFieldAssameseAvail") ? $id("ebookFieldAssameseAvail").checked : false,
+          price: Number($id("ebookFieldAssamesePrice")?.value) || 0,
+          originalPrice: Number($id("ebookFieldAssameseOrig")?.value) || 0
+        },
+        english: {
+          available: $id("ebookFieldEnglishAvail") ? $id("ebookFieldEnglishAvail").checked : false,
+          price: Number($id("ebookFieldEnglishPrice")?.value) || 0,
+          originalPrice: Number($id("ebookFieldEnglishOrig")?.value) || 0
+        },
+        combo: {
+          available: $id("ebookFieldComboAvail") ? $id("ebookFieldComboAvail").checked : false,
+          price: Number($id("ebookFieldComboPrice")?.value) || 0,
+          originalPrice: Number($id("ebookFieldComboOrig")?.value) || 0
+        }
+      },
       sections: ebookEditing.sections || []
     };
     if (!payload.id || !payload.title) {
@@ -3355,5 +3385,60 @@ var anTickerId = null;
   }
 
   /* ========== END EBOOK ADMIN MODULE ========== */
+    /* ═══════════════════════════════════════════════════════════
+     EBOOK WHATSAPP SETTINGS — load + save
+     ═══════════════════════════════════════════════════════════ */
+
+  async function loadEbookWhatsappSettings() {
+    try {
+      const res = await request("/admin/ebook-whatsapp");
+      const numEl = $id("ebookWhatsappNumber");
+      const tplEl = $id("ebookWhatsappTemplate");
+      if (numEl && res.whatsapp) numEl.value = res.whatsapp;
+      if (tplEl && res.messageTemplate) tplEl.value = res.messageTemplate;
+    } catch (e) {}
+  }
+
+  async function saveEbookWhatsappSettings() {
+    const errEl = $id("ebookWhatsappError");
+    const btn = $id("saveEbookWhatsappBtn");
+    if (errEl) errEl.hidden = true;
+    const num = ($id("ebookWhatsappNumber")?.value || "").trim();
+    const tpl = ($id("ebookWhatsappTemplate")?.value || "").trim();
+    if (num && !/^[0-9]{10,15}$/.test(num)) {
+      if (errEl) { errEl.textContent = "WhatsApp number must be 10-15 digits"; errEl.hidden = false; }
+      return;
+    }
+    if (btn) btn.disabled = true;
+    try {
+      await request("/admin/ebook-whatsapp", {
+        method: "PUT",
+        body: JSON.stringify({ whatsapp: num, messageTemplate: tpl })
+      });
+      toast("WhatsApp settings saved", "success");
+    } catch (e) {
+      if (errEl) { errEl.textContent = e.message || "Save failed"; errEl.hidden = false; }
+    } finally { if (btn) btn.disabled = false; }
+  }
+
+  // Load on settings tab open
+  const __origLoadSettings = loadSettings;
+  // (loadSettings is defined earlier as async function, can't reassign easily)
+  // Instead, hook into DOMContentLoaded and tab click
+  document.addEventListener("DOMContentLoaded", () => {
+    const saveBtn = $id("saveEbookWhatsappBtn");
+    if (saveBtn) saveBtn.addEventListener("click", saveEbookWhatsappSettings);
+  });
+
+  // Ensure load runs when Settings panel becomes visible
+  if (typeof MutationObserver !== "undefined") {
+    const panelSettings = $id("panelSettings");
+    if (panelSettings) {
+      const obs = new MutationObserver(() => {
+        if (!panelSettings.hidden) loadEbookWhatsappSettings();
+      });
+      obs.observe(panelSettings, { attributes: true, attributeFilter: ["hidden"] });
+    }
+  }
 
 })();
