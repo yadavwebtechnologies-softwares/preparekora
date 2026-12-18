@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="PrepareKora — Terms of Service.">
-  <title>Terms of Service — PrepareKora</title>
+  <title data-i18n="tosPageTitle">Terms of Service — PrepareKora</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,11 +14,11 @@
 <header class="header">
   <div class="header-inner">
 
-    <a class="brand" href="index.html" aria-label="PrepareKora home">
+    <a class="brand" href="index.html" aria-label="PrepareKora home" data-i18n-aria-label="aboutBrandHomeAria">
       <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
     </a>
 
-    <nav class="desktop-nav" aria-label="Desktop navigation">
+    <nav class="desktop-nav" aria-label="Desktop navigation" data-i18n-aria-label="aboutDesktopNavAria">
       <div class="nav-dropdown">
         <button class="nav-dropdown-toggle" id="desktopAboutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="desktopAboutMenu">
           <span data-i18n="navAbout">About</span>
@@ -26,20 +26,20 @@
         </button>
         <div class="nav-dropdown-menu" id="desktopAboutMenu" aria-hidden="true">
           <a href="about.html" data-i18n="navAbout">About</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="disclaimer.html">Disclaimer</a>
-          <a href="premium.html">Premium Plans</a>
-          <a href="refund-policy.html">Refund Policy</a>
+          <a href="privacy.html" data-i18n="aboutNavPrivacy">Privacy</a>
+          <a href="terms.html" data-i18n="aboutNavTerms">Terms</a>
+          <a href="disclaimer.html" data-i18n="aboutNavDisclaimer">Disclaimer</a>
+          <a href="premium.html" data-i18n="aboutNavPremium">Premium Plans</a>
+          <a href="refund-policy.html" data-i18n="aboutNavRefund">Refund Policy</a>
           <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
         </div>
       </div>
-      <a href="admin.html">Administrator</a>
+      <a href="admin.html" data-i18n="aboutNavAdmin">Administrator</a>
     </nav>
 
     <div class="nav-actions">
 
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="aboutLanguageAria">
         <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
         <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
       </div>
@@ -51,7 +51,7 @@
         aria-label="Search mock tests"
         aria-haspopup="dialog"
         aria-controls="searchOverlay"
-      >
+        data-i18n-aria-label="aboutSearchAria">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="10.8" cy="10.8" r="6.8"></circle>
           <path d="m16 16 4.5 4.5"></path>
@@ -65,7 +65,7 @@
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="menuPanel"
-      >
+        data-i18n-aria-label="aboutMenuToggleAria">
         <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 7h16"></path>
           <path d="M4 12h16"></path>
@@ -75,7 +75,7 @@
 
     </div>
 
-    <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
+    <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation" data-i18n-aria-label="aboutMobileNavAria">
       <div class="nav-dropdown">
         <button class="nav-dropdown-toggle" id="mobileAboutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobileAboutMenu">
           <span data-i18n="navAbout">About</span>
@@ -83,17 +83,17 @@
         </button>
         <div class="nav-dropdown-menu" id="mobileAboutMenu" aria-hidden="true">
           <a href="about.html" data-i18n="navAbout">About</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="disclaimer.html">Disclaimer</a>
-          <a href="premium.html">Premium Plans</a>
-          <a href="refund-policy.html">Refund Policy</a>
+          <a href="privacy.html" data-i18n="aboutNavPrivacy">Privacy</a>
+          <a href="terms.html" data-i18n="aboutNavTerms">Terms</a>
+          <a href="disclaimer.html" data-i18n="aboutNavDisclaimer">Disclaimer</a>
+          <a href="premium.html" data-i18n="aboutNavPremium">Premium Plans</a>
+          <a href="refund-policy.html" data-i18n="aboutNavRefund">Refund Policy</a>
           <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
         </div>
       </div>
-      <a href="admin.html">Administrator</a>
+      <a href="admin.html" data-i18n="aboutNavAdmin">Administrator</a>
 
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="aboutLanguageAria">
         <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
         <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
       </div>
@@ -102,265 +102,259 @@
   </div>
 </header>
 
+<main class="page-container legal-content">
 
-  <main class="page-container legal-content">
+  <section class="page-heading">
+    <h1 data-i18n="tosHeading">Terms of Service</h1>
+    <p data-i18n="tosIntro">Please read these Terms carefully before using PrepareKora.</p>
+  </section>
 
-    <section class="page-heading">
-      <h1>Terms of Service</h1>
-      <p>Please read these Terms carefully before using PrepareKora.</p>
-    </section>
+  <div class="card" style="margin-bottom: 16px;">
+    <p class="muted-text" data-i18n-html="tosRelatedPages">
+      Related pages: <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy Policy</a>
+    </p>
+    <p class="muted-text" style="margin-top: 8px;">
+      <strong data-i18n="tosEffectiveLabel">Effective date:</strong> <span data-i18n="tosEffectiveDate">30 November 2026</span><br>
+      <strong data-i18n="tosUpdatedLabel">Last updated:</strong> <span data-i18n="tosUpdatedDate">30 November 2026</span>
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <p class="muted-text">
-        Related pages: <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy Policy</a>
-      </p>
-      <p class="muted-text" style="margin-top: 8px;">
-        <strong>Effective date:</strong> 30 November 2026
-        <br>
-        <strong>Last updated:</strong> 30 November 2026
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS1Heading">1. Acceptance</h2>
+    <p class="muted-text" data-i18n-html="tosS1P1">
+      These Terms of Service govern your access to and use of PrepareKora ("the Website", "we", "us", or "our"). By using the Website, you agree to follow these Terms. If you do not agree, you must stop using the Website. During registered account creation, you must separately confirm your acceptance of the Terms when the acceptance option is presented. Acceptance of these Terms is separate from consent to the processing of personal data described in our <a href="privacy.html">Privacy Policy</a>. These Terms do not replace, restrict or waive any right or protection available to you under applicable law.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">1. Acceptance</h2>
-      <p class="muted-text">
-        These Terms of Service govern your access to and use of PrepareKora ("the Website", "we", "us", or "our"). By using the Website, you agree to follow these Terms. If you do not agree, you must stop using the Website. During registered account creation, you must separately confirm your acceptance of the Terms when the acceptance option is presented. Acceptance of these Terms is separate from consent to the processing of personal data described in our <a href="privacy.html">Privacy Policy</a>. These Terms do not replace, restrict or waive any right or protection available to you under applicable law.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS2Heading">2. Nature of the service</h2>
+    <p class="muted-text" data-i18n="tosS2P1">
+      PrepareKora provides online mock tests and exam-preparation materials, together with optional services such as Premium access and eBooks. The availability and access conditions of individual tests are controlled by the platform administrators.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS2P2">
+      Published tests designated as free may be attempted without creating an account, subject to their availability and the applicable test settings. When test access restrictions are enabled, only tests designated as free can be attempted by guest users. Registered users may also attempt available free tests without using their daily quota. Non-Premium registered users may attempt restricted or non-free tests subject to the daily quota configured by the administrators. The quota resets at midnight Indian Standard Time (IST). Premium users may access eligible restricted tests without the applicable daily quota during their approved subscription validity.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS2P3">
+      The availability of tests, free-test designations, daily quotas, Premium plans, plan names, prices, benefits and validity periods may change. The applicable access conditions and plan details will be displayed through the Website or communicated before a request is made. Access to a test or Premium feature is subject to the settings and validity applicable at the time of use.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS2P4">
+      Premium and eBook requests are currently handled manually through WhatsApp and the relevant UPI/payment service. Generating a pre-filled WhatsApp message does not itself send a request, make a payment or activate a service. You must send the message yourself and follow the payment instructions provided. Access is granted only after the administrator verifies the payment and approves the relevant request. Activation may take time and is not guaranteed to be instantaneous.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS2P5">
+      Any displayed eBook sample or preview is provided for reference where available. Payment and access instructions for an eBook will be communicated through the applicable request process. Payments are generally non-refundable once made, except where a refund or other remedy is required by applicable law or expressly approved by us.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS2P6">
+      PrepareKora does not currently operate an integrated online payment gateway. Payment verification is performed manually using the information provided through the stated communication and payment methods.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">2. Nature of the service</h2>
-      <p class="muted-text">
-        PrepareKora provides online mock tests and exam-preparation materials, together with optional services such as Premium access and eBooks. The availability and access conditions of individual tests are controlled by the platform administrators.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Published tests designated as free may be attempted without creating an account, subject to their availability and the applicable test settings. When test access restrictions are enabled, only tests designated as free can be attempted by guest users. Registered users may also attempt available free tests without using their daily quota. Non-Premium registered users may attempt restricted or non-free tests subject to the daily quota configured by the administrators. The quota resets at midnight Indian Standard Time (IST). Premium users may access eligible restricted tests without the applicable daily quota during their approved subscription validity.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        The availability of tests, free-test designations, daily quotas, Premium plans, plan names, prices, benefits and validity periods may change. The applicable access conditions and plan details will be displayed through the Website or communicated before a request is made. Access to a test or Premium feature is subject to the settings and validity applicable at the time of use.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Premium and eBook requests are currently handled manually through WhatsApp and the relevant UPI/payment service. Generating a pre-filled WhatsApp message does not itself send a request, make a payment or activate a service. You must send the message yourself and follow the payment instructions provided. Access is granted only after the administrator verifies the payment and approves the relevant request. Activation may take time and is not guaranteed to be instantaneous.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Any displayed eBook sample or preview is provided for reference where available. Payment and access instructions for an eBook will be communicated through the applicable request process. Payments are generally non-refundable once made, except where a refund or other remedy is required by applicable law or expressly approved by us.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        PrepareKora does not currently operate an integrated online payment gateway. Payment verification is performed manually using the information provided through the stated communication and payment methods.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS3Heading">3. Eligibility</h2>
+    <p class="muted-text" data-i18n="tosS3P1">
+      PrepareKora is intended for adults aged 18 years or older. You must be at least 18 years old to create an account or use the guest test service. You must not use the Website if you are under 18.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS3P2">
+      During registered account creation, you are required to enter your date of birth and separately declare that you are 18 years or older. The system checks the date of birth you enter and blocks account creation if the calculated age is below 18, even when the declaration checkbox is selected. The date of birth is used for this eligibility check and, under the current registration process, is not saved in the new PrepareKora student profile or adult-declaration record. The system records the resulting adult self-declaration and its version and acceptance time. This is a self-declaration process and is not independent identity verification.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS3P3">
+      Guest users are also required to be at least 18 years old. However, the current guest test flow does not collect a date of birth or independently verify the user's age. By using the guest test service, you represent that you meet the 18+ eligibility requirement.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS3P4">
+      You must provide accurate and truthful information when creating an account or submitting details. Registered users may currently update their name and mobile/WhatsApp number through Student Dashboard → Settings. Email-address changes and date-of-birth editing are not currently supported through the Dashboard.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">3. Eligibility</h2>
-      <p class="muted-text">
-        PrepareKora is intended for adults aged 18 years or older. You must be at least 18 years old to create an account or use the guest test service. You must not use the Website if you are under 18.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        During registered account creation, you are required to enter your date of birth and separately declare that you are 18 years or older. The system checks the date of birth you enter and blocks account creation if the calculated age is below 18, even when the declaration checkbox is selected. The date of birth is used for this eligibility check and, under the current registration process, is not saved in the new PrepareKora student profile or adult-declaration record. The system records the resulting adult self-declaration and its version and acceptance time. This is a self-declaration process and is not independent identity verification.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Guest users are also required to be at least 18 years old. However, the current guest test flow does not collect a date of birth or independently verify the user's age. By using the guest test service, you represent that you meet the 18+ eligibility requirement.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        You must provide accurate and truthful information when creating an account or submitting details. Registered users may currently update their name and mobile/WhatsApp number through Student Dashboard → Settings. Email-address changes and date-of-birth editing are not currently supported through the Dashboard.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS4Heading">4. User responsibilities</h2>
+    <ul class="rules" style="margin: 0; padding-left: 18px;">
+      <li data-i18n="tosS4Item1">Guest users must provide a name before starting an available test. The name is supplied by the user and is not independently verified. The result is displayed using the name entered. Providing a WhatsApp/mobile number is optional where the field is presented.</li>
+      <li data-i18n="tosS4Item2">Where account sign-in is required, you must use your own registered account. You must keep your password and authentication credentials confidential and must not share your account with another person.</li>
+      <li data-i18n="tosS4Item3">You must provide accurate information and must not impersonate another person or use another person's personal information or account without authority.</li>
+      <li data-i18n="tosS4Item4">You must not cheat, manipulate test results, interfere with test submissions, bypass daily quotas, or attempt to defeat access restrictions or security controls.</li>
+      <li data-i18n="tosS4Item5">You must not disrupt, damage, overload or attempt unauthorised access to the Website, its APIs, databases, accounts or administrative systems.</li>
+      <li data-i18n="tosS4Item6">You must not use the Website for an unlawful purpose or in a manner that infringes the rights of another person.</li>
+      <li data-i18n="tosS4Item7">You must not upload, send or transmit malicious code, harmful files or content intended to disrupt the Website or its users.</li>
+    </ul>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">4. User responsibilities</h2>
-      <ul class="rules" style="margin: 0; padding-left: 18px;">
-        <li>Guest users must provide a name before starting an available test. The name is supplied by the user and is not independently verified. The result is displayed using the name entered. Providing a WhatsApp/mobile number is optional where the field is presented.</li>
-        <li>Where account sign-in is required, you must use your own registered account. You must keep your password and authentication credentials confidential and must not share your account with another person.</li>
-        <li>You must provide accurate information and must not impersonate another person or use another person's personal information or account without authority.</li>
-        <li>You must not cheat, manipulate test results, interfere with test submissions, bypass daily quotas, or attempt to defeat access restrictions or security controls.</li>
-        <li>You must not disrupt, damage, overload or attempt unauthorised access to the Website, its APIs, databases, accounts or administrative systems.</li>
-        <li>You must not use the Website for an unlawful purpose or in a manner that infringes the rights of another person.</li>
-        <li>You must not upload, send or transmit malicious code, harmful files or content intended to disrupt the Website or its users.</li>
-      </ul>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS5Heading">5. Test interruption and integrity policy</h2>
+    <p class="muted-text" data-i18n="tosS5P1">
+      To help maintain the integrity of mock tests, PrepareKora may apply test-session controls when a participant switches browser tabs, minimises the browser or leaves the test screen. Depending on the configured test settings, such interruptions may be recorded and may result in warnings, termination of an attempt or a temporary restriction on retaking a test.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS5P2">
+      The number of permitted interruptions and any applicable waiting period may be configured by the administrators and may change. The applicable warning or restriction will be applied by the test system. You must not attempt to bypass or interfere with these controls.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS5P3">
+      These controls are intended to support fair test participation. They do not guarantee that cheating or all forms of misconduct will be detected.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">5. Test interruption and integrity policy</h2>
-      <p class="muted-text">
-        To help maintain the integrity of mock tests, PrepareKora may apply test-session controls when a participant switches browser tabs, minimises the browser or leaves the test screen. Depending on the configured test settings, such interruptions may be recorded and may result in warnings, termination of an attempt or a temporary restriction on retaking a test.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        The number of permitted interruptions and any applicable waiting period may be configured by the administrators and may change. The applicable warning or restriction will be applied by the test system. You must not attempt to bypass or interfere with these controls.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        These controls are intended to support fair test participation. They do not guarantee that cheating or all forms of misconduct will be detected.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS6Heading">6. Test content and administration</h2>
+    <p class="muted-text" data-i18n="tosS6P1">
+      Mock tests, questions, answer options and related test materials available on PrepareKora are created, selected, uploaded and managed by the platform's authorised administrators. PrepareKora currently does not operate an independent teacher-publisher system with separate publisher access to student data.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS6P2">
+      Test materials are provided for practice and educational preparation. Although we aim to provide useful and accurate content, questions, answer keys, explanations and other materials may contain errors, ambiguity or outdated information. You should verify important information using reliable sources, particularly before relying on it for a competitive examination or other important decision.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS6P3">
+      A mock-test score is an indication of performance in that particular test. It does not guarantee success, selection, qualification, employment or any particular result in an actual examination.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS6P4">
+      Administrators may publish, update, unpublish or delete tests. Availability of a particular test or its content is not guaranteed permanently.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">6. Test content and administration</h2>
-      <p class="muted-text">
-        Mock tests, questions, answer options and related test materials available on PrepareKora are created, selected, uploaded and managed by the platform's authorised administrators. PrepareKora currently does not operate an independent teacher-publisher system with separate publisher access to student data.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Test materials are provided for practice and educational preparation. Although we aim to provide useful and accurate content, questions, answer keys, explanations and other materials may contain errors, ambiguity or outdated information. You should verify important information using reliable sources, particularly before relying on it for a competitive examination or other important decision.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        A mock-test score is an indication of performance in that particular test. It does not guarantee success, selection, qualification, employment or any particular result in an actual examination.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Administrators may publish, update, unpublish or delete tests. Availability of a particular test or its content is not guaranteed permanently.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS7Heading">7. Intellectual property</h2>
+    <p class="muted-text" data-i18n="tosS7P1">
+      The Website's design, software, code, layout, graphics and branding are developed or used by PrepareKora and Yadav Web Technologies, subject to the rights of their respective owners and any applicable licences. Test questions and related materials are managed by the authorised platform administrators, subject to any third-party rights or licences that may apply.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS7P2">
+      You may use the Website and its test materials for your own lawful, personal and educational preparation. You must not copy, modify, extract, redistribute, commercially exploit, publicly republish or create unauthorised derivative works from protected Website or test content without permission from the relevant rights holder, except where permitted by applicable law.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS7P3">
+      Nothing in this section transfers ownership of your personal data or removes any right you may have under applicable law.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">7. Intellectual property</h2>
-      <p class="muted-text">
-        The Website's design, software, code, layout, graphics and branding are developed or used by PrepareKora and Yadav Web Technologies, subject to the rights of their respective owners and any applicable licences. Test questions and related materials are managed by the authorised platform administrators, subject to any third-party rights or licences that may apply.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        You may use the Website and its test materials for your own lawful, personal and educational preparation. You must not copy, modify, extract, redistribute, commercially exploit, publicly republish or create unauthorised derivative works from protected Website or test content without permission from the relevant rights holder, except where permitted by applicable law.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Nothing in this section transfers ownership of your personal data or removes any right you may have under applicable law.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS8Heading">8. AI-generated features and translation</h2>
+    <p class="muted-text" data-i18n="tosS8P1">
+      Some post-result explanations and in-test hints may be generated using an AI service configured through the Website's backend. The relevant question text, answer options and necessary answer context may be processed by that external service to generate a response. Text submitted for translation may also be sent to the translation service configured through the backend.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n-html="tosS8P2">
+      PrepareKora does not intend to include your name, email address, WhatsApp number or date of birth in question-and-answer prompts sent for AI explanations or hints. As currently configured, AI prompts and generated explanation responses are not stored in the PrepareKora Firebase Realtime Database. External AI and translation providers may apply their own processing, retention and privacy practices, which are governed by their respective terms and policies. Further details are provided in the <a href="privacy.html">Privacy Policy</a>.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS8P3">
+      AI-generated explanations, hints and translations are provided as learning aids. They may contain mistakes, omissions or misleading information and should not be treated as official examination guidance, professional advice or a guaranteed answer key. You are responsible for verifying important information before relying on it.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">8. AI-generated features and translation</h2>
-      <p class="muted-text">
-        Some post-result explanations and in-test hints may be generated using an AI service configured through the Website's backend. The relevant question text, answer options and necessary answer context may be processed by that external service to generate a response. Text submitted for translation may also be sent to the translation service configured through the backend.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        PrepareKora does not intend to include your name, email address, WhatsApp number or date of birth in question-and-answer prompts sent for AI explanations or hints. As currently configured, AI prompts and generated explanation responses are not stored in the PrepareKora Firebase Realtime Database. External AI and translation providers may apply their own processing, retention and privacy practices, which are governed by their respective terms and policies. Further details are provided in the <a href="privacy.html">Privacy Policy</a>.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        AI-generated explanations, hints and translations are provided as learning aids. They may contain mistakes, omissions or misleading information and should not be treated as official examination guidance, professional advice or a guaranteed answer key. You are responsible for verifying important information before relying on it.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS9Heading">9. Availability and no warranty</h2>
+    <p class="muted-text" data-i18n="tosS9P1">
+      The Website and its features are provided on an "as is" and "as available" basis, subject to applicable law. We aim to maintain reliable access but do not guarantee uninterrupted, error-free or continuous availability. Access may be affected by maintenance, technical problems, network failures, service-provider outages, security incidents or other circumstances beyond our reasonable control.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS9P2">
+      We do not guarantee that every test, question, option, answer, score, hint, AI-generated explanation or translation will be accurate, complete, current or suitable for a particular examination or purpose.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS9P3">
+      Nothing in these Terms excludes any statutory guarantee, consumer right, remedy or legal protection that cannot lawfully be excluded or limited.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">9. Availability and no warranty</h2>
-      <p class="muted-text">
-        The Website and its features are provided on an "as is" and "as available" basis, subject to applicable law. We aim to maintain reliable access but do not guarantee uninterrupted, error-free or continuous availability. Access may be affected by maintenance, technical problems, network failures, service-provider outages, security incidents or other circumstances beyond our reasonable control.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        We do not guarantee that every test, question, option, answer, score, hint, AI-generated explanation or translation will be accurate, complete, current or suitable for a particular examination or purpose.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Nothing in these Terms excludes any statutory guarantee, consumer right, remedy or legal protection that cannot lawfully be excluded or limited.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS10Heading">10. Limitation of liability</h2>
+    <p class="muted-text" data-i18n="tosS10P1">
+      To the maximum extent permitted by applicable law, PrepareKora and its operator will not be liable for indirect, incidental or consequential losses arising from the use of the Website, including losses resulting from reliance on practice-test content, AI-generated hints or explanations, translations, test scores, network interruptions or examination outcomes.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS10P2">
+      This limitation does not exclude or restrict liability where such exclusion or restriction is prohibited by law. It does not limit your statutory consumer rights, privacy rights, remedies or any other protection that cannot lawfully be excluded.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">10. Limitation of liability</h2>
-      <p class="muted-text">
-        To the maximum extent permitted by applicable law, PrepareKora and its operator will not be liable for indirect, incidental or consequential losses arising from the use of the Website, including losses resulting from reliance on practice-test content, AI-generated hints or explanations, translations, test scores, network interruptions or examination outcomes.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        This limitation does not exclude or restrict liability where such exclusion or restriction is prohibited by law. It does not limit your statutory consumer rights, privacy rights, remedies or any other protection that cannot lawfully be excluded.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS11Heading">11. Account security, suspension and termination</h2>
+    <p class="muted-text" data-i18n="tosS11P1">
+      You are responsible for keeping your account credentials confidential and for taking reasonable steps to prevent unauthorised access to your account. Notify us if you suspect that someone has accessed or used your account without your permission.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS11P2">
+      We may restrict, suspend or terminate access where we reasonably believe that a user has violated these Terms, attempted unauthorised access, misused the Website, interfered with test integrity or Website security, or where action is required by law. Where reasonably practicable, we may provide information about the restriction or action taken. Any action will remain subject to applicable legal requirements and available remedies.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n-html="tosS11P3">
+      Registered users may voluntarily delete their account through Student Dashboard → Settings → Danger Zone → Delete Account by entering their current password and confirming the action. Account deletion removes the Firebase Authentication account and account-associated personal information through the applicable deletion process. Certain test submission records may be retained in de-identified form or for a lawful retention purpose, as explained in the <a href="privacy.html">Privacy Policy</a>.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS11P4">
+      Account deletion does not automatically cancel, reverse or refund a payment already made, remove information independently held by WhatsApp or payment providers, or delete copies that have already been downloaded or shared outside PrepareKora. Any applicable privacy rights and statutory remedies remain unaffected.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">11. Account security, suspension and termination</h2>
-      <p class="muted-text">
-        You are responsible for keeping your account credentials confidential and for taking reasonable steps to prevent unauthorised access to your account. Notify us if you suspect that someone has accessed or used your account without your permission.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        We may restrict, suspend or terminate access where we reasonably believe that a user has violated these Terms, attempted unauthorised access, misused the Website, interfered with test integrity or Website security, or where action is required by law. Where reasonably practicable, we may provide information about the restriction or action taken. Any action will remain subject to applicable legal requirements and available remedies.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Registered users may voluntarily delete their account through Student Dashboard → Settings → Danger Zone → Delete Account by entering their current password and confirming the action. Account deletion removes the Firebase Authentication account and account-associated personal information through the applicable deletion process. Certain test submission records may be retained in de-identified form or for a lawful retention purpose, as explained in the <a href="privacy.html">Privacy Policy</a>.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Account deletion does not automatically cancel, reverse or refund a payment already made, remove information independently held by WhatsApp or payment providers, or delete copies that have already been downloaded or shared outside PrepareKora. Any applicable privacy rights and statutory remedies remain unaffected.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS12Heading">12. Changes to these Terms</h2>
+    <p class="muted-text" data-i18n="tosS12P1">
+      We may revise these Terms when the Website, its features, services or applicable legal requirements change. The revised version will be published on this page with an updated effective date and last-updated date.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS12P2">
+      Where applicable law requires fresh notice or affirmative acceptance of a material change, we will take the required steps before relying on the revised Terms for the affected service. Your statutory rights are not reduced by a change to these Terms.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS12P3">
+      You should review this page periodically to stay informed about the conditions governing use of PrepareKora.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">12. Changes to these Terms</h2>
-      <p class="muted-text">
-        We may revise these Terms when the Website, its features, services or applicable legal requirements change. The revised version will be published on this page with an updated effective date and last-updated date.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Where applicable law requires fresh notice or affirmative acceptance of a material change, we will take the required steps before relying on the revised Terms for the affected service. Your statutory rights are not reduced by a change to these Terms.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        You should review this page periodically to stay informed about the conditions governing use of PrepareKora.
-      </p>
-    </div>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS13Heading">13. Governing law and jurisdiction</h2>
+    <p class="muted-text" data-i18n="tosS13P1">
+      These Terms are governed by the laws of India. Subject to applicable law, courts having jurisdiction in Assam, India, may hear disputes relating to the Website.
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n="tosS13P2">
+      Nothing in this clause restricts your right to approach a consumer commission, regulatory authority, court or other forum that has jurisdiction under applicable law. It also does not limit any privacy complaint, grievance or remedy available under applicable data-protection law.
+    </p>
+  </div>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">13. Governing law and jurisdiction</h2>
-      <p class="muted-text">
-        These Terms are governed by the laws of India. Subject to applicable law, courts having jurisdiction in Assam, India, may hear disputes relating to the Website.
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        Nothing in this clause restricts your right to approach a consumer commission, regulatory authority, court or other forum that has jurisdiction under applicable law. It also does not limit any privacy complaint, grievance or remedy available under applicable data-protection law.
-      </p>
-    </div>
+  <div class="card">
+    <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;" data-i18n="tosS14Heading">14. Contact</h2>
+    <p class="muted-text">
+      <span data-i18n="tosS14P1">For questions about these Terms, Premium or eBook requests, account access or Website-related concerns, contact:</span><br>
+      <span data-i18n-html="tosContactEmail"><strong>Email:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a></span><br>
+      <span data-i18n-html="tosContactOperator"><strong>Operator:</strong> Yadav Subba</span><br>
+      <span data-i18n-html="tosContactProject"><strong>Project / business name:</strong> PrepareKora · Yadav Web Technologies (currently an unregistered startup/business name).</span>
+    </p>
+    <p class="muted-text" style="margin-top: 12px;" data-i18n-html="tosS14P2">
+      For privacy-related requests, consent withdrawal or complaints, please refer to the <a href="privacy.html">Privacy Policy</a> for the applicable contact procedure.
+    </p>
+  </div>
 
-    <div class="card">
-      <h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600;">14. Contact</h2>
-      <p class="muted-text">
-        For questions about these Terms, Premium or eBook requests, account access or Website-related concerns, contact:
-        <br>
-        <strong>Email:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a>
-        <br>
-        <strong>Operator:</strong> Yadav Subba
-        <br>
-        <strong>Project / business name:</strong> PrepareKora · Yadav Web Technologies (currently an unregistered startup/business name).
-      </p>
-      <p class="muted-text" style="margin-top: 12px;">
-        For privacy-related requests, consent withdrawal or complaints, please refer to the <a href="privacy.html">Privacy Policy</a> for the applicable contact procedure.
-      </p>
-    </div>
+</main>
 
-  </main>
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="index.html" class="footer-brand">PrepareKora.in</a>
+    <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+    </nav>
+  </div>
+</footer>
 
+<script src="js/translation.js"></script>
+<script src="js/nav-dropdown.js"></script>
+<script>
+  (function () {
+    const y = document.getElementById("currentYear");
+    if (y) y.textContent = new Date().getFullYear();
+    const menuToggle = document.getElementById("menuToggle");
+    const menuPanel = document.getElementById("menuPanel");
+    const menuIcon = document.getElementById("menuIcon");
+    const hamburgerSVG = '<path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>';
+    const closeSVG = '<path d="m6 6 12 12"></path><path d="M18 6 6 18"></path>';
+    function closeMenu() {
+      if (!menuPanel || !menuToggle || !menuIcon) return;
+      menuPanel.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuIcon.innerHTML = hamburgerSVG;
+    }
+    if (menuToggle && menuPanel && menuIcon) {
+      menuToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (menuPanel.classList.contains("open")) closeMenu();
+        else { menuPanel.classList.add("open"); menuToggle.setAttribute("aria-expanded", "true"); menuIcon.innerHTML = closeSVG; }
+      });
+      document.addEventListener("click", function (e) {
+        if (menuPanel.classList.contains("open") && !menuPanel.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+      });
+      menuPanel.querySelectorAll("a").forEach(function (link) { link.addEventListener("click", closeMenu); });
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  })();
+</script>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <a href="index.html" class="footer-brand">PrepareKora.in</a>
-      <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="about.html" data-i18n="navAbout">About</a>
-        <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="js/translation.js"></script>
-  <script src="js/nav-dropdown.js"></script>
-  <script>
-    (function () {
-      const y = document.getElementById("currentYear");
-      if (y) y.textContent = new Date().getFullYear();
-      const menuToggle = document.getElementById("menuToggle");
-      const menuPanel = document.getElementById("menuPanel");
-      const menuIcon = document.getElementById("menuIcon");
-      const hamburgerSVG = '<path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>';
-      const closeSVG = '<path d="m6 6 12 12"></path><path d="M18 6 6 18"></path>';
-      function closeMenu() {
-        if (!menuPanel || !menuToggle || !menuIcon) return;
-        menuPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuIcon.innerHTML = hamburgerSVG;
-      }
-      if (menuToggle && menuPanel && menuIcon) {
-        menuToggle.addEventListener("click", function (e) {
-          e.stopPropagation();
-          if (menuPanel.classList.contains("open")) closeMenu();
-          else { menuPanel.classList.add("open"); menuToggle.setAttribute("aria-expanded", "true"); menuIcon.innerHTML = closeSVG; }
-        });
-        document.addEventListener("click", function (e) {
-          if (menuPanel.classList.contains("open") && !menuPanel.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
-        });
-        menuPanel.querySelectorAll("a").forEach(function (link) { link.addEventListener("click", closeMenu); });
-      }
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
-    })();
-  </script>
-
-  <script src="js/firebase-loader.js"></script>
-  <script src="js/student-auth.js"></script>
-  <script src="js/login-modal.js"></script>
+<script src="js/firebase-loader.js"></script>
+<script src="js/student-auth.js"></script>
+<script src="js/login-modal.js"></script>
 
 </body>
 </html>
