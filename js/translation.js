@@ -260,7 +260,35 @@
       premQuotaRemaining: "{n} test(s) remaining — resets at midnight IST.",
       premQuotaExhausted: "Quota exhausted. Upgrade to Premium for unlimited access.",
       premExpiringSoon: "Heads up",
-      premRenew: "Renew"
+      premRenew: "Renew",
+
+      // New admin + ebook + exam additions
+      adminUsers: "Users",
+      adminLive: "Live",
+      adminPremium: "Premium",
+      adminEbooks: "Ebooks",
+      adminHome: "Home",
+      adminCurrentAffairs: "Current Affairs",
+      caWorkspaceTitle: "Current Affairs Workspace",
+      caNewEntry: "New Entry",
+      caBackToList: "Back to list",
+      caSaveDraft: "Save draft",
+      caPublish: "Publish",
+      caEditorTitleEn: "English title",
+      caEditorTitleAs: "Assamese title",
+      caEditorBodyEn: "Core body (English)",
+      caEditorBodyAs: "Core body (Assamese)",
+      caNoEntries: "No Current Affairs entries yet.",
+      ebookMediumsLabel: "AVAILABLE FORMATS",
+      ebookCustomerDetails: "Your details",
+      ebookBuyBtn: "Buy via WhatsApp",
+      ebookBuyHintSelect: "Select a format first",
+      ebookBuyHintFill: "Fill your name, email, and WhatsApp number",
+      ebookBuyHintReady: "Ready — click to open WhatsApp",
+      ebookDetailBuyPolicyNote: "You'll be redirected to WhatsApp with your order details. Admin will deliver the PDF directly.",
+      examListHeading: "Choose Your Exam",
+      examTestCountUnit: "tests",
+      examBackLink: "Back to Home"
     },
 
     as: {
@@ -525,7 +553,35 @@
       premQuotaRemaining: "{n} টা পৰীক্ষা বাকী — মাজনিশা IST ত ৰিছেট হ'ব।",
       premQuotaExhausted: "কোটা শেষ। অসীম প্ৰৱেশৰ বাবে প্ৰিমিয়ামলৈ আপগ্ৰেড কৰক।",
       premExpiringSoon: "সতৰ্কতা",
-      premRenew: "নৱীকৰণ"
+      premRenew: "নৱীকৰণ",
+
+      // New admin + ebook + exam additions
+      adminUsers: "ব্যৱহাৰকাৰী",
+      adminLive: "লাইভ",
+      adminPremium: "প্ৰিমিয়াম",
+      adminEbooks: "ইবুক",
+      adminHome: "গৃহ",
+      adminCurrentAffairs: "সমসাময়িক বিষয়",
+      caWorkspaceTitle: "সমসাময়িক বিষয় কৰ্মক্ষেত্ৰ",
+      caNewEntry: "নতুন প্ৰৱিষ্টি",
+      caBackToList: "তালিকালৈ ঘূৰি যাওক",
+      caSaveDraft: "খচৰা চেছ কৰক",
+      caPublish: "প্ৰকাশ কৰক",
+      caEditorTitleEn: "ইংৰাজী শিৰোনাম",
+      caEditorTitleAs: "অসমীয়া শিৰোনাম",
+      caEditorBodyEn: "মূল সমল (ইংৰাজী)",
+      caEditorBodyAs: "মূল সমল (অসমীয়া)",
+      caNoEntries: "এতিয়ালৈকে কোনো সমসাময়িক বিষয় প্ৰৱিষ্টি নাই।",
+      ebookMediumsLabel: "উপলব্ধ ফৰ্মেট",
+      ebookCustomerDetails: "আপোনাৰ তথ্য",
+      ebookBuyBtn: "হোৱাটছএপত কিনক",
+      ebookBuyHintSelect: "প্ৰথমে এটা ফৰ্মেট বাছনি কৰক",
+      ebookBuyHintFill: "আপোনাৰ নাম, ইমেইল, আৰু হোৱাটছএপ নম্বৰ দিয়ক",
+      ebookBuyHintReady: "সাজু — হোৱাটছএপ খুলিবলৈ ক্লিক কৰক",
+      ebookDetailBuyPolicyNote: "আপোনাক হোৱাটছএপলৈ আপোনাৰ অৰ্ডাৰ তথ্যৰ সৈতে প্ৰেৰণ কৰা হ'ব। প্ৰশাসকে PDF পোনপটীয়াকৈ প্ৰদান কৰিব।",
+      examListHeading: "আপোনাৰ পৰীক্ষা বাছনি কৰক",
+      examTestCountUnit: "পৰীক্ষা",
+      examBackLink: "মুখ্য পৃষ্ঠালৈ ঘূৰি যাওক"
     }
   };
 
