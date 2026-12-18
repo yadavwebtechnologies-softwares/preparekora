@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Contact PrepareKora for support, privacy requests, test reports, and grievances.">
-  <title>Contact — PrepareKora</title>
+  <title data-i18n="contactPageTitle">Contact — PrepareKora</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="contact.css">
 </head>
@@ -15,32 +15,34 @@
 <header class="header">
   <div class="header-inner">
 
-    <a class="brand" href="index.html" aria-label="PrepareKora home">
+    <a class="brand" href="index.html" aria-label="PrepareKora home" data-i18n-aria-label="aboutBrandHomeAria">
       <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
     </a>
 
-    <nav class="desktop-nav" aria-label="Desktop navigation">
+    <nav class="desktop-nav" aria-label="Desktop navigation" data-i18n-aria-label="aboutDesktopNavAria">
       <div class="nav-dropdown">
         <button class="nav-dropdown-toggle" id="desktopAboutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="desktopAboutMenu">
           <span data-i18n="navAbout">About</span>
           <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
         </button>
+
         <div class="nav-dropdown-menu" id="desktopAboutMenu" aria-hidden="true">
           <a href="about.html" data-i18n="navAbout">About</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="disclaimer.html">Disclaimer</a>
-          <a href="premium.html">Premium Plans</a>
-          <a href="refund-policy.html">Refund Policy</a>
+          <a href="privacy.html" data-i18n="aboutNavPrivacy">Privacy</a>
+          <a href="terms.html" data-i18n="aboutNavTerms">Terms</a>
+          <a href="disclaimer.html" data-i18n="aboutNavDisclaimer">Disclaimer</a>
+          <a href="premium.html" data-i18n="aboutNavPremium">Premium Plans</a>
+          <a href="refund-policy.html" data-i18n="aboutNavRefund">Refund Policy</a>
           <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
         </div>
       </div>
-      <a href="admin.html">Administrator</a>
+
+      <a href="admin.html" data-i18n="aboutNavAdmin">Administrator</a>
     </nav>
 
     <div class="nav-actions">
 
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="aboutLanguageAria">
         <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
         <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
       </div>
@@ -52,7 +54,7 @@
         aria-label="Search mock tests"
         aria-haspopup="dialog"
         aria-controls="searchOverlay"
-      >
+        data-i18n-aria-label="aboutSearchAria">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="10.8" cy="10.8" r="6.8"></circle>
           <path d="m16 16 4.5 4.5"></path>
@@ -66,7 +68,7 @@
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="menuPanel"
-      >
+        data-i18n-aria-label="aboutMenuToggleAria">
         <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 7h16"></path>
           <path d="M4 12h16"></path>
@@ -76,25 +78,27 @@
 
     </div>
 
-    <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
+    <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation" data-i18n-aria-label="aboutMobileNavAria">
       <div class="nav-dropdown">
         <button class="nav-dropdown-toggle" id="mobileAboutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobileAboutMenu">
           <span data-i18n="navAbout">About</span>
           <svg class="nav-dropdown-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
         </button>
+
         <div class="nav-dropdown-menu" id="mobileAboutMenu" aria-hidden="true">
           <a href="about.html" data-i18n="navAbout">About</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="disclaimer.html">Disclaimer</a>
-          <a href="premium.html">Premium Plans</a>
-          <a href="refund-policy.html">Refund Policy</a>
+          <a href="privacy.html" data-i18n="aboutNavPrivacy">Privacy</a>
+          <a href="terms.html" data-i18n="aboutNavTerms">Terms</a>
+          <a href="disclaimer.html" data-i18n="aboutNavDisclaimer">Disclaimer</a>
+          <a href="premium.html" data-i18n="aboutNavPremium">Premium Plans</a>
+          <a href="refund-policy.html" data-i18n="aboutNavRefund">Refund Policy</a>
           <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
         </div>
       </div>
-      <a href="admin.html">Administrator</a>
 
-      <div class="lang-switch" role="group" aria-label="Language">
+      <a href="admin.html" data-i18n="aboutNavAdmin">Administrator</a>
+
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="aboutLanguageAria">
         <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
         <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
       </div>
@@ -103,218 +107,378 @@
   </div>
 </header>
 
+<main class="page-container legal-content contact-page">
 
-  <main class="page-container legal-content contact-page">
+  <section class="page-heading">
+    <h1 data-i18n="contactHeading">Contact Us</h1>
+    <p data-i18n="contactIntro">Send your question, support request, feedback, privacy request, or complaint.</p>
+  </section>
 
-    <section class="page-heading">
-      <h1>Contact Us</h1>
-      <p>Send your question, support request, feedback, privacy request, or complaint.</p>
-    </section>
+  <div class="card contact-form-card">
 
-    <div class="card contact-form-card">
-      <p class="eyebrow">Contact form</p>
-      <h2 class="contact-card-title">How can we help?</h2>
-      <p class="muted-text contact-intro">
-        Choose the relevant category and describe your request. Your email app will open with a prepared message addressed to our contact email. Review the message and press Send to submit it. This form does not send information directly in the background.
-      </p>
+    <p class="eyebrow" data-i18n="contactFormEyebrow">Contact form</p>
 
-      <form class="contact-form" id="contactForm">
-        <div class="contact-form-grid">
-          <label class="contact-field">
-            <span>Your name</span>
-            <input id="contactName" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Enter your name" required>
-          </label>
+    <h2 class="contact-card-title" data-i18n="contactFormTitle">How can we help?</h2>
 
-          <label class="contact-field">
-            <span>Your email</span>
-            <input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Enter your email address" required>
-          </label>
+    <p class="muted-text contact-intro" data-i18n="contactFormIntro">
+      Choose the relevant category and describe your request. Your email app will open with a prepared message addressed to our contact email. Review the message and press Send to submit it. This form does not send information directly in the background.
+    </p>
 
-          <label class="contact-field contact-field-full">
-            <span>What is your message about?</span>
-            <select id="contactTopic" name="topic" required>
-              <option value="" selected disabled>Select a category</option>
-              <option value="General enquiry">General enquiry</option>
-              <option value="Technical support or account access">Technical support or account access</option>
-              <option value="Test, question, or answer report">Test, question, or answer report</option>
-              <option value="Premium plan or eBook payment/access">Premium plan or eBook payment/access</option>
-              <option value="Privacy or personal data request">Privacy or personal data request</option>
-              <option value="Grievance or consumer complaint">Grievance or consumer complaint</option>
-              <option value="Business or collaboration">Business or collaboration</option>
-            </select>
-            <small class="contact-field-hint" id="contactTopicHint">Select the option that best matches your request.</small>
-          </label>
+    <form class="contact-form" id="contactForm">
 
-          <label class="contact-field contact-field-full">
-            <span>Test title or reference <span class="contact-optional">(optional)</span></span>
-            <input id="contactReference" name="reference" type="text" maxlength="180" placeholder="Add a test title, transaction reference, or other relevant detail">
-          </label>
+      <div class="contact-form-grid">
 
-          <label class="contact-field contact-field-full">
-            <span>Your message</span>
-            <textarea id="contactMessage" name="message" rows="6" minlength="10" maxlength="5000" placeholder="Describe your request in detail..." required></textarea>
-          </label>
-        </div>
+        <label class="contact-field">
+          <span data-i18n="contactNameLabel">Your name</span>
+          <input
+            id="contactName"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="100"
+            placeholder="Enter your name"
+            data-i18n-placeholder="contactNamePlaceholder"
+            required>
+        </label>
 
-        <div class="contact-form-actions">
-          <button class="btn btn-primary" type="submit">Continue to email</button>
-          <p class="contact-form-note" id="contactFormNote" role="status">
-            This form prepares an email for you to review and send. Do not include passwords, OTPs, UPI PINs, card details, or banking security credentials.
-          </p>
-        </div>
-      </form>
-    </div>
+        <label class="contact-field">
+          <span data-i18n="contactEmailLabel">Your email</span>
+          <input
+            id="contactEmail"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            placeholder="Enter your email address"
+            data-i18n-placeholder="contactEmailPlaceholder"
+            required>
+        </label>
 
-    <div class="contact-support-grid">
-      <div class="card contact-compact-card">
-        <p class="eyebrow">WhatsApp</p>
-        <h2 class="contact-card-title">Quick questions</h2>
-        <p class="muted-text">
-          For brief questions about PrepareKora, you can contact the operator through WhatsApp at +91 7896579939. For privacy requests, personal-data matters, detailed reports, or formal grievances, please use the contact form or email. Avoid sending passwords, OTPs, UPI PINs, or banking security credentials.
-        </p>
-        <div class="form-actions contact-compact-actions">
-          <a class="btn btn-primary" href="https://wa.me/917896579939" target="_blank" rel="noopener">Open WhatsApp</a>
-        </div>
+        <label class="contact-field contact-field-full">
+          <span data-i18n="contactTopicLabel">What is your message about?</span>
+
+          <select id="contactTopic" name="topic" required>
+            <option value="" selected disabled data-i18n="contactTopicDefault">Select a category</option>
+            <option value="General enquiry" data-i18n="contactTopicGeneral">General enquiry</option>
+            <option value="Technical support or account access" data-i18n="contactTopicTechnical">Technical support or account access</option>
+            <option value="Test, question, or answer report" data-i18n="contactTopicTest">Test, question, or answer report</option>
+            <option value="Premium plan or eBook payment/access" data-i18n="contactTopicPremium">Premium plan or eBook payment/access</option>
+            <option value="Privacy or personal data request" data-i18n="contactTopicPrivacy">Privacy or personal data request</option>
+            <option value="Grievance or consumer complaint" data-i18n="contactTopicGrievance">Grievance or consumer complaint</option>
+            <option value="Business or collaboration" data-i18n="contactTopicBusiness">Business or collaboration</option>
+          </select>
+
+          <small class="contact-field-hint" id="contactTopicHint" data-i18n="contactTopicHintDefault">
+            Select the option that best matches your request.
+          </small>
+        </label>
+
+        <label class="contact-field contact-field-full">
+          <span>
+            <span data-i18n="contactReferenceLabel">Test title or reference</span>
+            <span class="contact-optional" data-i18n="contactOptional">(optional)</span>
+          </span>
+
+          <input
+            id="contactReference"
+            name="reference"
+            type="text"
+            maxlength="180"
+            placeholder="Add a test title, transaction reference, or other relevant detail"
+            data-i18n-placeholder="contactReferencePlaceholder">
+        </label>
+
+        <label class="contact-field contact-field-full">
+          <span data-i18n="contactMessageLabel">Your message</span>
+
+          <textarea
+            id="contactMessage"
+            name="message"
+            rows="6"
+            minlength="10"
+            maxlength="5000"
+            placeholder="Describe your request in detail..."
+            data-i18n-placeholder="contactMessagePlaceholder"
+            required></textarea>
+        </label>
+
       </div>
 
-      <div class="card contact-compact-card">
-        <p class="eyebrow">Community</p>
-        <h2 class="contact-card-title">Join other aspirants</h2>
-        <p class="muted-text">
-          Join the PrepareKora student community for test announcements, discussions, and peer support. Community groups are separate from private support channels. Other group participants may be able to see your WhatsApp profile information and phone number. Do not share personal account details, private documents, payment information, or sensitive data in the group.
+      <div class="contact-form-actions">
+        <button class="btn btn-primary" type="submit" data-i18n="contactContinueButton">
+          Continue to email
+        </button>
+
+        <p class="contact-form-note" id="contactFormNote" role="status" data-i18n="contactFormNote">
+          This form prepares an email for you to review and send. Do not include passwords, OTPs, UPI PINs, card details, or banking security credentials.
         </p>
-        <div class="form-actions contact-compact-actions">
-          <a class="btn btn-primary" href="https://chat.whatsapp.com/DLrcA98MrlYKOeZ5DMeN5Z" target="_blank" rel="noopener">Join community</a>
-        </div>
       </div>
+
+    </form>
+
+  </div>
+
+  <div class="contact-support-grid">
+
+    <div class="card contact-compact-card">
+
+      <p class="eyebrow" data-i18n="contactWhatsAppEyebrow">WhatsApp</p>
+
+      <h2 class="contact-card-title" data-i18n="contactWhatsAppTitle">Quick questions</h2>
+
+      <p class="muted-text" data-i18n="contactWhatsAppText">
+        For brief questions about PrepareKora, you can contact the operator through WhatsApp at +91 7896579939. For privacy requests, personal-data matters, detailed reports, or formal grievances, please use the contact form or email. Avoid sending passwords, OTPs, UPI PINs, or banking security credentials.
+      </p>
+
+      <div class="form-actions contact-compact-actions">
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/917896579939"
+          target="_blank"
+          rel="noopener"
+          data-i18n="contactOpenWhatsApp">
+          Open WhatsApp
+        </a>
+      </div>
+
     </div>
 
-    <div class="card contact-details-card">
-      <p class="eyebrow">Operator and grievance contact</p>
-      <h2 class="contact-card-title">PrepareKora</h2>
-      <p class="muted-text">
-        <strong>Operator:</strong> Yadav Subba<br>
-        <strong>Privacy and Grievance Contact:</strong> Yadav Subba<br>
-        <strong>Email:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a><br>
-        <strong>WhatsApp / Mobile:</strong> <a href="https://wa.me/917896579939" target="_blank" rel="noopener">+91 7896579939</a>
+    <div class="card contact-compact-card">
+
+      <p class="eyebrow" data-i18n="contactCommunityEyebrow">Community</p>
+
+      <h2 class="contact-card-title" data-i18n="contactCommunityTitle">Join other aspirants</h2>
+
+      <p class="muted-text" data-i18n="contactCommunityText">
+        Join the PrepareKora student community for test announcements, discussions, and peer support. Community groups are separate from private support channels. Other group participants may be able to see your WhatsApp profile information and phone number. Do not share personal account details, private documents, payment information, or sensitive data in the group.
       </p>
-      <p class="muted-text contact-operator-note">
-        PrepareKora is an independently operated online project maintained by Yadav Subba. Yadav Web Technologies is an unregistered project name used by the operator; it is not a separate incorporated company or legal entity. This is an online project, and no public walk-in office is currently provided.
-      </p>
-      <p class="muted-text">
-        For privacy requests and grievances, please use the contact form or email. We will review and handle requests within the time limits required by applicable law.
-      </p>
+
+      <div class="form-actions contact-compact-actions">
+        <a
+          class="btn btn-primary"
+          href="https://chat.whatsapp.com/DLrcA98MrlYKOeZ5DMeN5Z"
+          target="_blank"
+          rel="noopener"
+          data-i18n="contactJoinCommunity">
+          Join community
+        </a>
+      </div>
+
     </div>
 
-  </main>
+  </div>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <a href="index.html" class="footer-brand">PrepareKora.in</a>
-      <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="about.html" data-i18n="navAbout">About</a>
-        <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
-      </nav>
-    </div>
-  </footer>
+  <div class="card contact-details-card">
 
-  <script src="js/translation.js"></script>
-  <script src="js/nav-dropdown.js"></script>
-  <script>
-    (function () {
-      const y = document.getElementById("currentYear");
-      if (y) y.textContent = new Date().getFullYear();
+    <p class="eyebrow" data-i18n="contactOperatorEyebrow">Operator and grievance contact</p>
 
-      const menuToggle = document.getElementById("menuToggle");
-      const menuPanel = document.getElementById("menuPanel");
-      const menuIcon = document.getElementById("menuIcon");
-      const hamburgerSVG = '<path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>';
-      const closeSVG = '<path d="m6 6 12 12"></path><path d="M18 6 6 18"></path>';
+    <h2 class="contact-card-title" data-i18n="contactOperatorTitle">PrepareKora</h2>
 
-      function closeMenu() {
-        if (!menuPanel || !menuToggle || !menuIcon) return;
-        menuPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuIcon.innerHTML = hamburgerSVG;
+    <p class="muted-text">
+
+      <strong data-i18n="contactOperatorLabel">Operator:</strong> Yadav Subba
+      <br>
+
+      <strong data-i18n="contactGrievanceLabel">Privacy and Grievance Contact:</strong> Yadav Subba
+      <br>
+
+      <strong data-i18n="contactContactEmailLabel">Email:</strong>
+      <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a>
+      <br>
+
+      <strong data-i18n="contactContactWhatsAppLabel">WhatsApp / Mobile:</strong>
+      <a href="https://wa.me/917896579939" target="_blank" rel="noopener">+91 7896579939</a>
+
+    </p>
+
+    <p class="muted-text contact-operator-note" data-i18n="contactOperatorNote">
+      PrepareKora is an independently operated online project maintained by Yadav Subba. Yadav Web Technologies is an unregistered project name used by the operator; it is not a separate incorporated company or legal entity. This is an online project, and no public walk-in office is currently provided.
+    </p>
+
+    <p class="muted-text" data-i18n="contactPrivacyRequestsNote">
+      For privacy requests and grievances, please use the contact form or email. We will review and handle requests within the time limits required by applicable law.
+    </p>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+
+    <a href="index.html" class="footer-brand">PrepareKora.in</a>
+
+    <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
+
+    <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria-label="aboutFooterNavAria">
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+    </nav>
+
+  </div>
+</footer>
+
+<script src="js/translation.js"></script>
+<script src="js/bilingual.js"></script>
+<script src="js/nav-dropdown.js"></script>
+
+<script>
+(function () {
+
+  const y = document.getElementById("currentYear");
+  if (y) y.textContent = new Date().getFullYear();
+
+  const menuToggle = document.getElementById("menuToggle");
+  const menuPanel = document.getElementById("menuPanel");
+  const menuIcon = document.getElementById("menuIcon");
+
+  const hamburgerSVG = '<path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>';
+  const closeSVG = '<path d="m6 6 12 12"></path><path d="M18 6 6 18"></path>';
+
+  function closeMenu() {
+    if (!menuPanel || !menuToggle || !menuIcon) return;
+
+    menuPanel.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuIcon.innerHTML = hamburgerSVG;
+  }
+
+  if (menuToggle && menuPanel && menuIcon) {
+
+    menuToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+
+      if (menuPanel.classList.contains("open")) {
+        closeMenu();
+      } else {
+        menuPanel.classList.add("open");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuIcon.innerHTML = closeSVG;
       }
+    });
 
-      if (menuToggle && menuPanel && menuIcon) {
-        menuToggle.addEventListener("click", function (e) {
-          e.stopPropagation();
-          if (menuPanel.classList.contains("open")) closeMenu();
-          else {
-            menuPanel.classList.add("open");
-            menuToggle.setAttribute("aria-expanded", "true");
-            menuIcon.innerHTML = closeSVG;
-          }
-        });
-        document.addEventListener("click", function (e) {
-          if (menuPanel.classList.contains("open") && !menuPanel.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
-        });
-        menuPanel.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", closeMenu);
-        });
+    document.addEventListener("click", function (e) {
+      if (
+        menuPanel.classList.contains("open") &&
+        !menuPanel.contains(e.target) &&
+        !menuToggle.contains(e.target)
+      ) {
+        closeMenu();
       }
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeMenu();
+    });
+
+    menuPanel.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeMenu();
+  });
+
+
+  // Translation helper
+  function translate(key) {
+    if (typeof PK !== "undefined" && typeof PK.t === "function") {
+      return PK.t(key);
+    }
+
+    return key;
+  }
+
+
+  // Contact topic hints
+  const contactForm = document.getElementById("contactForm");
+  const topicSelect = document.getElementById("contactTopic");
+  const topicHint = document.getElementById("contactTopicHint");
+
+  const hints = {
+    "General enquiry": "contactHintGeneral",
+    "Technical support or account access": "contactHintTechnical",
+    "Test, question, or answer report": "contactHintTest",
+    "Premium plan or eBook payment/access": "contactHintPremium",
+    "Privacy or personal data request": "contactHintPrivacy",
+    "Grievance or consumer complaint": "contactHintGrievance",
+    "Business or collaboration": "contactHintBusiness"
+  };
+
+  function updateTopicHint() {
+    if (!topicSelect || !topicHint) return;
+
+    const selectedHint = hints[topicSelect.value];
+
+    if (selectedHint) {
+      topicHint.textContent = translate(selectedHint);
+    } else {
+      topicHint.textContent = translate("contactTopicHintDefault");
+    }
+  }
+
+  if (topicSelect && topicHint) {
+    topicSelect.addEventListener("change", updateTopicHint);
+
+    // Refresh the selected hint after the language switch has been applied.
+    document.querySelectorAll("[data-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        window.setTimeout(updateTopicHint, 0);
       });
+    });
 
-      const contactForm = document.getElementById("contactForm");
-      const topicSelect = document.getElementById("contactTopic");
-      const topicHint = document.getElementById("contactTopicHint");
-      const hints = {
-        "General enquiry": "For general questions about PrepareKora.",
-        "Technical support or account access": "Mention the page, device/browser, and what happened. Do not include your password or OTP.",
-        "Test, question, or answer report": "Include the test title and question number. Explain what you believe is incorrect.",
-        "Premium plan or eBook payment/access": "Include the selected plan or eBook and any payment/request reference. Do not send card or banking passwords.",
-        "Privacy or personal data request": "Describe the data or account-related request. Include only details needed to identify your account.",
-        "Grievance or consumer complaint": "Clearly describe the issue, relevant date, and any reference number so it can be reviewed.",
-        "Business or collaboration": "Briefly describe your proposal and the best way to reply."
-      };
-
-      if (topicSelect && topicHint) {
-        topicSelect.addEventListener("change", function () {
-          topicHint.textContent = hints[topicSelect.value] || "Select the option that best matches your request.";
-        });
-      }
-
-      if (contactForm) {
-        contactForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          if (!contactForm.reportValidity()) return;
-
-          const name = document.getElementById("contactName").value.trim();
-          const email = document.getElementById("contactEmail").value.trim();
-          const topic = topicSelect.value;
-          const reference = document.getElementById("contactReference").value.trim();
-          const message = document.getElementById("contactMessage").value.trim();
-          const recipient = "yadavwebdeveloper@gmail.com";
-          const subject = "PrepareKora Contact: " + topic;
-          const body = [
-            "Hello,",
-            "",
-            "Name: " + name,
-            "Reply email: " + email,
-            "Category: " + topic,
-            "Reference: " + (reference || "Not provided"),
-            "",
-            "Message:",
-            message,
-            "",
-            "Sent using the PrepareKora contact form."
-          ].join("\n");
-
-          window.location.href = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        });
-      }
-    })();
-  </script>
+    updateTopicHint();
+  }
 
 
-  <script src="js/firebase-loader.js"></script>
-  <script src="js/student-auth.js"></script>
-  <script src="js/login-modal.js"></script>
+  // Contact form email preparation
+  if (contactForm) {
+
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (!contactForm.reportValidity()) return;
+
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const topic = topicSelect.value;
+
+      const selectedTopicLabel =
+        topicSelect.options[topicSelect.selectedIndex].textContent.trim();
+
+      const reference = document.getElementById("contactReference").value.trim();
+      const message = document.getElementById("contactMessage").value.trim();
+
+      const recipient = "yadavwebdeveloper@gmail.com";
+
+      const subject = translate("contactMailSubjectPrefix") + selectedTopicLabel;
+
+      const body = [
+        translate("contactMailGreeting"),
+        "",
+        translate("contactMailNameLabel") + " " + name,
+        translate("contactMailReplyLabel") + " " + email,
+        translate("contactMailCategoryLabel") + " " + selectedTopicLabel,
+        translate("contactMailReferenceLabel") + " " + (reference || translate("contactMailNotProvided")),
+        "",
+        translate("contactMailMessageLabel"),
+        message,
+        "",
+        translate("contactMailFooter")
+      ].join("\n");
+
+      window.location.href =
+        "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    });
+
+  }
+
+})();
+</script>
+
+<script src="js/firebase-loader.js"></script>
+<script src="js/student-auth.js"></script>
+<script src="js/login-modal.js"></script>
 
 </body>
 </html>
