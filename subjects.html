@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Subjects — PrepareKora.in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-main">preparekora</span><span class="brand-in">.in</span></a>
+    <nav class="desktop-nav">
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+      <a href="admin.html">Administrator</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+      </div>
+      <button class="icon-button" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel">
+        <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+      <a href="admin.html">Administrator</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-container">
+  <div class="page-heading" style="margin-bottom:24px;">
+    <a href="index.html" style="color:var(--muted);font-size:13px;text-decoration:none;">← Back to Home</a>
+    <h1 id="subjectHeading" style="margin-top:12px;">Subject</h1>
+    <p id="subjectSub" style="margin-top:6px;">Browse tests by subject</p>
+  </div>
+  <div id="subjLoading" class="loading-state"><div class="spinner"></div><span>Loading…</span></div>
+  <div id="subjEmpty" class="empty-state" hidden>No tests available for this subject yet.</div>
+  <div id="subjTestArchive" hidden>
+    <section class="archive-section" data-group="free" hidden>
+      <h2 class="archive-heading" data-i18n="freeTests">Free Tests</h2>
+      <div class="test-list" id="subjFree"></div>
+    </section>
+    <section class="archive-section" data-group="today" hidden>
+      <h2 class="archive-heading" data-i18n="today">Today</h2>
+      <div class="test-list" id="subjToday"></div>
+    </section>
+    <section class="archive-section" data-group="yesterday" hidden>
+      <h2 class="archive-heading" data-i18n="yesterday">Yesterday</h2>
+      <div class="test-list" id="subjYesterday"></div>
+    </section>
+    <section class="archive-section" data-group="earlier" hidden>
+      <h2 class="archive-heading" data-i18n="earlier">Earlier</h2>
+      <div class="test-list" id="subjEarlier"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="index.html" class="footer-brand">PrepareKora.in</a>
+    <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
+    <nav class="footer-links">
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/translation.js"></script>
+<script src="js/bilingual.js"></script>
+<script src="js/firebase-loader.js"></script>
+<script src="js/student-auth.js"></script>
+<script src="js/login-modal.js"></script>
+<script src="js/subjects-page.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/nav-dropdown.js"></script>
+</body>
+</html>
