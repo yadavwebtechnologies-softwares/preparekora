@@ -1,23 +1,13 @@
 /* ═══════════════════════════════════════════════════════════
-   Mock Test — Complete Responsive & Animation CSS
-   Loaded after style.css on mock-test.html
-   Handles: transitions, layout hardening, mobile/tablet/landscape
+   Mock Test — Animations only
+   NO layout overrides. Layout is fully handled by style.css.
    ═══════════════════════════════════════════════════════════ */
 
-/* ─── 1. Global overflow prevention ─── */
-body {
-  overflow-x: hidden;
-  max-width: 100%;
-}
-
-/* ─── 2. Animations ─── */
 @keyframes pkOptIn {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.options .option {
-  animation: pkOptIn .28s cubic-bezier(.2, .8, .2, 1) both;
-}
+.options .option { animation: pkOptIn .28s cubic-bezier(.2, .8, .2, 1) both; }
 .options .option:nth-child(1) { animation-delay: 0ms; }
 .options .option:nth-child(2) { animation-delay: 50ms; }
 .options .option:nth-child(3) { animation-delay: 100ms; }
@@ -65,7 +55,6 @@ body {
 
 .timer { transition: background .25s ease, color .25s ease, border-color .25s ease; }
 
-/* ─── 3. Modal animations (only on .open — never force display) ─── */
 @keyframes pkModalFadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -74,215 +63,9 @@ body {
   from { opacity: 0; transform: scale(.94) translateY(8px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }
 }
-.modal-overlay.open {
-  display: flex;
-  animation: pkModalFadeIn .18s ease both;
-}
-.modal-overlay.open .modal {
-  animation: pkModalPopIn .22s cubic-bezier(.2, .8, .2, 1) both;
-}
+.modal-overlay.open { animation: pkModalFadeIn .18s ease both; }
+.modal-overlay.open .modal { animation: pkModalPopIn .22s cubic-bezier(.2, .8, .2, 1) both; }
 
-/* ─── 4. Desktop grid hardening ─── */
-#testScreen { width: 100%; }
-
-#testScreen .exam-bar {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-#testScreen .exam-grid {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) 280px !important;
-  gap: 20px !important;
-  align-items: start !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-#testScreen .exam-grid > .question-panel {
-  min-width: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box;
-}
-
-#testScreen .exam-grid > .palette-panel {
-  min-width: 0 !important;
-  box-sizing: border-box;
-  position: sticky;
-  top: 88px;
-  align-self: start;
-}
-
-/* ─── 5. Tablet (≤900px): single column + slide-in palette ─── */
-@media (max-width: 900px) {
-  #testScreen .exam-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 0 !important;
-  }
-
-  #testScreen .exam-grid > .palette-panel {
-    position: fixed !important;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(320px, 86vw) !important;
-    max-width: 86vw !important;
-    transform: translateX(101%) !important;
-    transition: transform .22s ease;
-    box-shadow: -8px 0 30px rgba(0, 0, 0, .10);
-    border-radius: 0 !important;
-    border: 0 !important;
-    border-left: 1px solid var(--border) !important;
-    z-index: 160;
-    overflow-y: auto;
-    padding: 18px !important;
-    align-self: auto;
-  }
-
-  #testScreen .exam-grid > .palette-panel.open {
-    transform: translateX(0) !important;
-  }
-
-  #testScreen .exam-grid > .palette-panel #paletteClose {
-    display: grid !important;
-  }
-}
-
-/* ─── 6. Mobile (≤640px): compact layout ─── */
-@media (max-width: 640px) {
-  #testScreen .exam-bar {
-    flex-wrap: wrap;
-    padding: 12px;
-    gap: 8px;
-    position: sticky;
-    top: 60px;
-  }
-
-  #testScreen .exam-bar-left {
-    flex: 1 1 100%;
-    min-width: 0;
-  }
-
-  #testScreen .exam-bar-right {
-    flex: 1 1 100%;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  #testScreen .exam-title {
-    font-size: 13px;
-    white-space: normal !important;
-    overflow-wrap: break-word;
-    line-height: 1.35;
-  }
-
-  #testScreen .exam-sub {
-    display: none;
-  }
-
-  #testScreen .question-panel {
-    padding: 14px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  #testScreen .q-text {
-    font-size: 15px;
-    margin: 12px 0 16px;
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-  }
-
-  #testScreen .option {
-    padding: 12px 10px;
-    gap: 10px;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  #testScreen .option-text {
-    font-size: 13px;
-    overflow-wrap: break-word;
-  }
-
-  #testScreen .q-actions {
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  #testScreen .q-actions .btn {
-    padding: 9px 12px;
-    font-size: 12px;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  #testScreen .q-actions .spacer {
-    display: none;
-  }
-
-  #testScreen #prevBtn,
-  #testScreen #nextBtn {
-    flex: 1 1 calc(50% - 3px);
-  }
-
-  #testScreen #markBtn,
-  #testScreen #clearBtn {
-    flex: 1 1 100%;
-  }
-
-  #testScreen .hint-block {
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  #testScreen .timer {
-    padding: 6px 10px;
-    font-size: 12px;
-  }
-
-  #testScreen .timer svg {
-    width: 13px;
-    height: 13px;
-  }
-
-  #testScreen .palette-panel {
-    width: min(300px, 90vw) !important;
-    max-width: 90vw !important;
-    padding: 16px !important;
-  }
-}
-
-/* ─── 7. Small mobile (≤420px) ─── */
-@media (max-width: 420px) {
-  #testScreen .exam-bar { padding: 10px; }
-  #testScreen .question-panel { padding: 12px !important; }
-  #testScreen .q-text { font-size: 14px; }
-  #testScreen .option { padding: 10px 8px; gap: 8px; }
-  #testScreen .option-text { font-size: 12px; }
-  #testScreen .option-key { width: 22px; height: 22px; font-size: 11px; }
-  #testScreen .palette-panel { width: min(280px, 92vw) !important; }
-}
-
-/* ─── 8. Landscape mobile ─── */
-@media (orientation: landscape) and (max-height: 500px) {
-  #testScreen .exam-bar {
-    position: static;
-    margin-bottom: 10px;
-  }
-  #testScreen .question-panel { padding: 12px !important; }
-  #testScreen .q-text { font-size: 14px; margin: 8px 0 12px; }
-  #testScreen .palette-panel {
-    width: min(280px, 70vw) !important;
-    padding: 12px !important;
-  }
-  #testScreen .palette-grid {
-    grid-template-columns: repeat(6, 1fr);
-  }
-}
-
-/* ─── 9. Reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
   .options .option,
   .q-direction:not([hidden]),
