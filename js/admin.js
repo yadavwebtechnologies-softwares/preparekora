@@ -991,7 +991,19 @@ toast("Assamese font saved", "success");
   const newTestBtn = $id("newTestBtn");
   if (newTestBtn) {
     newTestBtn.addEventListener("click", function () {
-      state.editing = { id: null, status: "draft", title: "", minutes: 10, exam: "", hideResult: false, questions: [blankQuestion()] };
+      state.editing = {
+        id: null,
+        status: "draft",
+        title: "",
+        titleAs: "",
+        minutes: 10,
+        exam: "",
+        examAs: "",
+        subjectId: "",
+        subjectAs: "",
+        hideResult: false,
+        questions: [blankQuestion()]
+      };
       renderEditor();
       showScreen("editor");
     });
@@ -1018,6 +1030,8 @@ toast("Assamese font saved", "success");
         minutes: res.test.minutes,
         exam: typeof res.test.exam === "string" ? res.test.exam : "",
         examAs: typeof res.test.examAs === "string" ? res.test.examAs : "",
+        subjectId: typeof res.test.subjectId === "string" ? res.test.subjectId : "",
+        subjectAs: typeof res.test.subjectAs === "string" ? res.test.subjectAs : "",
         hideResult: res.test.hideResult === true,
         questions: (res.test.questions || []).map(function (q) {
         const out = { q: q.q, options: q.options.slice(), answer: q.answer, hint: "", direction: "" };
@@ -1060,6 +1074,10 @@ toast("Assamese font saved", "success");
     if (titleAsEl) titleAsEl.value = state.editing.titleAs || "";
     const examAsEl = $id("editorExamAs");
     if (examAsEl) examAsEl.value = state.editing.examAs || "";
+        const subjectIdEl = $id("editorSubjectId");
+    if (subjectIdEl) subjectIdEl.value = state.editing.subjectId || "";
+    const subjectAsEl = $id("editorSubjectAs");
+    if (subjectAsEl) subjectAsEl.value = state.editing.subjectAs || "";
     const hideResultEl = $id("editorHideResult");
     if (hideResultEl) hideResultEl.checked = state.editing.hideResult === true;
     $id("editorError").hidden = true;
@@ -1310,6 +1328,10 @@ toast("Assamese font saved", "success");
     const titleAs = titleAsEl ? titleAsEl.value.trim() : "";
     const examAsEl = $id("editorExamAs");
     const examAs = examAsEl ? examAsEl.value.trim() : "";
+    const subjectIdEl = $id("editorSubjectId");
+    const subjectId = subjectIdEl ? subjectIdEl.value.trim() : "";
+    const subjectAsEl = $id("editorSubjectAs");
+    const subjectAs = subjectAsEl ? subjectAsEl.value.trim() : "";
     const hideResultEl = $id("editorHideResult");
     const hideResult = !!(hideResultEl && hideResultEl.checked);
     if (!title) return { error: "Test title is required" };
@@ -1361,7 +1383,7 @@ toast("Assamese font saved", "success");
       questions.push(cleaned);
     }
     if (questions.length === 0) return { error: "Add at least one question" };
-    return { payload: { title: title, titleAs: titleAs, minutes: minutes, exam: exam, examAs: examAs, hideResult: hideResult, questions: questions } };
+    return { payload: { title: title, titleAs: titleAs, minutes: minutes, exam: exam, examAs: examAs, subjectId: subjectId, subjectAs: subjectAs, hideResult: hideResult, questions: questions } };
   }
 
   async function saveEditor(action) {
