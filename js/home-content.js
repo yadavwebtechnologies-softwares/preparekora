@@ -126,7 +126,9 @@
   }
 
   function renderSubjects(items) {
-    const section = $("homeSubjectsSection"), grid = $("homeSubjectsGrid");
+    const section = $("homeSubjectsSection");
+    const grid = $("homeSubjectsGrid");
+
     if (!section || !grid) return;
 
     if (!Array.isArray(items) || items.length === 0) {
@@ -135,10 +137,15 @@
     }
 
     grid.innerHTML = items.map(it => {
-      return '<div class="home-subject-item">' +
-        '<div class="home-subject-name">' + esc(it.name) + '</div>' +
+      const name = it.name || "";
+      const slug = it.slug || name.toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+
+      return '<a href="subjects.html?slug=' + encodeURIComponent(slug) + '" class="home-subject-item" style="text-decoration:none;color:inherit;">' +
+        '<div class="home-subject-name">' + esc(name) + '</div>' +
         (it.subtitle ? '<div class="home-subject-sub">' + esc(it.subtitle) + '</div>' : '') +
-      '</div>';
+      '</a>';
     }).join("");
 
     section.hidden = false;
