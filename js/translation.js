@@ -900,6 +900,8 @@
     }
   }
 
+  loadAssameseFontPreference();
+
   function applyAll() {
     document.documentElement.lang = PK.lang;
 
