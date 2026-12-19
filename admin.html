@@ -609,6 +609,28 @@
             <label for="editorExamAs" class="form-label">Exam name (অসমীয়া — optional)</label>
             <input id="editorExamAs" type="text" class="form-input" maxlength="30" placeholder="যেনে: ADRE, APSC">
           </div>
+                    <div class="form-field" style="margin-top:12px;">
+            <label for="editorSubjectId" class="form-label">Subject ID</label>
+            <select id="editorSubjectId" class="form-input">
+              <option value="">— None —</option>
+              <option value="mathematics">Mathematics</option>
+              <option value="science">Science</option>
+              <option value="general-english">General English</option>
+              <option value="english-grammar">English Grammar</option>
+              <option value="logical-reasoning">Logical Reasoning</option>
+              <option value="general-knowledge">General Knowledge</option>
+              <option value="assam-history">Assam History</option>
+              <option value="social-studies">Social Studies</option>
+              <option value="geography">Geography</option>
+              <option value="assamese">Assamese</option>
+              <option value="current-affairs">Current Affairs</option>
+            </select>
+            <p class="form-hint">Used for subject-wise grouping on Subjects page.</p>
+          </div>
+          <div class="form-field" style="margin-top:12px;">
+            <label for="editorSubjectAs" class="form-label">Subject (অসমীয়া — optional)</label>
+            <input id="editorSubjectAs" type="text" class="form-input" maxlength="60" placeholder="যেনে: গণিত">
+          </div>
           <label class="form-field" style="margin-top:16px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
             <input id="editorHideResult" type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex-shrink:0;">
             <div><span class="form-label" style="margin:0;">Hide result page after submit</span><p class="form-hint" style="margin:4px 0 0;">Students see a "submitted, wait for WhatsApp group" message instead of score.</p></div>
