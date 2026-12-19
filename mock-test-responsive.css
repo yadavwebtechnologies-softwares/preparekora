@@ -1,7 +1,175 @@
 /* ═══════════════════════════════════════════════════════════
-   Mock Test — Animations only
-   NO layout overrides. Layout is fully handled by style.css.
+   Mock Test — Complete Layout, Responsive & Animation CSS
+   Loaded after style.css on mock-test.html
+   Scope: #testScreen, #resultScreen, #startScreen, #nameScreen
    ═══════════════════════════════════════════════════════════ */
+
+/* ═══ 1. BASE DESKTOP RULES (defensive — wins over style.css) ═══ */
+
+#testScreen {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#testScreen .exam-bar {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+#testScreen .exam-bar-left {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#testScreen .exam-bar-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+#testScreen .exam-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#testScreen .exam-grid > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#testScreen .question-panel {
+  padding: 24px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#testScreen .palette-panel {
+  padding: 18px;
+  min-width: 0;
+  box-sizing: border-box;
+  position: sticky;
+  top: 88px;
+  align-self: start;
+}
+
+#testScreen #paletteClose {
+  display: none;
+}
+
+#testScreen .q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#testScreen .q-actions .spacer {
+  flex: 1;
+  min-width: 0;
+}
+
+#testScreen .q-text {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: normal;
+}
+
+/* ═══ 2. ANSWER OPTIONS — radio hiding defensive ═══ */
+
+#testScreen .option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  position: relative;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#testScreen .option input[type="radio"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+#testScreen .option-key {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+#testScreen .option-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+#testScreen .options {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ═══ 3. TIMER ═══ */
+
+#testScreen .timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+/* ═══ 4. RESULT SCREEN BASE ═══ */
+
+#resultScreen .score-block {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#resultScreen .score-percent {
+  margin-left: auto;
+}
+
+#resultScreen .result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#resultScreen .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ═══ 5. ANIMATIONS ═══ */
 
 @keyframes pkOptIn {
   from { opacity: 0; transform: translateY(8px); }
@@ -26,16 +194,24 @@
 }
 #startScreen:not([hidden]) .start-card,
 #nameScreen:not([hidden]) .start-card,
-#submittedScreen:not([hidden]) .start-card { animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both; }
-#testScreen:not([hidden]) .exam-grid { animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both; }
-#resultScreen:not([hidden]) .result-card { animation: pkScreenIn .35s cubic-bezier(.2, .8, .2, 1) both; }
+#submittedScreen:not([hidden]) .start-card {
+  animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both;
+}
+#testScreen:not([hidden]) .exam-grid {
+  animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both;
+}
+#resultScreen:not([hidden]) .result-card {
+  animation: pkScreenIn .35s cubic-bezier(.2, .8, .2, 1) both;
+}
 
 @keyframes pkScoreIn {
   0%   { opacity: 0; transform: scale(.8); }
   60%  { opacity: 1; transform: scale(1.08); }
   100% { opacity: 1; transform: scale(1); }
 }
-#resultScreen:not([hidden]) .score-value { animation: pkScoreIn .5s cubic-bezier(.2, .8, .2, 1) both; }
+#resultScreen:not([hidden]) .score-value {
+  animation: pkScoreIn .5s cubic-bezier(.2, .8, .2, 1) both;
+}
 
 @keyframes pkStatIn {
   from { opacity: 0; transform: translateY(6px); }
@@ -53,8 +229,6 @@
 }
 .review-item { animation: pkReviewIn .28s ease both; }
 
-.timer { transition: background .25s ease, color .25s ease, border-color .25s ease; }
-
 @keyframes pkModalFadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -65,6 +239,226 @@
 }
 .modal-overlay.open { animation: pkModalFadeIn .18s ease both; }
 .modal-overlay.open .modal { animation: pkModalPopIn .22s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* ═══ 6. TABLET + MOBILE (≤900px) ═══ */
+
+@media (max-width: 900px) {
+  #testScreen .exam-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  #testScreen .palette-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 86vw);
+    max-width: 86vw;
+    overflow-y: auto;
+    border-radius: 0;
+    border: 0;
+    border-left: 1px solid var(--border);
+    transform: translateX(101%);
+    transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+    z-index: 160;
+    padding: 18px;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, .10);
+    align-self: auto;
+    top: 0;
+  }
+
+  #testScreen .palette-panel.open {
+    transform: translateX(0);
+  }
+
+  #testScreen #paletteClose {
+    display: grid;
+  }
+
+  #testScreen .only-mobile {
+    display: inline-flex;
+  }
+}
+
+/* ═══ 7. MOBILE (≤640px) ═══ */
+
+@media (max-width: 640px) {
+  #testScreen .exam-bar {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  #testScreen .exam-bar-left {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  #testScreen .exam-bar-right {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  #testScreen .exam-title {
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    line-height: 1.35;
+  }
+
+  #testScreen .exam-sub {
+    display: none;
+  }
+
+  #testScreen .question-panel {
+    padding: 14px;
+  }
+
+  #testScreen .q-text {
+    font-size: 15px;
+    margin: 12px 0 16px;
+  }
+
+  #testScreen .option {
+    padding: 12px 10px;
+    gap: 10px;
+  }
+
+  #testScreen .option-text {
+    font-size: 13px;
+  }
+
+  #testScreen .option-key {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+
+  #testScreen .q-actions {
+    gap: 6px;
+  }
+
+  #testScreen .q-actions .btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  #testScreen .q-actions .spacer {
+    display: none;
+  }
+
+  #testScreen #prevBtn,
+  #testScreen #nextBtn {
+    flex: 1 1 calc(50% - 3px);
+  }
+
+  #testScreen #markBtn,
+  #testScreen #clearBtn {
+    flex: 1 1 100%;
+  }
+
+  #testScreen .hint-block {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #testScreen .timer {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  #testScreen .timer svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  #testScreen .palette-panel {
+    width: min(300px, 88vw);
+    max-width: 88vw;
+    padding: 16px;
+  }
+
+  #resultScreen .score-value {
+    font-size: 44px;
+  }
+
+  #resultScreen .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #resultScreen .result-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ═══ 8. SMALL MOBILE (≤420px) ═══ */
+
+@media (max-width: 420px) {
+  #testScreen .exam-bar {
+    padding: 10px;
+  }
+
+  #testScreen .question-panel {
+    padding: 12px;
+  }
+
+  #testScreen .q-text {
+    font-size: 14px;
+  }
+
+  #testScreen .option {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+
+  #testScreen .option-text {
+    font-size: 12px;
+  }
+
+  #testScreen .option-key {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  #testScreen .palette-panel {
+    width: min(280px, 92vw);
+    max-width: 92vw;
+  }
+}
+
+/* ═══ 9. LANDSCAPE MOBILE ═══ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #testScreen .exam-bar {
+    position: static;
+    margin-bottom: 10px;
+  }
+
+  #testScreen .palette-panel {
+    width: min(280px, 70vw);
+    max-width: 70vw;
+    padding: 12px;
+  }
+
+  #testScreen .palette-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  #testScreen .question-panel {
+    padding: 12px;
+  }
+
+  #testScreen .q-text {
+    font-size: 14px;
+    margin: 8px 0 12px;
+  }
+}
+
+/* ═══ 10. REDUCED MOTION ═══ */
 
 @media (prefers-reduced-motion: reduce) {
   .options .option,
@@ -81,5 +475,9 @@
   .modal-overlay.open,
   .modal-overlay.open .modal {
     animation: none !important;
+  }
+
+  #testScreen .palette-panel {
+    transition: none;
   }
 }
