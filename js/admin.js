@@ -1084,15 +1084,12 @@ toast("Assamese font saved", "success");
 
       const numWrap = document.createElement("div");
       numWrap.className = "editor-question-num-wrap";
-
       const num = document.createElement("span");
       num.className = "editor-question-number";
       num.textContent = String(qi + 1);
-
       const label = document.createElement("span");
       label.className = "editor-question-label";
       label.textContent = "Question " + (qi + 1);
-
       numWrap.appendChild(num);
       numWrap.appendChild(label);
 
@@ -1112,13 +1109,12 @@ toast("Assamese font saved", "success");
       head.appendChild(removeBtn);
       block.appendChild(head);
 
-            const dirField = document.createElement("div");
+      // Direction (EN)
+      const dirField = document.createElement("div");
       dirField.className = "form-field";
-
       const dirLabel = document.createElement("label");
       dirLabel.className = "form-label";
       dirLabel.textContent = "Direction (optional — shown above the question)";
-
       const dirInput = document.createElement("textarea");
       dirInput.className = "form-textarea";
       dirInput.rows = 2;
@@ -1126,11 +1122,12 @@ toast("Assamese font saved", "success");
       dirInput.placeholder = "e.g. Select the one-word substitute for the given expression.";
       dirInput.value = question.direction || "";
       dirInput.addEventListener("input", function () { question.direction = dirInput.value; });
-
       dirField.appendChild(dirLabel);
       dirField.appendChild(dirInput);
       block.appendChild(dirField);
-            const dirAsField = document.createElement("div");
+
+      // Direction (AS)
+      const dirAsField = document.createElement("div");
       dirAsField.className = "form-field";
       dirAsField.style.marginTop = "10px";
       const dirAsLabel = document.createElement("label");
@@ -1146,27 +1143,26 @@ toast("Assamese font saved", "success");
       dirAsField.appendChild(dirAsInput);
       block.appendChild(dirAsField);
 
+      // Question (EN)
       const qField = document.createElement("div");
       qField.className = "form-field";
-
       const qLabel = document.createElement("label");
       qLabel.className = "form-label";
-      qLabel.textContent = "Question (English)";
-
+      qLabel.textContent = "Question";
       const qInput = document.createElement("textarea");
       qInput.className = "form-textarea";
       qInput.rows = 2;
       qInput.value = question.q;
-      qInput.placeholder = "Type the question in English";
+      qInput.placeholder = "Type the question";
       qInput.addEventListener("input", function () { question.q = qInput.value; });
-
       qField.appendChild(qLabel);
       qField.appendChild(qInput);
       block.appendChild(qField);
 
-      // Assamese question
+      // Question (AS)
       const qAsField = document.createElement("div");
       qAsField.className = "form-field";
+      qAsField.style.marginTop = "10px";
       const qAsLabel = document.createElement("label");
       qAsLabel.className = "form-label";
       qAsLabel.textContent = "Question (অসমীয়া — optional)";
@@ -1180,6 +1176,7 @@ toast("Assamese font saved", "success");
       qAsField.appendChild(qAsInput);
       block.appendChild(qAsField);
 
+      // Options (EN)
       const optLabel = document.createElement("div");
       optLabel.className = "form-label";
       optLabel.style.marginTop = "14px";
@@ -1188,34 +1185,6 @@ toast("Assamese font saved", "success");
 
       const optWrap = document.createElement("div");
       optWrap.className = "editor-options";
-
-            // Assamese options label
-      const optAsLabel = document.createElement("div");
-      optAsLabel.className = "form-label";
-      optAsLabel.style.marginTop = "18px";
-      optAsLabel.textContent = "Options — Assamese (অসমীয়া — optional, leave blank to use English)";
-      block.appendChild(optAsLabel);
-
-      const optAsWrap = document.createElement("div");
-      optAsWrap.className = "editor-options";
-      question.options.forEach(function (_, oi) {
-        const row = document.createElement("div");
-        row.className = "editor-option";
-        const key = document.createElement("span");
-        key.className = "editor-option-key";
-        key.textContent = "ABCD".charAt(oi);
-        const input = document.createElement("input");
-        input.type = "text";
-        input.className = "editor-option-input";
-        input.placeholder = "অসমীয়া বিকল্প " + "ABCD".charAt(oi);
-        if (!Array.isArray(question.optionsAs)) question.optionsAs = ["", "", "", ""];
-        input.value = question.optionsAs[oi] || "";
-        input.addEventListener("input", function () { question.optionsAs[oi] = input.value; });
-        row.appendChild(key);
-        row.appendChild(input);
-        optAsWrap.appendChild(row);
-      });
-      block.appendChild(optAsWrap);
       question.options.forEach(function (_, oi) {
         const row = document.createElement("div");
         row.className = "editor-option" + (question.answer === oi ? " is-answer" : "");
@@ -1249,26 +1218,56 @@ toast("Assamese font saved", "success");
         row.appendChild(input);
         optWrap.appendChild(row);
       });
-
       block.appendChild(optWrap);
 
+      // Options (AS)
+      const optAsLabel = document.createElement("div");
+      optAsLabel.className = "form-label";
+      optAsLabel.style.marginTop = "14px";
+      optAsLabel.textContent = "Options — অসমীয়া (optional)";
+      block.appendChild(optAsLabel);
+
+      const optAsWrap = document.createElement("div");
+      optAsWrap.className = "editor-options";
+      if (!Array.isArray(question.optionsAs)) question.optionsAs = ["", "", "", ""];
+      while (question.optionsAs.length < 4) question.optionsAs.push("");
+      question.options.forEach(function (_, oi) {
+        const row = document.createElement("div");
+        row.className = "editor-option";
+        const key = document.createElement("span");
+        key.className = "editor-option-key";
+        key.textContent = "ABCD".charAt(oi);
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "editor-option-input";
+        input.placeholder = "অসমীয়া বিকল্প " + "ABCD".charAt(oi);
+        input.value = question.optionsAs[oi] || "";
+        input.addEventListener("input", function () { question.optionsAs[oi] = input.value; });
+        row.appendChild(key);
+        row.appendChild(input);
+        optAsWrap.appendChild(row);
+      });
+      block.appendChild(optAsWrap);
+
+      // Hint (EN)
+      const hintField = document.createElement("div");
+      hintField.className = "form-field";
+      hintField.style.marginTop = "14px";
       const hintLabel = document.createElement("label");
       hintLabel.className = "form-label";
-      hintLabel.textContent = "Hint (English)";
-
+      hintLabel.textContent = "Hint (optional — English)";
       const hintInput = document.createElement("textarea");
       hintInput.className = "form-textarea";
       hintInput.rows = 2;
       hintInput.maxLength = 500;
-      hintInput.placeholder = "One-line conceptual hint in English";
+      hintInput.placeholder = "One-line conceptual hint. Do not reveal the answer.";
       hintInput.value = question.hint || "";
       hintInput.addEventListener("input", function () { question.hint = hintInput.value; });
-
       hintField.appendChild(hintLabel);
       hintField.appendChild(hintInput);
       block.appendChild(hintField);
 
-      // Assamese hint
+      // Hint (AS)
       const hintAsField = document.createElement("div");
       hintAsField.className = "form-field";
       hintAsField.style.marginTop = "10px";
@@ -1279,7 +1278,6 @@ toast("Assamese font saved", "success");
       hintAsInput.className = "form-textarea";
       hintAsInput.rows = 2;
       hintAsInput.maxLength = 500;
-      hintAsInput.placeholder = "অসমীয়াত সূত্ৰ (ঐচ্ছিক)";
       hintAsInput.value = question.hintAs || "";
       hintAsInput.addEventListener("input", function () { question.hintAs = hintAsInput.value; });
       hintAsField.appendChild(hintAsLabel);
