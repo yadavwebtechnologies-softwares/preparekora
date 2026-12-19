@@ -7,7 +7,7 @@
   <meta name="description" content="PrepareKora.in — Take a mock test and check your score.">
   <title>Mock Test — PrepareKora.in</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="mock-test.css">
+  <link rel="stylesheet" href="mock-test-responsive.css">
 </head>
 <body>
 
@@ -48,7 +48,6 @@
 
   <main class="page-container">
 
-    <!-- LOADING -->
     <section id="loadingScreen">
       <div class="loading-state">
         <div class="spinner"></div>
@@ -56,7 +55,6 @@
       </div>
     </section>
 
-    <!-- SIGN IN REQUIRED -->
     <section id="signInRequiredScreen" hidden>
       <div class="card start-card">
         <p class="eyebrow">Access restricted</p>
@@ -69,7 +67,6 @@
       </div>
     </section>
 
-    <!-- NOT FOUND -->
     <section id="notFoundScreen" hidden>
       <div class="card start-card">
         <p class="eyebrow">404</p>
@@ -81,7 +78,6 @@
       </div>
     </section>
 
-    <!-- START -->
     <section id="startScreen" hidden>
       <div class="card start-card">
         <p class="eyebrow" data-i18n="mockTestEyebrow">Mock Test</p>
@@ -110,7 +106,6 @@
       </div>
     </section>
 
-    <!-- NAME FORM -->
     <section id="nameScreen" hidden>
       <div class="card start-card">
         <p class="eyebrow" data-i18n="almostThere">Almost there</p>
@@ -139,7 +134,6 @@
       </div>
     </section>
 
-    <!-- TEST -->
     <section id="testScreen" hidden>
 
       <div class="exam-bar">
@@ -226,7 +220,6 @@
       </div>
     </section>
 
-    <!-- SUBMITTED (hideResult mode) -->
     <section id="submittedScreen" hidden>
       <div class="card start-card">
         <p class="eyebrow" data-i18n="submittedEyebrow">Submitted</p>
@@ -238,7 +231,6 @@
       </div>
     </section>
 
-    <!-- RESULT -->
     <section id="resultScreen" hidden>
       <div class="card result-card">
         <p class="eyebrow" data-i18n="resultEyebrow">Result</p>
@@ -300,7 +292,6 @@
 
   <div class="palette-backdrop" id="paletteBackdrop" hidden></div>
 
-  <!-- CONFIRM MODAL -->
   <div class="modal-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
     <div class="modal">
       <h2 id="confirmTitle" data-i18n="confirmTitle">Submit test?</h2>
@@ -325,7 +316,6 @@
     </div>
   </div>
 
-  <!-- INTERRUPT MODAL -->
   <div class="modal-overlay" id="interruptOverlay" role="dialog" aria-modal="true" aria-labelledby="interruptTitle" aria-hidden="true">
     <div class="modal interrupt-modal">
       <div class="modal-icon" aria-hidden="true">
@@ -344,7 +334,6 @@
     </div>
   </div>
 
-  <!-- TERMINATE MODAL -->
   <div class="modal-overlay" id="terminateOverlay" role="dialog" aria-modal="true" aria-labelledby="terminateTitle" aria-hidden="true">
     <div class="modal interrupt-modal">
       <div class="modal-icon modal-icon-danger" aria-hidden="true">
@@ -364,7 +353,7 @@
 
   <script src="js/translation.js"></script>
   <script src="js/bilingual.js"></script>
-  <script src="js/nav-dropdown.js"></script>
+  js/customization-apply.js
   <script src="js/firebase-loader.js"></script>
   <script src="js/student-auth.js"></script>
   <script src="js/login-modal.js"></script>
