@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PrepareKora — Current Affairs detail.">
+  <title>Current Affairs — PrepareKora.in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-main">preparekora</span><span class="brand-in">.in</span></a>
+    <nav class="desktop-nav">
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+      <a href="admin.html">Administrator</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+      </div>
+      <button class="icon-button" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel">
+        <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+      <a href="admin.html">Administrator</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="page-container">
+  <div style="margin-bottom:20px;">
+    <a href="index.html" style="color:var(--muted);font-size:13px;text-decoration:none;">← Back to Home</a>
+  </div>
+
+  <section id="caLoading" class="loading-state">
+    <div class="spinner"></div>
+    <span>Loading…</span>
+  </section>
+
+  <section id="caNotFound" hidden>
+    <div class="card start-card" style="text-align:center;">
+      <h1>Current Affair not found</h1>
+      <p class="muted-text" style="margin-bottom:20px;">This entry does not exist or was removed.</p>
+      <a class="btn btn-primary" href="index.html">Back to home</a>
+    </div>
+  </section>
+
+  <section id="caContent" hidden>
+    <div class="ca-detail-header">
+      <div class="ca-detail-cat" id="caCategory" style="display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:12px;">Current Affairs</div>
+      <h1 class="ca-detail-title" id="caTitle" style="font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:0 0 16px;">—</h1>
+    </div>
+
+    <div class="ca-lang-tabs" role="tablist" aria-label="Language switch" style="display:flex;gap:4px;margin-bottom:20px;padding:4px;border:1px solid var(--border);border-radius:10px;background:var(--surface);width:fit-content;">
+      <button class="ca-lang-tab is-active" type="button" data-ca-lang="en" role="tab" aria-selected="true" style="padding:9px 16px;border:0;border-radius:6px;background:#fff;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;">English</button>
+      <button class="ca-lang-tab" type="button" data-ca-lang="as" role="tab" aria-selected="false" style="padding:9px 16px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;">অসমীয়া</button>
+    </div>
+
+    <div class="ca-swipe-wrap" id="caSwipeWrap" style="overflow:hidden;position:relative;">
+      <div class="ca-slides" id="caSlides" style="display:flex;transition:transform .3s ease;">
+        <div class="ca-slide" data-lang="en" style="min-width:100%;flex-shrink:0;">
+          <div class="ca-body" id="caBodyEn" style="white-space:pre-wrap;line-height:1.75;font-size:14px;color:var(--text-2);"></div>
+        </div>
+        <div class="ca-slide" data-lang="as" style="min-width:100%;flex-shrink:0;">
+          <div class="ca-body" id="caBodyAs" style="white-space:pre-wrap;line-height:1.75;font-size:14px;color:var(--text-2);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ca-meta-row" style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+      <span>Category: <strong id="caSideCategory" style="color:var(--text);">—</strong></span>
+      &nbsp;·&nbsp;
+      <span>Last updated: <strong id="caSideUpdated" style="color:var(--text);">—</strong></span>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="index.html" class="footer-brand">PrepareKora.in</a>
+    <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
+    <nav class="footer-links">
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/translation.js"></script>
+<script src="js/bilingual.js"></script>
+<script src="js/customization-apply.js"></script>
+<script src="js/nav-dropdown.js"></script>
+<script src="js/current-affair.js"></script>
+<script src="js/analytics.js"></script>
+</body>
+</html>
