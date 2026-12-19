@@ -1,218 +1,310 @@
-/* ═══════════════════════════════════════════════════════════
-   Mock Test — Complete Layout + Palette Drawer + Footer Fix
-   Loaded after style.css on mock-test.html
-   ═══════════════════════════════════════════════════════════ */
+/* =====================================================================
+   PrepareKora — Mock Test page layout
+   Single page-specific stylesheet, loaded after style.css.
+   Keeps all existing HTML IDs, classes and JavaScript hooks unchanged.
+   ===================================================================== */
 
-/* ═══ 1. STICKY FOOTER (body flex column) ═══ */
-
-html, body {
+/* ---------------------------------------------------------------------
+   1. Page frame and footer
+   --------------------------------------------------------------------- */
+html,
+body {
   min-height: 100%;
+  overflow-x: clip;
 }
 
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 100svh;
 }
 
 main.page-container {
   flex: 1 0 auto;
   width: 100%;
+  min-width: 0;
+  min-height: 0;
 }
 
 .footer {
   flex: 0 0 auto;
+  width: 100%;
   margin-top: auto;
 }
 
-/* ═══ 2. DESKTOP BASE — palette hidden by default, shown only when .open ═══ */
+/* ---------------------------------------------------------------------
+   2. Main exam layout
+   The question area uses the full content width. The palette is a drawer
+   on every screen size and is visible only while JavaScript adds .open.
+   --------------------------------------------------------------------- */
+#testScreen {
+  width: 100%;
+  min-width: 0;
+}
+
+#testScreen .exam-bar {
+  position: sticky;
+  top: 68px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#testScreen .exam-bar-left {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#testScreen .exam-bar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#testScreen .exam-title {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  line-height: 1.4;
+}
+
+#testScreen .exam-sub {
+  overflow-wrap: anywhere;
+}
 
 #testScreen .exam-grid {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
-  gap: 20px !important;
-  align-items: start !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
+  align-items: start;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 #testScreen .exam-grid > * {
-  min-width: 0 !important;
-  box-sizing: border-box !important;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 #testScreen .exam-grid > .question-panel {
-  padding: 24px !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
 }
 
-/* ─── Palette — desktop drawer (off-canvas) ─── */
+/* Make long English/Assamese question and option text wrap inside the panel. */
+#testScreen .q-head,
+#testScreen .q-direction,
+#testScreen .q-text,
+#testScreen .options,
+#testScreen .option,
+#testScreen .option-text,
+#testScreen .hint-block,
+#testScreen .hint-content {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#testScreen .q-direction,
+#testScreen .q-text,
+#testScreen .option-text,
+#testScreen .hint-en,
+#testScreen .hint-as {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+#testScreen .option {
+  width: 100%;
+}
+
+#testScreen .option-text {
+  flex: 1 1 auto;
+}
+
+/* ---------------------------------------------------------------------
+   3. Question palette drawer
+   Keep it fixed to the viewport. The exam-grid entrance effect below is
+   opacity-only so it cannot turn this fixed drawer into a grid-relative one.
+   --------------------------------------------------------------------- */
 #testScreen .exam-grid > .palette-panel {
   position: fixed !important;
   top: 0 !important;
   right: 0 !important;
   bottom: 0 !important;
   left: auto !important;
-  width: min(340px, 90vw) !important;
-  max-width: 90vw !important;
-  transform: translateX(101%) !important;
-  transition: transform .25s cubic-bezier(.4, 0, .2, 1) !important;
   z-index: 160 !important;
-  box-shadow: -8px 0 30px rgba(0, 0, 0, .10) !important;
+  display: block !important;
+  width: min(340px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  min-width: 0 !important;
+  max-height: 100vh;
+  max-height: 100dvh;
+  margin: 0 !important;
+  padding: 20px !important;
+  overflow-x: hidden !important;
   overflow-y: auto !important;
-  padding: 18px !important;
-  border-radius: 0 !important;
+  overscroll-behavior: contain;
+  background: #fff !important;
   border: 0 !important;
   border-left: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, .12) !important;
   align-self: auto !important;
-  margin: 0 !important;
-  background: #fff !important;
-  display: block !important;
-  visibility: hidden;
+  transform: translate3d(105%, 0, 0) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition:
+    transform .25s cubic-bezier(.4, 0, .2, 1),
+    visibility 0s linear .25s !important;
 }
 
 #testScreen .exam-grid > .palette-panel.open {
-  transform: translateX(0) !important;
-  visibility: visible;
+  transform: translate3d(0, 0, 0) !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transition:
+    transform .25s cubic-bezier(.4, 0, .2, 1),
+    visibility 0s !important;
 }
 
 #testScreen .exam-grid > .palette-panel #paletteClose {
   display: grid !important;
+  flex: 0 0 40px;
 }
 
-#testScreen .exam-grid > .palette-panel .palette-grid {
-  grid-template-columns: repeat(5, 1fr);
+#testScreen .palette-head {
+  min-width: 0;
 }
 
-/* ─── Backdrop for palette ─── */
+#testScreen .palette-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 #paletteBackdrop:not([hidden]) {
   position: fixed !important;
   inset: 0 !important;
   z-index: 150 !important;
-  background: rgba(0, 0, 0, .35) !important;
-  backdrop-filter: blur(2px) !important;
-  -webkit-backdrop-filter: blur(2px) !important;
   display: block !important;
+  background: rgba(0, 0, 0, .35) !important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
-/* ═══ 3. TABLET + MOBILE (≤900px) ═══ */
-
-@media (max-width: 900px) {
-  #testScreen .exam-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 0 !important;
-  }
-
-  #testScreen .exam-grid > .question-panel {
-    padding: 18px !important;
-  }
-
-  #testScreen .exam-grid > .palette-panel {
-    width: min(320px, 86vw) !important;
-    max-width: 86vw !important;
-    padding: 18px !important;
-  }
-}
-
-@media (max-width: 640px) {
-  #testScreen .exam-grid > .question-panel {
-    padding: 16px !important;
-  }
-  #testScreen .exam-grid > .palette-panel {
-    width: min(300px, 88vw) !important;
-    max-width: 88vw !important;
-    padding: 16px !important;
-  }
-}
-
-/* ═══ 4. EXAM BAR + OPTIONS (defensive) ═══ */
-
-#testScreen .exam-bar {
-  width: 100%;
-  box-sizing: border-box;
+/* ---------------------------------------------------------------------
+   4. Question actions and result/review content
+   --------------------------------------------------------------------- */
+#testScreen .q-actions {
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
-#testScreen .exam-bar-left { flex: 1 1 100%; min-width: 0; }
-#testScreen .exam-bar-right { flex: 1 1 100%; justify-content: space-between; gap: 8px; }
-
-#testScreen .exam-title {
-  font-size: 14px;
-  white-space: normal;
-  overflow-wrap: break-word;
-  line-height: 1.35;
+#testScreen .q-actions .spacer {
+  flex: 1 1 auto;
 }
 
-#testScreen .option input[type="radio"] {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
+#testScreen .q-actions .btn {
+  min-width: 0;
+  max-width: 100%;
 }
 
-#testScreen .option {
+#testScreen .hint-block {
+  width: 100%;
+}
+
+#resultScreen .result-card,
+#reviewContainer,
+#reviewContainer .review-item,
+#reviewContainer .review-option,
+#reviewContainer .review-option-text,
+#reviewContainer .review-explanation-text {
+  min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
 }
 
-#testScreen .option-text {
-  overflow-wrap: break-word;
-  word-wrap: break-word;
+#reviewContainer .review-option-text,
+#reviewContainer .review-explanation-text {
+  overflow-wrap: anywhere;
 }
 
-#testScreen .q-actions {
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-#testScreen .q-actions .spacer { display: none; }
-
-#testScreen #prevBtn,
-#testScreen #nextBtn { flex: 1 1 calc(50% - 4px); }
-
-#testScreen #markBtn,
-#testScreen #clearBtn { flex: 1 1 100%; }
-
-#testScreen .hint-block { width: 100%; box-sizing: border-box; }
-
-/* ═══ 5. ANIMATIONS ═══ */
-
+/* ---------------------------------------------------------------------
+   5. Cascade and entrance animations
+   --------------------------------------------------------------------- */
 @keyframes pkOptIn {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.options .option { animation: pkOptIn .28s cubic-bezier(.2, .8, .2, 1) both; }
-.options .option:nth-child(1) { animation-delay: 0ms; }
-.options .option:nth-child(2) { animation-delay: 50ms; }
-.options .option:nth-child(3) { animation-delay: 100ms; }
-.options .option:nth-child(4) { animation-delay: 150ms; }
+
+#testScreen .options .option {
+  animation: pkOptIn .28s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+#testScreen .options .option:nth-child(1) { animation-delay: 0ms; }
+#testScreen .options .option:nth-child(2) { animation-delay: 50ms; }
+#testScreen .options .option:nth-child(3) { animation-delay: 100ms; }
+#testScreen .options .option:nth-child(4) { animation-delay: 150ms; }
 
 @keyframes pkDirIn {
   from { opacity: 0; transform: translateY(-4px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.q-direction:not([hidden]) { animation: pkDirIn .22s ease both; }
-.hint-content:not([hidden]) { animation: pkDirIn .22s ease both; }
+
+#testScreen .q-direction:not([hidden]),
+#testScreen .hint-content:not([hidden]) {
+  animation: pkDirIn .22s ease both;
+}
 
 @keyframes pkScreenIn {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
 #startScreen:not([hidden]) .start-card,
 #nameScreen:not([hidden]) .start-card,
 #submittedScreen:not([hidden]) .start-card {
   animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both;
 }
+
+/* Opacity-only on the grid: preserves viewport-fixed positioning of the drawer. */
+@keyframes pkExamFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 #testScreen:not([hidden]) .exam-grid {
+  animation: pkExamFadeIn .32s ease both;
+}
+
+#testScreen:not([hidden]) .question-panel {
   animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both;
 }
+
 #resultScreen:not([hidden]) .result-card {
   animation: pkScreenIn .35s cubic-bezier(.2, .8, .2, 1) both;
 }
@@ -222,6 +314,7 @@ main.page-container {
   60%  { opacity: 1; transform: scale(1.08); }
   100% { opacity: 1; transform: scale(1); }
 }
+
 #resultScreen:not([hidden]) .score-value {
   animation: pkScoreIn .5s cubic-bezier(.2, .8, .2, 1) both;
 }
@@ -230,7 +323,11 @@ main.page-container {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-#resultScreen:not([hidden]) .stat { animation: pkStatIn .3s ease both; }
+
+#resultScreen:not([hidden]) .stat {
+  animation: pkStatIn .3s ease both;
+}
+
 #resultScreen:not([hidden]) .stat:nth-child(1) { animation-delay: .05s; }
 #resultScreen:not([hidden]) .stat:nth-child(2) { animation-delay: .10s; }
 #resultScreen:not([hidden]) .stat:nth-child(3) { animation-delay: .15s; }
@@ -240,37 +337,227 @@ main.page-container {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.review-item { animation: pkReviewIn .28s ease both; }
 
-.timer { transition: background .25s ease, color .25s ease, border-color .25s ease; }
+#reviewContainer .review-item {
+  animation: pkReviewIn .28s ease both;
+}
+
+#testScreen .timer {
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
 
 @keyframes pkModalFadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
 @keyframes pkModalPopIn {
   from { opacity: 0; transform: scale(.94) translateY(8px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }
 }
-.modal-overlay.open { animation: pkModalFadeIn .18s ease both; }
-.modal-overlay.open .modal { animation: pkModalPopIn .22s cubic-bezier(.2, .8, .2, 1) both; }
+
+.modal-overlay.open {
+  animation: pkModalFadeIn .18s ease both;
+}
+
+.modal-overlay.open .modal {
+  animation: pkModalPopIn .22s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* ---------------------------------------------------------------------
+   6. Tablet and mobile
+   --------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  #testScreen .exam-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0;
+  }
+
+  #testScreen .exam-grid > .question-panel {
+    padding: 18px;
+  }
+
+  #testScreen .exam-grid > .palette-panel {
+    width: min(320px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    padding: 18px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #testScreen .exam-bar {
+    top: 60px;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  #testScreen .exam-bar-left {
+    flex: 1 1 100%;
+  }
+
+  #testScreen .exam-bar-right {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1 1 100%;
+    width: 100%;
+    justify-content: stretch;
+    gap: 8px;
+  }
+
+  #testScreen .timer,
+  #testScreen #paletteToggle {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  #testScreen #submitBtn {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #testScreen .exam-sub {
+    display: none;
+  }
+
+  #testScreen .exam-title {
+    font-size: 13px;
+  }
+
+  #testScreen .exam-grid > .question-panel {
+    padding: 16px;
+  }
+
+  #testScreen .q-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  #testScreen .q-actions .spacer {
+    display: none;
+  }
+
+  #testScreen .q-actions .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+
+  #testScreen .q-text {
+    font-size: 16px;
+    margin: 14px 0 18px;
+  }
+
+  #testScreen .option {
+    gap: 11px;
+    padding: 13px 12px;
+  }
+
+  #testScreen .option-text {
+    font-size: 13px;
+  }
+
+  #testScreen .exam-grid > .palette-panel {
+    width: min(300px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    padding: 16px !important;
+  }
+
+  #resultScreen .score-value {
+    font-size: 48px;
+  }
+
+  #resultScreen .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #reviewContainer {
+    gap: 12px;
+  }
+
+  #reviewContainer .review-item {
+    padding: 14px;
+  }
+
+  #reviewContainer .review-q {
+    font-size: 14px;
+  }
+
+  #reviewContainer .review-option {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  #reviewContainer .review-explanation-text {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  #testScreen .exam-bar {
+    padding: 11px 12px;
+  }
+
+  #testScreen .exam-grid > .question-panel {
+    padding: 14px;
+  }
+
+  #testScreen .exam-grid > .palette-panel {
+    width: min(288px, calc(100vw - 20px)) !important;
+    max-width: calc(100vw - 20px) !important;
+    padding: 14px !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   7. Assamese text wrapping and reduced-motion accessibility
+   --------------------------------------------------------------------- */
+html[lang="as"] #testScreen .exam-title,
+html[lang="as"] #testScreen .q-direction,
+html[lang="as"] #testScreen .q-text,
+html[lang="as"] #testScreen .option-text,
+html[lang="as"] #testScreen .q-actions .btn,
+html[lang="as"] #reviewContainer .review-q,
+html[lang="as"] #reviewContainer .review-option-text,
+html[lang="as"] #reviewContainer .review-explanation-text {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+html[lang="as"] #testScreen .q-text {
+  line-height: 1.6;
+}
+
+html[lang="as"] #testScreen .option-text {
+  line-height: 1.55;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .options .option,
-  .q-direction:not([hidden]),
-  .hint-content:not([hidden]),
-  .review-item,
+  #testScreen .options .option,
+  #testScreen .q-direction:not([hidden]),
+  #testScreen .hint-content:not([hidden]),
   #startScreen:not([hidden]) .start-card,
   #nameScreen:not([hidden]) .start-card,
   #submittedScreen:not([hidden]) .start-card,
   #testScreen:not([hidden]) .exam-grid,
+  #testScreen:not([hidden]) .question-panel,
   #resultScreen:not([hidden]) .result-card,
   #resultScreen:not([hidden]) .score-value,
   #resultScreen:not([hidden]) .stat,
+  #reviewContainer .review-item,
   .modal-overlay.open,
   .modal-overlay.open .modal {
     animation: none !important;
   }
+
   #testScreen .exam-grid > .palette-panel {
     transition: none !important;
   }
