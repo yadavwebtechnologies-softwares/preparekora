@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Customization — PrepareKora Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin-module-layout.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-main">preparekora</span><span class="brand-in">.in</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="admin.html">← Back to Admin</a>
+      </div>
+    </div>
+  </header>
+  <main class="page-container">
+    <div class="admin-header">
+      <h1>Website Customization</h1>
+    </div>
+    <div class="card" style="max-width:720px;">
+      <h2 style="margin:0 0 16px;font-size:15px;font-weight:700;">Typography</h2>
+      <div class="form-field">
+        <label class="form-label" for="custFontSize">Base font size</label>
+        <input id="custFontSize" class="form-input" type="text" placeholder="14px" maxlength="20">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="custFontFamily">Font family</label>
+        <input id="custFontFamily" class="form-input" type="text" placeholder="Inter, Arial, sans-serif" maxlength="100">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="custFontWeight">Font weight</label>
+        <select id="custFontWeight" class="form-input">
+          <option value="">Default (400)</option>
+          <option value="400">400</option>
+          <option value="500">500</option>
+          <option value="600">600</option>
+          <option value="700">700</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="custFontColor">Text color</label>
+        <input id="custFontColor" class="form-input" type="text" placeholder="#0a0a0a" maxlength="30">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="custHeadingFontSize">Heading font size</label>
+        <input id="custHeadingFontSize" class="form-input" type="text" placeholder="32px" maxlength="20">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="custParagraphAlign">Paragraph alignment</label>
+        <select id="custParagraphAlign" class="form-input">
+          <option value="">Default (left)</option>
+          <option value="left">Left</option>
+          <option value="center">Center</option>
+          <option value="right">Right</option>
+          <option value="justify">Justify</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="custButtonBgColor">Button background color</label>
+        <input id="custButtonBgColor" class="form-input" type="text" placeholder="#171717" maxlength="30">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="custLinkColor">Link color</label>
+        <input id="custLinkColor" class="form-input" type="text" placeholder="#171717" maxlength="30">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="custSaveBtn" type="button">Save Customization</button>
+      </div>
+      <p class="form-error" id="custError" hidden></p>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/translation.js"></script>
+  <script src="js/bilingual.js"></script>
+  <script src="js/customization.js"></script>
+</body>
+</html>
