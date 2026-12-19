@@ -1,66 +1,25 @@
 /* ═══════════════════════════════════════════════════════════
    Ebook Module — specific fixes
-   Scope: #panelEbooks, #ebookEditPanel
+   Loaded after admin-module-layout.css on admin.html
    ═══════════════════════════════════════════════════════════ */
 
-#panelEbooks {
-  width: 100% !important;
-  min-width: 0 !important;
-}
+#panelEbooks { width: 100% !important; min-width: 0 !important; }
+#ebookListPanel, #ebookEditPanel { width: 100% !important; min-width: 0 !important; }
+#ebookListWrap { width: 100% !important; display: flex !important; flex-direction: column !important; gap: 8px !important; }
+#ebookListWrap .admin-test-card { width: 100% !important; min-width: 0 !important; }
+#ebookListWrap .admin-test-title { overflow-wrap: break-word !important; word-break: normal !important; }
+#ebookEditPanel .card { width: 100% !important; box-sizing: border-box !important; }
+#ebookEditPanel .form-field { min-width: 0 !important; }
 
-#ebookListPanel,
-#ebookEditPanel {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-#ebookListWrap {
-  width: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 8px !important;
-}
-
-#ebookListWrap .admin-test-card {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-#ebookListWrap .admin-test-title {
-  overflow-wrap: break-word !important;
-  word-break: normal !important;
-}
-
-#ebookEditPanel .card {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-#ebookEditPanel .form-field {
-  min-width: 0 !important;
-}
-
-#ebookEditPanel input,
+/* FIX: width: 100% ONLY for text-like inputs — NOT checkbox/radio/file/submit/button */
 #ebookEditPanel select,
-#ebookEditPanel textarea {
+#ebookEditPanel textarea,
+#ebookEditPanel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]) {
   width: 100% !important;
   box-sizing: border-box !important;
   max-width: 100% !important;
 }
 
-#ebookEditPanel .editor-grid-2 {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 12px !important;
-}
-
-@media (max-width: 640px) {
-  #ebookEditPanel .editor-grid-2 {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-#ebookCoverPreview img {
-  max-width: 180px !important;
-  height: auto !important;
-}
+#ebookEditPanel .editor-grid-2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+@media (max-width: 640px) { #ebookEditPanel .editor-grid-2 { grid-template-columns: 1fr !important; } }
+#ebookCoverPreview img { max-width: 180px !important; height: auto !important; }
