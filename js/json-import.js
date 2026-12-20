@@ -341,58 +341,62 @@
     host.appendChild(btn);
   }
 
-  function injectAllButtons() {
-    // Tests tab — after "New test" button
-    const newTestBtn = $("newTestBtn");
-    if (newTestBtn && newTestBtn.parentNode) injectButton("#newTestBtn", "tests", "Import Tests").parentNode.insertBefore(
-      // put before New test button
-      document.querySelector('[data-pk-json-import="tests"]'),
-      newTestBtn
-    );
+function injectAllButtons() {
 
-    // Home tab sub-buttons are dynamically rendered by admin-home.js; use MutationObserver
-    // Simpler: attach to #homeContentArea periodically
-    const homeArea = $("homeContentArea");
-    if (homeArea) {
-      const mo = new MutationObserver(() => {
-        const newOrg = $("homeNewOrg");
-        if (newOrg && !newOrg.parentNode.querySelector('[data-pk-json-import="organizations"]')) {
-          injectButton("#homeNewOrg", "organizations", "Import Orgs");
-        }
-        const newSub = $("homeNewSub");
-        if (newSub && !newSub.parentNode.querySelector('[data-pk-json-import="subjects"]')) {
-          injectButton("#homeNewSub", "subjects", "Import Subjects");
-        }
-        const newExam = $("homeNewExam");
-        if (newExam && !newExam.parentNode.querySelector('[data-pk-json-import="exams"]')) {
-          injectButton("#homeNewExam", "exams", "Import Exams");
-        }
-      });
-      mo.observe(homeArea, { childList: true, subtree: true });
-    }
+  function addImportButton(targetId, type, label, position) {
+    const target = $(targetId);
+    if (!target || !target.parentNode) return;
 
-    // Current Affairs tab — after "New Entry" button
-    const caNewBtn = $("caNewBtn");
-    if (caNewBtn && !caNewBtn.parentNode.querySelector('[data-pk-json-import="currentAffairs"]')) {
-      injectButton("#caNewBtn", "currentAffairs", "Import CA");
-    }
+    const parent = target.parentNode;
 
-    // Ebooks tab — after "New Ebook" button
-    const ebookNewBtn = $("ebookNewBtn");
-    if (ebookNewBtn && !ebookNewBtn.parentNode.querySelector('[data-pk-json-import="ebooks"]')) {
-      injectButton("#ebookNewBtn", "ebooks", "Import Ebooks");
-    }
+    if (parent.querySelector('[data-pk-json-import="' + type + '"]')) return;
 
-    // Settings tab — after "Save" button (display name)
-    const saveNameBtn = $("saveNameBtn");
-    if (saveNameBtn && !saveNameBtn.parentNode.querySelector('[data-pk-json-import="settings"]')) {
-      injectButton("#saveNameBtn", "settings", "Import Settings");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-sm";
+    btn.setAttribute("data-pk-json-import", type);
+    btn.textContent = label || "Import JSON";
+    btn.addEventListener("click", () => openModal(type));
+
+    if (position === "before") {
+      parent.insertBefore(btn, target);
+    } else {
+      target.insertAdjacentElement("afterend", btn);
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    setTimeout(injectAllButtons, 800); // wait for admin.js/admin-home.js to render
-  });
+  // Tests
+  addImportButton("newTestBtn", "tests", "Import Tests", "before");
 
-  window.PK_JSON_IMPORT = { open: openModal };
+  // Home modules — dynamically rendered
+  const homeArea = $("homeContentArea");
+
+  if (homeArea) {
+    const injectHomeButtons = () => {
+      addImportButton("homeNewOrg", "organizations", "Import Orgs");
+      addImportButton("homeNewSub", "subjects", "Import Subjects");
+      addImportButton("homeNewExam", "exams", "Import Exams");
+    };
+
+    injectHomeButtons();
+
+    const mo = new MutationObserver(injectHomeButtons);
+    mo.observe(homeArea, { childList: true, subtree: true });
+  }
+
+  // Current Affairs
+  addImportButton("caNewBtn", "currentAffairs", "Import CA");
+
+  // Ebooks
+  addImportButton("ebookNewBtn", "ebooks", "Import Ebooks");
+
+  // Settings
+  addImportButton("saveNameBtn", "settings", "Import Settings");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(injectAllButtons, 800);
+});
+
+window.PK_JSON_IMPORT = { open: openModal };
 })();
