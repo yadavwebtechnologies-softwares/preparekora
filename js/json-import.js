@@ -366,7 +366,6 @@ function injectAllButtons() {
   }
 
   // Tests
-  addImportButton("newTestBtn", "tests", "Import Tests", "before");
 
   // Home modules — dynamically rendered
   const homeArea = $("homeContentArea");
