@@ -22,52 +22,48 @@
     </div>
     <div class="card" style="max-width:720px;">
       <h2 style="margin:0 0 16px;font-size:15px;font-weight:700;">Typography</h2>
-      <div class="form-field">
-        <label class="form-label" for="custFontSize">Base font size</label>
-        <input id="custFontSize" class="form-input" type="text" placeholder="14px" maxlength="20">
-      </div>
+      <p class="form-hint" style="margin:0 0 16px;">Global typography controls. Assamese script uses Jyotirupa automatically.</p>
       <div class="form-field">
         <label class="form-label" for="custFontFamily">Font family</label>
         <input id="custFontFamily" class="form-input" type="text" placeholder="Inter, Arial, sans-serif" maxlength="100">
+        <p class="form-hint">Applied to body. Jyotirupa auto-handles Assamese chars.</p>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="custFontSize">Font size</label>
+        <select id="custFontSize" class="form-input">
+          <option value="">Default (14px)</option>
+          <option value="12px">12px</option>
+          <option value="13px">13px</option>
+          <option value="14px">14px</option>
+          <option value="15px">15px</option>
+          <option value="16px">16px</option>
+          <option value="17px">17px</option>
+          <option value="18px">18px</option>
+        </select>
       </div>
       <div class="form-field">
         <label class="form-label" for="custFontWeight">Font weight</label>
         <select id="custFontWeight" class="form-input">
           <option value="">Default (400)</option>
-          <option value="400">400</option>
+          <option value="400">400 Normal</option>
+          <option value="500">500 Medium</option>
+          <option value="600">600 Semibold</option>
+          <option value="700">700 Bold</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="custFontBold">Font boldness (headings, bold text)</label>
+        <select id="custFontBold" class="form-input">
+          <option value="">Default (700)</option>
           <option value="500">500</option>
           <option value="600">600</option>
           <option value="700">700</option>
+          <option value="800">800</option>
+          <option value="900">900 Black</option>
         </select>
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="custFontColor">Text color</label>
-        <input id="custFontColor" class="form-input" type="text" placeholder="#0a0a0a" maxlength="30">
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="custHeadingFontSize">Heading font size</label>
-        <input id="custHeadingFontSize" class="form-input" type="text" placeholder="32px" maxlength="20">
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="custParagraphAlign">Paragraph alignment</label>
-        <select id="custParagraphAlign" class="form-input">
-          <option value="">Default (left)</option>
-          <option value="left">Left</option>
-          <option value="center">Center</option>
-          <option value="right">Right</option>
-          <option value="justify">Justify</option>
-        </select>
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="custButtonBgColor">Button background color</label>
-        <input id="custButtonBgColor" class="form-input" type="text" placeholder="#171717" maxlength="30">
-      </div>
-      <div class="form-field">
-        <label class="form-label" for="custLinkColor">Link color</label>
-        <input id="custLinkColor" class="form-input" type="text" placeholder="#171717" maxlength="30">
       </div>
       <div class="form-actions">
-        <button class="btn btn-primary" id="custSaveBtn" type="button">Save Customization</button>
+        <button class="btn btn-primary" id="custSaveBtn" type="button">Save Typography</button>
       </div>
       <p class="form-error" id="custError" hidden></p>
     </div>
