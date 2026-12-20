@@ -1,7 +1,46 @@
 /* =====================================================================
-   PrepareKora — Mock Test page stylesheet
+   PrepareKora — Mock Test page frame + footer rules
    Single page-specific CSS file. Load after style.css.
    Existing HTML IDs/classes and JavaScript hooks are preserved.
+   =====================================================================
+   PURPOSE:
+     Forces the mock-test.html layout to:
+       1. Fill viewport height (100vh / 100svh) — mobile safe viewport.
+       2. Keep footer pinned to bottom (even when content is short).
+       3. Prevent horizontal overflow (overflow-x: clip) — no scroll gutter.
+   
+   HANDOFF CONTEXT ("recent fixes" table):
+     "Footer too high — No flex on body → body { display: flex;
+      flex-direction: column; min-height: 100vh } + main { flex: 1 }
+      + footer { margin-top: auto } — mock-test-responsive.css"
+     This file is exactly that fix. Do not remove flex layout.
+   
+   WHY 100svh + 100vh BOTH:
+     - 100vh is fallback for older browsers (iOS <15.4, older Android).
+     - 100svh (small viewport height) — accounts for mobile browser chrome
+       (address bar, bottom toolbar) — prevents content cutoff when the
+       browser bar is visible.
+     - Order matters: 100vh first (fallback), 100svh second (override).
+   
+   DUPLICATE SELECTORS (from CSS diagnostic — Phase 4 note):
+     body — also in style.css (line ~72, without flex/min-height)
+     .footer — also in style.css (line ~430, border-top + margin-top:40px)
+     This file WINS by source order (loaded after style.css).
+     The .footer rule's margin-top: auto overrides style.css's 40px.
+     Safe — diagnostic showed 2× duplicates for body + .footer (expected).
+   
+   HANDOFF RULE COMPLIANCE:
+     • Rule 3  — !important on layout grid rules: N/A here (no grids,
+                 no !important used — this file wins by source order,
+                 which is cleaner than adding !important).
+     • Rule 5  — width: 100% on input[type=radio/checkbox]: N/A (no inputs).
+   
+   TESTING:
+     After any change — hard refresh mock-test.html, verify:
+       - On a short content screen (start screen), footer sits at viewport bottom (no gap above footer).
+       - On a long content screen (question with tall option list), footer sits at page end (scrolls normally).
+       - No horizontal scrollbar at any viewport (360 / 375 / 390 / 430 / desktop).
+       - Mobile browser with address bar visible: content isn't clipped at bottom (100svh working).
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -34,3 +73,5 @@ main.page-container {
 }
 
 /* ---------------------------------------------------------------------
+   END — Mock Test page frame + footer
+   --------------------------------------------------------------------- */
