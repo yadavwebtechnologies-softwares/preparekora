@@ -1293,3 +1293,27 @@ html[lang="as"] .test-title {
     padding: 16px;
   }
 }
+/* Fix: prevent Google button & header chrome from shrinking when signup form is taller */
+.auth-modal > .btn-google,
+.auth-modal > #studentGoogleBtn,
+.auth-modal .btn-google {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.auth-modal > h2,
+.auth-modal > .auth-modal-sub,
+.auth-modal > .auth-modal-close,
+.auth-modal > .auth-divider,
+.auth-modal > .auth-tabs {
+  flex-shrink: 0;
+}
+
+/* Make the form area scroll instead of squeezing chrome */
+.auth-modal .auth-form-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
