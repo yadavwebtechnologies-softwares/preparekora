@@ -1,11 +1,13 @@
 /* ═══════════════════════════════════════════════════════════
-   ASSAMESE FONT SUPPORT — Jyotirupa / Rangmon
-   Files live at fonts/jyotirupa.ttf and fonts/rangmon.ttf
+   ASSAMESE FONT — Automatic script-based (unicode-range)
+   Jyotirupa renders Assamese script chars automatically
+   regardless of interface language. English uses Inter.
    ═══════════════════════════════════════════════════════════ */
 
 @font-face {
   font-family: "Jyotirupa";
   src: url("fonts/jyotirupa.ttf") format("truetype");
+  unicode-range: U+0980-09FF;
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -14,47 +16,26 @@
 @font-face {
   font-family: "Rangmon";
   src: url("fonts/rangmon.ttf") format("truetype");
+  unicode-range: U+0980-09FF;
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
-/* Apply when Assamese is active */
-html[lang="as"][data-assamese-font="jyotirupa"] {
+/* Default font stack: Jyotirupa for Assamese chars (via unicode-range),
+   Inter for Latin and everything else. Applies globally, always. */
+:root {
   --font: "Jyotirupa", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
-html[lang="as"][data-assamese-font="rangmon"] {
+
+/* User selects Rangmon as Assamese font — swaps only the Assamese chars */
+html[data-assamese-font="rangmon"] {
   --font: "Rangmon", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 
-/* Force body + form controls to use the active font */
-html[lang="as"] body,
-html[lang="as"] button,
-html[lang="as"] input,
-html[lang="as"] select,
-html[lang="as"] textarea {
-  font-family: var(--font);
-}
-
-/* Keep monospace untouched */
-html[lang="as"] code,
-html[lang="as"] pre,
-html[lang="as"] .import-textarea,
-html[lang="as"] .import-format-code {
-  font-family: "SF Mono", Menlo, Consolas, monospace;
-}
-
-/* Fade transition during language switch */
-body.pk-assamese-font-transition {
-  transition: opacity 180ms ease;
-}
-body.pk-assamese-font-hidden {
-  opacity: 0;
-}
-
-/* Consistent line-height to minimize vertical shift */
-html[lang="as"] body {
-  line-height: 1.55;
+/* Monospace stays monospace regardless of script */
+code, pre, .import-textarea, .import-format-code, .hint-en, .hint-as {
+  font-variant-numeric: tabular-nums;
 }
 /* ============================================================
    PrepareKora — Complete Design System
@@ -95,7 +76,7 @@ html[lang="as"] body {
   --shadow-lg: 0 12px 32px rgba(0,0,0,.12);
 
   /* Typography */
-  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font: "Jyotirupa", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --font-mono: "SF Mono", Menlo, Consolas, monospace;
 
   /* Motion */
