@@ -561,12 +561,22 @@
         }
         const badgesHtml = '<div class="pk-ebook-badges">' + badges.join('') + '</div>';
 
-        card.innerHTML = cover +
+        const priceRow =
+          (e.originalPrice > e.price && e.price > 0
+            ? '<span class="pk-ebook-price-orig">₹' + e.originalPrice + '</span>'
+            : '') +
+          '<span class="pk-ebook-price">₹' + (e.price || 0) + '</span>';
+
+        card.innerHTML =
+          '<div class="pk-ebook-cover">' +
+            (e.coverPath
+              ? '<img src="' + escapeHTML(e.coverPath) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + escapeHTML((e.title || '?').charAt(0).toUpperCase()) + '\'">'
+              : '<div style="display:grid;place-items:center;height:100%;font-size:32px;font-weight:800;color:var(--muted);">' + escapeHTML((e.title || '?').charAt(0).toUpperCase()) + '</div>') +
+          '</div>' +
           '<div class="pk-ebook-card-body">' +
             '<div class="pk-ebook-card-title">' + escapeHTML(e.title) + '</div>' +
-            badgesHtml +
-            features +
-            priceHtml +
+            '<div class="pk-ebook-price-row">' + priceRow + '</div>' +
+            '<span class="pk-ebook-buy-btn">Buy →</span>' +
           '</div>';
 
         grid.appendChild(card);
