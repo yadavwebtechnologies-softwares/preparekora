@@ -698,7 +698,7 @@
       try { localStorage.setItem(cacheKey, JSON.stringify({ hintEn: en, hintAs: as })); } catch (e) {}
       renderHintContent(en, as);
     } catch (err) {
-      if (hintBtn) { hintBtn.disabled = false; hintBtn.textContent = t("showHint"); }
+if (hintBtn) { hintBtn.disabled = false; hintBtn.textContent = t("showHint"); }
       if (hintEn) hintEn.textContent = "Hint unavailable. Try eliminating wrong options.";
       if (hintAs) hintAs.textContent = "";
       if (hintDivider) hintDivider.style.display = "none";
@@ -707,14 +707,16 @@
 
   function renderHintContent(en, as) {
     if (hintContent) hintContent.hidden = false;
-    if (hintEn) hintEn.textContent = en;
-    if (as && String(as).trim()) {
-      if (hintAs) hintAs.textContent = as;
-      if (hintDivider) hintDivider.style.display = "";
-    } else {
-      if (hintAs) hintAs.textContent = "";
-      if (hintDivider) hintDivider.style.display = "none";
-    }
+
+    const useAs = window.PK && window.PK.lang === "as";
+    const displayText = useAs
+      ? String(as || "").trim()
+      : String(en || "").trim();
+
+    if (hintEn) hintEn.textContent = displayText;
+    if (hintAs) hintAs.textContent = "";
+    if (hintDivider) hintDivider.style.display = "none";
+
     if (hintBtn) { hintBtn.disabled = true; hintBtn.textContent = t("showHint"); }
   }
 
@@ -837,32 +839,6 @@
     nextBtn.disabled = index === pt.questions.length - 1;
     updateMarkButton();
     updateNavSummary();
-
-    if (window.PK && PK.lang === "as") {
-      try {
-        const itemsToTranslate = [];
-        if (hasDirection) itemsToTranslate.push(question.direction.trim());
-        itemsToTranslate.push(question.q);
-        question.options.forEach(function (o) { itemsToTranslate.push(o); });
-
-        const translated = await apiTranslateMany(itemsToTranslate, "as");
-        if (translated && translated.length === itemsToTranslate.length) {
-          let offset = 0;
-          if (hasDirection) {
-            if (qDirection) qDirection.textContent = translated[0] || question.direction.trim();
-            offset = 1;
-          }
-          qText.textContent = translated[offset] || question.q;
-          const optsTranslated = translated.slice(offset + 1);
-          optionsFieldset.replaceChildren();
-          buildOptions(optsTranslated);
-          prevBtn.disabled = index === 0;
-          nextBtn.disabled = index === pt.questions.length - 1;
-          updateMarkButton();
-          updateNavSummary();
-        }
-      } catch (err) {}
-    }
   }
 
   function selectOption(optionIndex) {
@@ -1423,9 +1399,13 @@
     const letters = ["A", "B", "C", "D"];
     const tasks = [];
 
-    questions.forEach(function (q, i) {
-      const correctIdx = Number(correctAnswers[String(i)]);
-      const userIdx = Object.prototype.hasOwnProperty.call(state.answers, i) ? Number(state.answers[i]) : null;
+questions.forEach(function (q, i) {
+  const correctIdx = Number(correctAnswers[String(i)]);
+  const userIdx = Object.prototype.hasOwnProperty.call(state.answers, i) ? Number(state.answers[i]) : null;
+
+  const useAs = (window.PK && window.PK.lang === "as");
+  const qTextVal = (useAs && q.qAs && String(q.qAs).trim()) ? q.qAs : q.q;
+  const optsArr = (useAs && Array.isArray(q.optionsAs) && q.optionsAs.length === q.options.length) ? q.optionsAs : q.options;
 
       const item = document.createElement("div");
       item.className = "review-item";
@@ -1450,22 +1430,26 @@
       head.appendChild(badge);
       item.appendChild(head);
 
-      if (q.direction && String(q.direction).trim()) {
+      const dirText = useAs && q.directionAs && String(q.directionAs).trim()
+        ? q.directionAs.trim()
+        : (q.direction && String(q.direction).trim() ? q.direction.trim() : "");
+
+      if (dirText) {
         const dirEl = document.createElement("div");
         dirEl.className = "q-direction";
-        dirEl.textContent = q.direction.trim();
+        dirEl.textContent = dirText;
         item.appendChild(dirEl);
       }
 
       const qText = document.createElement("div");
       qText.className = "review-q";
-      qText.textContent = q.q;
+      qText.textContent = qTextVal;
       item.appendChild(qText);
 
       const optsWrap = document.createElement("div");
       optsWrap.className = "review-options";
 
-      q.options.forEach(function (optText, oi) {
+      optsArr.forEach(function (optText, oi) {
         const opt = document.createElement("div");
         opt.className = "review-option";
         if (oi === correctIdx) opt.classList.add("is-correct");
@@ -1567,7 +1551,8 @@
 
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      const text = (data && data.explanation) || "";
+const useAs = (window.PK && window.PK.lang === "as");
+const text = (data && (useAs ? (data.explanationAs || data.explanation) : (data.explanation || data.explanationAs))) || "";
       if (text) {
         task.el.textContent = text;
         try { localStorage.setItem(cacheKey, text); } catch (e) {}
@@ -1677,26 +1662,45 @@
     });
   }
 
-  /* ---------- Language change ---------- */
+/* ---------- Language change ---------- */
   document.addEventListener("pk:langchange", async function () {
     if (!state.publicTest) return;
+
+    const useAs = (window.PK && window.PK.lang === "as");
+
+    const barTitle = (useAs && state.publicTest.titleAs && String(state.publicTest.titleAs).trim())
+      ? state.publicTest.titleAs
+      : (state.translatedTitle || state.publicTest.title);
+
+    if (examTitle) examTitle.textContent = barTitle;
+
     if (state.finished) {
-      if (state.publicTest.hideResult === true) {
-        return;
+      if (state.publicTest.hideResult === true) return;
+
+      if (state.reviewVisible) {
+        hideReview();
+        showReview();
+      } else {
+        await translateStartIfNeeded();
+        renderResult();
       }
-      if (state.reviewVisible) hideReview();
-      await translateStartIfNeeded();
-      renderResult();
       return;
     }
+
     if (state.started) {
-      examTitle.textContent = state.translatedTitle || state.publicTest.title;
       renderQuestion(false);
       renderPalette();
       updateMarkButton();
       updateNavSummary();
+
+      if (state.hintQIndex === state.index) {
+        if (hintContent && !hintContent.hidden) {
+          loadHint();
+        }
+      }
       return;
     }
+
     await translateStartIfNeeded();
     renderStart();
   });
