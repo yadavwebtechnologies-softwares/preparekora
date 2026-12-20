@@ -433,6 +433,9 @@
       premSubmitFailed: "Could not submit request.",
       premActiveBadge: "ACTIVE",
       premYouArePremium: "YOU ARE PREMIUM.",
+      dashSignInRequired: "Sign in required",
+      dashSignInRequiredSub: "Please sign in to view your dashboard.",
+      dashSignInBtn: "Sign in",
       dashQuestionPlural: "questions",
       premRequestSuccess: "Request submitted. Complete payment on WhatsApp."
     },
@@ -916,6 +919,9 @@
       premSubmitFailed: "অনুৰোধ জমা দিব পৰা নগ'ল।",
       premActiveBadge: "সক্ৰিয়",
       premYouArePremium: "আপুনি Premium.",
+      dashSignInRequired: "ছাইন ইন আৱশ্যক",
+      dashSignInRequiredSub: "আপোনাৰ ডেশ্বব'ৰ্ড চাবলৈ ছাইন ইন কৰক।",
+      dashSignInBtn: "ছাইন ইন",
       dashQuestionPlural: "প্ৰশ্ন",
       premRequestSuccess: "অনুৰোধ জমা দিয়া হ'ল। WhatsApp-ত পেমেণ্ট সম্পূৰ্ণ কৰক।"
     }
