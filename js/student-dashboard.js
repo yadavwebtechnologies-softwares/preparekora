@@ -1190,13 +1190,3 @@ html += '</div>';
   }
 
    })();
-
-  function T(key, vars) {
-    if (window.PK && typeof window.PK.t === "function") return window.PK.t(key, vars);
-    return key;
-  }
-
-  function PK_LOCALE() {
-    if (window.PK && typeof window.PK.locale === "function") return window.PK.locale();
-    return "en-IN";
-  }
