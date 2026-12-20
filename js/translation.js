@@ -431,6 +431,8 @@
       premEnterValidWhatsapp: "Enter a valid WhatsApp number (10-15 digits).",
       premPleaseSignIn: "Please sign in again.",
       premSubmitFailed: "Could not submit request.",
+      premActiveBadge: "ACTIVE",
+      premYouArePremium: "YOU ARE PREMIUM.",
       dashQuestionPlural: "questions",
       premRequestSuccess: "Request submitted. Complete payment on WhatsApp."
     },
@@ -912,6 +914,8 @@
       premEnterValidWhatsapp: "বৈধ WhatsApp নম্বৰ দিয়ক (১০–১৫ অংক)।",
       premPleaseSignIn: "অনুগ্ৰহ কৰি পুনৰ ছাইন ইন কৰক।",
       premSubmitFailed: "অনুৰোধ জমা দিব পৰা নগ'ল।",
+      premActiveBadge: "সক্ৰিয়",
+      premYouArePremium: "আপুনি Premium.",
       dashQuestionPlural: "প্ৰশ্ন",
       premRequestSuccess: "অনুৰোধ জমা দিয়া হ'ল। WhatsApp-ত পেমেণ্ট সম্পূৰ্ণ কৰক।"
     }
