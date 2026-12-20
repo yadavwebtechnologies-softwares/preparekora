@@ -1189,7 +1189,7 @@ html += '</div>';
     } catch (e) {}
   }
 
-   const DASH_CACHE_KEY = "pk_dash_cache_v1";
+   })();
 
   function T(key, vars) {
     if (window.PK && typeof window.PK.t === "function") return window.PK.t(key, vars);
