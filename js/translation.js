@@ -358,8 +358,10 @@
       dashBrowseEbooks: "Browse Ebooks",
       dashAccountDetails: "Account Details",
       dashWhatsAppOptional: "WhatsApp (optional)",
-      dashDob: "Date of Birth",
-      dashPinCode: "PIN Code",
+      // dashDob removed — DOB field removed from dashboard settings (worker strips DOB, dead field)
+      // dashDob: "Date of Birth",
+      // dashPinCode removed — PIN Code field removed from dashboard settings
+      // dashPinCode: "PIN Code",
       dashSaveChanges: "Save changes",
       dashSecurity: "Security",
       dashChangePassHint: "Changing your password sends a reset link to your email.",
@@ -845,8 +847,10 @@
       dashBrowseEbooks: "ইবুক চাওক",
       dashAccountDetails: "একাউণ্টৰ বিৱৰণ",
       dashWhatsAppOptional: "হোৱাটছএপ (ঐচ্ছিক)",
-      dashDob: "জন্ম তাৰিখ",
-      dashPinCode: "PIN ক'ড",
+      // dashDob removed — DOB field removed from dashboard settings
+      // dashDob: "জন্ম তাৰিখ",
+      // dashPinCode removed — PIN Code field removed from dashboard settings
+      // dashPinCode: "PIN ক'ড",
       dashSaveChanges: "পৰিৱৰ্তনসমূহ চেছ কৰক",
       dashSecurity: "সুৰক্ষা",
       dashChangePassHint: "পাছৱৰ্ড সলনি কৰিলে আপোনাৰ ইমেইললৈ এটা ৰিছেট লিংক পঠোৱা হয়।",
