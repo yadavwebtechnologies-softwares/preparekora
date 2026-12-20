@@ -38,16 +38,12 @@
 
   async function load() {
     try {
-      const s = await fetch(API + "/settings").then(r => r.json());
-      const c = s.customization || {};
-      if ($("custFontSize")) $("custFontSize").value = c.fontSize || "";
+      const s = await fetch(API + "/settings", { cache: "no-store" }).then(r => r.json());
+      const c = (s && s.customization) || {};
       if ($("custFontFamily")) $("custFontFamily").value = c.fontFamily || "";
+      if ($("custFontSize")) $("custFontSize").value = c.fontSize || "";
       if ($("custFontWeight")) $("custFontWeight").value = c.fontWeight || "";
-      if ($("custFontColor")) $("custFontColor").value = c.fontColor || "";
-      if ($("custHeadingFontSize")) $("custHeadingFontSize").value = c.headingFontSize || "";
-      if ($("custParagraphAlign")) $("custParagraphAlign").value = c.paragraphAlign || "";
-      if ($("custButtonBgColor")) $("custButtonBgColor").value = c.buttonBgColor || "";
-      if ($("custLinkColor")) $("custLinkColor").value = c.linkColor || "";
+      if ($("custFontBold")) $("custFontBold").value = c.fontBold || "";
     } catch (e) {}
   }
 
@@ -56,17 +52,14 @@
     const btn = $("custSaveBtn"); if (btn) btn.disabled = true;
     try {
       const customization = {
-        fontSize: ($("custFontSize")?.value || "").trim(),
         fontFamily: ($("custFontFamily")?.value || "").trim(),
+        fontSize: ($("custFontSize")?.value || "").trim(),
         fontWeight: ($("custFontWeight")?.value || "").trim(),
-        fontColor: ($("custFontColor")?.value || "").trim(),
-        headingFontSize: ($("custHeadingFontSize")?.value || "").trim(),
-        paragraphAlign: ($("custParagraphAlign")?.value || "").trim(),
-        buttonBgColor: ($("custButtonBgColor")?.value || "").trim(),
-        linkColor: ($("custLinkColor")?.value || "").trim()
+        fontBold: ($("custFontBold")?.value || "").trim()
       };
-      await api("/settings", { method: "PUT", body: JSON.stringify({ customization: customization }) });
-      toast("Customization saved", "success");
+      await api("/settings", { method: "PUT", body: JSON.stringify({ customization }) });
+      try { sessionStorage.removeItem("pk_customization_v2"); } catch (e) {}
+      toast("Typography saved", "success");
     } catch (e) {
       if (err) { err.textContent = e.message || "Save failed"; err.hidden = false; }
     } finally { if (btn) btn.disabled = false; }
