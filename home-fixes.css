@@ -1,6 +1,46 @@
 /* ═══════════════════════════════════════════════════════════
    Home Module — specific fixes
    Scope: #panelHome, #homeContentArea
+   ═══════════════════════════════════════════════════════════
+   PURPOSE:
+     Defensive !important overrides scoped to the Home admin panel
+     (#panelHome) and its content area (#homeContentArea). Base style.css
+     rules are correct in isolation but lose to specificity conflicts when
+     home content (orgs / subjects / exams / general) renders inside the
+     admin-layout grid with the sidebar.
+   
+   HANDOFF RULES THIS FILE DEPENDS ON (do not modify without re-testing):
+     • Rule 3  — !important on layout grid rules paired with mobile
+                 !important so mobile wins by source order.
+                 The @media(≤640px) block at the bottom pairs with base
+                 rules above.
+     • Rule 5  — width: 100% MUST exclude checkbox/radio where relevant.
+                 #homeContentArea input rule below currently applies
+                 width:100% only to .form-input (text-like) + textarea +
+                 select — no checkbox/radio in scope, so safe.
+   
+   DUPLICATE SELECTORS (Phase 4 consolidation target):
+     #homeContentArea .admin-test-list — base .admin-test-list in style.css
+     #homeContentArea .admin-test-card — base .admin-test-card in style.css
+     #homeContentArea .card — base .card in style.css
+     #panelHome .admin-tabs — base .admin-tabs in style.css / admin-module-layout.css
+     #homeContentArea .form-input — base .form-input in style.css
+     Phase 4 goal: fold these #homeContentArea-scoped overrides into style.css,
+     then delete this file. Do NOT delete before mobile regression testing.
+   
+   ⚠️ NOTE on max-width: 560px:
+     #homeContentArea .card has max-width: 560px (base). At ≤640px the
+     @media override sets max-width: 100% — so on mobile the card can
+     fill full width. Between 560px and 640px, max-width: 560px still
+     applies (card is left-aligned, not centered — no margin: auto here).
+   
+   TESTING:
+     After any change — hard refresh admin.html → Home tab, verify:
+       - Home content cards full-width (up to 560px max on desktop)
+       - Home sub-tabs scrollable horizontally, no wrap
+       - Card max-width 560px at desktop, 100% at ≤640px
+       - Admin header actions stack vertically at ≤640px, buttons full-width
+       - Form inputs full-width inside cards
    ═══════════════════════════════════════════════════════════ */
 
 #panelHome {
@@ -30,6 +70,7 @@
   word-break: normal !important;
 }
 
+/*-- RULE-5-REVIEW: .form-input + textarea + select only — no checkbox/radio in scope. Safe. --*/
 #homeContentArea .form-input,
 #homeContentArea textarea,
 #homeContentArea select {
@@ -57,6 +98,7 @@
   min-width: 0 !important;
 }
 
+/*-- HOME-MOBILE-PAIR: source-order later than base rules above → wins on ≤640px (Rule 3) --*/
 @media (max-width: 640px) {
   #homeContentArea .card {
     max-width: 100% !important;
