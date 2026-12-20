@@ -2,7 +2,6 @@
 
 (function () {
 
-  // Central version — must match worker PRIVACY_NOTICE_VERSION / TERMS_ACCEPTANCE_VERSION / ADULT_DECLARATION_VERSION
   const CONSENT_VERSION = "2026-11-29-v1";
 
   if (document.getElementById("loginScreen")) return;
@@ -84,18 +83,19 @@
                 '<input class="form-input" id="studentSignupWhatsApp" type="tel" autocomplete="tel" placeholder="10-digit number" maxlength="15" inputmode="numeric">' +
                 '<p class="form-hint">Only used if we need to contact you about test issues.</p>' +
               '</div>' +
-              '<div class="form-field">' +
-                '<label class="form-label" for="studentSignupDob">Date of birth</label>' +
-                '<input class="form-input" id="studentSignupDob" type="date">' +
-                '<p class="form-hint">You must be 18 or older to create an account.</p>' +
-              '</div>' +
               '<div class="form-field" id="studentSignupPrivacyNotice">' +
-                '<p class="form-label">Privacy notice / গোপনীয়তা জাননী</p>' +
-                '<p class="form-hint">' +
-                  'We collect your name and email; WhatsApp is optional. Firebase Authentication manages your password. We use account details to provide sign-in, tests, results, test history and support. We also process your test answers, scores and Premium/eBook request details when applicable. Your DOB is checked only to confirm you are 18+ and is not saved in your PrepareKora profile. Firebase/Google and Cloudflare may process data to operate the service. Authorised PrepareKora administrators may access relevant records. We do not use this information for advertising.' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+                  '<p class="form-label" style="margin:0;">Privacy notice</p>' +
+                  '<div style="display:inline-flex;border:1px solid #e7e7e7;border-radius:6px;overflow:hidden;">' +
+                    '<button type="button" class="privacy-lang-btn" data-privacy-lang="en" style="padding:4px 10px;font-size:11px;border:none;background:#171717;color:#ffffff;cursor:pointer;font-weight:500;">English</button>' +
+                    '<button type="button" class="privacy-lang-btn" data-privacy-lang="as" style="padding:4px 10px;font-size:11px;border:none;background:transparent;color:#737373;cursor:pointer;font-weight:500;border-left:1px solid #e7e7e7;">অসমীয়া</button>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="form-hint" data-privacy-text="en">' +
+                  'We collect your name and email; WhatsApp is optional. Firebase Authentication manages your password. We use account details to provide sign-in, tests, results, test history and support. We also process your test answers, scores and Premium/eBook request details when applicable. Firebase/Google and Cloudflare may process data to operate the service. Authorised PrepareKora administrators may access relevant records. We do not use this information for advertising.' +
                 '</p>' +
-                '<p class="form-hint" style="margin-top:8px;">' +
-                  'আমি আপোনাৰ নাম আৰু ইমেইল সংগ্ৰহ কৰোঁ; WhatsApp নম্বৰ ঐচ্ছিক। Firebase Authentication-এ আপোনাৰ পাছৱৰ্ড পৰিচালনা কৰে। ছাইন ইন, পৰীক্ষা, ফলাফল, পৰীক্ষাৰ ইতিহাস আৰু সহায় আগবঢ়াবলৈ একাউণ্টৰ তথ্য ব্যৱহাৰ কৰা হয়। আপোনাৰ পৰীক্ষাৰ উত্তৰ, নম্বৰ আৰু প্ৰযোজ্য ক্ষেত্ৰত Premium/eBook অনুৰোধৰ তথ্যও প্ৰক্ৰিয়াকৰণ কৰা হয়। আপোনাৰ জন্মতাৰিখ কেৱল ১৮+ বয়স নিশ্চিত কৰিবলৈ পৰীক্ষা কৰা হয় আৰু PrepareKora profile-ত সংৰক্ষণ কৰা নহয়। সেৱা চলাবলৈ Firebase/Google আৰু Cloudflare-এ তথ্য প্ৰক্ৰিয়াকৰণ কৰিব পাৰে। অনুমোদিত PrepareKora প্ৰশাসকে প্ৰাসংগিক তথ্য চাব পাৰে। এই তথ্য বিজ্ঞাপনৰ বাবে ব্যৱহাৰ কৰা নহয়।' +
+                '<p class="form-hint" data-privacy-text="as" hidden>' +
+                  'আমি আপোনাৰ নাম আৰু ইমেইল সংগ্ৰহ কৰোঁ; WhatsApp নম্বৰ ঐচ্ছিক। Firebase Authentication-এ আপোনাৰ পাছৱৰ্ড পৰিচালনা কৰে। ছাইন ইন, পৰীক্ষা, ফলাফল, পৰীক্ষাৰ ইতিহাস আৰু সহায় আগবঢ়াবলৈ একাউণ্টৰ তথ্য ব্যৱহাৰ কৰা হয়। আপোনাৰ পৰীক্ষাৰ উত্তৰ, নম্বৰ আৰু প্ৰযোজ্য ক্ষেত্ৰত Premium/eBook অনুৰোধৰ তথ্যও প্ৰক্ৰিয়াকৰণ কৰা হয়। সেৱা চলাবলৈ Firebase/Google আৰু Cloudflare-এ তথ্য প্ৰক্ৰিয়াকৰণ কৰিব পাৰে। অনুমোদিত PrepareKora প্ৰশাসকে প্ৰাসংগিক তথ্য চাব পাৰে। এই তথ্য বিজ্ঞাপনৰ বাবে ব্যৱহাৰ কৰা নহয়।' +
                 '</p>' +
               '</div>' +
               '<label style="display:flex;align-items:flex-start;gap:10px;margin:8px 0 10px;cursor:pointer;">' +
@@ -112,9 +112,18 @@
 
             '<form id="studentConsentForm" class="auth-form is-hidden" novalidate>' +
               '<div class="form-field" id="studentExistingPrivacyNotice">' +
-                '<p class="form-label">Privacy notice / গোপনীয়তা জাননী</p>' +
-                '<p class="form-hint">' +
-                  'We collect your name and email; WhatsApp is optional. Firebase Authentication manages your password. We use account details to provide sign-in, tests, results, test history and support. We also process your test answers, scores and Premium/eBook request details when applicable. Your DOB is checked only to confirm you are 18+ and is not saved in your PrepareKora profile. Firebase/Google and Cloudflare may process data to operate the service. Authorised PrepareKora administrators may access relevant records. We do not use this information for advertising.' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+                  '<p class="form-label" style="margin:0;">Privacy notice</p>' +
+                  '<div style="display:inline-flex;border:1px solid #e7e7e7;border-radius:6px;overflow:hidden;">' +
+                    '<button type="button" class="privacy-lang-btn" data-privacy-lang="en" style="padding:4px 10px;font-size:11px;border:none;background:#171717;color:#ffffff;cursor:pointer;font-weight:500;">English</button>' +
+                    '<button type="button" class="privacy-lang-btn" data-privacy-lang="as" style="padding:4px 10px;font-size:11px;border:none;background:transparent;color:#737373;cursor:pointer;font-weight:500;border-left:1px solid #e7e7e7;">অসমীয়া</button>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="form-hint" data-privacy-text="en">' +
+                  'We collect your name and email; WhatsApp is optional. Firebase Authentication manages your password. We use account details to provide sign-in, tests, results, test history and support. We also process your test answers, scores and Premium/eBook request details when applicable. Firebase/Google and Cloudflare may process data to operate the service. Authorised PrepareKora administrators may access relevant records. We do not use this information for advertising.' +
+                '</p>' +
+                '<p class="form-hint" data-privacy-text="as" hidden>' +
+                  'আমি আপোনাৰ নাম আৰু ইমেইল সংগ্ৰহ কৰোঁ; WhatsApp নম্বৰ ঐচ্ছিক। Firebase Authentication-এ আপোনাৰ পাছৱৰ্ড পৰিচালনা কৰে। ছাইন ইন, পৰীক্ষা, ফলাফল, পৰীক্ষাৰ ইতিহাস আৰু সহায় আগবঢ়াবলৈ একাউণ্টৰ তথ্য ব্যৱহাৰ কৰা হয়। আপোনাৰ পৰীক্ষাৰ উত্তৰ, নম্বৰ আৰু প্ৰযোজ্য ক্ষেত্ৰত Premium/eBook অনুৰোধৰ তথ্যও প্ৰক্ৰিয়াকৰণ কৰা হয়। সেৱা চলাবলৈ Firebase/Google আৰু Cloudflare-এ তথ্য প্ৰক্ৰিয়াকৰণ কৰিব পাৰে। অনুমোদিত PrepareKora প্ৰশাসকে প্ৰাসংগিক তথ্য চাব পাৰে। এই তথ্য বিজ্ঞাপনৰ বাবে ব্যৱহাৰ কৰা নহয়।' +
                 '</p>' +
               '</div>' +
               '<label style="display:flex;align-items:flex-start;gap:10px;margin:8px 0 10px;cursor:pointer;">' +
@@ -135,17 +144,38 @@
       '</div>';
 
     document.body.appendChild(overlay);
-
-    try {
-      const dobEl = document.getElementById("studentSignupDob");
-      if (dobEl) dobEl.max = new Date().toISOString().slice(0, 10);
-    } catch (e) {}
   }
 
   /* ---------- open / close ---------- */
 
   let currentMode = "signin";
   let modeTimeoutId = null;
+
+  function setPrivacyLang(container, lang) {
+    if (!container) return;
+    container.querySelectorAll(".privacy-lang-btn").forEach(function (b) {
+      const active = b.dataset.privacyLang === lang;
+      b.style.background = active ? "#171717" : "transparent";
+      b.style.color = active ? "#ffffff" : "#737373";
+    });
+    container.querySelectorAll("[data-privacy-text]").forEach(function (t) {
+      t.hidden = t.dataset.privacyText !== lang;
+    });
+  }
+
+  function wirePrivacyToggle(container) {
+    if (!container) return;
+    container.querySelectorAll(".privacy-lang-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        setPrivacyLang(container, b.dataset.privacyLang);
+      });
+    });
+  }
+
+  function resetPrivacyLang() {
+    setPrivacyLang(document.getElementById("studentSignupPrivacyNotice"), "en");
+    setPrivacyLang(document.getElementById("studentExistingPrivacyNotice"), "en");
+  }
 
   function resetConsentCheckboxes() {
     ["studentSignupTermsPrivacyConsent", "studentSignupAgeConsent",
@@ -176,6 +206,7 @@
     applyModeSync(mode || "signin");
     clearErrors();
     resetConsentCheckboxes();
+    resetPrivacyLang();
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
     setTimeout(function () {
@@ -195,7 +226,7 @@
     setLoading(false);
   }
 
-  /* ---------- mode switching (single, consent-aware) ---------- */
+  /* ---------- mode switching ---------- */
 
   function applyModeSync(mode) {
     mode = ["signin", "signup", "consent"].includes(mode) ? mode : "signin";
@@ -316,33 +347,6 @@
     el.hidden = false;
   }
 
-  /* ---------- age validation helper ---------- */
-
-  function validateAge18Plus(dob) {
-    if (!dob) return { ok: false, error: "Enter your date of birth" };
-    const parts = dob.split("-").map(Number);
-    const birthDate = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-    if (
-      !/^\d{4}-\d{2}-\d{2}$/.test(dob) ||
-      !Number.isFinite(birthDate.getTime()) ||
-      birthDate.getUTCFullYear() !== parts[0] ||
-      birthDate.getUTCMonth() !== parts[1] - 1 ||
-      birthDate.getUTCDate() !== parts[2]
-    ) return { ok: false, error: "Enter a valid date of birth" };
-
-    const today = new Date();
-    let age = today.getUTCFullYear() - birthDate.getUTCFullYear();
-    const monthDiff = today.getUTCMonth() - birthDate.getUTCMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && today.getUTCDate() < birthDate.getUTCDate())) age--;
-
-    if (birthDate.getTime() >= Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate())) {
-      return { ok: false, error: "Date of birth must be in the past" };
-    }
-    if (age < 18) return { ok: false, error: "You must be 18 or older to create an account" };
-    if (age > 100) return { ok: false, error: "Invalid date of birth" };
-    return { ok: true };
-  }
-
   /* ---------- handlers ---------- */
 
   function dismissAgeModal() {
@@ -363,32 +367,26 @@
     if (signupMode) {
       const nameEl = document.getElementById("studentSignupName");
       const waEl = document.getElementById("studentSignupWhatsApp");
-      const dobEl = document.getElementById("studentSignupDob");
       const termsPrivacyEl = document.getElementById("studentSignupTermsPrivacyConsent");
       const ageEl = document.getElementById("studentSignupAgeConsent");
 
       const name = nameEl.value.trim();
       const wa = waEl.value.replace(/[\s-]/g, "");
-      const dob = dobEl ? dobEl.value : "";
 
       if (name.length < 2) { showError("signup", "Please enter your name"); nameEl.focus(); return; }
       if (wa && !/^[0-9]{10,15}$/.test(wa)) { showError("signup", "Enter a valid WhatsApp number"); waEl.focus(); return; }
-      if (!dob) { showError("signup", "Enter your date of birth"); if (dobEl) dobEl.focus(); return; }
       if (!termsPrivacyEl || !termsPrivacyEl.checked) {
         showError("signup", "Please agree to the Terms & Conditions and confirm you have read the Privacy Policy");
         if (termsPrivacyEl) termsPrivacyEl.focus();
         return;
       }
       if (!ageEl || !ageEl.checked) {
-        showError("signup", "You must declare that you are 18 or older");
+        showError("signup", "You must confirm that you are 18 years of age or older");
         if (ageEl) ageEl.focus();
         return;
       }
 
-      const ageCheck = validateAge18Plus(dob);
-      if (!ageCheck.ok) { showError("signup", ageCheck.error); if (dobEl) dobEl.focus(); return; }
-
-      signupData = { name: name, whatsapp: wa, dob: dob };
+      signupData = { name: name, whatsapp: wa };
     }
 
     setLoading(true);
@@ -406,17 +404,15 @@
             .catch(function () {})
             .then(function () {
               setMode("signup");
-              showError("signup", "This is a new Google account. Please complete the form, agree to the Terms & Privacy Policy, complete the 18+ declaration, then continue with Google.");
+              showError("signup", "This is a new Google account. Please complete the form, agree to the Terms & Privacy Policy, confirm you are 18+, then continue with Google.");
             });
         }
 
         if (!signupMode) {
-          // Existing user — student-auth.js onAuthStateChanged will handle age/consent modals
           closeModal();
           return;
         }
 
-        // Signup mode — save age + consent
         return user.getIdToken().then(function (token) {
           function postJSON(path, payload, label) {
             return fetch("https://preparekora-api.yadavsubba2003.workers.dev/api" + path, {
@@ -432,7 +428,6 @@
           }
 
           return postJSON("/age/submit", {
-            dateOfBirth: signupData.dob,
             ageConsent: true,
             method: "self_declared"
           }, "Age declaration").then(function () {
@@ -448,7 +443,7 @@
           });
         }).then(function () {
           closeModal();
-          dismissAgeModal(); // race fix
+          dismissAgeModal();
           document.dispatchEvent(new CustomEvent("pk:age-verified"));
           document.dispatchEvent(new CustomEvent("pk:privacy-consent-saved"));
         });
@@ -502,7 +497,6 @@
     const emailEl = document.getElementById("studentSignupEmail");
     const passEl = document.getElementById("studentSignupPassword");
     const waEl = document.getElementById("studentSignupWhatsApp");
-    const dobEl = document.getElementById("studentSignupDob");
     const termsPrivacyEl = document.getElementById("studentSignupTermsPrivacyConsent");
     const ageEl = document.getElementById("studentSignupAgeConsent");
 
@@ -510,26 +504,21 @@
     const email = emailEl.value.trim();
     const password = passEl.value;
     const wa = waEl.value.replace(/[\s-]/g, "");
-    const dob = dobEl ? dobEl.value : "";
 
     if (name.length < 2) { showError("signup", "Please enter your name"); nameEl.focus(); return; }
     if (!email) { showError("signup", "Enter your email"); emailEl.focus(); return; }
     if (password.length < 6) { showError("signup", "Password must be at least 6 characters"); passEl.focus(); return; }
     if (wa.length > 0 && !/^[0-9]{10,15}$/.test(wa)) { showError("signup", "Enter a valid WhatsApp number"); waEl.focus(); return; }
-    if (!dob) { showError("signup", "Enter your date of birth"); if (dobEl) dobEl.focus(); return; }
     if (!termsPrivacyEl || !termsPrivacyEl.checked) {
       showError("signup", "Please agree to the Terms & Conditions and confirm you have read the Privacy Policy");
       if (termsPrivacyEl) termsPrivacyEl.focus();
       return;
     }
     if (!ageEl || !ageEl.checked) {
-      showError("signup", "You must declare that you are 18 or older");
+      showError("signup", "You must confirm that you are 18 years of age or older");
       if (ageEl) ageEl.focus();
       return;
     }
-
-    const ageCheck = validateAge18Plus(dob);
-    if (!ageCheck.ok) { showError("signup", ageCheck.error); if (dobEl) dobEl.focus(); return; }
 
     setLoading(true);
 
@@ -551,7 +540,6 @@
           }
 
           return postJSON("/age/submit", {
-            dateOfBirth: dob,
             ageConsent: true,
             method: "self_declared"
           }, "Age declaration").then(function () {
@@ -567,7 +555,7 @@
           });
         }).then(function () {
           closeModal();
-          dismissAgeModal(); // race fix
+          dismissAgeModal();
           document.dispatchEvent(new CustomEvent("pk:age-verified"));
           document.dispatchEvent(new CustomEvent("pk:privacy-consent-saved"));
         });
@@ -600,7 +588,7 @@
       return;
     }
     if (!ageEl || !ageEl.checked) {
-      showError("consent", "You must declare that you are 18 or older");
+      showError("consent", "You must confirm that you are 18 years of age or older");
       if (ageEl) ageEl.focus();
       return;
     }
@@ -617,6 +605,23 @@
       const profile = (window.PK_STUDENT && window.PK_STUDENT.profile) || {};
       const name = String(profile.name || user.displayName || (user.email ? user.email.split("@")[0] : "")).trim();
       const whatsapp = String(profile.whatsapp || "").trim();
+
+      // Ensure age declaration exists (for existing users without it)
+      const ageStatusRes = await fetch("https://preparekora-api.yadavsubba2003.workers.dev/api/age/status", {
+        headers: { Authorization: "Bearer " + token, Accept: "application/json" }
+      });
+      let ageVerified = false;
+      if (ageStatusRes.ok) {
+        const ageStatus = await ageStatusRes.json();
+        ageVerified = !!(ageStatus && ageStatus.verified === true);
+      }
+      if (!ageVerified) {
+        await fetch("https://preparekora-api.yadavsubba2003.workers.dev/api/age/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+          body: JSON.stringify({ ageConsent: true, method: "self_declared" })
+        });
+      }
 
       const response = await fetch(
         "https://preparekora-api.yadavsubba2003.workers.dev/api/students/me/privacy-consent",
@@ -721,6 +726,9 @@
       const el = document.getElementById(id);
       if (el) el.addEventListener("change", updateSubmitStates);
     });
+
+    wirePrivacyToggle(document.getElementById("studentSignupPrivacyNotice"));
+    wirePrivacyToggle(document.getElementById("studentExistingPrivacyNotice"));
 
     updateSubmitStates();
   }
