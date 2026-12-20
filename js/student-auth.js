@@ -244,8 +244,9 @@
     await PK_STUDENT.ready;
     const cred = await window.PK_FIREBASE.auth.createUserWithEmailAndPassword(email, password);
     try { await cred.user.updateProfile({ displayName: name }); } catch (e) {}
-    if (name && whatsapp) {
-      try { await saveProfileToServer({ name: name, whatsapp: whatsapp }); } catch (e) {}
+
+        if (name) {
+      try { await saveProfileToServer({ name: name, whatsapp: whatsapp || "" }); } catch (e) {}
     }
     return cred;
   };
@@ -696,6 +697,22 @@
         if (!res.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
         closeAgeModal();
         document.dispatchEvent(new CustomEvent("pk:age-verified"));
+
+        // Auto-check consent — open consent modal if still required
+        try {
+          const consentToken = await PK_STUDENT.getToken();
+          if (consentToken) {
+            const consentRes = await fetch(API_BASE + "/students/me/privacy-consent", {
+              headers: { Authorization: "Bearer " + consentToken, Accept: "application/json" }
+            });
+            if (consentRes.ok) {
+              const consentData = await consentRes.json();
+              if (consentData && consentData.consentRequired === true) {
+                document.dispatchEvent(new CustomEvent("pk:open-login-modal", { detail: { mode: "consent" } }));
+              }
+            }
+          }
+        } catch (e) {}
       } catch (err) {
         if (errEl) { errEl.textContent = err.message || "Verification failed"; errEl.hidden = false; }
       } finally {
