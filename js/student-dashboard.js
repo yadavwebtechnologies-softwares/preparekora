@@ -14,6 +14,16 @@
 
   const DASH_CACHE_KEY = "pk_dash_cache_v1";
 
+  function T(key, vars) {
+    if (window.PK && typeof window.PK.t === "function") return window.PK.t(key, vars);
+    return key;
+  }
+
+  function PK_LOCALE() {
+    if (window.PK && typeof window.PK.locale === "function") return window.PK.locale();
+    return "en-IN";
+  }
+
   function readDashCache() {
     try {
       const raw = sessionStorage.getItem(DASH_CACHE_KEY);
@@ -117,7 +127,7 @@
     const d = new Date(ts);
     if (isNaN(d.getTime())) return "—";
     const day = String(d.getDate()).padStart(2, "0");
-    const mon = d.toLocaleString("en-IN", { month: "short" });
+    const mon = d.toLocaleString(PK_LOCALE(), { month: "short" });
     return day + " " + mon + " " + d.getFullYear();
   }
 
@@ -125,7 +135,7 @@
     if (!ts) return "—";
     const d = new Date(ts);
     if (isNaN(d.getTime())) return "—";
-    const mon = d.toLocaleString("en-IN", { month: "short" });
+    const mon = d.toLocaleString(PK_LOCALE(), { month: "short" });
     return mon + " " + d.getDate();
   }
 
@@ -210,7 +220,7 @@
           isPrem = p && Number(p.expiresAt) > Date.now();
         }
       } catch (e) {}
-      dashPlanChip.textContent = isPrem ? "Premium" : "Free Account";
+      dashPlanChip.textContent = isPrem ? T("premiumHeading") : T("dashFreeAccount");
     }
     if (dashFieldName) dashFieldName.value = profile.name || "";
     if (dashFieldEmail) dashFieldEmail.value = email;
@@ -245,7 +255,7 @@
 
   async function renderRecommendedPractice() {
     if (!dashRecommended) return;
-    dashRecommended.innerHTML = '<div class="dash-rec-empty">Loading…</div>';
+    dashRecommended.innerHTML = '<div class="dash-rec-empty">' + T("loading") + '</div>';
 
     const allTests = await loadAllTestsForRecommendation();
     const attempted = (state.stats && Array.isArray(state.stats.attemptedTestIds))
@@ -262,7 +272,7 @@
     const picks = unattempted.slice(0, 2);
 
     if (picks.length === 0) {
-      dashRecommended.innerHTML = '<div class="dash-rec-empty">You\'ve attempted all available tests. Great work!</div>';
+      dashRecommended.innerHTML = '<div class="dash-rec-empty">' + T("dashAllTestsAttempted") + '</div>';
       return;
     }
 
@@ -287,7 +297,9 @@
     if (dashStatAvg) dashStatAvg.textContent = (d.avgPercent || 0) + "%";
     if (dashStatBest) dashStatBest.textContent = (d.bestPercent || 0) + "%";
     if (dashTrendSub) {
-      dashTrendSub.textContent = (d.totalTests || 0) + " test" + (d.totalTests === 1 ? "" : "s") + " · " + (d.totalQuestions || 0) + " questions";
+      const testsLabel = T("dashTestsUnit", { n: d.totalTests || 0 });
+      const qLabel = (d.totalQuestions || 0) + " " + T("dashQuestionPlural");
+      dashTrendSub.textContent = T("dashTrendSubLine", { tests: testsLabel, questions: qLabel });
     }
     renderTrend(d.scoreTrend || []);
     renderSubjects(d.subjects || []);
@@ -391,7 +403,7 @@
     if (!dashSubjects) return;
     dashSubjects.innerHTML = "";
     if (!subjects.length) {
-      dashSubjects.innerHTML = '<p class="muted-text" style="font-size: 13px;">Take a test to see your strengths and weaknesses here.</p>';
+      dashSubjects.innerHTML = '<p class="muted-text" style="font-size: 13px;">' + T("dashTakeTestHint") + '</p>';
       return;
     }
     subjects.forEach(function (s) {
@@ -399,7 +411,7 @@
       row.className = "dash-subject-row";
       row.innerHTML =
         '<span class="dash-subject-name">' + esc(s.testTitle) + '</span>' +
-        '<span class="dash-subject-count">' + s.count + ' test' + (s.count === 1 ? "" : "s") + '</span>' +
+        '<span class="dash-subject-count">' + T("dashSubjectCount", { n: s.count }) + '</span>' +
         '<span class="dash-subject-pct">' + s.avgPercent + '%</span>';
       dashSubjects.appendChild(row);
     });
@@ -409,7 +421,7 @@
     if (!dashRecent) return;
     dashRecent.innerHTML = "";
     if (!list.length) {
-      dashRecent.innerHTML = '<p class="muted-text" style="font-size: 13px;">No tests taken yet. Start with a free test on the homepage.</p>';
+      dashRecent.innerHTML = '<p class="muted-text" style="font-size: 13px;">' + T("dashNoTestsYet") + '</p>';
       return;
     }
     list.forEach(function (sub) {
@@ -418,7 +430,7 @@
       row.innerHTML =
         '<div class="dash-recent-main">' +
           '<div class="dash-recent-title">' + esc(sub.testTitle || "Untitled") + '</div>' +
-          '<div class="dash-recent-meta">' + esc(formatDate(sub.submittedAt)) + ' · ' + sub.correct + '/' + sub.total + ' correct</div>' +
+          '<div class="dash-recent-meta">' + esc(formatDate(sub.submittedAt)) + ' · ' + T("dashRecentMeta", { c: sub.correct, t: sub.total }) + '</div>' +
         '</div>' +
         '<span class="dash-recent-score">' + sub.percent + '%</span>';
       dashRecent.appendChild(row);
@@ -579,25 +591,23 @@
     const hasPass = userHasPassword();
     if (dashChangePasswordBtn) {
       if (hasPass) {
-        dashChangePasswordBtn.textContent = "Change password";
+        dashChangePasswordBtn.textContent = T("dashChangePassword");
         dashChangePasswordBtn.disabled = false;
       } else if (userHasGoogle()) {
-        dashChangePasswordBtn.textContent = "Signed in with Google";
+        dashChangePasswordBtn.textContent = T("dashGooglePasswordBtn");
         dashChangePasswordBtn.disabled = true;
-        dashChangePasswordBtn.title = "You sign in with Google — no password to change.";
+        dashChangePasswordBtn.title = T("dashGooglePasswordTitle");
       } else {
-        dashChangePasswordBtn.textContent = "Change password";
+        dashChangePasswordBtn.textContent = T("dashChangePassword");
         dashChangePasswordBtn.disabled = false;
       }
     }
     const dashDeletePasswordField = document.getElementById("dashDeletePasswordField");
     const dashDeleteInstructions = document.getElementById("dashDeleteInstructions");
     if (dashDeleteInstructions) {
-      if (hasPass) dashDeleteInstructions.textContent = "Enter your current password to confirm.";
-      else if (userHasGoogle()) dashDeleteInstructions.textContent = "You'll be asked to re-confirm with Google before deletion.";
-      else dashDeleteInstructions.textContent = "This cannot be undone.";
-    }
-    if (dashDeletePasswordField) dashDeletePasswordField.style.display = hasPass ? "" : "none";
+      if (hasPass) dashDeleteInstructions.textContent = T("dashDeleteAccountHint");
+      else if (userHasGoogle()) dashDeleteInstructions.textContent = T("dashGoogleDeleteHint");
+      else dashDeleteInstructions.textContent = T("dashDeleteCannotUndo");
   }
 
   const dashChangePassForm = document.getElementById("dashChangePassForm");
@@ -617,19 +627,20 @@
 
   function mapAuthError(err) {
     const code = (err && err.code) || "";
-    if (code === "auth/wrong-password" || code === "auth/invalid-credential" || code === "auth/invalid-login-credentials") return "Current password is incorrect";
-    if (code === "auth/weak-password") return "New password is too weak (min 6 characters)";
-    if (code === "auth/requires-recent-login") return "Please sign in again and retry";
-    if (code === "auth/too-many-requests") return "Too many attempts. Try again later.";
-    if (code === "auth/user-not-found") return "Account not found";
-    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return "Cancelled";
-    return (err && err.message) || "Something went wrong";
+    if (code === "auth/wrong-password" || code === "auth/invalid-credential" || code === "auth/invalid-login-credentials") return T("errCurrentPasswordIncorrect");
+    if (code === "auth/weak-password") return T("errWeakPassword");
+    if (code === "auth/requires-recent-login") return T("errReauthRequired");
+    if (code === "auth/too-many-requests") return T("errTooManyRequests");
+    if (code === "auth/user-not-found") return T("errAccountNotFound");
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return T("errCancelled");
+    return (err && err.message) || T("errGeneric");
   }
 
   if (dashChangePasswordBtn) {
     dashChangePasswordBtn.addEventListener("click", function () {
       if (!userHasPassword()) {
-        if (userHasGoogle()) toast("You sign in with Google — no password to change.", "error");
+        if (userHasGoogle()) toast(T("dashGooglePasswordTitle"), "error");
+        else toast(T("dashPasswordUnavailable"), "error");
         else toast("Password change is unavailable for this account.", "error");
         return;
       }
@@ -655,24 +666,24 @@
       const np = dashNewPass ? dashNewPass.value : "";
       const cp = dashConfirmPass ? dashConfirmPass.value : "";
 
-      if (!cur) return changePassError("Enter your current password");
-      if (np.length < 6) return changePassError("New password must be at least 6 characters");
-      if (np !== cp) return changePassError("New passwords do not match");
-      if (np === cur) return changePassError("New password must be different from current");
+      if (!cur) return changePassError(T("errEnterCurrentPassword"));
+      if (np.length < 6) return changePassError(T("errPasswordMinLength"));
+      if (np !== cp) return changePassError(T("errPasswordsMismatch"));
+      if (np === cur) return changePassError(T("errNewPasswordSameAsCurrent"));
 
       if (dashChangePassSubmit) dashChangePassSubmit.disabled = true;
 
       try {
         await window.PK_FIREBASE.ready;
         const user = currentFirebaseUser();
-        if (!user) throw new Error("Not signed in");
+        if (!user) throw new Error(T("errNotSignedIn"));
 
         const credential = window.firebase.auth.EmailAuthProvider.credential(user.email, cur);
         await user.reauthenticateWithCredential(credential);
         await user.updatePassword(np);
 
         closeOverlay("dashChangePassOverlay");
-        toast("Password changed successfully", "success");
+        toast(T("dashPasswordChanged"), "success");
       } catch (err) {
         changePassError(mapAuthError(err));
       } finally {
@@ -737,14 +748,14 @@
       const hasPass = userHasPassword();
       const password = dashDeletePassword ? dashDeletePassword.value : "";
 
-      if (hasPass && !password) return deleteError("Enter your current password");
+      if (hasPass && !password) return deleteError(T("errEnterCurrentPassword"));
 
       if (dashDeleteConfirm) dashDeleteConfirm.disabled = true;
 
       try {
         await window.PK_FIREBASE.ready;
         const user = currentFirebaseUser();
-        if (!user) throw new Error("Not signed in");
+        if (!user) throw new Error(T("errNotSignedIn"));
 
         if (hasPass) {
           const credential = window.firebase.auth.EmailAuthProvider.credential(user.email, password);
@@ -763,7 +774,7 @@
         if (!res.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
 
         closeOverlay("dashDeleteOverlay");
-        toast("Account deleted. Goodbye.", "success");
+        toast(T("dashAccountDeleted"), "success");
 
         setTimeout(function () {
           window.PK_STUDENT.logout().catch(function () {});
@@ -788,11 +799,11 @@
       const pincode = dashFieldPincode ? dashFieldPincode.value.trim() : "";
 
       if (name.length < 2) {
-        if (dashSettingsError) { dashSettingsError.textContent = "Name must be at least 2 characters"; dashSettingsError.hidden = false; }
+        if (dashSettingsError) { dashSettingsError.textContent = T("nameTooShort"); dashSettingsError.hidden = false; }
         return;
       }
       if (whatsapp.length > 0 && !/^[0-9]{10,15}$/.test(whatsapp)) {
-        if (dashSettingsError) { dashSettingsError.textContent = "Enter a valid WhatsApp number (10-15 digits)"; dashSettingsError.hidden = false; }
+        if (dashSettingsError) { dashSettingsError.textContent = T("errInvalidWhatsappFull"); dashSettingsError.hidden = false; }
         return;
       }
 
@@ -801,10 +812,10 @@
         const saved = await window.PK_STUDENT.saveProfile({ name, whatsapp, dob, pincode });
         state.profile = saved;
         renderProfile();
-        toast("Profile saved", "success");
+        toast(T("profileSaved"), "success");
       } catch (err) {
         if (dashSettingsError) {
-          dashSettingsError.textContent = err.message || "Failed to save";
+          dashSettingsError.textContent = err.message || T("errFailedToSave");
           dashSettingsError.hidden = false;
         }
       } finally {
@@ -852,9 +863,9 @@
     return d.getDate() + " " + d.toLocaleString("en-IN", { month: "short" }) + " " + d.getFullYear();
   }
   function premStatusBadge(status) {
-    if (status === "approved") return '<span class="user-status active">Approved</span>';
-    if (status === "rejected") return '<span class="user-status disabled">Rejected</span>';
-    return '<span class="user-status" style="color:#737373;border-color:#e7e7e7;background:#f7f7f7;">Pending</span>';
+    if (status === "approved") return '<span class="user-status active">' + T("premStatusApproved") + '</span>';
+    if (status === "rejected") return '<span class="user-status disabled">' + T("premStatusRejected") + '</span>';
+    return '<span class="user-status" style="color:#737373;border-color:#e7e7e7;background:#f7f7f7;">' + T("premStatusPending") + '</span>';
   }
 
   async function loadPremiumTab() {
@@ -863,9 +874,9 @@
     if (!token) return;
     const hdr = { Authorization: "Bearer " + token, Accept: "application/json" };
 
-    premSetStatus('<p class="muted-text">Loading…</p>');
-    premSetPlans('<p class="muted-text">Loading…</p>');
-    premSetRequests('<p class="muted-text">Loading…</p>');
+    premSetStatus('<p class="muted-text">' + T("loading") + '</p>');
+    premSetPlans('<p class="muted-text">' + T("loading") + '</p>');
+    premSetRequests('<p class="muted-text">' + T("loading") + '</p>');
 
     try {
       const [plansRes, premRes, reqRes, quotaRes, notifRes] = await Promise.all([
@@ -905,7 +916,7 @@
         }
       } catch (e) {}
     } catch (e) {
-      premSetStatus('<p class="muted-text">Could not load premium data. Refresh and retry.</p>');
+      premSetStatus('<p class="muted-text">' + T("premLoadFailed") + '</p>');
     }
   }
 
@@ -914,7 +925,7 @@
     if (!box) return;
     const q = premState.quota || {};
     if (q.premiumActive) {
-      box.innerHTML = '<p class="muted-text" style="margin: 0;">You have <strong>unlimited</strong> access to all tests.</p>';
+      box.innerHTML = '<p class="muted-text" style="margin: 0;">' + T("premQuotaUnlimited") + '</p>';
       return;
     }
     const quota = Number(q.quota) || 0;
@@ -922,11 +933,11 @@
     const remaining = Math.max(0, quota - used);
     const pct = quota > 0 ? Math.round((used / quota) * 100) : 100;
     box.innerHTML =
-      '<p class="muted-text" style="margin: 0 0 10px;"><strong>' + used + '</strong> of <strong>' + quota + '</strong> free tests used today</p>' +
+      '<p class="muted-text" style="margin: 0 0 10px;">' + T("premQuotaUsedOf", { used: used, quota: quota }) + '</p>' +
       '<div style="height: 6px; background: #e7e7e7; border-radius: 999px; overflow: hidden; margin-bottom: 8px;">' +
         '<div style="height: 100%; width: ' + pct + '%; background: #222222;"></div>' +
       '</div>' +
-      '<p class="muted-text" style="margin: 0; font-size: 12px;">' + (remaining > 0 ? (remaining + ' test' + (remaining === 1 ? "" : "s") + ' remaining — resets at midnight IST.') : 'Quota exhausted. Upgrade to Premium for unlimited access.') + '</p>';
+      '<p class="muted-text" style="margin: 0; font-size: 12px;">' + (remaining > 0 ? T("premQuotaRemaining", { n: remaining }) : T("premQuotaExhausted")) + '</p>';
   }
 
   function renderExpiryBanner() {
@@ -936,7 +947,7 @@
     const n = premState.notif || {};
     if (n.enabled && n.expiringSoon && n.message) {
       card.hidden = false;
-      text.innerHTML = '<strong>Heads up:</strong> ' + esc(n.message);
+      text.innerHTML = '<strong>' + T("premExpiringSoon") + ':</strong> ' + esc(n.message);
     } else {
       card.hidden = true;
       text.innerHTML = "";
@@ -947,17 +958,17 @@
     const p = premState.premium || {};
     if (p.active) {
       premSetStatus(
-        '<div class="chip plan" style="margin-bottom: 10px;">Premium Active</div>' +
-        '<p class="muted-text" style="margin: 0 0 6px;"><strong>' + esc(p.planLabel) + '</strong> · ' + p.remainingDays + ' day' + (p.remainingDays === 1 ? "" : "s") + ' left</p>' +
-        '<p class="muted-text" style="margin: 0;">Expires on ' + esc(premFmtDate(p.expiresAt)) + '</p>'
+        '<div class="chip plan" style="margin-bottom: 10px;">' + T("premiumActive") + '</div>' +
+        '<p class="muted-text" style="margin: 0 0 6px;"><strong>' + esc(p.planLabel) + '</strong> · ' + T("premDaysLeft", { n: p.remainingDays }) + '</p>' +
+        '<p class="muted-text" style="margin: 0;">' + T("premExpiresOn", { date: premFmtDate(p.expiresAt) }) + '</p>'
       );
     } else if (p.expiresAt && p.expiresAt > 0) {
       premSetStatus(
-        '<p class="muted-text" style="margin: 0 0 6px;">Your last plan expired on ' + esc(premFmtDate(p.expiresAt)) + '.</p>' +
-        '<p class="muted-text" style="margin: 0;">Choose a plan below to renew.</p>'
+        '<p class="muted-text" style="margin: 0 0 6px;">' + T("premLastPlanExpired", { date: premFmtDate(p.expiresAt) }) + '</p>' +
+        '<p class="muted-text" style="margin: 0;">' + T("premChoosePlanToRenew") + '</p>'
       );
     } else {
-      premSetStatus('<p class="muted-text" style="margin: 0;">You are on the free plan. Choose a plan below to unlock every mock test.</p>');
+      premSetStatus('<p class="muted-text" style="margin: 0;">' + T("premFreePlanHint") + '</p>');
     }
   }
 
@@ -965,7 +976,7 @@
     const plans = premState.plans || {};
     const keys = Object.keys(plans).filter(function (k) { return plans[k] && plans[k].active !== false && !plans[k].archived; });
     if (keys.length === 0) {
-      premSetPlans('<p class="muted-text">No plans available right now.</p>');
+      premSetPlans('<p class="muted-text">' + T("premNoPlans") + '</p>');
       return;
     }
     let html = '<div style="display:flex;flex-direction:column;gap:10px;">';
@@ -984,7 +995,7 @@ keys.forEach(function (key) {
     '<button type="button" class="guide-card" data-plan="' + esc(key) + '" style="text-align:left;cursor:pointer;border:1px solid #e7e7e7;border-radius:8px;padding:14px;background:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
       '<div style="flex:1;">' +
         '<div style="font-size:14px;font-weight:600;color:#171717;">' + esc(plan.label) + '</div>' +
-        '<div style="font-size:12px;color:#737373;margin-top:2px;">' + plan.days + ' days · Unlimited mock tests</div>' +
+        '<div style="font-size:12px;color:#737373;margin-top:2px;">' + T("premPlanDaysLine", { days: plan.days }) + '</div>' +
         featLine +
       '</div>' +
       priceHtml +
@@ -1021,7 +1032,7 @@ html += '</div>';
   function renderPremRequests() {
     const list = premState.requests || [];
     if (list.length === 0) {
-      premSetRequests('<p class="muted-text">No requests yet.</p>');
+      premSetRequests('<p class="muted-text">' + T("premNoRequests") + '</p>');
       return;
     }
     let html = '<div style="display:flex;flex-direction:column;gap:8px;">';
@@ -1032,8 +1043,8 @@ html += '</div>';
             '<div style="font-size:13px;font-weight:600;color:#171717;">' + esc(r.planLabel) + ' · ₹' + r.planPrice + '</div>' +
             premStatusBadge(r.status) +
           '</div>' +
-          '<div style="font-size:11px;color:#737373;">Submitted ' + esc(premFmtDate(r.submittedAt)) + '</div>' +
-          (r.status === "rejected" && r.rejectionReason ? '<div style="font-size:11px;color:#737373;margin-top:6px;">Reason: ' + esc(r.rejectionReason) + '</div>' : '') +
+          '<div style="font-size:11px;color:#737373;">' + T("premRequestSubmitted", { date: premFmtDate(r.submittedAt) }) + '</div>' +
+          (r.status === "rejected" && r.rejectionReason ? '<div style="font-size:11px;color:#737373;margin-top:6px;">' + T("premRejectionReason", { reason: esc(r.rejectionReason) }) + '</div>' : '') +
         '</div>';
     });
     html += '</div>';
@@ -1048,32 +1059,32 @@ html += '</div>';
     const chip = document.getElementById("dashPlanChip");
 
     if (p.active) {
-      if (title) title.textContent = "Premium active";
-      if (sub) sub.textContent = p.planLabel + " · " + p.remainingDays + " day" + (p.remainingDays === 1 ? "" : "s") + " left";
+      if (title) title.textContent = T("premBannerActive");
+      if (sub) sub.textContent = p.planLabel + " · " + T("premDaysLeft", { n: p.remainingDays });
       if (btn) { btn.style.display = "none"; }
-      if (chip) chip.textContent = "Premium";
+      if (chip) chip.textContent = T("premiumHeading");
     } else if (p.expiresAt && p.expiresAt > 0) {
-      if (title) title.textContent = "Premium expired";
-      if (sub) sub.textContent = "Your plan ended on " + premFmtDate(p.expiresAt) + ". Renew to regain access.";
-      if (btn) { btn.style.display = ""; btn.textContent = "Renew"; btn.setAttribute("data-action", "open-premium"); }
-      if (chip) chip.textContent = "Free Account";
+      if (title) title.textContent = T("premBannerExpired");
+      if (sub) sub.textContent = T("premBannerEndedOn", { date: premFmtDate(p.expiresAt) });
+      if (btn) { btn.style.display = ""; btn.textContent = T("premRenew"); btn.setAttribute("data-action", "open-premium"); }
+      if (chip) chip.textContent = T("dashFreeAccount");
     } else {
-      if (title) title.textContent = "No active plan";
-      if (sub) sub.textContent = "Unlock every test series with Premium.";
-      if (btn) { btn.style.display = ""; btn.textContent = "Get Premium"; btn.setAttribute("data-action", "open-premium"); }
-      if (chip) chip.textContent = "Free Account";
+      if (title) title.textContent = T("premBannerNoPlan");
+      if (sub) sub.textContent = T("dashUnlockEveryPremium");
+      if (btn) { btn.style.display = ""; btn.textContent = T("dashGetPremium"); btn.setAttribute("data-action", "open-premium"); }
+      if (chip) chip.textContent = T("dashFreeAccount");
     }
   }
 
   function submitPremiumOrder() {
     premSetError("");
-    if (!premState.selectedPlan) { premSetError("Choose a plan first."); return; }
+    if (!premState.selectedPlan) { premSetError(T("premChoosePlanFirst")); return; }
     const nameEl = document.getElementById("premFieldName");
     const waEl = document.getElementById("premFieldWhatsApp");
     const name = nameEl ? nameEl.value.trim() : "";
     const whatsapp = waEl ? waEl.value.replace(/[\s-]/g, "") : "";
-    if (name.length < 2) { premSetError("Enter your name (min 2 chars)."); return; }
-    if (!whatsapp || !/^[0-9]{10,15}$/.test(whatsapp)) { premSetError("Enter a valid WhatsApp number (10-15 digits)."); return; }
+    if (name.length < 2) { premSetError(T("premEnterNameMin")); return; }
+    if (!whatsapp || !/^[0-9]{10,15}$/.test(whatsapp)) { premSetError(T("premEnterValidWhatsapp")); return; }
 
     const plan = premState.selectedPlan.plan;
     const planKey = premState.selectedPlan.key;
@@ -1084,7 +1095,7 @@ html += '</div>';
     (async function () {
       try {
         const token = await window.PK_STUDENT.getToken();
-        if (!token) throw new Error("Please sign in again.");
+        if (!token) throw new Error(T("premPleaseSignIn"));
         const res = await fetch(API_BASE + "/premium/requests", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
@@ -1104,13 +1115,13 @@ html += '</div>';
         const url = "https://wa.me/" + premWhatsapp() + "?text=" + encodeURIComponent(msg);
         window.open(url, "_blank");
 
-        toast("Request submitted. Complete payment on WhatsApp.", "success");
+        toast(T("premRequestSuccess"), "success");
         const card = document.getElementById("premOrderCard");
         if (card) card.hidden = true;
         premState.selectedPlan = null;
         loadPremiumTab();
       } catch (err) {
-        premSetError(err.message || "Could not submit request.");
+        premSetError(err.message || T("premSubmitFailed"));
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -1176,14 +1187,14 @@ html += '</div>';
     } catch (e) {}
   }
 
-  document.addEventListener("pk:student-auth-changed", syncPremiumCache);
-  syncPremiumCache();
+   const DASH_CACHE_KEY = "pk_dash_cache_v1";
 
-  /* ========== END PREMIUM CACHE SYNC ========== */
+  function T(key, vars) {
+    if (window.PK && typeof window.PK.t === "function") return window.PK.t(key, vars);
+    return key;
+  }
 
-  const yearEl = document.getElementById("currentYear");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  loadAll(false);
-
-})();
+  function PK_LOCALE() {
+    if (window.PK && typeof window.PK.locale === "function") return window.PK.locale();
+    return "en-IN";
+  }
