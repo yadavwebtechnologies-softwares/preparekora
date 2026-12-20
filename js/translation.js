@@ -321,6 +321,7 @@
       premiumPlansFeatureHeading: "What's included", premiumPlansFeatureAvailableTests: "Access to available mock tests", premiumPlansFeatureUnlimitedDaily: "Unlimited mock tests every day", premiumPlansFeature7Days: "7 days of access", premiumPlansFeature21Days: "21 days of access", premiumPlansFeatureUnlimitedAttempts: "Unlimited test attempts", premiumPlansValidityLabel: "Plan validity", premiumPlansStarterValidity: "7 Days", premiumPlansStandardValidity: "21 Days", premiumPlansProValidity: "31 Days", premiumPlansClickHere: "Click here",
       premiumPlansBenefitsHeading: "Choose Your Preparation Access", premiumPlansBenefitDailyTitle: "Daily Mock Test Access", premiumPlansBenefitDailyText: "Starter and Standard plans include Unlimited mock tests every day.", premiumPlansBenefitUnlimitedTitle: "Unlimited Access with Pro", premiumPlansBenefitUnlimitedText: "Pro plan provides unlimited mock test access for 31 Days.", premiumPlansBenefitFlexibleTitle: "Flexible Preparation", premiumPlansBenefitFlexibleText: "Choose a plan duration that suits your exam preparation schedule.",
       premiumPlansPaymentHeading: "Simple and transparent pricing:", premiumPlansPaymentChoice: "Choose your preferred plan and make a single payment.", premiumPlansPaymentStarterStandard: "Starter and Standard plans provide Unlimited mock tests every day.", premiumPlansPaymentPro: "The Pro plan provides unlimited mock test access for 31 Days.",
+      
       // HOMEPAGE ABOUT SECTION + FOOTER — ENGLISH
       homeAboutLabel: "ABOUT THE PLATFORM",
       homeAboutHeading: "About PrepareKora.in",
@@ -329,7 +330,55 @@
       homeAboutP2: "The platform supports Assamese and English, helping students practise in a language they are comfortable with. Our aim is to make exam preparation straightforward and accessible.",
       homeAboutBottomLine: "Focused practice. Clear experience. Better preparation.",
       homeFooterTagline: "A focused space for exam preparation.",
-      homeFooterNavAria: "Footer navigation"
+      homeFooterNavAria: "Footer navigation",
+
+      // DASHBOARD — ENGLISH
+      dashSignInRequired: "Sign in required",
+      dashSignInRequiredSub: "Please sign in to view your dashboard.",
+      dashFreeAccount: "Free Account",
+      dashNoActivePlan: "No active plan",
+      dashUnlockEveryPremium: "Unlock every test series with Premium.",
+      dashGetPremium: "Get Premium",
+      dashTestsTaken: "Tests Taken",
+      dashAverageScore: "Average Score",
+      dashBestScore: "Best Score",
+      dashTabPerformance: "Performance",
+      dashTabPurchases: "Purchases",
+      dashScoreTrend: "Score Trend",
+      dashStrengthsWeaknesses: "Strengths & Weaknesses",
+      dashRecentTests: "Recent Tests",
+      dashRecommendedPractice: "Recommended Practice",
+      dashPremiumStatus: "Your Premium Status",
+      dashChoosePlanSub: "Unlock every mock test. One payment, unlimited attempts during your plan.",
+      dashLoadingPlans: "Loading plans…",
+      dashConfirmPay: "Confirm & Pay",
+      dashWhatsAppLabel: "WhatsApp",
+      dashPaymentHint: "Payment is handled via WhatsApp. Send UPI transfer to the number shown in WhatsApp, then share the UTR / screenshot. Admin will verify and activate your plan within a few hours.",
+      dashNoPurchases: "No purchases yet — ebooks, courses and payments will show up here.",
+      dashEbooksLabel: "Ebooks",
+      dashBrowseCatalogHint: "Browse our ebook catalog to add purchases here.",
+      dashBrowseEbooks: "Browse Ebooks",
+      dashAccountDetails: "Account Details",
+      dashWhatsAppOptional: "WhatsApp (optional)",
+      dashDob: "Date of Birth",
+      dashPinCode: "PIN Code",
+      dashSaveChanges: "Save changes",
+      dashSecurity: "Security",
+      dashChangePassHint: "Changing your password sends a reset link to your email.",
+      dashChangePassword: "Change password",
+      dashDangerZone: "Danger Zone",
+      dashDeleteAccountWarning: "Deleting your account removes your quiz history, performance stats, subscription access and affiliate data. It is scheduled with a 7-day grace period — log back in within 7 days to cancel.",
+      dashDeleteMyAccount: "Delete my account",
+      dashChangePassTitle: "Change Password",
+      dashChangePassSub: "Enter your current password, then choose a new one.",
+      dashCurrentPassword: "Current password",
+      dashNewPassword: "New password",
+      dashConfirmNewPassword: "Confirm new password",
+      dashUpdatePassword: "Update password",
+      dashDeleteAccountTitle: "Delete account?",
+      dashDeleteAccountSub: "This removes your account, profile, quiz history, and login activity. Cannot be undone.",
+      dashDeleteAccountHint: "Enter your current password to confirm.",
+      dashDeletePermanently: "Delete permanently"
     },
     as: {
       navAbout: "আমাৰ বিষয়ে", navFindUs: "আমাক বিচাৰক",
@@ -575,6 +624,7 @@
       tosContactOperator: "<strong>পৰিচালক:</strong> Yadav Subba",
       tosContactProject: "<strong>প্ৰকল্প / ব্যৱসায়ৰ নাম:</strong> PrepareKora · Yadav Web Technologies (বৰ্তমান অনিবন্ধিত ষ্টাৰ্টআপ/ব্যৱসায়ৰ নাম)।",
       tosS14P2: 'ব্যক্তিগত তথ্য-সম্পৰ্কীয় অনুৰোধ, সন্মতি প্ৰত্যাহাৰ বা অভিযোগৰ বাবে প্ৰযোজ্য যোগাযোগ পদ্ধতিৰ বিষয়ে <a href="privacy.html">গোপনীয়তা নীতি</a> চাওক।',
+      
       // DISCLAIMER PAGE — ASSAMESE
       disclaimerPageTitle: "অস্বীকৃতি — PrepareKora",
       disclaimerHeading: "অস্বীকৃতি",
@@ -621,6 +671,7 @@
       disclaimerContactEmail: '<strong>ইমেইল:</strong> <a href="mailto:yadavwebdeveloper@gmail.com">yadavwebdeveloper@gmail.com</a>',
       disclaimerContactPlatform: "<strong>মঞ্চ:</strong> PrepareKora · Yadav Web Technologies (বৰ্তমান Yadav Subba-ই পৰিচালনা কৰা এটা অনিবন্ধিত ব্যৱসায়/প্ৰকল্পৰ নাম)।",
       disclaimerS11Privacy: 'ব্যক্তিগত তথ্য, সন্মতি প্ৰত্যাহাৰ, একাউণ্ট মচি পেলোৱা বা গোপনীয়তা সম্পৰ্কীয় অভিযোগৰ অনুৰোধৰ বাবে <a href="privacy.html">গোপনীয়তা নীতি</a>-ও চাওক।',
+      
       // REFUND POLICY — ASSAMESE
       refundPageTitle: "ধন ঘূৰাই দিয়াৰ নীতি — PrepareKora",
       refundHeading: "ধন ঘূৰাই দিয়াৰ নীতি",
@@ -655,6 +706,7 @@
       refundContactWhatsApp: '<strong>WhatsApp / মোবাইল:</strong> <a href="https://wa.me/917896579939" target="_blank" rel="noopener">+91 7896579939</a>',
       refundS9OperatorNote: "PrepareKora হৈছে Yadav Subba-ই স্বতন্ত্ৰভাৱে পৰিচালনা কৰা এটা অনলাইন প্ৰকল্প। Yadav Web Technologies হৈছে পৰিচালকে ব্যৱহাৰ কৰা এটা অনিবন্ধিত প্ৰকল্পৰ নাম আৰু ই পৃথকভাৱে অন্তৰ্ভুক্ত কোনো কোম্পানী বা আইনী সত্তা নহয়।",
       refundS9ComplaintNote: "গ্ৰাহকৰ অভিযোগসমূহ স্বীকাৰ কৰা হ'ব আৰু প্ৰযোজ্য আইনে নিৰ্ধাৰণ কৰা সময়সীমাৰ ভিতৰত সমাধানৰ ব্যৱস্থা কৰা হ'ব। সংশ্লিষ্ট অনুৰোধ বা পেমেণ্ট চিনাক্ত কৰিব পৰাকৈ পৰ্যাপ্ত তথ্য প্ৰদান কৰক। সংবেদনশীল সুৰক্ষা-সম্পৰ্কীয় তথ্য পঠিয়াব নালাগে।",
+      
       // CONTACT PAGE — ASSAMESE
       contactPageTitle: "যোগাযোগ — PrepareKora",
       contactHeading: "আমাৰ সৈতে যোগাযোগ কৰক",
@@ -689,10 +741,12 @@
       premiumPlansFeatureHeading: "ইয়াত কি কি অন্তৰ্ভুক্ত আছে", premiumPlansFeatureAvailableTests: "উপলব্ধ মক টেষ্টসমূহৰ প্ৰৱেশাধিকাৰ", premiumPlansFeatureUnlimitedDaily: "প্ৰতিদিনে সীমাহীন মক টেষ্ট", premiumPlansFeature7Days: "৭ দিনৰ প্ৰৱেশাধিকাৰ", premiumPlansFeature21Days: "২১ দিনৰ প্ৰৱেশাধিকাৰ", premiumPlansFeatureUnlimitedAttempts: "সীমাহীন টেষ্ট প্ৰচেষ্টা", premiumPlansValidityLabel: "প্লেনৰ বৈধতা", premiumPlansStarterValidity: "৭ দিন", premiumPlansStandardValidity: "২১ দিন", premiumPlansProValidity: "৩১ দিন", premiumPlansClickHere: "ইয়াত ক্লিক কৰক",
       premiumPlansBenefitsHeading: "আপোনাৰ প্ৰস্তুতিৰ প্ৰৱেশাধিকাৰ বাছনি কৰক", premiumPlansBenefitDailyTitle: "দৈনিক মক টেষ্টৰ প্ৰৱেশাধিকাৰ", premiumPlansBenefitDailyText: "Starter আৰু Standard প্লেনত প্ৰতিদিনে সীমাহীন মক টেষ্টৰ সুবিধা অন্তৰ্ভুক্ত আছে।", premiumPlansBenefitUnlimitedTitle: "Pro-ৰ সৈতে সীমাহীন প্ৰৱেশাধিকাৰ", premiumPlansBenefitUnlimitedText: "Pro প্লেনে ৩১ দিনৰ বাবে সীমাহীন মক টেষ্টৰ প্ৰৱেশাধিকাৰ প্ৰদান কৰে।", premiumPlansBenefitFlexibleTitle: "নমনীয় প্ৰস্তুতি", premiumPlansBenefitFlexibleText: "আপোনাৰ পৰীক্ষাৰ প্ৰস্তুতিৰ সময়সূচীৰ সৈতে মিল থকা প্লেনৰ সময়সীমা বাছনি কৰক।",
       premiumPlansPaymentHeading: "সহজ আৰু স্বচ্ছ মূল্য নিৰ্ধাৰণ:", premiumPlansPaymentChoice: "আপোনাৰ পছন্দৰ প্লেনটো বাছনি কৰি এবাৰতে পেমেণ্ট কৰক।", premiumPlansPaymentStarterStandard: "Starter আৰু Standard প্লেনত প্ৰতিদিনে সীমাহীন মক টেষ্টৰ সুবিধা আছে।", premiumPlansPaymentPro: "Pro প্লেনে ৩১ দিনৰ বাবে সীমাহীন মক টেষ্টৰ প্ৰৱেশাধিকাৰ প্ৰদান কৰে।",
+      
       // EXISTING IMPORT, REVIEW, LOGIN AND PREMIUM UI — ASSAMESE
       importJson: "JSON আমদানি কৰক", importTitle: "JSON ৰ পৰা প্ৰশ্ন আমদানি কৰক", importHelp: "এটা প্ৰশ্ন তালিকা বা সম্পূৰ্ণ টেষ্ট অবজেক্ট পেষ্ট কৰক। আমদানিৰ আগতে প্ৰতিটো যাচাই কৰা হয়।", importFormatToggle: "JSON ৰূপ", importPasteLabel: "JSON", importConfirmBtn: "আমদানি কৰক", importEmpty: "প্ৰথমে JSON পেষ্ট কৰক।", importInvalid: "অবৈধ JSON — বানান পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।", importInvalidShape: "এটা প্ৰশ্ন তালিকা বা questions থকা টেষ্ট অবজেক্ট দিয়ক।", importNoQuestions: "JSON-ত কোনো প্ৰশ্ন পোৱা নগ'ল।", importSuccess: "{n} টা প্ৰশ্ন আমদানি কৰা হ'ল।", importRuleQ: "q — প্ৰয়োজনীয়, ইংৰাজী লিখনী", importRuleOptions: "options — ঠিক ৪টা ষ্ট্ৰিং", importRuleAnswer: "answer — ০ ৰ পৰা ৩ (A=0, B=1, C=2, D=3)", importRuleType: 'type — ঐচ্ছিক: "math" বা "reasoning"', importRuleLatex: "latex — ঐচ্ছিক, কেৱল math ৰ বাবে", importRuleImage: "imageBase64 — ঐচ্ছিক, data:image/... (সৰ্বোচ্চ ~500KB)",
       reviewAnswers: "উত্তৰসমূহ পৰ্যালোচনা কৰক", reviewHide: "পৰ্যালোচনা লুকুৱাওক", reviewCorrectAnswer: "শুদ্ধ উত্তৰ", reviewYourAnswer: "আপোনাৰ উত্তৰ", reviewExplanation: "ব্যাখ্যা", reviewExplanationLoading: "ব্যাখ্যা প্ৰস্তুত হৈ আছে…", reviewExplanationFailed: "ব্যাখ্যা উপলব্ধ নহয়।", prevPage: "পূৰ্বৱৰ্তী", nextPage: "পৰৱৰ্তী", pageOf: "পৃষ্ঠা {a} / {b}", showHint: "সূত্ৰ দেখুৱাওক", hintLoading: "সূত্ৰ প্ৰস্তুত হৈ আছে…", submittedEyebrow: "জমা দিয়া হৈছে", submittedTitle: "পৰীক্ষা জমা দিয়া হৈছে", submittedBody: "আপোনাৰ পৰীক্ষা জমা দিয়া হৈছে। অনুগ্ৰহ কৰি সংশ্লিষ্ট হোৱাটছএপ গোটত ফলাফলৰ বাবে অপেক্ষা কৰক।",
       navDashboard: "ডেশব'ৰ্ড", navPremium: "প্ৰিমিয়াম", loginWelcomeBack: "পুনৰ স্বাগতম", loginWelcomeSub: "পৰীক্ষা দিবলৈ আৰু আপোনাৰ অগ্ৰগতি অনুসৰণ কৰিবলৈ ছাইন ইন কৰক।", continueWithGoogle: "Google ৰ সৈতে আগবাঢ়ক", orDivider: "বা", tabSignIn: "ছাইন ইন", tabSignUp: "একাউণ্ট সৃষ্টি কৰক", createAccountTitle: "আপোনাৰ একাউণ্ট সৃষ্টি কৰক", createAccountSub: "চিৰদিনৰ বাবে বিনামূলীয়া। ক্ৰেডিট কাৰ্ডৰ প্ৰয়োজন নাই।", fullNameLabel: "সম্পূৰ্ণ নাম", emailLabel: "ইমেইল", passwordLabel: "পাছৱৰ্ড", forgotPassword: "পাছৱৰ্ড পাহৰিলে?", signupTermsAgree: "একাউণ্ট সৃষ্টি কৰি আপুনি আমাৰ", termsWord: "চৰ্তাৱলী", privacyWord: "গোপনীয়তা", whatsappRequiredHint: "আৱশ্যক — আমি কেৱল পৰীক্ষাৰ সমস্যাৰ বিষয়ে আপোনাৰ সৈতে যোগাযোগ কৰিম", whatsappInvalid: "বৈধ WhatsApp নম্বৰ দিয়ক", passwordShort: "পাছৱৰ্ড কমেও ৬টা আখৰৰ হ'ব লাগিব", nameRequired: "অনুগ্ৰহ কৰি আপোনাৰ নাম দিয়ক", signInRequired: "ছাইন ইন আৱশ্যক", signInToTake: "এই পৰীক্ষাত অংশ ল'বলৈ ছাইন ইন কৰক", freeTests: "বিনামূলীয়া পৰীক্ষাসমূহ", freeTest: "বিনামূলীয়া", completeProfileTitle: "আপোনাৰ প্ৰ'ফাইল সম্পূৰ্ণ কৰক", completeProfileSub: "আগবাঢ়িবলৈ কেৱল WhatsApp আৱশ্যক।", profileSaved: "প্ৰ'ফাইল সংৰক্ষণ কৰা হ'ল", signOutConfirmTitle: "ছাইন আউট কৰিবনে?", signOutConfirmSub: "আপুনি নিশ্চিতভাৱে ছাইন আউট কৰিব বিচাৰে নেকি?", signOutConfirmBtn: "ছাইন আউট", premiumHeading: "প্ৰিমিয়াম", premiumSub: "এটা সাশ্ৰয়ী প্লেনেৰে সকলো মক টেষ্ট আনলক কৰক।", premiumActive: "প্ৰিমিয়াম সক্ৰিয়", premiumInactive: "কোনো সক্ৰিয় প্লেন নাই", premiumChoosePlan: "প্লেন বাছনি কৰক", premiumPayCta: "WhatsApp-ত পেমেণ্ট কৰক", premiumMyRequests: "মোৰ অনুৰোধসমূহ", premiumRequiredTitle: "আপুনি বিনামূলীয়া ট্ৰায়েল ব্যৱহাৰ কৰি শেষ কৰিছে", premiumRequiredBody: "এই আৰু আন সকলো মক টেষ্টত সীমাহীন প্ৰৱেশাধিকাৰৰ বাবে Premium-লৈ আপগ্ৰেড কৰক।", premiumGoToPanel: "Premium-লৈ যাওক", ebooksHeading: "ইবুক আৰু গাইডবুক", ebooksSub: "আপোনাৰ পৰীক্ষাৰ প্ৰস্তুতি উন্নত কৰিবলৈ বাছনি কৰা গাইডসমূহ।", ebookBuy: "WhatsApp-ত কিনক", ebookView: "চাওক", premQuotaHeading: "দৈনিক পৰীক্ষাৰ কোটা", premQuotaUnlimited: "আপোনাৰ সকলো পৰীক্ষাত সীমাহীন প্ৰৱেশাধিকাৰ আছে।", premQuotaUsedOf: "আজি {used} / {quota} টা বিনামূলীয়া পৰীক্ষা ব্যৱহাৰ কৰা হৈছে", premQuotaRemaining: "{n} টা পৰীক্ষা বাকী — মাজনিশা IST-ত পুনৰ আৰম্ভ হ'ব।", premQuotaExhausted: "কোটা শেষ। সীমাহীন প্ৰৱেশাধিকাৰৰ বাবে Premium-লৈ আপগ্ৰেড কৰক।", premExpiringSoon: "সতৰ্কতা", premRenew: "নৱীকৰণ",
+      
       // HOMEPAGE ABOUT SECTION + FOOTER — ASSAMESE
       homeAboutLabel: "মঞ্চৰ বিষয়ে",
       homeAboutHeading: "PrepareKora.in-ৰ বিষয়ে",
@@ -701,7 +755,55 @@
       homeAboutP2: "এই প্লেটফৰ্মে অসমীয়া আৰু ইংৰাজী ভাষা সমৰ্থন কৰে, যাৰ ফলত ছাত্ৰ-ছাত্ৰীসকলে নিজৰ সুবিধাজনক ভাষাত অনুশীলন কৰিব পাৰে। পৰীক্ষাৰ প্ৰস্তুতি সহজ আৰু সকলোৰে বাবে সুলভ কৰি তোলাই আমাৰ লক্ষ্য।",
       homeAboutBottomLine: "লক্ষ্যভিত্তিক অনুশীলন। সহজ অভিজ্ঞতা। উন্নত প্ৰস্তুতি।",
       homeFooterTagline: "পৰীক্ষাৰ প্ৰস্তুতিৰ বাবে এক লক্ষ্যভিত্তিক স্থান।",
-      homeFooterNavAria: "ফুটাৰ নেভিগেচন"
+      homeFooterNavAria: "ফুটাৰ নেভিগেচন",
+
+      // DASHBOARD — ASSAMESE
+      dashSignInRequired: "ছাইন ইন আৱশ্যক",
+      dashSignInRequiredSub: "আপোনাৰ ডেশ্বব'ৰ্ড চাবলৈ ছাইন ইন কৰক।",
+      dashFreeAccount: "বিনামূলীয়া একাউণ্ট",
+      dashNoActivePlan: "কোনো সক্ৰিয় প্লেন নাই",
+      dashUnlockEveryPremium: "Premium-ৰ সৈতে প্ৰতিটো টেষ্ট ছিৰিজ আনলক কৰক।",
+      dashGetPremium: "Premium লাভ কৰক",
+      dashTestsTaken: "দিয়া পৰীক্ষা",
+      dashAverageScore: "গড় নম্বৰ",
+      dashBestScore: "শ্ৰেষ্ঠ নম্বৰ",
+      dashTabPerformance: "কাৰ্যক্ষমতা",
+      dashTabPurchases: "ক্ৰয়",
+      dashScoreTrend: "নম্বৰৰ প্ৰৱণতা",
+      dashStrengthsWeaknesses: "শক্তি আৰু দুৰ্বলতা",
+      dashRecentTests: "শেহতীয়া পৰীক্ষা",
+      dashRecommendedPractice: "পৰামৰ্শিত অনুশীলন",
+      dashPremiumStatus: "আপোনাৰ Premium অৱস্থা",
+      dashChoosePlanSub: "প্ৰতিটো মক টেষ্ট আনলক কৰক। এটা পেমেণ্ট, আপোনাৰ প্লেনৰ সময়ত অসীম চেষ্টা।",
+      dashLoadingPlans: "প্লেনসমূহ লোড হৈ আছে…",
+      dashConfirmPay: "নিশ্চিত কৰি পেমেণ্ট কৰক",
+      dashWhatsAppLabel: "হোৱাটছএপ",
+      dashPaymentHint: "পেমেণ্ট WhatsApp-ৰ জৰিয়তে কৰা হয়। WhatsApp-ত দেখুওৱা নম্বৰলৈ UPI ট্ৰেন্সফাৰ পঠিয়াওক, তাৰ পিছত UTR / স্ক্ৰীনশ্বট শ্বেয়াৰ কৰক। প্ৰশাসকে কেইঘণ্টামানৰ ভিতৰত পৰীক্ষা কৰি আপোনাৰ প্লেন সক্ৰিয় কৰিব।",
+      dashNoPurchases: "এতিয়ালৈকে কোনো ক্ৰয় নাই — ইবুক, পাঠ্যক্ৰম আৰু পেমেণ্ট ইয়াত দেখুৱা হ'ব।",
+      dashEbooksLabel: "ইবুক",
+      dashBrowseCatalogHint: "ক্ৰয় ইয়াত যোগ কৰিবলৈ আমাৰ ইবুক কেটালগ চাওক।",
+      dashBrowseEbooks: "ইবুক চাওক",
+      dashAccountDetails: "একাউণ্টৰ বিৱৰণ",
+      dashWhatsAppOptional: "হোৱাটছএপ (ঐচ্ছিক)",
+      dashDob: "জন্ম তাৰিখ",
+      dashPinCode: "PIN ক'ড",
+      dashSaveChanges: "পৰিৱৰ্তনসমূহ চেছ কৰক",
+      dashSecurity: "সুৰক্ষা",
+      dashChangePassHint: "পাছৱৰ্ড সলনি কৰিলে আপোনাৰ ইমেইললৈ এটা ৰিছেট লিংক পঠোৱা হয়।",
+      dashChangePassword: "পাছৱৰ্ড সলনি কৰক",
+      dashDangerZone: "বিপদ অঞ্চল",
+      dashDeleteAccountWarning: "একাউণ্ট মচি পেলালে আপোনাৰ কুইজৰ ইতিহাস, কাৰ্যক্ষমতাৰ পৰিসংখ্যা, চাবস্ক্ৰিপচনৰ প্ৰৱেশ আৰু এফিলিয়েট তথ্য আঁতৰোৱা হয়। ই ৭ দিনৰ অনুগ্ৰহ সময়সহ নিৰ্ধাৰিত হয় — বাতিল কৰিবলৈ ৭ দিনৰ ভিতৰত পুনৰ লগ ইন কৰক।",
+      dashDeleteMyAccount: "মোৰ একাউণ্ট মচক",
+      dashChangePassTitle: "পাছৱৰ্ড সলনি কৰক",
+      dashChangePassSub: "আপোনাৰ বৰ্তমানৰ পাছৱৰ্ড দিয়ক, তাৰ পিছত নতুন এটা বাছনি কৰক।",
+      dashCurrentPassword: "বৰ্তমানৰ পাছৱৰ্ড",
+      dashNewPassword: "নতুন পাছৱৰ্ড",
+      dashConfirmNewPassword: "নতুন পাছৱৰ্ড নিশ্চিত কৰক",
+      dashUpdatePassword: "পাছৱৰ্ড আপডেট কৰক",
+      dashDeleteAccountTitle: "একাউণ্ট মচিবনে?",
+      dashDeleteAccountSub: "ই আপোনাৰ একাউণ্ট, প্ৰ'ফাইল, কুইজৰ ইতিহাস আৰু লগইন কাৰ্যকলাপ আঁতৰায়। এই কাৰ্য অপৰিৱৰ্তনীয়।",
+      dashDeleteAccountHint: "নিশ্চিত কৰিবলৈ আপোনাৰ বৰ্তমানৰ পাছৱৰ্ড দিয়ক।",
+      dashDeletePermanently: "স্থায়ীভাৱে মচক"
     }
   };
 
