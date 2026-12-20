@@ -1301,6 +1301,51 @@ toast("Assamese font saved", "success");
       hintAsField.appendChild(hintAsLabel);
       hintAsField.appendChild(hintAsInput);
       block.appendChild(hintAsField);
+            // Explanation (EN)
+      const explanationField = document.createElement("div");
+      explanationField.className = "form-field";
+      explanationField.style.marginTop = "14px";
+
+      const explanationLabel = document.createElement("label");
+      explanationLabel.className = "form-label";
+      explanationLabel.textContent = "Explanation (English — optional)";
+
+      const explanationInput = document.createElement("textarea");
+      explanationInput.className = "form-textarea";
+      explanationInput.rows = 3;
+      explanationInput.maxLength = 3000;
+      explanationInput.value = question.explanation || "";
+      explanationInput.placeholder = "Enter the answer explanation";
+      explanationInput.addEventListener("input", function () {
+        question.explanation = explanationInput.value;
+      });
+
+      explanationField.appendChild(explanationLabel);
+      explanationField.appendChild(explanationInput);
+      block.appendChild(explanationField);
+
+      // Explanation (AS)
+      const explanationAsField = document.createElement("div");
+      explanationAsField.className = "form-field";
+      explanationAsField.style.marginTop = "10px";
+
+      const explanationAsLabel = document.createElement("label");
+      explanationAsLabel.className = "form-label";
+      explanationAsLabel.textContent = "Explanation (অসমীয়া — optional)";
+
+      const explanationAsInput = document.createElement("textarea");
+      explanationAsInput.className = "form-textarea";
+      explanationAsInput.rows = 3;
+      explanationAsInput.maxLength = 3000;
+      explanationAsInput.value = question.explanationAs || "";
+      explanationAsInput.placeholder = "অসমীয়াত উত্তৰৰ ব্যাখ্যা লিখক";
+      explanationAsInput.addEventListener("input", function () {
+        question.explanationAs = explanationAsInput.value;
+      });
+
+      explanationAsField.appendChild(explanationAsLabel);
+      explanationAsField.appendChild(explanationAsInput);
+      block.appendChild(explanationAsField);
 
       container.appendChild(block);
     });
