@@ -1,6 +1,46 @@
 /* ═══════════════════════════════════════════════════════════
    Ebook Module — specific fixes
    Loaded after admin-module-layout.css on admin.html
+   ═══════════════════════════════════════════════════════════
+   PURPOSE:
+     Defensive !important overrides scoped to the Ebook admin panel
+     (#panelEbooks) and its list / editor sub-panels. Base style.css
+     rules are correct in isolation but lose to specificity conflicts
+     when ebook content renders inside the admin-layout grid.
+   
+   HANDOFF RULES THIS FILE DEPENDS ON (do not modify without re-testing):
+     • Rule 3  — !important on layout grid rules paired with mobile
+                 !important so mobile wins by source order.
+                 #ebookEditPanel .editor-grid-2 base + @media(≤640px)
+                 both carry !important → mobile wins.
+     • Rule 5  — width: 100% MUST exclude checkbox/radio/file/submit/button.
+                 The #ebookEditPanel input rule below uses the exact
+                 :not(...) exclusion pattern.
+   
+   DUPLICATE SELECTORS (Phase 4 consolidation target):
+     #ebookListWrap .admin-test-card — also in style.css / admin-module-layout.css
+     #ebookEditPanel .card — same base .card rule as style.css
+     #ebookEditPanel .editor-grid-2 — base grid rule also in style.css
+     #ebookEditPanel .form-field — base form-field rule also in style.css
+     Phase 4 goal: fold these #ebookEditPanel-scoped overrides into style.css,
+     then delete this file. Do NOT delete before mobile regression testing.
+   
+   HOVER EFFECT (added):
+     • #ebookListWrap .admin-test-card:hover — subtle lift + shadow on
+       ebook cards in the admin list. Matches .test-card:hover pattern
+       from style.css (border-color accent + shadow-sm + translateY(-1px)).
+     • #ebookCoverPreview img:hover — subtle scale (1.02) on the cover
+       preview image in the ebook editor.
+     Both effects respect prefers-reduced-motion.
+   
+   TESTING:
+     After any change — hard refresh admin.html → Ebooks tab, verify:
+       - Ebook list cards full-width, no horizontal overflow
+       - Hover on ebook list card → border darkens + slight lift + shadow
+       - Ebook editor form inputs full-width (checkbox/radio excluded)
+       - Editor 2-col grid on desktop, 1-col at ≤640px
+       - Cover preview image max 180px wide; hover → subtle scale
+       - Prefers-reduced-motion → no transform/transition animations
    ═══════════════════════════════════════════════════════════ */
 
 #panelEbooks { width: 100% !important; min-width: 0 !important; }
@@ -12,6 +52,7 @@
 #ebookEditPanel .form-field { min-width: 0 !important; }
 
 /* FIX: width: 100% ONLY for text-like inputs — NOT checkbox/radio/file/submit/button */
+/*-- HANDOFF-RULE-5: exact :not() exclusion pattern required — do not simplify --*/
 #ebookEditPanel select,
 #ebookEditPanel textarea,
 #ebookEditPanel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]) {
@@ -23,3 +64,35 @@
 #ebookEditPanel .editor-grid-2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
 @media (max-width: 640px) { #ebookEditPanel .editor-grid-2 { grid-template-columns: 1fr !important; } }
 #ebookCoverPreview img { max-width: 180px !important; height: auto !important; }
+
+/* ─── Hover effects ─── */
+/*-- HOVER-ADDED: ebook list card hover — matches .test-card:hover pattern from style.css --*/
+#ebookListWrap .admin-test-card {
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+#ebookListWrap .admin-test-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+/*-- HOVER-ADDED: cover preview image — subtle scale on hover --*/
+#ebookCoverPreview img {
+  transition: transform .2s ease;
+  border-radius: var(--radius-sm);
+}
+#ebookCoverPreview img:hover {
+  transform: scale(1.02);
+}
+
+/*-- REDUCED-MOTION: respect user motion preference — disable hover transforms --*/
+@media (prefers-reduced-motion: reduce) {
+  #ebookListWrap .admin-test-card,
+  #ebookCoverPreview img {
+    transition: none !important;
+  }
+  #ebookListWrap .admin-test-card:hover,
+  #ebookCoverPreview img:hover {
+    transform: none !important;
+  }
+}
