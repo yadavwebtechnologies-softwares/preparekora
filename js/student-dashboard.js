@@ -85,10 +85,70 @@
   const dashDeleteAccountBtn = document.getElementById("dashDeleteAccountBtn");
 
   const state = { user: null, profile: null, stats: null };
+  const premState = { plans: null, premium: null, requests: [], selectedPlan: null, config: null, quota: null, notif: null };
 
   let loadingInProgress = false;
   let lastAuthUid = null;
   let hasRenderedOnce = false;
+
+  /* ========== PREMIUM CACHE HELPERS ========== */
+
+  function persistPremiumCache(p) {
+    try {
+      if (!p) {
+        localStorage.removeItem("pk_student_premium");
+        return;
+      }
+      const user = readCachedUser() || {};
+      localStorage.setItem("pk_student_premium", JSON.stringify({
+        uid: user.uid || "",
+        expiresAt: Number(p.expiresAt) || 0,
+        active: p.active === true,
+        planLabel: typeof p.planLabel === "string" ? p.planLabel : "",
+        planKey: typeof p.planKey === "string" ? p.planKey : "",
+        planPrice: Number(p.planPrice) || 0,
+        planDays: Number(p.planDays) || 0,
+        remainingDays: Number(p.remainingDays) || 0,
+        startedAt: Number(p.startedAt) || 0
+      }));
+    } catch (e) {}
+  }
+
+  function hydratePremiumFromCache() {
+    try {
+      const raw = localStorage.getItem("pk_student_premium");
+      if (!raw) return false;
+      const p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return false;
+
+      const user = readCachedUser() || {};
+      const currentUid = user.uid || "";
+      if (p.uid && currentUid && p.uid !== currentUid) {
+        try { localStorage.removeItem("pk_student_premium"); } catch (e) {}
+        return false;
+      }
+
+      const expiresAt = Number(p.expiresAt) || 0;
+      const isActive = p.active === true && (expiresAt === 0 || expiresAt > Date.now());
+      const remaining = isActive && expiresAt > 0
+        ? Math.max(0, Math.ceil((expiresAt - Date.now()) / 86400000))
+        : 0;
+
+      premState.premium = {
+        active: isActive,
+        expiresAt: expiresAt,
+        planLabel: typeof p.planLabel === "string" ? p.planLabel : "",
+        planKey: typeof p.planKey === "string" ? p.planKey : "",
+        planPrice: Number(p.planPrice) || 0,
+        planDays: Number(p.planDays) || 0,
+        remainingDays: remaining || Number(p.remainingDays) || 0,
+        startedAt: Number(p.startedAt) || 0
+      };
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ========== BASIC HELPERS ========== */
 
   function showSection(name) {
     Object.keys(sections).forEach(function (k) {
@@ -189,6 +249,8 @@
 
   if (dashEditBtn) dashEditBtn.addEventListener("click", function () { setTab("settings"); });
 
+  /* ========== PROFILE ========== */
+
   function renderProfile() {
     const user = state.user || {};
     const profile = state.profile || {};
@@ -211,23 +273,21 @@
     if (profile.whatsapp) lines.push(profile.whatsapp);
     if (profile.dob) lines.push(profile.dob);
     if (dashMeta) dashMeta.innerHTML = lines.map(esc).join(" · ");
+
     if (dashPlanChip) {
-      let isPrem = false;
-      try {
-        const raw = localStorage.getItem("pk_student_premium");
-        if (raw) {
-          const p = JSON.parse(raw);
-          isPrem = p && Number(p.expiresAt) > Date.now();
-        }
-      } catch (e) {}
+      const p = premState.premium || {};
+      const isPrem = p.active === true && (Number(p.expiresAt) || 0) > Date.now();
       dashPlanChip.textContent = isPrem ? T("premiumHeading") : T("dashFreeAccount");
     }
+
     if (dashFieldName) dashFieldName.value = profile.name || "";
     if (dashFieldEmail) dashFieldEmail.value = email;
     if (dashFieldWhatsApp) dashFieldWhatsApp.value = profile.whatsapp || "";
     if (dashFieldDob) dashFieldDob.value = profile.dob || "";
     if (dashFieldPincode) dashFieldPincode.value = profile.pincode || "";
   }
+
+  /* ========== RECOMMENDED PRACTICE ========== */
 
   async function loadAllTestsForRecommendation() {
     try {
@@ -290,6 +350,8 @@
 
     dashRecommended.appendChild(list);
   }
+
+  /* ========== STATS ========== */
 
   function renderStats() {
     const d = state.stats || {};
@@ -437,6 +499,8 @@
     });
   }
 
+  /* ========== DATA FETCH ========== */
+
   async function fetchAllData(token) {
     const [pr, dr] = await Promise.all([
       fetch(API_BASE + "/students/me", {
@@ -452,6 +516,8 @@
   async function loadAll(force) {
     if (loadingInProgress) return;
 
+    hydratePremiumFromCache();
+
     const cachedUser = readCachedUser();
     const cachedProfile = readCachedProfile();
     const cachedDash = readDashCache();
@@ -463,6 +529,7 @@
       showSection("main");
       renderProfile();
       renderStats();
+      syncPremiumBanner();
       updateProviderUI();
       hasRenderedOnce = true;
       lastAuthUid = cachedUser.uid || "unknown";
@@ -478,6 +545,7 @@
         } catch (e) {}
       }, 200);
     }
+
     try {
       await Promise.race([
         window.PK_STUDENT.ready,
@@ -493,13 +561,14 @@
 
     if (!loggedIn) {
       try { sessionStorage.removeItem(DASH_CACHE_KEY); } catch (e) {}
+      try { localStorage.removeItem("pk_student_premium"); } catch (e) {}
+      premState.premium = null;
       showSection("authRequired");
+      syncPremiumBanner();
       lastAuthUid = null;
       hasRenderedOnce = true;
       return;
     }
-
-    const sameUser = hasRenderedOnce && lastAuthUid === currentUid;
 
     loadingInProgress = true;
     try {
@@ -520,6 +589,7 @@
         showSection("main");
         renderProfile();
         updateProviderUI();
+        syncPremiumBanner();
       }
 
       const { profile, dashboard } = await fetchAllData(token);
@@ -539,25 +609,11 @@
       showSection("main");
       renderProfile();
       renderStats();
+      syncPremiumBanner();
       updateProviderUI();
 
       lastAuthUid = currentUid;
       hasRenderedOnce = true;
-
-      try {
-        const pres = await fetch(API_BASE + "/premium/me", {
-          headers: { Authorization: "Bearer " + token, Accept: "application/json" }
-        });
-        if (pres.ok) {
-          const pdata = await pres.json();
-          if (pdata && pdata.premium) {
-            localStorage.setItem("pk_student_premium", JSON.stringify({
-              expiresAt: pdata.premium.expiresAt || 0,
-              active: pdata.premium.active === true
-            }));
-          }
-        }
-      } catch (e) {}
     } finally {
       loadingInProgress = false;
     }
@@ -568,6 +624,8 @@
       document.dispatchEvent(new CustomEvent("pk:open-login-modal"));
     });
   }
+
+  /* ========== PROVIDER UI ========== */
 
   function currentFirebaseUser() {
     try { return window.PK_FIREBASE && window.PK_FIREBASE.auth ? window.PK_FIREBASE.auth.currentUser : null; }
@@ -610,6 +668,8 @@
     }
     if (dashDeletePasswordField) dashDeletePasswordField.style.display = hasPass ? "" : "none";
   }
+
+  /* ========== CHANGE PASSWORD ========== */
 
   const dashChangePassForm = document.getElementById("dashChangePassForm");
   const dashCurrentPass = document.getElementById("dashCurrentPass");
@@ -692,6 +752,8 @@
     });
   }
 
+  /* ========== LOGOUT ========== */
+
   const dashLogoutCancel = document.getElementById("dashLogoutCancel");
   const dashLogoutConfirm = document.getElementById("dashLogoutConfirm");
 
@@ -710,6 +772,8 @@
       window.location.href = "index.html";
     });
   }
+
+  /* ========== DELETE ACCOUNT ========== */
 
   const dashDeleteForm = document.getElementById("dashDeleteForm");
   const dashDeletePassword = document.getElementById("dashDeletePassword");
@@ -788,6 +852,8 @@
     });
   }
 
+  /* ========== SETTINGS ========== */
+
   if (dashSettingsForm) {
     dashSettingsForm.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -829,7 +895,6 @@
   /* ========== PREMIUM MODULE ========== */
 
   const PREM_WHATSAPP_FALLBACK = "917896579939";
-  const premState = { plans: null, premium: null, requests: [], selectedPlan: null, config: null, quota: null, notif: null };
 
   function premWhatsapp() {
     const c = premState.config || {};
@@ -868,56 +933,168 @@
     return '<span class="user-status" style="color:#737373;border-color:#e7e7e7;background:#f7f7f7;">' + T("premStatusPending") + '</span>';
   }
 
-  async function loadPremiumTab() {
-    if (!window.PK_STUDENT || !window.PK_STUDENT.isLoggedIn()) return;
+  /* ---- PREMIUM DATA FETCHING ---- */
+
+  async function fetchPremiumBundle() {
+    if (!window.PK_STUDENT || !window.PK_STUDENT.isLoggedIn()) return null;
     const token = await window.PK_STUDENT.getToken();
-    if (!token) return;
+    if (!token) return null;
     const hdr = { Authorization: "Bearer " + token, Accept: "application/json" };
 
-    premSetStatus('<p class="muted-text">' + T("loading") + '</p>');
-    premSetPlans('<p class="muted-text">' + T("loading") + '</p>');
-    premSetRequests('<p class="muted-text">' + T("loading") + '</p>');
+    const [plansRes, premRes, reqRes, quotaRes, notifRes] = await Promise.all([
+      fetch(API_BASE + "/premium/plans", { headers: { Accept: "application/json" } }).then(function (r) { return r.ok ? r.json() : { plans: {} }; }).catch(function () { return { plans: {} }; }),
+      fetch(API_BASE + "/premium/me", { headers: hdr }).then(function (r) { return r.ok ? r.json() : { premium: null }; }).catch(function () { return { premium: null }; }),
+      fetch(API_BASE + "/premium/requests", { headers: hdr }).then(function (r) { return r.ok ? r.json() : { requests: [] }; }).catch(function () { return { requests: [] }; }),
+      fetch(API_BASE + "/premium/daily-quota", { headers: hdr }).then(function (r) { return r.ok ? r.json() : { quota: 1, used: 0, remaining: 1 }; }).catch(function () { return { quota: 1, used: 0, remaining: 1 }; }),
+      fetch(API_BASE + "/premium/notifications", { headers: hdr }).then(function (r) { return r.ok ? r.json() : { enabled: false, expiringSoon: false }; }).catch(function () { return { enabled: false, expiringSoon: false }; })
+    ]);
 
-    try {
-      const [plansRes, premRes, reqRes, quotaRes, notifRes] = await Promise.all([
-        fetch(API_BASE + "/premium/plans", { headers: { Accept: "application/json" } }).then(function (r) { return r.ok ? r.json() : { plans: {} }; }).catch(function () { return { plans: {} }; }),
-        fetch(API_BASE + "/premium/me", { headers: hdr }).then(function (r) { return r.ok ? r.json() : { premium: null }; }).catch(function () { return { premium: null }; }),
-        fetch(API_BASE + "/premium/requests", { headers: hdr }).then(function (r) { return r.ok ? r.json() : { requests: [] }; }).catch(function () { return { requests: [] }; }),
-        fetch(API_BASE + "/premium/daily-quota", { headers: hdr }).then(function (r) { return r.ok ? r.json() : { quota: 1, used: 0, remaining: 1 }; }).catch(function () { return { quota: 1, used: 0, remaining: 1 }; }),
-        fetch(API_BASE + "/premium/notifications", { headers: hdr }).then(function (r) { return r.ok ? r.json() : { enabled: false, expiringSoon: false }; }).catch(function () { return { enabled: false, expiringSoon: false }; })
-      ]);
+    return {
+      plans: plansRes.plans || {},
+      config: plansRes.config || null,
+      premium: premRes.premium || null,
+      requests: Array.isArray(reqRes.requests) ? reqRes.requests : [],
+      quota: quotaRes,
+      notif: notifRes
+    };
+  }
 
-      premState.plans = plansRes.plans || {};
-      premState.config = plansRes.config || null;
-      premState.premium = premRes.premium || null;
-      premState.requests = Array.isArray(reqRes.requests) ? reqRes.requests : [];
-      premState.quota = quotaRes || null;
-      premState.notif = notifRes || null;
+  function applyPremiumBundle(data) {
+    if (!data) return;
+    premState.plans = data.plans;
+    premState.config = data.config;
+    premState.premium = data.premium;
+    premState.requests = data.requests;
+    premState.quota = data.quota;
+    premState.notif = data.notif;
 
+    persistPremiumCache(data.premium);
+    syncPremiumBanner();
+    renderProfile();
+
+    const premPanel = document.querySelector(".dash-panel[data-panel='premium']");
+    if (premPanel && premPanel.classList.contains("is-active")) {
       renderPremStatus();
       renderPremPlans();
       renderPremRequests();
-      syncPremiumBanner();
       renderDailyQuota();
       renderExpiryBanner();
+    }
 
-      try {
-        const p = premState.premium || {};
-        localStorage.setItem("pk_student_premium", JSON.stringify({
-          expiresAt: p.expiresAt || 0,
-          active: p.active === true
-        }));
-      } catch (e) {}
+    try {
+      if (window.PK_STUDENT && typeof window.PK_STUDENT.reapplyPremiumStyle === "function") {
+        window.PK_STUDENT.reapplyPremiumStyle();
+      }
+    } catch (e) {}
+  }
 
-      try {
-        if (window.PK_STUDENT && typeof window.PK_STUDENT.reapplyPremiumStyle === "function") {
-          window.PK_STUDENT.reapplyPremiumStyle();
-        }
-      } catch (e) {}
-    } catch (e) {
-      premSetStatus('<p class="muted-text">' + T("premLoadFailed") + '</p>');
+  /* ---- PREMIUM BANNER (SINGLE SOURCE OF TRUTH) ---- */
+
+  function syncPremiumBanner() {
+    const p = premState.premium || {};
+    const title = document.getElementById("dashPremiumTitle");
+    const sub = document.getElementById("dashPremiumSub");
+    const btn = document.getElementById("dashPremiumCtaBtn");
+    const chip = document.getElementById("dashPlanChip");
+    const content = document.querySelector(".dash-premium-content");
+
+    if (content) {
+      const oldBadge = content.querySelector(".prem-active-badge");
+      if (oldBadge) oldBadge.remove();
+    }
+
+    const expiresAt = Number(p.expiresAt) || 0;
+    const isActive = p.active === true && (expiresAt === 0 || expiresAt > Date.now());
+    const isExpired = !isActive && expiresAt > 0 && expiresAt <= Date.now();
+    const daysLeft = isActive && expiresAt > 0
+      ? Math.max(0, Math.ceil((expiresAt - Date.now()) / 86400000))
+      : Number(p.remainingDays) || 0;
+
+    if (isActive) {
+      const planLabel = p.planLabel || T("premiumHeading");
+      const activeBadge = T("premActiveBadge");
+      if (title) title.textContent = planLabel + " · " + activeBadge;
+      if (sub) sub.textContent = daysLeft > 0 ? T("premDaysLeft", { n: daysLeft }) : "";
+
+      if (content) {
+        const badge = document.createElement("div");
+        badge.className = "prem-active-badge";
+        badge.textContent = T("premYouArePremium");
+        badge.style.cssText = "font-weight:700;letter-spacing:0.05em;font-size:13px;text-transform:uppercase;color:inherit;white-space:nowrap;";
+        content.appendChild(badge);
+      }
+
+      if (btn) btn.style.display = "none";
+      if (chip) chip.textContent = T("premiumHeading");
+    } else if (isExpired) {
+      if (title) title.textContent = T("premBannerExpired");
+      if (sub) sub.textContent = T("premBannerEndedOn", { date: premFmtDate(expiresAt) });
+      if (btn) {
+        btn.style.display = "";
+        btn.disabled = false;
+        btn.classList.add("btn-primary");
+        btn.textContent = T("premRenew");
+        btn.setAttribute("data-action", "open-premium");
+      }
+      if (chip) chip.textContent = T("dashFreeAccount");
+    } else {
+      if (title) title.textContent = T("premBannerNoPlan");
+      if (sub) sub.textContent = T("dashUnlockEveryPremium");
+      if (btn) {
+        btn.style.display = "";
+        btn.disabled = false;
+        btn.classList.add("btn-primary");
+        btn.textContent = T("dashGetPremium");
+        btn.setAttribute("data-action", "open-premium");
+      }
+      if (chip) chip.textContent = T("dashFreeAccount");
     }
   }
+
+  /* ---- PREMIUM TAB ---- */
+
+  async function loadPremiumTab() {
+    if (!window.PK_STUDENT || !window.PK_STUDENT.isLoggedIn()) return;
+
+    const hasData = !!premState.premium || (premState.plans && Object.keys(premState.plans).length > 0);
+
+    if (!hasData) {
+      premSetStatus('<p class="muted-text">' + T("loading") + '</p>');
+      premSetPlans('<p class="muted-text">' + T("loading") + '</p>');
+      premSetRequests('<p class="muted-text">' + T("loading") + '</p>');
+    } else {
+      if (premState.premium) renderPremStatus();
+      if (premState.plans) renderPremPlans();
+      if (premState.requests) renderPremRequests();
+      if (premState.quota) renderDailyQuota();
+      if (premState.notif) renderExpiryBanner();
+    }
+
+    try {
+      const data = await fetchPremiumBundle();
+      if (data) applyPremiumBundle(data);
+    } catch (e) {
+      if (!hasData) {
+        premSetStatus('<p class="muted-text">' + T("premLoadFailed") + '</p>');
+      }
+    }
+  }
+
+  async function syncPremiumCache() {
+    try {
+      if (!window.PK_STUDENT || !window.PK_STUDENT.isLoggedIn()) {
+        try { localStorage.removeItem("pk_student_premium"); } catch (e) {}
+        premState.premium = null;
+        syncPremiumBanner();
+        renderProfile();
+        return;
+      }
+      const data = await fetchPremiumBundle();
+      if (data) applyPremiumBundle(data);
+    } catch (e) {}
+  }
+
+  /* ---- PREMIUM TAB RENDERERS ---- */
 
   function renderDailyQuota() {
     const box = document.getElementById("premQuotaBox");
@@ -1050,31 +1227,6 @@
     premSetRequests(html);
   }
 
-  function syncPremiumBanner() {
-    const p = premState.premium || {};
-    const title = document.getElementById("dashPremiumTitle");
-    const sub = document.getElementById("dashPremiumSub");
-    const btn = document.getElementById("dashPremiumCtaBtn");
-    const chip = document.getElementById("dashPlanChip");
-
-    if (p.active) {
-      if (title) title.textContent = T("premBannerActive");
-      if (sub) sub.textContent = p.planLabel + " · " + T("premDaysLeft", { n: p.remainingDays });
-      if (btn) { btn.style.display = "none"; }
-      if (chip) chip.textContent = T("premiumHeading");
-    } else if (p.expiresAt && p.expiresAt > 0) {
-      if (title) title.textContent = T("premBannerExpired");
-      if (sub) sub.textContent = T("premBannerEndedOn", { date: premFmtDate(p.expiresAt) });
-      if (btn) { btn.style.display = ""; btn.textContent = T("premRenew"); btn.setAttribute("data-action", "open-premium"); }
-      if (chip) chip.textContent = T("dashFreeAccount");
-    } else {
-      if (title) title.textContent = T("premBannerNoPlan");
-      if (sub) sub.textContent = T("dashUnlockEveryPremium");
-      if (btn) { btn.style.display = ""; btn.textContent = T("dashGetPremium"); btn.setAttribute("data-action", "open-premium"); }
-      if (chip) chip.textContent = T("dashFreeAccount");
-    }
-  }
-
   function submitPremiumOrder() {
     premSetError("");
     if (!premState.selectedPlan) { premSetError(T("premChoosePlanFirst")); return; }
@@ -1153,42 +1305,7 @@
 
   /* ========== END PREMIUM MODULE ========== */
 
-  /* ========== PREMIUM CACHE SYNC ========== */
-  async function syncPremiumCache() {
-    try {
-      if (!window.PK_STUDENT || !window.PK_STUDENT.isLoggedIn()) {
-        try { localStorage.removeItem("pk_student_premium"); } catch (e) {}
-        if (dashPlanChip) dashPlanChip.textContent = T("dashFreeAccount");
-        return;
-      }
-      const token = await window.PK_STUDENT.getToken();
-      if (!token) return;
-      const res = await fetch(API_BASE + "/premium/me", {
-        headers: { Authorization: "Bearer " + token, Accept: "application/json" }
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data && data.premium) {
-        localStorage.setItem("pk_student_premium", JSON.stringify({
-          expiresAt: data.premium.expiresAt || 0,
-          active: data.premium.active === true
-        }));
-        const isPrem = data.premium.active === true;
-        if (dashPlanChip) dashPlanChip.textContent = isPrem ? T("premiumHeading") : T("dashFreeAccount");
-
-        try {
-          if (window.PK_STUDENT && typeof window.PK_STUDENT.reapplyPremiumStyle === "function") {
-            window.PK_STUDENT.reapplyPremiumStyle();
-          }
-        } catch (e) {}
-      }
-    } catch (e) {}
-  }
-
   document.addEventListener("pk:student-auth-changed", syncPremiumCache);
-  syncPremiumCache();
-
-  /* ========== END PREMIUM CACHE SYNC ========== */
 
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -1196,7 +1313,6 @@
   document.addEventListener("pk:langchange", function () {
     if (hasRenderedOnce && state.user) {
       renderProfile();
-      // Sync renders only — skip renderRecommendedPractice() to avoid async re-fetch flicker
       const d = state.stats || {};
       if (dashStatTests) dashStatTests.textContent = String(d.totalTests || 0);
       if (dashStatAvg) dashStatAvg.textContent = (d.avgPercent || 0) + "%";
@@ -1211,16 +1327,18 @@
       renderRecent(d.recentSubmissions || []);
       updateProviderUI();
     }
-    if (premState.plans) {
+    syncPremiumBanner();
+    if (premState.plans && Object.keys(premState.plans).length > 0) {
       renderPremStatus();
       renderPremPlans();
       renderPremRequests();
-      syncPremiumBanner();
       renderDailyQuota();
       renderExpiryBanner();
     }
   });
 
+  // Initial render + silent background verify
   loadAll(false);
+  syncPremiumCache();
 
 })();
