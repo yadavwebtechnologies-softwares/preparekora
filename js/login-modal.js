@@ -4,7 +4,8 @@
 
   const CONSENT_VERSION = "2026-11-29-v1";
 
-  if (document.getElementById("loginScreen")) return;
+  // Dead guard removed — #loginScreen id no longer exists in any page
+  // if (document.getElementById("loginScreen")) return;
 
   let modalMounted = false;
   let modalReady = false;
