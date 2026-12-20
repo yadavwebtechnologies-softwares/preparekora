@@ -468,13 +468,12 @@
       lastAuthUid = cachedUser.uid || "unknown";
     }
 
-    // Show a lightweight skeleton immediately if not rendered yet — no white blank
     if (!hasRenderedOnce) {
       showSection("loading");
       setTimeout(function () {
         try {
           if (sections.loading && !sections.loading.hidden) {
-            sections.loading.innerHTML = '<div class="card" style="max-width:480px;margin:40px auto;text-align:center;"><p class="muted-text">Loading dashboard…</p></div>';
+            sections.loading.innerHTML = '<div class="card" style="max-width:480px;margin:40px auto;text-align:center;"><p class="muted-text">' + T("loading") + '</p></div>';
           }
         } catch (e) {}
       }, 200);
@@ -608,6 +607,8 @@
       if (hasPass) dashDeleteInstructions.textContent = T("dashDeleteAccountHint");
       else if (userHasGoogle()) dashDeleteInstructions.textContent = T("dashGoogleDeleteHint");
       else dashDeleteInstructions.textContent = T("dashDeleteCannotUndo");
+    }
+    if (dashDeletePasswordField) dashDeletePasswordField.style.display = hasPass ? "" : "none";
   }
 
   const dashChangePassForm = document.getElementById("dashChangePassForm");
@@ -639,11 +640,8 @@
   if (dashChangePasswordBtn) {
     dashChangePasswordBtn.addEventListener("click", function () {
       if (!userHasPassword()) {
-        if (userHasGoogle()) {
-          toast(T("dashGooglePasswordTitle"), "error");
-        } else {
-          toast(T("dashPasswordUnavailable"), "error");
-        }
+        if (userHasGoogle()) toast(T("dashGooglePasswordTitle"), "error");
+        else toast(T("dashPasswordUnavailable"), "error");
         return;
       }
       if (dashCurrentPass) dashCurrentPass.value = "";
@@ -862,7 +860,7 @@
     if (!ts) return "—";
     const d = new Date(ts);
     if (isNaN(d.getTime())) return "—";
-    return d.getDate() + " " + d.toLocaleString("en-IN", { month: "short" }) + " " + d.getFullYear();
+    return d.getDate() + " " + d.toLocaleString(PK_LOCALE(), { month: "short" }) + " " + d.getFullYear();
   }
   function premStatusBadge(status) {
     if (status === "approved") return '<span class="user-status active">' + T("premStatusApproved") + '</span>';
@@ -911,7 +909,6 @@
         }));
       } catch (e) {}
 
-      // Re-apply premium classes after status updates
       try {
         if (window.PK_STUDENT && typeof window.PK_STUDENT.reapplyPremiumStyle === "function") {
           window.PK_STUDENT.reapplyPremiumStyle();
@@ -982,29 +979,29 @@
       return;
     }
     let html = '<div style="display:flex;flex-direction:column;gap:10px;">';
-keys.forEach(function (key) {
-  const plan = plans[key];
+    keys.forEach(function (key) {
+      const plan = plans[key];
 
-  const featLine = Array.isArray(plan.features) && plan.features.length > 0
-    ? '<div style="font-size:11px;color:#737373;margin-top:4px;">' + plan.features.map(function (f) { return '• ' + esc(f); }).join(' ') + '</div>'
-    : '';
+      const featLine = Array.isArray(plan.features) && plan.features.length > 0
+        ? '<div style="font-size:11px;color:#737373;margin-top:4px;">' + plan.features.map(function (f) { return '• ' + esc(f); }).join(' ') + '</div>'
+        : '';
 
-  const priceHtml = plan.originalPrice && plan.originalPrice > plan.price
-    ? '<div style="text-align:right;"><div style="font-size:11px;color:#737373;text-decoration:line-through;">₹' + plan.originalPrice + '</div><div style="font-size:18px;font-weight:700;color:#171717;font-variant-numeric:tabular-nums;">₹' + plan.price + '</div></div>'
-    : '<div style="font-size:18px;font-weight:700;color:#171717;font-variant-numeric:tabular-nums;">₹' + plan.price + '</div>';
+      const priceHtml = plan.originalPrice && plan.originalPrice > plan.price
+        ? '<div style="text-align:right;"><div style="font-size:11px;color:#737373;text-decoration:line-through;">₹' + plan.originalPrice + '</div><div style="font-size:18px;font-weight:700;color:#171717;font-variant-numeric:tabular-nums;">₹' + plan.price + '</div></div>'
+        : '<div style="font-size:18px;font-weight:700;color:#171717;font-variant-numeric:tabular-nums;">₹' + plan.price + '</div>';
 
-  html +=
-    '<button type="button" class="guide-card" data-plan="' + esc(key) + '" style="text-align:left;cursor:pointer;border:1px solid #e7e7e7;border-radius:8px;padding:14px;background:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
-      '<div style="flex:1;">' +
-        '<div style="font-size:14px;font-weight:600;color:#171717;">' + esc(plan.label) + '</div>' +
-        '<div style="font-size:12px;color:#737373;margin-top:2px;">' + T("premPlanDaysLine", { days: plan.days }) + '</div>' +
-        featLine +
-      '</div>' +
-      priceHtml +
-    '</button>';
-});
+      html +=
+        '<button type="button" class="guide-card" data-plan="' + esc(key) + '" style="text-align:left;cursor:pointer;border:1px solid #e7e7e7;border-radius:8px;padding:14px;background:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
+          '<div style="flex:1;">' +
+            '<div style="font-size:14px;font-weight:600;color:#171717;">' + esc(plan.label) + '</div>' +
+            '<div style="font-size:12px;color:#737373;margin-top:2px;">' + T("premPlanDaysLine", { days: plan.days }) + '</div>' +
+            featLine +
+          '</div>' +
+          priceHtml +
+        '</button>';
+    });
 
-html += '</div>';
+    html += '</div>';
     premSetPlans(html);
 
     document.querySelectorAll("#premPlansBox [data-plan]").forEach(function (btn) {
@@ -1018,7 +1015,7 @@ html += '</div>';
     premState.selectedPlan = { key: key, plan: plan };
     const card = document.getElementById("premOrderCard");
     const label = document.getElementById("premSelectedLabel");
-    if (label) label.textContent = plan.label + " — ₹" + plan.price + " for " + plan.days + " days";
+    if (label) label.textContent = plan.label + " — ₹" + plan.price + " · " + T("premPlanDaysLine", { days: plan.days });
     if (card) card.hidden = false;
 
     const nameEl = document.getElementById("premFieldName");
@@ -1161,7 +1158,7 @@ html += '</div>';
     try {
       if (!window.PK_STUDENT || !window.PK_STUDENT.isLoggedIn()) {
         try { localStorage.removeItem("pk_student_premium"); } catch (e) {}
-        if (dashPlanChip) dashPlanChip.textContent = "Free Account";
+        if (dashPlanChip) dashPlanChip.textContent = T("dashFreeAccount");
         return;
       }
       const token = await window.PK_STUDENT.getToken();
@@ -1177,9 +1174,8 @@ html += '</div>';
           active: data.premium.active === true
         }));
         const isPrem = data.premium.active === true;
-        if (dashPlanChip) dashPlanChip.textContent = isPrem ? "Premium" : "Free Account";
+        if (dashPlanChip) dashPlanChip.textContent = isPrem ? T("premiumHeading") : T("dashFreeAccount");
 
-        // Re-sync premium visual classes everywhere
         try {
           if (window.PK_STUDENT && typeof window.PK_STUDENT.reapplyPremiumStyle === "function") {
             window.PK_STUDENT.reapplyPremiumStyle();
@@ -1189,4 +1185,42 @@ html += '</div>';
     } catch (e) {}
   }
 
-   })();
+  document.addEventListener("pk:student-auth-changed", syncPremiumCache);
+  syncPremiumCache();
+
+  /* ========== END PREMIUM CACHE SYNC ========== */
+
+  const yearEl = document.getElementById("currentYear");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  document.addEventListener("pk:langchange", function () {
+    if (hasRenderedOnce && state.user) {
+      renderProfile();
+      // Sync renders only — skip renderRecommendedPractice() to avoid async re-fetch flicker
+      const d = state.stats || {};
+      if (dashStatTests) dashStatTests.textContent = String(d.totalTests || 0);
+      if (dashStatAvg) dashStatAvg.textContent = (d.avgPercent || 0) + "%";
+      if (dashStatBest) dashStatBest.textContent = (d.bestPercent || 0) + "%";
+      if (dashTrendSub) {
+        const testsLabel = T("dashTestsUnit", { n: d.totalTests || 0 });
+        const qLabel = (d.totalQuestions || 0) + " " + T("dashQuestionPlural");
+        dashTrendSub.textContent = T("dashTrendSubLine", { tests: testsLabel, questions: qLabel });
+      }
+      renderTrend(d.scoreTrend || []);
+      renderSubjects(d.subjects || []);
+      renderRecent(d.recentSubmissions || []);
+      updateProviderUI();
+    }
+    if (premState.plans) {
+      renderPremStatus();
+      renderPremPlans();
+      renderPremRequests();
+      syncPremiumBanner();
+      renderDailyQuota();
+      renderExpiryBanner();
+    }
+  });
+
+  loadAll(false);
+
+})();
