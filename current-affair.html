@@ -7,58 +7,6 @@
   <meta name="description" content="PrepareKora — Current Affairs detail.">
   <title>Current Affairs — PrepareKora.in</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Current Affairs language transition — no horizontal slide */
-    #caContent .ca-detail-header,
-    #caContent .ca-swipe-wrap {
-      opacity: 1;
-      transition: opacity 100ms cubic-bezier(.22, .61, .36, 1);
-      will-change: opacity;
-    }
-
-    #caContent.ca-is-fading .ca-detail-header,
-    #caContent.ca-is-fading .ca-swipe-wrap {
-      opacity: 0;
-    }
-
-    #caSwipeWrap {
-      width: 100%;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    #caSlides {
-      display: block !important;
-      width: 100%;
-      min-width: 0;
-      transform: none !important;
-      transition: none !important;
-    }
-
-    #caSlides .ca-slide {
-      display: none !important;
-      width: 100%;
-      min-width: 0 !important;
-      flex: none !important;
-    }
-
-    #caSlides .ca-slide.is-active {
-      display: block !important;
-    }
-
-    #caSlides .ca-body {
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      word-break: normal;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #caContent .ca-detail-header,
-      #caContent .ca-swipe-wrap {
-        transition: none !important;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -91,8 +39,9 @@
   </div>
 </header>
 
-<main class="page-container">
-  <div style="margin-bottom:20px;">
+<main class="page-container" style="max-width:820px;">
+
+  <div style="margin-bottom:24px;">
     <a href="index.html" style="color:var(--muted);font-size:13px;text-decoration:none;">← Back to Home</a>
   </div>
 
@@ -102,41 +51,31 @@
   </section>
 
   <section id="caNotFound" hidden>
-    <div class="card start-card" style="text-align:center;">
-      <h1>Current Affair not found</h1>
+    <div class="card" style="text-align:center;padding:40px 20px;">
+      <h1 style="font-size:22px;font-weight:800;margin-bottom:10px;">Current Affair not found</h1>
       <p class="muted-text" style="margin-bottom:20px;">This entry does not exist or was removed.</p>
       <a class="btn btn-primary" href="index.html">Back to home</a>
     </div>
   </section>
 
   <section id="caContent" hidden>
-    <div class="ca-detail-header">
-      <div class="ca-detail-cat" id="caCategory" style="display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:12px;">Current Affairs</div>
-      <h1 class="ca-detail-title" id="caTitle" style="font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:0 0 16px;">—</h1>
-    </div>
+    <article>
+      <div style="display:inline-block;padding:5px 12px;border:1px solid var(--border);border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:18px;" id="caCategory">Current Affairs</div>
 
-    <div class="ca-lang-tabs" role="tablist" aria-label="Language switch" style="display:flex;gap:4px;margin-bottom:20px;padding:4px;border:1px solid var(--border);border-radius:10px;background:var(--surface);width:fit-content;">
-      <button class="ca-lang-tab is-active" type="button" data-ca-lang="en" role="tab" aria-selected="true" style="padding:9px 16px;border:0;border-radius:6px;background:#fff;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;">English</button>
-      <button class="ca-lang-tab" type="button" data-ca-lang="as" role="tab" aria-selected="false" style="padding:9px 16px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;">অসমীয়া</button>
-    </div>
+      <h1 id="caTitle" style="font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:0 0 20px;color:var(--text);">—</h1>
 
-    <div class="ca-swipe-wrap" id="caSwipeWrap" style="overflow:hidden;position:relative;">
-      <div class="ca-slides" id="caSlides" style="display:flex;transition:transform .3s ease;">
-        <div class="ca-slide" data-lang="en" style="min-width:100%;flex-shrink:0;">
-          <div class="ca-body" id="caBodyEn" style="white-space:pre-wrap;line-height:1.75;font-size:14px;color:var(--text-2);"></div>
+      <div style="display:flex;align-items:center;gap:12px;padding-bottom:22px;margin-bottom:28px;border-bottom:1px solid var(--border);flex-wrap:wrap;">
+        <div class="ca-lang-tabs" role="tablist" aria-label="Language" style="display:inline-flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:8px;background:var(--surface);">
+          <button class="ca-lang-tab is-active" type="button" data-ca-lang="en" role="tab" aria-selected="true" style="padding:8px 16px;border:0;border-radius:5px;background:#fff;color:var(--text);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);">English</button>
+          <button class="ca-lang-tab" type="button" data-ca-lang="as" role="tab" aria-selected="false" style="padding:8px 16px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;">অসমীয়া</button>
         </div>
-        <div class="ca-slide" data-lang="as" style="min-width:100%;flex-shrink:0;">
-          <div class="ca-body" id="caBodyAs" style="white-space:pre-wrap;line-height:1.75;font-size:14px;color:var(--text-2);"></div>
-        </div>
+        <span style="font-size:12px;color:var(--muted);" id="caSideUpdated">—</span>
       </div>
-    </div>
 
-    <div class="ca-meta-row" style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
-      <span>Category: <strong id="caSideCategory" style="color:var(--text);">—</strong></span>
-      &nbsp;·&nbsp;
-      <span>Last updated: <strong id="caSideUpdated" style="color:var(--text);">—</strong></span>
-    </div>
+      <div class="ca-body" id="caBody" style="font-size:16px;line-height:1.85;color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere;"></div>
+    </article>
   </section>
+
 </main>
 
 <footer class="footer">
@@ -154,7 +93,7 @@
 <script src="js/bilingual.js"></script>
 <script src="js/customization-apply.js"></script>
 <script src="js/nav-dropdown.js"></script>
-<script src="js/current-affair.js?v=2"></script>
+<script src="js/current-affair.js"></script>
 <script src="js/analytics.js"></script>
 </body>
 </html>
