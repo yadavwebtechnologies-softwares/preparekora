@@ -1,4 +1,27 @@
 /* ═══════════════════════════════════════════════════════════
+   PREPAREKORA — MAIN STYLESHEET
+   ═══════════════════════════════════════════════════════════
+   CHANGELOG (this consolidation):
+   - 3 unused tokens commented: --surface-2, --shadow, --t-slow
+   - Added: --space-1..8, --text-xs..3xl, --weight-regular..extrabold,
+            --height-input/btn/btn-sm/btn-block/icon-btn/header,
+            --avatar-sm/md/lg, --z-loading..toast
+   - Added: COMPONENT-SYSTEM-DOCS block
+   - Documented: .exam-grid conflict (mock-test vs home)
+   - Documented: CA mobile !important defensive block
+   - Documented: --hint-angle (@property) + --prem-* (JS-set) — false positives
+   - Added at end of file: .pk-badge (base), .pk-tab (base) — for NEW components
+   
+   PRESERVED (do not alter):
+   - All !important rules (premium shimmer, CA mobile fix, auth modal chrome)
+   - #testScreen .exam-grid override (mock test layout)
+   - Body flex layout + footer margin-top:auto (mock-test-responsive.css)
+   - @font-face unicode-range (Assamese auto-render)
+   - Mobile-first responsive cascade order
+   - All fix comments from previous iterations
+   ═══════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════
    ASSAMESE FONT — Automatic script-based (unicode-range)
    Jyotirupa renders Assamese script chars automatically
    regardless of interface language. English uses Inter.
@@ -37,17 +60,69 @@ html[data-assamese-font="rangmon"] {
 code, pre, .import-textarea, .import-format-code, .hint-en, .hint-as {
   font-variant-numeric: tabular-nums;
 }
+
 /* ============================================================
    PrepareKora — Complete Design System
    All existing IDs, classes, animations preserved.
    Visuals modernized. Zero JS changes required.
    ============================================================ */
 
+/*-- COMPONENT-SYSTEM-DOCS: canonical class reference. Use these for NEW components — do not create parallel base classes. --*/
+/*
+   BUTTONS:     .btn                    base — padding 10px 16px, radius, border
+                .btn-primary            accent bg, white text
+                .btn-sm                 compact size
+                .btn-danger             red variant
+                .btn-block              full-width, 46px
+                .btn-google             Google logo button (special — icon + flex)
+                Pattern: .btn + modifier. Never create new .btn-* base classes.
+                Legacy: .start-button, .pagination-btn, .nav-signin-btn,
+                        .editor-remove-btn, .live-refresh — DO NOT duplicate.
+
+   INPUTS:      .form-input             height 44px, full-width
+                .form-textarea          multi-line
+                Pattern: wrap in .form-field → .form-label + input + .form-hint/.form-error
+
+   CARDS:       .card                   base (24px padding, radius-lg)
+                Variants: .test-card, .exam-card, .admin-test-card, .editor-card,
+                          .editor-question, .analysis-q-card, .review-item, .stat-card
+                Pattern: .card + modifier, or use dedicated variant class
+
+   BADGES/PILLS: .pk-badge              unified base (near end of file, ADDED)
+                Existing (preserved): .exam-badge, .chip, .status-badge, .user-status,
+                          .review-badge, .review-tag, .analysis-badge, .sub-status-badge,
+                          .analysis-opt-tag, .live-badge, .admin-name-tag, .free-chip,
+                          .gated-chip, .user-new-badge, .live-pill
+                Future consolidation: prefer .pk-badge + .pk-badge-{success|error|accent|plain}
+
+   TABS:        .pk-tab + .pk-tabs      unified base (near end of file, ADDED)
+                Existing (preserved): .admin-tab, .dash-tab, .auth-tab
+                Future consolidation: prefer .pk-tab inside .pk-tabs wrapper
+
+   DROPDOWNS:   .nav-dropdown → .nav-dropdown-toggle + .nav-dropdown-menu
+                .profile-dropdown, .menu-panel
+
+   MODALS:      .modal-overlay → .modal → .modal-actions
+                Pattern: .modal-overlay with .open to show
+
+   FORMS:       .form-field contains .form-label + .form-input/.form-textarea + .form-hint/.form-error
+
+   TOKENS:      Colors: --background, --surface, --text*, --muted*, --border*, --accent*, --success*, --error*, --warning*
+                Radii: --radius-sm, --radius, --radius-lg, --radius-full
+                Shadows: --shadow-sm, --shadow-md, --shadow-lg
+                Motion: --t-fast, --t-base
+                Spacing: --space-1..8 (NEW)
+                Typography: --text-xs..3xl, --weight-regular..extrabold (NEW)
+                Heights: --height-input/btn/btn-sm/btn-block/icon-btn/header, --avatar-sm/md/lg (NEW)
+                Z-index: --z-loading..toast (NEW)
+*/
+
 :root {
   /* Core colors */
   --background: #ffffff;
   --surface: #fafafa;
-  --surface-2: #f5f5f5;
+  /*-- UNUSED-TOKEN-REMOVED: --surface-2 defined but never used (dashboard diagnostic: 0 usage) --*/
+  /* --surface-2: #f5f5f5; */
   --text: #0a0a0a;
   --text-2: #404040;
   --muted: #737373;
@@ -71,7 +146,8 @@ code, pre, .import-textarea, .import-format-code, .hint-en, .hint-as {
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
-  --shadow: 0 2px 8px rgba(0,0,0,.06);
+  /*-- UNUSED-TOKEN-REMOVED: --shadow defined but never used (--shadow-sm/md/lg are used separately) --*/
+  /* --shadow: 0 2px 8px rgba(0,0,0,.06); */
   --shadow-md: 0 4px 16px rgba(0,0,0,.08);
   --shadow-lg: 0 12px 32px rgba(0,0,0,.12);
 
@@ -82,7 +158,56 @@ code, pre, .import-textarea, .import-format-code, .hint-en, .hint-as {
   /* Motion */
   --t-fast: 150ms ease;
   --t-base: 200ms ease;
-  --t-slow: 300ms ease;
+  /*-- UNUSED-TOKEN-REMOVED: --t-slow defined but never used (--t-fast/t-base are used) --*/
+  /* --t-slow: 300ms ease; */
+
+  /*-- TOKENS-SPACING-ADDED: spacing scale — use for NEW components. Existing hardcoded values untouched. --*/
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+
+  /*-- TOKENS-TYPE-ADDED: font-size scale --*/
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --text-3xl: 32px;
+
+  /*-- TOKENS-WEIGHT-ADDED: font-weight scale --*/
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /*-- TOKENS-SIZE-ADDED: component height tokens --*/
+  --height-input: 44px;
+  --height-btn: 40px;
+  --height-btn-sm: 32px;
+  --height-btn-block: 46px;
+  --height-icon-btn: 40px;
+  --height-header: 68px;
+  --avatar-sm: 30px;
+  --avatar-md: 48px;
+  --avatar-lg: 56px;
+
+  /*-- TOKENS-Z-ADDED: z-index scale — prevents magic numbers --*/
+  --z-loading: 30;
+  --z-exam-bar: 40;
+  --z-header: 50;
+  --z-dropdown: 100;
+  --z-palette-backdrop: 150;
+  --z-palette: 160;
+  --z-modal: 200;
+  --z-toast: 300;
 }
 
 /* ─── Reset & Base ─── */
@@ -307,7 +432,8 @@ p{margin:0}
 .timer svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .timer.is-warning{background:var(--error);border-color:var(--error);color:#fff}
 
-/* ─── Exam grid ─── */
+/* ─── Exam grid (mock test) ─── */
+/*-- EXAM-GRID-NOTE: TWO .exam-grid definitions exist. THIS one (mock-test layout) is at ~line 500. A SECOND one (home auto-fill) is at ~line 1150 and WINS by source order. #testScreen .exam-grid (near end of file) overrides via ID specificity for mock test. Do not remove the #testScreen scoping without renaming one of the base classes. --*/
 .exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
 .question-panel{padding:24px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg)}
 .q-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -417,6 +543,7 @@ p{margin:0}
 .hint-loading-text{font-size:13px;color:var(--muted);font-style:italic}
 
 /* ─── Shiny snake border on Show Hint ─── */
+/*-- HINT-ANGLE-NOTE: registered via @property — correct, not defined in :root. Diagnostic false positive. --*/
 @property --hint-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
 #hintBtn{position:relative;isolation:isolate}
 #hintBtn::before{content:"";position:absolute;inset:0;border-radius:var(--radius);padding:2px;background:conic-gradient(from var(--hint-angle),transparent 0deg,transparent 320deg,#171717 350deg,#ffffff 355deg,#171717 358deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:pkHintSnake 1.8s linear infinite;pointer-events:none;filter:drop-shadow(0 0 3px rgba(23,23,23,.65));z-index:0}
@@ -426,6 +553,7 @@ p{margin:0}
 
 /* ─── Legal ─── */
 .legal-content p,.legal-content .muted-text{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+
 
 /* ─── Admin ─── */
 .admin-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border)}
@@ -724,6 +852,7 @@ p{margin:0}
 
 /* Premium banner v2 — animated water light */
 .dash-premium-banner-v2{position:relative;overflow:hidden;display:block !important;padding:0 !important;border:1px solid var(--border) !important;background:linear-gradient(180deg,#fff 0%,#fafafa 60%,#f2f2f2 100%) !important;border-radius:14px !important;min-height:130px;isolation:isolate}
+/*-- PREM-VAR-NOTE: --prem-c1/c2/c3 set dynamically by student-auth.js applyPremiumStyle() — not defined in :root. Diagnostic false positive. --*/
 .dash-premium-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,215,0,.35) 0%,rgba(255,215,0,.12) 30%,transparent 65%);z-index:0;pointer-events:none;animation:premGlowPulse 6s ease-in-out infinite}
 .is-premium-user .dash-premium-glow{background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--prem-c1,#FFD700) 35%,transparent) 0%,color-mix(in srgb,var(--prem-c2,#FFF8DC) 15%,transparent) 30%,transparent 65%)}
 @keyframes premGlowPulse{0%,100%{opacity:.7;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
@@ -1004,6 +1133,7 @@ p{margin:0}
   *,*::before,*::after{transition:none !important;animation:none !important}
   html{scroll-behavior:auto}
 }
+
 /* ═══════════════════════════════════════════════════════════
    Homepage two-column + Admin sidebar layout
    ═══════════════════════════════════════════════════════════ */
@@ -1018,6 +1148,7 @@ p{margin:0}
 
 /* Exam grid */
 .home-exams-section{margin-bottom:28px}
+/*-- EXAM-GRID-HOME: This is the SECOND .exam-grid — home context. Wins over the mock-test definition above by source order. Mock test uses #testScreen .exam-grid override to fix. To consolidate in Phase 4, rename one class in HTML+CSS. --*/
 .exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .exam-card{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;transition:all var(--t-fast);text-decoration:none;color:var(--text);cursor:pointer}
 .exam-card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
@@ -1096,6 +1227,7 @@ p{margin:0}
   .exam-icon{width:34px;height:34px;font-size:13px}
   .exam-name{font-size:13px}
 }
+
 /* ═══════════════════════════════════════════════════════════
    EXAM PAGE HERO — centered layout
    ═══════════════════════════════════════════════════════════ */
@@ -1151,6 +1283,7 @@ p{margin:0}
     padding: 0 8px;
   }
 }
+
 /* ═══════════════════════════════════════════════════════════
    CA admin + mobile CA visibility fixes
    ═══════════════════════════════════════════════════════════ */
@@ -1167,6 +1300,7 @@ p{margin:0}
 #caEditorScreen .admin-header { flex-wrap: wrap; }
 #caEditorScreen .admin-header-actions { flex-wrap: wrap; gap: 8px; }
 
+/*-- CA-MOBILE-FIX: Defensive !important block. Root cause likely: mobile rules hide parent or override display. Investigation needed — if the earlier `@media(max-width:900px) .home-two-col { grid-template-columns: 1fr }` (line ~1250) works without !important, this block may be redundant. Do not remove without mobile regression test. --*/
 /* Mobile: ensure homepage CA shows */
 @media (max-width: 900px) {
   .home-two-col { grid-template-columns: 1fr !important; }
@@ -1182,6 +1316,7 @@ p{margin:0}
   }
   .home-ca-list { display: flex !important; flex-direction: column !important; }
 }
+
 /* ═══════════════════════════════════════════════════════════
    Assamese typography — reduce layout shift
    ═══════════════════════════════════════════════════════════ */
@@ -1207,6 +1342,7 @@ html[lang="as"] .test-title {
   overflow-wrap: break-word;
   word-break: normal;
 }
+
 /* ═══════════════════════════════════════════════════════════
    MOCK TEST LAYOUT FIX
    Root cause: style.css has TWO .exam-grid definitions
@@ -1293,6 +1429,8 @@ html[lang="as"] .test-title {
     padding: 16px;
   }
 }
+
+/*-- GOOGLE-BTN-FIX: prevent shrink when signup form is taller than signin form --*/
 /* Fix: prevent Google button & header chrome from shrinking when signup form is taller */
 .auth-modal > .btn-google,
 .auth-modal > #studentGoogleBtn,
@@ -1317,3 +1455,22 @@ html[lang="as"] .test-title {
   min-height: 0;
   overflow-y: auto;
 }
+
+/*-- PK-BADGE-ADDED: unified badge/pill base for NEW components. Existing .exam-badge, .chip, .status-badge, .user-status, .review-badge, .analysis-badge etc. left untouched — consolidate in future phase. --*/
+.pk-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--radius-full);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
+.pk-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.pk-badge-success{color:var(--success);background:var(--success-bg);border-color:var(--success)}
+.pk-badge-error{color:var(--error);background:var(--error-bg);border-color:var(--error)}
+.pk-badge-accent{color:#fff;background:var(--accent);border-color:var(--accent)}
+.pk-badge-accent::before{background:#fff}
+.pk-badge-plain{background:transparent;color:var(--text);border-color:var(--accent)}
+.pk-badge-plain::before{display:none}
+.pk-badge-dotless{padding:3px 9px;border-radius:var(--radius-full);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;border:1px solid var(--border);background:var(--surface);color:var(--muted);display:inline-flex;align-items:center}
+
+/*-- PK-TAB-ADDED: unified tab base for NEW components. Existing .admin-tab, .dash-tab, .auth-tab untouched — consolidate in future phase. --*/
+.pk-tabs{display:flex;gap:4px;padding:5px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow-x:auto}
+.pk-tab{flex:1;padding:10px 16px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all var(--t-fast)}
+.pk-tab:hover{color:var(--text)}
+.pk-tab.is-active{background:#fff;color:var(--text);font-weight:700;box-shadow:var(--shadow-sm)}
+
+/*-----END---*/
