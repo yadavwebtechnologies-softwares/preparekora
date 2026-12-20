@@ -639,9 +639,11 @@
   if (dashChangePasswordBtn) {
     dashChangePasswordBtn.addEventListener("click", function () {
       if (!userHasPassword()) {
-        if (userHasGoogle()) toast(T("dashGooglePasswordTitle"), "error");
-        else toast(T("dashPasswordUnavailable"), "error");
-        else toast("Password change is unavailable for this account.", "error");
+        if (userHasGoogle()) {
+          toast(T("dashGooglePasswordTitle"), "error");
+        } else {
+          toast(T("dashPasswordUnavailable"), "error");
+        }
         return;
       }
       if (dashCurrentPass) dashCurrentPass.value = "";
