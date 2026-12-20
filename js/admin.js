@@ -2206,6 +2206,15 @@ toast("Assamese font saved", "success");
       return { error: where + "answer must be 0, 1, 2, or 3" };
     }
     const cleaned = { q: q, options: options, answer: answer };
+    if (typeof raw.qAs === "string" && raw.qAs.trim()) cleaned.qAs = raw.qAs.trim();
+    if (Array.isArray(raw.optionsAs) && raw.optionsAs.length === 4) {
+      const optsAs = raw.optionsAs.map(function (o) { return String(o == null ? "" : o).trim(); });
+      if (optsAs.some(function (o) { return o.length > 0; })) cleaned.optionsAs = optsAs;
+    }
+    if (typeof raw.hintAs === "string" && raw.hintAs.trim()) cleaned.hintAs = raw.hintAs.trim();
+    if (typeof raw.directionAs === "string" && raw.directionAs.trim()) cleaned.directionAs = raw.directionAs.trim();
+    if (typeof raw.explanation === "string" && raw.explanation.trim()) cleaned.explanation = raw.explanation.trim();
+    if (typeof raw.explanationAs === "string" && raw.explanationAs.trim()) cleaned.explanationAs = raw.explanationAs.trim();
     if (raw.type === "math" || raw.type === "reasoning") cleaned.type = raw.type;
     if (typeof raw.latex === "string" && raw.latex.length) cleaned.latex = raw.latex;
     if (typeof raw.imageBase64 === "string" && raw.imageBase64.indexOf("data:image/") === 0) {
@@ -2281,6 +2290,28 @@ toast("Assamese font saved", "success");
         const hrEl = $id("editorHideResult");
         if (hrEl) hrEl.checked = hideResult;
       }
+      // Bilingual test-level fields
+      if (typeof parsed.titleAs === "string") {
+        const tAs = $id("editorTitleAs");
+        if (tAs) tAs.value = parsed.titleAs.trim();
+      }
+      if (typeof parsed.examAs === "string") {
+        const eAs = $id("editorExamAs");
+        if (eAs) eAs.value = parsed.examAs.trim();
+      }
+      if (typeof parsed.subjectId === "string") {
+        const sEl = $id("editorSubjectId");
+        if (sEl) sEl.value = parsed.subjectId.trim();
+      }
+      if (typeof parsed.subjectAs === "string") {
+        const sAsEl = $id("editorSubjectAs");
+        if (sAsEl) sAsEl.value = parsed.subjectAs.trim();
+      }
+      // Also update in-memory state.editing so downstream code reads them
+      state.editing.titleAs = typeof parsed.titleAs === "string" ? parsed.titleAs.trim() : "";
+      state.editing.examAs = typeof parsed.examAs === "string" ? parsed.examAs.trim() : "";
+      state.editing.subjectId = typeof parsed.subjectId === "string" ? parsed.subjectId.trim() : "";
+      state.editing.subjectAs = typeof parsed.subjectAs === "string" ? parsed.subjectAs.trim() : "";
       state.editing.questions = cleaned;
     } else {
       const onlyOne = state.editing.questions.length === 1;
