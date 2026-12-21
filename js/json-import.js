@@ -226,6 +226,7 @@
 
   let currentType = null;
   let currentLatexMode = false;
+  let modePickerCallback = null;
 
   function ensureModePicker() {
     if ($("pkJsonImportModeOverlay")) return;
@@ -253,15 +254,24 @@
       '</div>';
     document.body.appendChild(o);
     o.addEventListener("click", function (e) { if (e.target === o) closeModePicker(); });
-    $("pkImportModeCancel").addEventListener("click", closeModePicker);
+    $("pkImportModeCancel").addEventListener("click", function () {
+      modePickerCallback = null;
+      closeModePicker();
+    });
     $("pkImportModeNonLatex").addEventListener("click", function () {
       currentLatexMode = false;
       closeModePicker();
+      const cb = modePickerCallback;
+      modePickerCallback = null;
+      if (cb) { cb(false); return; }
       openModal("tests");
     });
     $("pkImportModeLatex").addEventListener("click", function () {
       currentLatexMode = true;
       closeModePicker();
+      const cb = modePickerCallback;
+      modePickerCallback = null;
+      if (cb) { cb(true); return; }
       openModal("tests");
     });
   }
@@ -475,5 +485,10 @@
   window.PK_JSON_IMPORT = { open: function (type) {
     if (type === "tests") openModePicker();
     else openModal(type);
+  }, chooseMode: function (cb) {
+    modePickerCallback = cb;
+    ensureModePicker();
+    $("pkJsonImportModeOverlay").classList.add("open");
+    $("pkJsonImportModeOverlay").setAttribute("aria-hidden", "false");
   } };
 })();
