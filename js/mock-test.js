@@ -713,7 +713,10 @@ if (hintBtn) { hintBtn.disabled = false; hintBtn.textContent = t("showHint"); }
       ? String(as || "").trim()
       : String(en || "").trim();
 
-    if (hintEn) hintEn.textContent = displayText;
+    if (hintEn) {
+      hintEn.textContent = displayText;
+      if (window.PK_LATEX) window.PK_LATEX.render(hintEn, state.publicTest);
+    }
     if (hintAs) hintAs.textContent = "";
     if (hintDivider) hintDivider.style.display = "none";
 
@@ -788,6 +791,7 @@ if (hintBtn) { hintBtn.disabled = false; hintBtn.textContent = t("showHint"); }
       if (dirText) {
         qDirection.textContent = dirText;
         qDirection.hidden = false;
+        if (window.PK_LATEX) window.PK_LATEX.render(qDirection, state.publicTest);
       } else {
         qDirection.textContent = "";
         qDirection.hidden = true;
@@ -800,6 +804,7 @@ if (hintBtn) { hintBtn.disabled = false; hintBtn.textContent = t("showHint"); }
       ? question.optionsAs
       : question.options;
     qText.textContent = qTextVal;
+    if (window.PK_LATEX) window.PK_LATEX.render(qText, state.publicTest);
     optionsFieldset.replaceChildren();
 
     const selected = hasAnswer(index) ? state.answers[index] : null;
@@ -826,6 +831,7 @@ if (hintBtn) { hintBtn.disabled = false; hintBtn.textContent = t("showHint"); }
         const text = document.createElement("span");
         text.className = "option-text";
         text.textContent = optText;
+        if (window.PK_LATEX) window.PK_LATEX.render(text, state.publicTest);
 
         label.appendChild(input);
         label.appendChild(key);
@@ -1438,12 +1444,14 @@ questions.forEach(function (q, i) {
         const dirEl = document.createElement("div");
         dirEl.className = "q-direction";
         dirEl.textContent = dirText;
+        if (window.PK_LATEX) window.PK_LATEX.render(dirEl, state.publicTest);
         item.appendChild(dirEl);
       }
 
       const qText = document.createElement("div");
       qText.className = "review-q";
       qText.textContent = qTextVal;
+      if (window.PK_LATEX) window.PK_LATEX.render(qText, state.publicTest);
       item.appendChild(qText);
 
       const optsWrap = document.createElement("div");
@@ -1462,6 +1470,7 @@ questions.forEach(function (q, i) {
         const txt = document.createElement("span");
         txt.className = "review-option-text";
         txt.textContent = optText;
+        if (window.PK_LATEX) window.PK_LATEX.render(txt, state.publicTest);
 
         opt.appendChild(key);
         opt.appendChild(txt);
@@ -1525,7 +1534,11 @@ questions.forEach(function (q, i) {
 
     try {
       const cached = localStorage.getItem(cacheKey);
-      if (cached) { task.el.textContent = cached; return; }
+      if (cached) {
+        task.el.textContent = cached;
+        if (window.PK_LATEX) window.PK_LATEX.render(task.el, state.publicTest);
+        return;
+      }
     } catch (e) {}
 
 
@@ -1555,6 +1568,7 @@ const useAs = (window.PK && window.PK.lang === "as");
 const text = (data && (useAs ? (data.explanationAs || data.explanation) : (data.explanation || data.explanationAs))) || "";
       if (text) {
         task.el.textContent = text;
+        if (window.PK_LATEX) window.PK_LATEX.render(task.el, state.publicTest);
         try { localStorage.setItem(cacheKey, text); } catch (e) {}
       } else {
         task.el.textContent = t("reviewExplanationFailed");
