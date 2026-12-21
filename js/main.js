@@ -51,9 +51,7 @@
 
   const EARLIER_PAGE_SIZE = 5;
 
-  const todayList = document.getElementById("todayTests");
-  const yesterdayList = document.getElementById("yesterdayTests");
-  const earlierList = document.getElementById("earlierTests");
+  const allTestsList = document.getElementById("allTests");
   const emptyState = document.getElementById("archiveEmpty");
 
   const freeTestsList = document.getElementById("freeTests");
@@ -101,28 +99,7 @@
     });
   }
 
-  function formatBadgeDate(ts) {
-    const d = new Date(ts);
-    if (isNaN(d.getTime())) return { day: "—", month: "—" };
-    const locale = (window.PK && window.PK.locale) ? window.PK.locale() : "en-IN";
-    return {
-      day: d.getDate(),
-      month: d.toLocaleDateString(locale, { month: "short" })
-    };
-  }
-
-  function groupFor(ts) {
-    const d = new Date(ts);
-    if (isNaN(d.getTime())) return "earlier";
-    const now = new Date();
-    const midnight = function (x) {
-      return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-    };
-    const diff = Math.round((midnight(now) - midnight(d)) / 86400000);
-    if (diff <= 0) return "today";
-    if (diff === 1) return "yesterday";
-    return "earlier";
-  }
+  // Date grouping removed — all non-free tests render in one continuous list.
 
   function isTestFree(test) {
     return state.gatingEnabled && test && test.isFree === true;
@@ -144,7 +121,6 @@
   }
 
   function buildCard(test) {
-    const dateParts = formatBadgeDate(test.createdAt);
     const card = document.createElement("article");
     card.className = "test-card";
 
@@ -154,52 +130,40 @@
     const titleText = (window.PK && window.PK.lang === "as" && test.titleAs && String(test.titleAs).trim())
       ? test.titleAs
       : test.title;
-    const examText = (window.PK && window.PK.lang === "as" && test.examAs && String(test.examAs).trim())
-      ? test.examAs
-      : (test && typeof test.exam === "string" ? test.exam.trim() : "");
 
-    const examBadge = examText
-      ? '<span class="exam-badge">' + escapeHTML(examText) + '</span>'
-      : "";
     const freeChip = isTestFree(test)
       ? '<span class="free-chip">' + escapeHTML(t("freeTest")) + '</span>'
       : "";
 
     card.innerHTML = `
-      <div class="date-badge" aria-hidden="true">
-        <span class="date-day">${dateParts.day}</span>
-        <span class="date-month">${escapeHTML(dateParts.month)}</span>
-      </div>
+      <div class="test-icon" aria-hidden="true"></div>
 
       <div class="test-info">
-        <h3 class="test-title">${escapeHTML(titleText)}</h3>
-        <p class="test-publisher">${escapeHTML(
-          t("byLine", { name: test.publisherName || "—" })
-        )}</p>
-        <div class="test-meta">
-          ${examBadge}
+        <div class="test-title-row">
+          <h3 class="test-title">${escapeHTML(titleText)}</h3>
           ${freeChip}
+        </div>
+        <div class="test-meta">
           <span>${Number(test.questionCount) || 0} ${escapeHTML(t("questionsUnit"))}</span>
           <span>${Number(test.minutes) || 0} ${escapeHTML(t("minutesUnit"))}</span>
         </div>
       </div>
 
-      <a class="start-button"
+      <a class="test-arrow"
          href="${startHref}"
-         aria-label="${escapeHTML(startLabel)} ${escapeHTML(titleText)}">
-        ${escapeHTML(startLabel)}
-      </a>
+         aria-label="${escapeHTML(startLabel)} ${escapeHTML(titleText)}"></a>
     `;
 
-    if (isTestGated(test)) {
-      const startBtn = card.querySelector(".start-button");
-      if (startBtn) {
-        startBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          openLoginModal();
-        });
+    // Whole-row click + arrow click both handled here.
+    // preventDefault() cancels the arrow's native href navigation; JS then routes.
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (isTestGated(test)) {
+        openLoginModal();
+      } else {
+        window.location.href = startHref;
       }
-    }
+    });
 
     return card;
   }
@@ -240,6 +204,7 @@
       else nonFreeTests.push(test);
     });
 
+    // Free tests (unchanged)
     if (freeTestsList) {
       freeTestsList.replaceChildren();
       freeArr
@@ -250,39 +215,19 @@
     }
     if (freeTestsSection) freeTestsSection.hidden = freeArr.length === 0;
 
-    const groups = { today: [], yesterday: [], earlier: [] };
-    nonFreeTests.forEach(function (test) {
-      groups[groupFor(test.createdAt)].push(test);
-    });
-
-    let total = freeArr.length;
-
-    const allMapping = { today: todayList, yesterday: yesterdayList };
-    Object.keys(allMapping).forEach(function (key) {
-      const container = allMapping[key];
-      if (!container) return;
-      container.replaceChildren();
-      groups[key]
-        .sort(function (a, b) { return b.createdAt - a.createdAt; })
-        .forEach(function (test) {
-          container.appendChild(buildCard(test));
-          total++;
-        });
-    });
-
-    groups.earlier.sort(function (a, b) { return b.createdAt - a.createdAt; });
-    const totalPages = Math.max(1, Math.ceil(groups.earlier.length / EARLIER_PAGE_SIZE));
+    // All non-free tests — one continuous list, newest first, paginated.
+    nonFreeTests.sort(function (a, b) { return b.createdAt - a.createdAt; });
+    const totalPages = Math.max(1, Math.ceil(nonFreeTests.length / EARLIER_PAGE_SIZE));
     if (state.earlierPage > totalPages) state.earlierPage = totalPages;
     if (state.earlierPage < 1) state.earlierPage = 1;
 
     const start = (state.earlierPage - 1) * EARLIER_PAGE_SIZE;
-    const pageItems = groups.earlier.slice(start, start + EARLIER_PAGE_SIZE);
+    const pageItems = nonFreeTests.slice(start, start + EARLIER_PAGE_SIZE);
 
-    if (earlierList) {
-      earlierList.replaceChildren();
+    if (allTestsList) {
+      allTestsList.replaceChildren();
       pageItems.forEach(function (test) {
-        earlierList.appendChild(buildCard(test));
-        total++;
+        allTestsList.appendChild(buildCard(test));
       });
     }
 
@@ -294,8 +239,9 @@
       section.hidden = !list || list.children.length === 0;
     });
 
+    const total = freeArr.length + nonFreeTests.length;
     if (emptyState) emptyState.hidden = total !== 0;
-    renderEarlierPagination(groups.earlier.length);
+    renderEarlierPagination(nonFreeTests.length);
   }
 
   async function loadTests() {
