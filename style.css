@@ -476,4 +476,5 @@ body.page-subpage{background:var(--surface)}
 /* Sticky editor headers — keeps Save/Back buttons visible while scrolling long forms */
 #ebookEditPanel .admin-header,#caEditorScreen .admin-header{position:sticky;top:68px;z-index:30;background:#fff;padding-bottom:16px;margin-bottom:16px}
 @media (max-width:640px){#ebookEditPanel .admin-header,#caEditorScreen .admin-header{top:60px}}
-/*-----END---*/
+#ebookEditPanel .editor-grid-2.ebook-price-grid{grid-template-columns:repeat(3, minmax(0, 1fr)) !important}
+@media (max-width:640px){#ebookEditPanel .editor-grid-2.ebook-price-grid{grid-template-columns:1fr !important}}
