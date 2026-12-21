@@ -8,7 +8,7 @@
   <title>Exam — PrepareKora.in</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="page-dark">
+<body class="page-subpage">
 
 <header class="header">
   <div class="header-inner">
@@ -70,15 +70,15 @@
   </div>
 </header>
 
-<main class="page-container">
+<main class="subpage-main">
 
   <section id="examLoading" class="loading-state">
     <div class="spinner"></div>
     <span data-i18n="loading">Loading…</span>
   </section>
 
-  <section id="examNotFound" hidden>
-    <div class="card start-card" style="text-align:center;">
+  <section id="examNotFound" class="subpage-state" hidden>
+    <div class="card start-card" style="text-align:center;max-width:520px;margin:0 auto;">
       <p class="eyebrow">404</p>
       <h1 data-i18n="testNotFound">Exam not found</h1>
       <p class="muted-text" style="margin-bottom:20px;">The exam you are looking for does not exist or was removed.</p>
@@ -89,23 +89,23 @@
   </section>
 
   <div id="examContent" hidden>
+    <section id="examHero" class="subpage-hero"></section>
 
-    <section id="examHero" class="page-hero"></section>
+    <div class="subpage-content-wrap">
+      <div class="subpage-panel" id="examPanel">
+        <h2 class="panel-heading" data-i18n="chooseTest">Choose a Test</h2>
+        <div class="test-grid" id="examAllTests"></div>
+        <div class="empty-state" id="examEmpty" hidden>
+          <p style="margin-bottom:0;font-size:14px;">No mock tests available for this exam yet.</p>
+        </div>
 
-    <div id="examEmpty" class="empty-state" hidden>
-      <p style="margin-bottom:0;font-size:14px;">No mock tests available for this exam yet.</p>
+        <div class="panel-about" id="examAboutSection" hidden>
+          <div class="panel-divider"></div>
+          <h2 class="panel-heading" id="examAboutHeading">About</h2>
+          <div class="about-body" id="examAboutBody"></div>
+        </div>
+      </div>
     </div>
-
-    <section id="examTestSurface" class="content-surface" hidden>
-      <h2 class="content-surface-heading" data-i18n="chooseTest">Choose a Test</h2>
-      <div class="test-grid" id="examAllTests"></div>
-    </section>
-
-    <section id="examAboutSurface" class="content-surface about-surface" hidden>
-      <h2 class="content-surface-heading" id="examAboutHeading">About</h2>
-      <div class="about-body" id="examAboutBody"></div>
-    </section>
-
   </div>
 
 </main>
