@@ -1,5 +1,4 @@
 "use strict";
-
 (function () {
 
   const HOME_API = "https://preparekora-home-api.yadavsubba2003.workers.dev";
@@ -17,10 +16,6 @@
     Object.keys(screens).forEach(k => { if (screens[k]) screens[k].hidden = (k !== name); });
     window.scrollTo({ top: 0, behavior: "auto" });
   }
-
-  function locale() { return (window.PK && window.PK.locale) ? window.PK.locale() : "en-IN"; }
-
-  // Date grouping removed — non-free tests render in one continuous list.
 
   function isLoggedIn() {
     try { return !!(window.PK_STUDENT && typeof window.PK_STUDENT.isLoggedIn === "function" && window.PK_STUDENT.isLoggedIn()); }
@@ -77,67 +72,28 @@
 
   const state = {
     exam: null,
-    tests: [],
-    earlierPage: 1,
-    earlierTotalPages: 1
+    tests: []
   };
 
-  const EARLIER_PAGE_SIZE = 5;
+  function renderTests() {
+    const grid = $("examAllTests");
+    const surface = $("examTestSurface");
+    if (!grid) return;
 
-  function renderTestGroups() {
-    const freeTests = [];
-    const nonFreeTests = [];
+    const freeTests = state.tests.filter(x => x.isFree === true)
+      .sort((a, b) => b.createdAt - a.createdAt);
+    const nonFreeTests = state.tests.filter(x => x.isFree !== true)
+      .sort((a, b) => b.createdAt - a.createdAt);
 
-    state.tests.forEach(test => {
-      if (test.isFree === true) freeTests.push(test);
-      else nonFreeTests.push(test);
-    });
+    const sorted = freeTests.concat(nonFreeTests);
 
-    // Free tests (unchanged)
-    const freeList = $("examFreeTests");
-    const freeSection = freeList ? freeList.closest(".archive-section") : null;
-    if (freeList) {
-      freeList.replaceChildren();
-      freeTests.sort((a, b) => b.createdAt - a.createdAt).forEach(test => freeList.appendChild(buildCard(test)));
-    }
-    if (freeSection) freeSection.hidden = freeTests.length === 0;
+    grid.replaceChildren();
+    sorted.forEach(test => grid.appendChild(buildCard(test)));
 
-    // All non-free tests — one continuous list, newest first, paginated.
-    nonFreeTests.sort((a, b) => b.createdAt - a.createdAt);
-    const totalPages = Math.max(1, Math.ceil(nonFreeTests.length / EARLIER_PAGE_SIZE));
-    if (state.earlierPage > totalPages) state.earlierPage = totalPages;
-    if (state.earlierPage < 1) state.earlierPage = 1;
-    state.earlierTotalPages = totalPages;
+    if (surface) surface.hidden = sorted.length === 0;
 
-    const start = (state.earlierPage - 1) * EARLIER_PAGE_SIZE;
-    const pageItems = nonFreeTests.slice(start, start + EARLIER_PAGE_SIZE);
-
-    const allList = $("examAllTests");
-    const allSection = allList ? allList.closest(".archive-section") : null;
-    if (allList) {
-      allList.replaceChildren();
-      pageItems.forEach(test => allList.appendChild(buildCard(test)));
-    }
-    if (allSection) allSection.hidden = nonFreeTests.length === 0;
-
-    const pagination = $("examEarlierPagination");
-    if (pagination) {
-      if (totalPages <= 1) {
-        pagination.hidden = true;
-      } else {
-        pagination.hidden = false;
-        const info = $("examEarlierPageInfo");
-        if (info) info.textContent = t("pageOf", { a: state.earlierPage, b: totalPages });
-        const prev = $("examEarlierPrev");
-        const next = $("examEarlierNext");
-        if (prev) prev.disabled = state.earlierPage <= 1;
-        if (next) next.disabled = state.earlierPage >= totalPages;
-      }
-    }
-
-    // Overall empty
     const emptyEl = $("examEmpty");
-    if (emptyEl) emptyEl.hidden = state.tests.length !== 0;
+    if (emptyEl) emptyEl.hidden = sorted.length !== 0;
   }
 
   function renderHero() {
@@ -145,21 +101,45 @@
     if (!hero || !state.exam) return;
     const ex = state.exam;
     const count = state.tests.length;
-    const subtitle = ex.subtitle || "";
-    const description = ex.description || "";
 
     const useAs = (window.PK && window.PK.lang === "as");
     const dispName = useAs && ex.displayNameAs && String(ex.displayNameAs).trim()
       ? ex.displayNameAs : (ex.displayName || ex.name);
     const sub = useAs && ex.subtitleAs && String(ex.subtitleAs).trim()
-      ? ex.subtitleAs : subtitle;
+      ? ex.subtitleAs : (ex.subtitle || "");
     const desc = useAs && ex.descriptionAs && String(ex.descriptionAs).trim()
-      ? ex.descriptionAs : description;
+      ? ex.descriptionAs : (ex.description || "");
+
+    const countLabel = count === 1 ? t("testAvailable") : t("testsAvailable");
+
     hero.innerHTML =
-      '<h1 class="exam-hero-title">' + esc(dispName) + '</h1>' +
-      (sub ? '<p class="exam-hero-subtitle">' + esc(sub) + '</p>' : '') +
-      (desc ? '<p class="exam-hero-description">' + esc(desc) + '</p>' : '') +
-      '<p class="exam-hero-count">' + count + ' test' + (count === 1 ? "" : "s") + ' available</p>';
+      '<h1 class="page-hero-title">' + esc(dispName) + '</h1>' +
+      (sub ? '<p class="page-hero-subtitle">' + esc(sub) + '</p>' : '') +
+      (desc ? '<p class="page-hero-description">' + esc(desc) + '</p>' : '') +
+      '<div class="page-hero-stats">' + count + ' ' + esc(countLabel) + '</div>';
+  }
+
+  function renderAbout() {
+    const surface = $("examAboutSurface");
+    const headingEl = $("examAboutHeading");
+    const bodyEl = $("examAboutBody");
+    if (!surface || !headingEl || !bodyEl || !state.exam) return;
+
+    const ex = state.exam;
+    const useAs = (window.PK && window.PK.lang === "as");
+    const dispName = useAs && ex.displayNameAs && String(ex.displayNameAs).trim()
+      ? ex.displayNameAs : (ex.displayName || ex.name);
+    const desc = useAs && ex.descriptionAs && String(ex.descriptionAs).trim()
+      ? ex.descriptionAs : (ex.description || "");
+
+    if (!desc || !desc.trim()) {
+      surface.hidden = true;
+      return;
+    }
+
+    headingEl.textContent = t("aboutWord") + " " + dispName;
+    bodyEl.textContent = desc;
+    surface.hidden = false;
   }
 
   async function loadExam() {
@@ -176,30 +156,20 @@
         headers: { Accept: "application/json" }
       });
 
-      if (res.status === 404) {
-        showScreen("notFound");
-        return;
-      }
-
-      if (!res.ok) {
-        showScreen("notFound");
-        return;
-      }
+      if (res.status === 404) { showScreen("notFound"); return; }
+      if (!res.ok) { showScreen("notFound"); return; }
 
       const data = await res.json();
-      if (!data || !data.exam) {
-        showScreen("notFound");
-        return;
-      }
+      if (!data || !data.exam) { showScreen("notFound"); return; }
 
       state.exam = data.exam;
       state.tests = Array.isArray(data.tests) ? data.tests : [];
-      state.earlierPage = 1;
 
       document.title = (data.exam.displayName || data.exam.name) + " — PrepareKora.in";
 
       renderHero();
-      renderTestGroups();
+      renderTests();
+      renderAbout();
       showScreen("content");
 
     } catch (e) {
@@ -207,30 +177,7 @@
     }
   }
 
-  /* Pagination */
-  const earlierPrev = $("examEarlierPrev");
-  if (earlierPrev) {
-    earlierPrev.addEventListener("click", function () {
-      if (state.earlierPage > 1) {
-        state.earlierPage--;
-        renderTestGroups();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-  }
-
-  const earlierNext = $("examEarlierNext");
-  if (earlierNext) {
-    earlierNext.addEventListener("click", function () {
-      if (state.earlierPage < state.earlierTotalPages) {
-        state.earlierPage++;
-        renderTestGroups();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-  }
-
-  /* Search overlay — reuse same logic as main.js */
+  /* Search overlay */
   const searchOpenBtn = $("searchOpen");
   const searchCloseBtn = $("searchClose");
   const searchOverlay = $("searchOverlay");
@@ -304,7 +251,9 @@
   /* Language change */
   document.addEventListener("pk:langchange", function () {
     if (state.exam) {
-      renderTestGroups();
+      renderHero();
+      renderTests();
+      renderAbout();
       if (searchOverlay && searchOverlay.classList.contains("open")) {
         renderSearchResults(searchInput ? searchInput.value : "");
       }
@@ -313,7 +262,7 @@
 
   document.addEventListener("pk:student-auth-changed", function () {
     if (state.exam) {
-      renderTestGroups();
+      renderTests();
       if (searchOverlay && searchOverlay.classList.contains("open")) {
         renderSearchResults(searchInput ? searchInput.value : "");
       }
