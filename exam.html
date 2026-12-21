@@ -8,7 +8,7 @@
   <title>Exam — PrepareKora.in</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="page-dark">
 
 <header class="header">
   <div class="header-inner">
@@ -88,33 +88,25 @@
     </div>
   </section>
 
-  <section id="examContent" hidden>
-    <div id="examHero" class="page-heading" style="margin-bottom:32px;"></div>
+  <div id="examContent" hidden>
+
+    <section id="examHero" class="page-hero"></section>
 
     <div id="examEmpty" class="empty-state" hidden>
       <p style="margin-bottom:0;font-size:14px;">No mock tests available for this exam yet.</p>
     </div>
 
-    <div id="examTestArchive">
-      <div class="loading-overlay is-hidden" id="examTestsLoading" aria-hidden="true"><div class="spinner"></div></div>
+    <section id="examTestSurface" class="content-surface" hidden>
+      <h2 class="content-surface-heading" data-i18n="chooseTest">Choose a Test</h2>
+      <div class="test-grid" id="examAllTests"></div>
+    </section>
 
-      <section class="archive-section" data-group="free" hidden>
-        <h2 class="archive-heading" data-i18n="freeTests">Free Tests</h2>
-        <div class="test-list" id="examFreeTests"></div>
-      </section>
+    <section id="examAboutSurface" class="content-surface about-surface" hidden>
+      <h2 class="content-surface-heading" id="examAboutHeading">About</h2>
+      <div class="about-body" id="examAboutBody"></div>
+    </section>
 
-      <section class="archive-section" data-group="all" hidden>
-        <h2 class="archive-heading" data-i18n="allTests">All Tests</h2>
-        <div class="test-list" id="examAllTests"></div>
-      </section>
-
-      <nav class="pagination" id="examEarlierPagination" aria-label="Earlier tests pages" hidden>
-        <button class="pagination-btn" id="examEarlierPrev" type="button" data-i18n="Previous">Previous</button>
-        <span class="pagination-info" id="examEarlierPageInfo"></span>
-        <button class="pagination-btn" id="examEarlierNext" type="button" data-i18n="Next">Next</button>
-      </nav>
-    </div>
-  </section>
+  </div>
 
 </main>
 
