@@ -18,14 +18,23 @@
     catch (e) { return false; }
   }
 
-  function isGated(test) {
-    if (!test) return false;
-    if (test.isFree === true) return false;
-    return !isLoggedIn();
-  }
-
   function openLoginModal() {
     try { document.dispatchEvent(new CustomEvent("pk:open-login-modal")); } catch (e) {}
+  }
+
+  const state = { exam: null, tests: [], firstFreeId: null };
+
+  function isFreeTest(test) {
+    if (!test) return false;
+    if (test.isFree === true) return true;
+    if (state.firstFreeId && test.id === state.firstFreeId) return true;
+    return false;
+  }
+
+  function isGated(test) {
+    if (!test) return false;
+    if (isFreeTest(test)) return false;
+    return !isLoggedIn();
   }
 
   function buildCard(test) {
@@ -34,8 +43,7 @@
 
     const useAs = (window.PK && window.PK.lang === "as");
     const titleText = (useAs && test.titleAs && String(test.titleAs).trim()) ? test.titleAs : test.title;
-    const freeChip = (test && test.isFree === true)
-      ? '<span class="free-chip">' + esc(t("freeTest")) + '</span>' : "";
+    const freeChip = isFreeTest(test) ? '<span class="free-chip">' + esc(t("freeTest")) + '</span>' : "";
 
     const startLabel = t("start");
     const startHref = "mock-test.html?test=" + encodeURIComponent(test.id);
@@ -63,13 +71,12 @@
     return card;
   }
 
-  const state = { exam: null, tests: [] };
-
   function renderHero() {
     const hero = $("examHero");
     if (!hero || !state.exam) return;
     const ex = state.exam;
     const count = state.tests.length;
+    const totalMcqs = state.tests.reduce((sum, x) => sum + (Number(x.questionCount) || 0), 0);
 
     const useAs = (window.PK && window.PK.lang === "as");
     const dispName = useAs && ex.displayNameAs && String(ex.displayNameAs).trim()
@@ -79,15 +86,14 @@
     const desc = useAs && ex.descriptionAs && String(ex.descriptionAs).trim()
       ? ex.descriptionAs : (ex.description || "");
 
-    const countLabel = count === 1 ? t("testAvailable") : t("testsAvailable");
-
     hero.innerHTML =
       '<div class="subpage-hero-inner">' +
         '<h1 class="subpage-hero-title">' + esc(dispName) + '</h1>' +
         (sub ? '<p class="subpage-hero-subtitle">' + esc(sub) + '</p>' : '') +
         (desc ? '<p class="subpage-hero-desc">' + esc(desc) + '</p>' : '') +
         '<div class="subpage-hero-stats">' +
-          '<span class="subpage-stat-chip">' + count + ' ' + esc(countLabel) + '</span>' +
+          '<span class="subpage-stat-chip">' + count + ' ' + esc(t("testsUnit")) + '</span>' +
+          '<span class="subpage-stat-chip">' + totalMcqs + ' ' + esc(t("mcqsUnit")) + '</span>' +
         '</div>' +
       '</div>';
   }
@@ -97,9 +103,14 @@
     const emptyEl = $("examEmpty");
     if (!grid) return;
 
-    const freeTests = state.tests.filter(x => x.isFree === true).sort((a, b) => b.createdAt - a.createdAt);
-    const nonFreeTests = state.tests.filter(x => x.isFree !== true).sort((a, b) => b.createdAt - a.createdAt);
-    const sorted = freeTests.concat(nonFreeTests);
+    const sorted = state.tests.slice().sort((a, b) => {
+      const aFree = a.isFree === true ? 0 : 1;
+      const bFree = b.isFree === true ? 0 : 1;
+      if (aFree !== bFree) return aFree - bFree;
+      return b.createdAt - a.createdAt;
+    });
+
+    state.firstFreeId = sorted.length > 0 ? sorted[0].id : null;
 
     grid.replaceChildren();
     sorted.forEach(test => grid.appendChild(buildCard(test)));
