@@ -101,15 +101,7 @@
     });
   }
 
-  function formatBadgeDate(ts) {
-    const d = new Date(ts);
-    if (isNaN(d.getTime())) return { day: "—", month: "—" };
-    const locale = (window.PK && window.PK.locale) ? window.PK.locale() : "en-IN";
-    return {
-      day: d.getDate(),
-      month: d.toLocaleDateString(locale, { month: "short" })
-    };
-  }
+  /* formatBadgeDate removed — date-badge removed per unified test card design */
 
   function groupFor(ts) {
     const d = new Date(ts);
@@ -144,64 +136,11 @@
   }
 
   function buildCard(test) {
-    const dateParts = formatBadgeDate(test.createdAt);
-    const card = document.createElement("article");
-    card.className = "test-card";
-
-    const startLabel = t("start");
-    const startHref = "mock-test.html?test=" + encodeURIComponent(test.id);
-
-    const titleText = (window.PK && window.PK.lang === "as" && test.titleAs && String(test.titleAs).trim())
-      ? test.titleAs
-      : test.title;
-    const examText = (window.PK && window.PK.lang === "as" && test.examAs && String(test.examAs).trim())
-      ? test.examAs
-      : (test && typeof test.exam === "string" ? test.exam.trim() : "");
-
-    const examBadge = examText
-      ? '<span class="exam-badge">' + escapeHTML(examText) + '</span>'
-      : "";
-    const freeChip = isTestFree(test)
-      ? '<span class="free-chip">' + escapeHTML(t("freeTest")) + '</span>'
-      : "";
-
-    card.innerHTML = `
-      <div class="date-badge" aria-hidden="true">
-        <span class="date-day">${dateParts.day}</span>
-        <span class="date-month">${escapeHTML(dateParts.month)}</span>
-      </div>
-
-      <div class="test-info">
-        <h3 class="test-title">${escapeHTML(titleText)}</h3>
-        <p class="test-publisher">${escapeHTML(
-          t("byLine", { name: test.publisherName || "—" })
-        )}</p>
-        <div class="test-meta">
-          ${examBadge}
-          ${freeChip}
-          <span>${Number(test.questionCount) || 0} ${escapeHTML(t("questionsUnit"))}</span>
-          <span>${Number(test.minutes) || 0} ${escapeHTML(t("minutesUnit"))}</span>
-        </div>
-      </div>
-
-      <a class="start-button"
-         href="${startHref}"
-         aria-label="${escapeHTML(startLabel)} ${escapeHTML(titleText)}">
-        ${escapeHTML(startLabel)}
-      </a>
-    `;
-
-    if (isTestGated(test)) {
-      const startBtn = card.querySelector(".start-button");
-      if (startBtn) {
-        startBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          openLoginModal();
-        });
-      }
-    }
-
-    return card;
+    return window.PK_TEST_CARD.build(test, {
+      free: isTestFree(test),
+      gated: isTestGated(test),
+      onGated: openLoginModal
+    });
   }
 
   function renderEarlierPagination(totalItems) {
