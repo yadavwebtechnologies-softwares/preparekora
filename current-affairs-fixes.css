@@ -38,115 +38,19 @@
        - Admin header actions wrap on mobile (≤640px), stack vertically
        - Empty + loading states full-width
    ═══════════════════════════════════════════════════════════ */
-
-#panelCurrentAffairs {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-#caList {
-  width: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
-  min-width: 0 !important;
-}
-
-#caList .admin-test-card {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-#caList .admin-test-info {
-  min-width: 0 !important;
-  flex: 1 1 auto !important;
-}
-
-#caList .admin-test-title {
-  overflow-wrap: break-word !important;
-  word-break: normal !important;
-  font-size: 14px !important;
-  line-height: 1.4 !important;
-}
-
+#panelCurrentAffairs{width:100% !important;min-width:0 !important}#caList{width:100% !important;display:flex !important;flex-direction:column !important;gap:12px !important;min-width:0 !important}#caList .admin-test-card{width:100% !important;min-width:0 !important}#caList .admin-test-info{min-width:0 !important;flex:1 1 auto !important}#caList .admin-test-title{overflow-wrap:break-word !important;word-break:normal !important;font-size:14px !important;line-height:1.4 !important}
 /* CA Editor screen */
-#caEditorScreen {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-}
-
-#caEditorScreen .editor-layout {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 20px !important;
-  width: 100% !important;
-}
-
-#caEditorScreen .editor-card {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-#caEditorScreen .form-field {
-  margin-bottom: 14px !important;
-  min-width: 0 !important;
-}
-
+#caEditorScreen{width:100% !important;max-width:100% !important;min-width:0 !important}#caEditorScreen .editor-layout{display:flex !important;flex-direction:column !important;gap:20px !important;width:100% !important}#caEditorScreen .editor-card{width:100% !important;box-sizing:border-box !important}#caEditorScreen .form-field{margin-bottom:14px !important;min-width:0 !important}
 /*-- RULE-5-REVIEW: width:100% applies to ALL inputs in CA editor.
     Currently safe — CA editor has text/textarea/select only (no checkbox/radio).
     If checkbox/radio added later, split into the :not() exclusion pattern
     (see file header note). --*/
-#caEditorScreen input,
-#caEditorScreen select,
-#caEditorScreen textarea {
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
+#caEditorScreen input,#caEditorScreen select,#caEditorScreen textarea{width:100% !important;max-width:100% !important;box-sizing:border-box !important}
 /* Long textareas for body content */
-#caFieldBodyEn,
-#caFieldBodyAs {
-  min-height: 260px !important;
-  font-family: inherit !important;
-  line-height: 1.6 !important;
-}
-
+#caFieldBodyEn,#caFieldBodyAs{min-height:260px !important;font-family:inherit !important;line-height:1.6 !important}
 /* Admin header actions wrap nicely */
-#caEditorScreen .admin-header {
-  flex-wrap: wrap !important;
-  gap: 12px !important;
-}
-
-#caEditorScreen .admin-header-actions {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
-  justify-content: flex-end !important;
-}
-
+#caEditorScreen .admin-header{flex-wrap:wrap !important;gap:12px !important}#caEditorScreen .admin-header-actions{display:flex !important;flex-wrap:wrap !important;gap:8px !important;justify-content:flex-end !important}
 /*-- CA-EDITOR-MOBILE-PAIR: source-order later than base rules above → wins on ≤640px (Rule 3) --*/
-@media (max-width: 640px) {
-  #caEditorScreen .admin-header {
-    flex-direction: column !important;
-    align-items: stretch !important;
-  }
-  #caEditorScreen .admin-header-actions {
-    width: 100% !important;
-    justify-content: flex-start !important;
-  }
-  #caEditorScreen .admin-header-actions .btn {
-    flex: 1 1 auto !important;
-  }
-}
-
+@media (max-width:640px){#caEditorScreen .admin-header{flex-direction:column !important;align-items:stretch !important}#caEditorScreen .admin-header-actions{width:100% !important;justify-content:flex-start !important}#caEditorScreen .admin-header-actions .btn{flex:1 1 auto !important}}
 /* Empty + loading states */
-#caEmpty {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-#caLoading {
-  width: 100% !important;
-}
+#caEmpty{width:100% !important;box-sizing:border-box !important}#caLoading{width:100% !important}
