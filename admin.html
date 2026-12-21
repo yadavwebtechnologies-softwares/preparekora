@@ -399,7 +399,7 @@
                 </div>
                 <div class="form-field"><label class="form-label">Title</label><input class="form-input" id="ebookFieldTitle" type="text" maxlength="200"></div>
                 <div class="form-field"><label class="form-label">Description</label><textarea class="form-input" id="ebookFieldDesc" style="height:auto;min-height:100px;padding:10px 12px;font-size:13px;line-height:1.55;resize:vertical;" maxlength="5000"></textarea></div>
-                <div class="editor-grid-2" style="grid-template-columns:repeat(3, minmax(0, 1fr)) !important;">
+                <div class="editor-grid-2 ebook-price-grid">
                   <div class="form-field"><label class="form-label">Price (₹)</label><input class="form-input" id="ebookFieldPrice" type="number" min="0" step="1"></div>
                   <div class="form-field"><label class="form-label">Original Price (₹)</label><input class="form-input" id="ebookFieldOrigPrice" type="number" min="0" step="1"></div>
                   <div class="form-field"><label class="form-label">Display Order</label><input class="form-input" id="ebookFieldOrder" type="number" min="0" step="1"></div>
@@ -814,7 +814,7 @@
     <div class="modal import-modal">
       <h2 id="importTitle">Import questions from JSON</h2>
       <p class="muted-text">Paste a question array or a full test object.</p>
-      <details class="import-format" open>
+      <details class="import-format">
         <summary>JSON format</summary>
         <pre class="import-format-code">General MCQ
 { "q": "Capital of Assam?", "options": ["Guwahati", "Dispur", "Jorhat", "Tezpur"], "answer": 1 }
