@@ -42,36 +42,10 @@
        - No horizontal scrollbar at any viewport (360 / 375 / 390 / 430 / desktop).
        - Mobile browser with address bar visible: content isn't clipped at bottom (100svh working).
    ===================================================================== */
-
 /* ---------------------------------------------------------------------
    1. Page frame and footer
    --------------------------------------------------------------------- */
-html,
-body {
-  min-height: 100%;
-  overflow-x: clip;
-}
-
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100svh;
-}
-
-main.page-container {
-  flex: 1 0 auto;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-}
-
-.footer {
-  flex: 0 0 auto;
-  width: 100%;
-  margin-top: auto;
-}
-
+html,body{min-height:100%;overflow-x:clip}body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}main.page-container{flex:1 0 auto;width:100%;min-width:0;min-height:0}.footer{flex:0 0 auto;width:100%;margin-top:auto}
 /* ---------------------------------------------------------------------
    END — Mock Test page frame + footer
    --------------------------------------------------------------------- */
