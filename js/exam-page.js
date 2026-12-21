@@ -18,14 +18,6 @@
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  function locale() { return (window.PK && window.PK.locale) ? window.PK.locale() : "en-IN"; }
-
-  function formatBadgeDate(ts) {
-    const d = new Date(ts);
-    if (isNaN(d.getTime())) return { day: "—", month: "—" };
-    return { day: d.getDate(), month: d.toLocaleDateString(locale(), { month: "short" }) };
-  }
-
   function groupFor(ts) {
     const d = new Date(ts);
     if (isNaN(d.getTime())) return "earlier";
@@ -52,50 +44,13 @@
     try { document.dispatchEvent(new CustomEvent("pk:open-login-modal")); } catch (e) {}
   }
 
+  /* Unified test card — shared builder from js/test-card.js */
   function buildCard(test) {
-    const dateParts = formatBadgeDate(test.createdAt);
-    const card = document.createElement("article");
-    card.className = "test-card";
-
-    const useAs = (window.PK && window.PK.lang === "as");
-    const examText = (useAs && test.examAs && String(test.examAs).trim())
-      ? test.examAs
-      : (test && typeof test.exam === "string" ? test.exam.trim() : "");
-    const examBadge = examText ? '<span class="exam-badge">' + esc(examText) + '</span>' : "";
-
-    const freeChip = (test && test.isFree === true)
-      ? '<span class="free-chip">' + esc(t("freeTest")) + '</span>' : "";
-
-    const startLabel = t("start");
-    const startHref = "mock-test.html?test=" + encodeURIComponent(test.id);
-
-    card.innerHTML =
-      '<div class="date-badge" aria-hidden="true">' +
-        '<span class="date-day">' + dateParts.day + '</span>' +
-        '<span class="date-month">' + esc(dateParts.month) + '</span>' +
-      '</div>' +
-      '<div class="test-info">' +
-        '<h3 class="test-title">' + esc((useAs && test.titleAs && String(test.titleAs).trim()) ? test.titleAs : test.title) + '</h3>' +
-        '<p class="test-publisher">' + esc(t("byLine", { name: test.publisherName || "—" })) + '</p>' +
-        '<div class="test-meta">' +
-          examBadge + " " + freeChip +
-          '<span>' + (Number(test.questionCount) || 0) + ' ' + esc(t("questionsUnit")) + '</span>' +
-          '<span>' + (Number(test.minutes) || 0) + ' ' + esc(t("minutesUnit")) + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<a class="start-button" href="' + startHref + '" aria-label="' + esc(startLabel) + ' ' + esc(test.title) + '">' + esc(startLabel) + '</a>';
-
-    if (isGated(test)) {
-      const startBtn = card.querySelector(".start-button");
-      if (startBtn) {
-        startBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          openLoginModal();
-        });
-      }
-    }
-
-    return card;
+    return window.PK_TEST_CARD.build(test, {
+      free: test.isFree === true,
+      gated: isGated(test),
+      onGated: openLoginModal
+    });
   }
 
   const state = {
@@ -338,6 +293,7 @@
   /* Language change */
   document.addEventListener("pk:langchange", function () {
     if (state.exam) {
+      renderHero();
       renderTestGroups();
       if (searchOverlay && searchOverlay.classList.contains("open")) {
         renderSearchResults(searchInput ? searchInput.value : "");
