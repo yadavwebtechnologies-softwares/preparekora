@@ -38,7 +38,7 @@
    - Old 3: #ebooksHomeGrid { grid-template-columns: repeat(3, ...); gap:14px }
      + @media 900px → repeat(2), @media 480px → repeat(2)  ← dead/conflicting
    ═══════════════════════════════════════════════════════════ */
-#ebooksHomeGrid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important;align-items:stretch}@media (max-width:900px){#ebooksHomeGrid{grid-template-columns:1fr !important;gap:14px !important}}
+#ebooksHomeGrid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important;align-items:stretch}@media(max-width:900px) and (min-width:641px){#ebooksHomeGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}@media(max-width:640px){#ebooksHomeGrid{grid-template-columns:1fr!important;gap:12px!important}}
 /* ═══════════════════════════════════════════════════════════
    CARD — FINAL ACTIVE (flex column, 4:3 cover, buy btn bottom)
    ═══════════════════════════════════════════════════════════
