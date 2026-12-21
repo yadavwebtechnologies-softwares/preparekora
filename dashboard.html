@@ -7,13 +7,11 @@
   <meta name="description" content="PrepareKora.in — Your dashboard.">
   <title>Dashboard — PrepareKora.in</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
 </head>
-
 <body>
-
   <header class="header">
     <div class="header-inner">
-
       <a class="brand" href="index.html" aria-label="PrepareKora home">
         <span class="brand-main">preparekora</span><span class="brand-in">.in</span>
       </a>
@@ -33,14 +31,11 @@
           </div>
         </div>
       </nav>
-
       <div class="nav-actions">
-
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
           <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
         </div>
-
         <button
           class="icon-button"
           id="menuToggle"
@@ -53,9 +48,7 @@
             <path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>
           </svg>
         </button>
-
       </div>
-
       <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
         <div class="nav-dropdown">
           <button class="nav-dropdown-toggle" id="mobileAboutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobileAboutMenu">
@@ -70,25 +63,20 @@
             <a href="find-us.html" data-i18n="navFindUs">Find Us</a>
           </div>
         </div>
-
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
           <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
         </div>
       </nav>
-
     </div>
   </header>
-
   <main class="page-container">
-
     <!-- LOADING -->
     <section id="dashLoading">
       <div class="loading-state">
         <div class="spinner"></div>
       </div>
     </section>
-
     <!-- AUTH REQUIRED -->
     <section id="dashAuthRequired" hidden>
       <div class="card" style="max-width: 480px; margin: 40px auto; text-align: center;">
@@ -97,10 +85,8 @@
         <button class="btn btn-primary" id="dashSignInBtn" type="button" data-i18n="dashSignInBtn">Sign in</button>
       </div>
     </section>
-
     <!-- MAIN DASHBOARD -->
     <section id="dashMain" hidden>
-
       <!-- Profile head -->
       <section class="dash-profile-head" id="dashProfileHead">
         <div class="dash-avatar" id="dashAvatar">U</div>
@@ -113,7 +99,6 @@
           </div>
         </div>
       </section>
-
       <!-- Premium banner -->
       <section class="dash-premium-banner dash-premium-banner-v2" id="dashPremiumBanner">
         <div class="dash-premium-glow" aria-hidden="true"></div>
@@ -130,7 +115,6 @@
           <button class="btn btn-primary btn-sm" id="dashPremiumCtaBtn" type="button" data-i18n="dashGetPremium">Get Premium</button>
         </div>
       </section>
-
       <!-- Stats -->
       <section class="dash-stats-row">
         <div class="stat-card">
@@ -146,7 +130,6 @@
           <div class="stat-label" data-i18n="dashBestScore">Best Score</div>
         </div>
       </section>
-
       <!-- Tabs -->
       <div class="dash-tabs" role="tablist">
         <button class="dash-tab is-active" data-tab="performance" type="button" role="tab" aria-selected="true" data-i18n="dashTabPerformance">Performance</button>
@@ -154,7 +137,6 @@
         <button class="dash-tab" data-tab="purchases" type="button" role="tab" aria-selected="false" data-i18n="dashTabPurchases">Purchases</button>
         <button class="dash-tab" data-tab="settings" type="button" role="tab" aria-selected="false" data-i18n="settings">Settings</button>
       </div>
-
       <!-- PERFORMANCE PANEL -->
       <section class="dash-panel is-active" data-panel="performance">
         <div class="dash-panel-body">
@@ -194,7 +176,6 @@
           </div>
         </div>
       </section>
-
       <!-- PREMIUM PANEL -->
       <section class="dash-panel" data-panel="premium">
         <div class="dash-panel-body">
@@ -231,20 +212,16 @@
                 <label class="form-label" for="premFieldWhatsApp" data-i18n="dashWhatsAppLabel">WhatsApp</label>
                 <input class="form-input" id="premFieldWhatsApp" type="tel" maxlength="15" inputmode="numeric" autocomplete="tel">
               </div>
-
               <p class="form-error" id="premError" hidden></p>
-
               <div class="form-actions" style="margin-top: 12px;">
                 <button class="btn btn-primary" id="premPayBtn" type="button" data-i18n="premiumPayCta">Pay on WhatsApp</button>
                 <button class="btn" id="premCancelBtn" type="button" data-i18n="cancel">Cancel</button>
               </div>
-
               <p class="form-hint" style="margin-top: 12px;" data-i18n="dashPaymentHint">
                 Payment is handled via WhatsApp. Send UPI transfer to the number shown in WhatsApp, then share the UTR / screenshot. Admin will verify and activate your plan within a few hours.
               </p>
             </div>
           </div>
-
           <div class="dash-panel-side">
             <div class="card" id="premExpiryBannerCard" hidden style="border-color: #b45309; background: #fffbeb;">
               <div id="premExpiryBannerText" style="font-size: 13px; color: #92400e; line-height: 1.5;"></div>
@@ -268,7 +245,6 @@
           </div>
         </div>
       </section>
-
       <!-- PURCHASES PANEL -->
       <section class="dash-panel" data-panel="purchases">
         <div class="dash-panel-body">
@@ -293,7 +269,6 @@
           </div>
         </div>
       </section>
-
       <!-- SETTINGS PANEL -->
       <section class="dash-panel" data-panel="settings">
         <div class="dash-panel-body">
@@ -322,7 +297,6 @@
               </form>
             </div>
           </div>
-
           <div class="dash-panel-side">
             <div class="card">
               <div class="card-head">
@@ -336,7 +310,6 @@
             </div>
           </div>
         </div>
-
         <div class="dash-danger-zone" style="margin-top: 12px;">
           <div class="card-head">
             <h2 class="card-title" data-i18n="dashDangerZone">Danger Zone</h2>
@@ -347,11 +320,8 @@
           <button class="btn btn-sm btn-danger" id="dashDeleteAccountBtn" type="button" data-i18n="dashDeleteMyAccount">Delete my account</button>
         </div>
       </section>
-
     </section>
-
   </main>
-
   <footer class="footer">
     <div class="footer-inner">
       <a href="index.html" class="footer-brand">PrepareKora.in</a>
@@ -364,9 +334,7 @@
       </nav>
     </div>
   </footer>
-
   <div class="toast-container" id="toastContainer"></div>
-
   <!-- LOGOUT CONFIRM -->
   <div class="modal-overlay" id="dashLogoutOverlay" role="dialog" aria-modal="true" aria-labelledby="dashLogoutTitle" aria-hidden="true">
     <div class="modal">
@@ -378,7 +346,6 @@
       </div>
     </div>
   </div>
-
   <!-- CHANGE PASSWORD MODAL -->
   <div class="modal-overlay" id="dashChangePassOverlay" role="dialog" aria-modal="true" aria-labelledby="dashChangePassTitle" aria-hidden="true">
     <div class="modal">
@@ -405,7 +372,6 @@
       </form>
     </div>
   </div>
-
   <!-- DELETE ACCOUNT MODAL -->
   <div class="modal-overlay" id="dashDeleteOverlay" role="dialog" aria-modal="true" aria-labelledby="dashDeleteTitle" aria-hidden="true">
     <div class="modal">
@@ -425,7 +391,6 @@
       </form>
     </div>
   </div>
-
   <script src="js/translation.js"></script>
   <script src="js/bilingual.js"></script>
   <script src="js/nav-dropdown.js"></script>
@@ -435,7 +400,6 @@
   <script src="js/student-dashboard.js"></script>
   <script src="js/analytics.js"></script>
   <script src="js/premium-redirect.js"></script>
-
   <script>
     (function () {
       const y = document.getElementById("currentYear");
@@ -486,6 +450,5 @@
       });
     })();
   </script>
-
 </body>
 </html>
