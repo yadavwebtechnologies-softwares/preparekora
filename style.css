@@ -378,7 +378,7 @@ code,pre,.import-textarea,.import-format-code,.hint-en,.hint-as{font-variant-num
 /* ═══════════════════════════════════════════════════════════
    EXAM PAGE HERO — centered layout
    ═══════════════════════════════════════════════════════════ */
-#examHero{text-align:center;margin-bottom:32px}.exam-hero-title{margin:0 0 10px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15;text-align:center}.exam-hero-subtitle{margin:0 0 8px;color:var(--text-2);font-size:15px;font-weight:600;text-align:center}.exam-hero-description{margin:0 auto 12px;color:var(--muted);font-size:14px;line-height:1.6;max-width:720px;text-align:center}.exam-hero-count{margin:0;color:var(--muted);font-size:13px;font-weight:600;text-align:center}@media (max-width:640px){.exam-hero-title{font-size:24px}.exam-hero-subtitle{font-size:14px}.exam-hero-description{font-size:13px;padding:0 8px}}
+#examHero{text-align:left;margin-bottom:0}.exam-hero-title{margin:0 0 10px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15;text-align:center}.exam-hero-subtitle{margin:0 0 8px;color:var(--text-2);font-size:15px;font-weight:600;text-align:center}.exam-hero-description{margin:0 auto 12px;color:var(--muted);font-size:14px;line-height:1.6;max-width:720px;text-align:center}.exam-hero-count{margin:0;color:var(--muted);font-size:13px;font-weight:600;text-align:center}@media (max-width:640px){.exam-hero-title{font-size:24px}.exam-hero-subtitle{font-size:14px}.exam-hero-description{font-size:13px;padding:0 8px}}
 /* ═══════════════════════════════════════════════════════════
    CA admin + mobile CA visibility fixes
    ═══════════════════════════════════════════════════════════ */
