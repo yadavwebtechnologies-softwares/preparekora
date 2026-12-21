@@ -1068,14 +1068,21 @@ toast("Assamese font saved", "success");
     $id("editorHeading").textContent = state.editing.id ? (isPublished ? "Edit test" : "Edit draft") : "New test";
     $id("editorTitle").value = state.editing.title || "";
     $id("editorMinutes").value = state.editing.minutes || 10;
-    const examEl = $id("editorExam");
-    if (examEl) examEl.value = state.editing.exam || "";
-        const titleAsEl = $id("editorTitleAs");
+
+    // Populate exam/subject dropdowns from homeContent (async)
+    populateExamSelect(state.editing.exam || "").then(function () {
+      return populateSubjectSelect(state.editing.subjectId || "", state.editing.exam || "");
+    }).then(function () {
+      // Auto-fill Assamese name if it was empty and exam has displayNameAs
+      if (!state.editing.examAs || !String(state.editing.examAs).trim()) {
+        autoFillExamAs(false);
+      }
+    });
+
+    const titleAsEl = $id("editorTitleAs");
     if (titleAsEl) titleAsEl.value = state.editing.titleAs || "";
     const examAsEl = $id("editorExamAs");
     if (examAsEl) examAsEl.value = state.editing.examAs || "";
-        const subjectIdEl = $id("editorSubjectId");
-    if (subjectIdEl) subjectIdEl.value = state.editing.subjectId || "";
     const subjectAsEl = $id("editorSubjectAs");
     if (subjectAsEl) subjectAsEl.value = state.editing.subjectAs || "";
     const hideResultEl = $id("editorHideResult");
@@ -1381,7 +1388,9 @@ toast("Assamese font saved", "success");
     const hideResult = !!(hideResultEl && hideResultEl.checked);
     if (!title) return { error: "Test title is required" };
     if (!Number.isInteger(minutes) || minutes < 1 || minutes > 180) return { error: "Duration must be between 1 and 180 minutes" };
-    if (exam.length > 30) return { error: "Exam name too long (max 30 chars)" };
+    if (!exam) return { error: "Please select an exam" };
+    if (!subjectId) return { error: "Please select a subject" };
+    if (exam.length > 30) return { error: "Exam name is " + exam.length + " chars — max 30. Rename it in Home → Exams." };
 
     const questions = [];
     for (let i = 0; i < state.editing.questions.length; i++) {
