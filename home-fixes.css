@@ -42,72 +42,12 @@
        - Admin header actions stack vertically at ≤640px, buttons full-width
        - Form inputs full-width inside cards
    ═══════════════════════════════════════════════════════════ */
-
-#panelHome {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-#homeContentArea {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-#homeContentArea .admin-test-list {
-  width: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
-}
-
-#homeContentArea .admin-test-card {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-#homeContentArea .admin-test-title {
-  overflow-wrap: break-word !important;
-  word-break: normal !important;
-}
-
+#panelHome{width:100% !important;min-width:0 !important}#homeContentArea{width:100% !important;min-width:0 !important}#homeContentArea .admin-test-list{width:100% !important;display:flex !important;flex-direction:column !important;gap:12px !important}#homeContentArea .admin-test-card{width:100% !important;min-width:0 !important}#homeContentArea .admin-test-title{overflow-wrap:break-word !important;word-break:normal !important}
 /*-- RULE-5-REVIEW: .form-input + textarea + select only — no checkbox/radio in scope. Safe. --*/
-#homeContentArea .form-input,
-#homeContentArea textarea,
-#homeContentArea select {
-  width: 100% !important;
-  box-sizing: border-box !important;
-  max-width: 100% !important;
-}
-
+#homeContentArea .form-input,#homeContentArea textarea,#homeContentArea select{width:100% !important;box-sizing:border-box !important;max-width:100% !important}
 /* Sub-tabs inside Home */
-#panelHome .admin-tabs {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  width: 100% !important;
-}
-
+#panelHome .admin-tabs{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;width:100% !important}
 /* General sub-tab card */
-#homeContentArea .card {
-  width: 100% !important;
-  box-sizing: border-box !important;
-  max-width: 560px !important;
-}
-
-#homeContentArea .form-field {
-  min-width: 0 !important;
-}
-
+#homeContentArea .card{width:100% !important;box-sizing:border-box !important;max-width:560px !important}#homeContentArea .form-field{min-width:0 !important}
 /*-- HOME-MOBILE-PAIR: source-order later than base rules above → wins on ≤640px (Rule 3) --*/
-@media (max-width: 640px) {
-  #homeContentArea .card {
-    max-width: 100% !important;
-  }
-  #homeContentArea .admin-header-actions {
-    flex-direction: column !important;
-    align-items: stretch !important;
-  }
-  #homeContentArea .admin-header-actions .btn {
-    width: 100% !important;
-  }
-}
+@media (max-width:640px){#homeContentArea .card{max-width:100% !important}#homeContentArea .admin-header-actions{flex-direction:column !important;align-items:stretch !important}#homeContentArea .admin-header-actions .btn{width:100% !important}}
