@@ -222,25 +222,60 @@
     $("pkJsonImportConfirm").addEventListener("click", handleImport);
   }
 
-window.PK_JSON_IMPORT = { open: function (type) {
-  if (type === "tests") openModePicker();
-  else openModal(type);
-}, askMode: function (callback) {
-  ensureModePicker();
-  const o = $("pkJsonImportModeOverlay");
-  const nonBtn = $("pkImportModeNonLatex");
-  const latexBtn = $("pkImportModeLatex");
-  function cleanup() {
-    o.classList.remove("open");
+  /* ─── Mode picker (LaTeX / Non-LaTeX) ─── */
+
+  let currentType = null;
+  let currentLatexMode = false;
+
+  function ensureModePicker() {
+    if ($("pkJsonImportModeOverlay")) return;
+    const o = document.createElement("div");
+    o.className = "modal-overlay";
+    o.id = "pkJsonImportModeOverlay";
+    o.setAttribute("role", "dialog");
+    o.setAttribute("aria-modal", "true");
     o.setAttribute("aria-hidden", "true");
-    nonBtn.onclick = null;
-    latexBtn.onclick = null;
+    o.innerHTML =
+      '<div class="modal" style="max-width:520px;">' +
+        '<h2 style="margin:0 0 8px;font-size:18px;font-weight:700;">Choose Import Mode</h2>' +
+        '<p class="muted-text" style="margin:0 0 18px;">Select how mathematical expressions should be handled in this test.</p>' +
+        '<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">' +
+          '<button class="btn" id="pkImportModeNonLatex" type="button" style="justify-content:flex-start;text-align:left;padding:14px 16px;height:auto;flex-direction:column;align-items:flex-start;gap:4px;display:flex;">' +
+            '<span style="font-weight:700;font-size:14px;">Non-LaTeX (Existing Format)</span>' +
+            '<span style="font-size:12px;color:var(--muted);font-weight:400;">Plain text — same as current behaviour</span>' +
+          '</button>' +
+          '<button class="btn" id="pkImportModeLatex" type="button" style="justify-content:flex-start;text-align:left;padding:14px 16px;height:auto;flex-direction:column;align-items:flex-start;gap:4px;display:flex;">' +
+            '<span style="font-weight:700;font-size:14px;">LaTeX (Mathematical Rendering)</span>' +
+            '<span style="font-size:12px;color:var(--muted);font-weight:400;">Supports inline \\(…\\) and display \\[…\\] via KaTeX</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="modal-actions"><button class="btn" id="pkImportModeCancel" type="button">Cancel</button></div>' +
+      '</div>';
+    document.body.appendChild(o);
+    o.addEventListener("click", function (e) { if (e.target === o) closeModePicker(); });
+    $("pkImportModeCancel").addEventListener("click", closeModePicker);
+    $("pkImportModeNonLatex").addEventListener("click", function () {
+      currentLatexMode = false;
+      closeModePicker();
+      openModal("tests");
+    });
+    $("pkImportModeLatex").addEventListener("click", function () {
+      currentLatexMode = true;
+      closeModePicker();
+      openModal("tests");
+    });
   }
-  nonBtn.onclick = function () { cleanup(); callback(false); };
-  latexBtn.onclick = function () { cleanup(); callback(true); };
-  o.classList.add("open");
-  o.setAttribute("aria-hidden", "false");
-} };
+
+  function openModePicker() {
+    ensureModePicker();
+    $("pkJsonImportModeOverlay").classList.add("open");
+    $("pkJsonImportModeOverlay").setAttribute("aria-hidden", "false");
+  }
+
+  function closeModePicker() {
+    const o = $("pkJsonImportModeOverlay");
+    if (o) { o.classList.remove("open"); o.setAttribute("aria-hidden", "true"); }
+  }
 
   function openModal(type) {
     if (!SCHEMAS[type]) { alert("Unknown import type: " + type); return; }
@@ -248,8 +283,35 @@ window.PK_JSON_IMPORT = { open: function (type) {
     currentType = type;
     const schema = SCHEMAS[type];
     $("pkJsonImportTitle").textContent = schema.title;
-    $("pkJsonImportSub").textContent = "Paste a JSON " + (schema.single ? "object" : "array") + " matching the schema below.";
-    $("pkJsonImportExample").textContent = JSON.stringify(schema.example, null, 2);
+    if (type === "tests") {
+      const modeLabel = currentLatexMode ? "LaTeX (KaTeX rendering)" : "Non-LaTeX (plain text — existing behaviour)";
+      $("pkJsonImportSub").textContent = "Paste a JSON " + (schema.single ? "object" : "array") + " matching the schema below. Mode: " + modeLabel + ".";
+      if (currentLatexMode) {
+        $("pkJsonImportExample").textContent = JSON.stringify({
+          title: "ADRE Mock Test 1",
+          titleAs: "এডিআৰই মক টেষ্ট ১",
+          exam: "ADRE",
+          examAs: "এডিআৰই",
+          minutes: 30,
+          hideResult: false,
+          questions: [{
+            direction: "",
+            q: "Simplify: \\(\\frac{3}{4}+\\frac{5}{8}\\).",
+            qAs: "সৰল কৰা: \\(\\frac{3}{4}+\\frac{5}{8}\\)।",
+            options: ["\\(\\frac{7}{8}\\)", "\\(\\frac{9}{8}\\)", "\\(\\frac{11}{8}\\)", "\\(\\frac{13}{8}\\)"],
+            optionsAs: ["\\(\\frac{7}{8}\\)", "\\(\\frac{9}{8}\\)", "\\(\\frac{11}{8}\\)", "\\(\\frac{13}{8}\\)"],
+            answer: 2,
+            hint: "Convert both fractions to a common denominator.",
+            hintAs: "দুয়োটা ভগ্নাংশৰ হৰ একে কৰা।"
+          }]
+        }, null, 2);
+      } else {
+        $("pkJsonImportExample").textContent = JSON.stringify(schema.example, null, 2);
+      }
+    } else {
+      $("pkJsonImportSub").textContent = "Paste a JSON " + (schema.single ? "object" : "array") + " matching the schema below.";
+      $("pkJsonImportExample").textContent = JSON.stringify(schema.example, null, 2);
+    }
     $("pkJsonImportInput").value = "";
     $("pkJsonImportError").hidden = true;
     $("pkJsonImportProgress").hidden = true;
@@ -289,7 +351,7 @@ window.PK_JSON_IMPORT = { open: function (type) {
     } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.items)) {
       items = parsed.items;
     } else {
-      items = [parsed];  // single object → wrap
+      items = [parsed];
     }
 
     if (items.length === 0) return showError("Nothing to import.");
@@ -317,7 +379,6 @@ window.PK_JSON_IMPORT = { open: function (type) {
       prog.textContent = "Importing " + (i + 1) + " / " + validItems.length + "…";
       try {
         const ep = typeof schema.endpoint === "function" ? schema.endpoint(item) : schema.endpoint;
-        const base = ep.startsWith(HOME_API) ? "" : "";
         const isHome = ep.indexOf("preparekora-home-api") !== -1;
         const apiBase = isHome ? HOME_API : MAIN_API;
         const path = isHome ? ep.replace(HOME_API, "") : ep.replace(MAIN_API, "");
@@ -365,64 +426,54 @@ window.PK_JSON_IMPORT = { open: function (type) {
     host.appendChild(btn);
   }
 
-function injectAllButtons() {
-
-  function addImportButton(targetId, type, label, position) {
-    const target = $(targetId);
-    if (!target || !target.parentNode) return;
-
-    const parent = target.parentNode;
-
-    if (parent.querySelector('[data-pk-json-import="' + type + '"]')) return;
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn btn-sm";
-    btn.setAttribute("data-pk-json-import", type);
-    btn.textContent = label || "Import JSON";
-    btn.addEventListener("click", () => openModal(type));
-
-    if (position === "before") {
-      parent.insertBefore(btn, target);
-    } else {
-      target.insertAdjacentElement("afterend", btn);
+  function injectAllButtons() {
+    function addImportButton(targetId, type, label, position) {
+      const target = $(targetId);
+      if (!target || !target.parentNode) return;
+      const parent = target.parentNode;
+      if (parent.querySelector('[data-pk-json-import="' + type + '"]')) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-sm";
+      btn.setAttribute("data-pk-json-import", type);
+      btn.textContent = label || "Import JSON";
+      btn.addEventListener("click", () => openModal(type));
+      if (position === "before") {
+        parent.insertBefore(btn, target);
+      } else {
+        target.insertAdjacentElement("afterend", btn);
+      }
     }
+
+    // Home modules — dynamically rendered
+    const homeArea = $("homeContentArea");
+    if (homeArea) {
+      const injectHomeButtons = () => {
+        addImportButton("homeNewOrg", "organizations", "Import Orgs");
+        addImportButton("homeNewSub", "subjects", "Import Subjects");
+        addImportButton("homeNewExam", "exams", "Import Exams");
+      };
+      injectHomeButtons();
+      const mo = new MutationObserver(injectHomeButtons);
+      mo.observe(homeArea, { childList: true, subtree: true });
+    }
+
+    // Current Affairs
+    addImportButton("caNewBtn", "currentAffairs", "Import CA");
+
+    // Ebooks
+    addImportButton("ebookNewBtn", "ebooks", "Import Ebooks");
+
+    // Settings
+    addImportButton("saveNameBtn", "settings", "Import Settings");
   }
 
-  // Tests
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(injectAllButtons, 800);
+  });
 
-  // Home modules — dynamically rendered
-  const homeArea = $("homeContentArea");
-
-  if (homeArea) {
-    const injectHomeButtons = () => {
-      addImportButton("homeNewOrg", "organizations", "Import Orgs");
-      addImportButton("homeNewSub", "subjects", "Import Subjects");
-      addImportButton("homeNewExam", "exams", "Import Exams");
-    };
-
-    injectHomeButtons();
-
-    const mo = new MutationObserver(injectHomeButtons);
-    mo.observe(homeArea, { childList: true, subtree: true });
-  }
-
-  // Current Affairs
-  addImportButton("caNewBtn", "currentAffairs", "Import CA");
-
-  // Ebooks
-  addImportButton("ebookNewBtn", "ebooks", "Import Ebooks");
-
-  // Settings
-  addImportButton("saveNameBtn", "settings", "Import Settings");
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  setTimeout(injectAllButtons, 800);
-});
-
-window.PK_JSON_IMPORT = { open: function (type) {
-  if (type === "tests") openModePicker();
-  else openModal(type);
-} };
+  window.PK_JSON_IMPORT = { open: function (type) {
+    if (type === "tests") openModePicker();
+    else openModal(type);
+  } };
 })();
