@@ -51,99 +51,25 @@
        - prefers-reduced-motion: all animations disabled
        - Landscape mobile: palette drawer works, exam grid stays single-col
    ═══════════════════════════════════════════════════════════ */
-
 /* ═══ Animation keyframes ═══ */
-
 /* Option cascade-in when question changes */
-@keyframes pkOptIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.options .option {
-  animation: pkOptIn .28s cubic-bezier(.2, .8, .2, 1) both;
-}
-.options .option:nth-child(1) { animation-delay: 0ms; }
-.options .option:nth-child(2) { animation-delay: 50ms; }
-.options .option:nth-child(3) { animation-delay: 100ms; }
-.options .option:nth-child(4) { animation-delay: 150ms; }
-
+@keyframes pkOptIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.options .option{animation:pkOptIn .28s cubic-bezier(.2,.8,.2,1) both}.options .option:nth-child(1){animation-delay:0ms}.options .option:nth-child(2){animation-delay:50ms}.options .option:nth-child(3){animation-delay:100ms}.options .option:nth-child(4){animation-delay:150ms}
 /* Direction box + hint fade-in when shown */
-@keyframes pkDirIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.q-direction:not([hidden]) { animation: pkDirIn .22s ease both; }
-.hint-content:not([hidden]) { animation: pkDirIn .22s ease both; }
-
+@keyframes pkDirIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}.q-direction:not([hidden]){animation:pkDirIn .22s ease both}.hint-content:not([hidden]){animation:pkDirIn .22s ease both}
 /* Screen-enter fade */
-@keyframes pkScreenIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-#startScreen:not([hidden]) .start-card,
-#nameScreen:not([hidden]) .start-card,
-#submittedScreen:not([hidden]) .start-card { animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both; }
-#testScreen:not([hidden]) .exam-grid { animation: pkScreenIn .32s cubic-bezier(.2, .8, .2, 1) both; }
-#resultScreen:not([hidden]) .result-card { animation: pkScreenIn .35s cubic-bezier(.2, .8, .2, 1) both; }
-
+@keyframes pkScreenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}#startScreen:not([hidden]) .start-card,#nameScreen:not([hidden]) .start-card,#submittedScreen:not([hidden]) .start-card{animation:pkScreenIn .32s cubic-bezier(.2,.8,.2,1) both}#testScreen:not([hidden]) .exam-grid{animation:pkScreenIn .32s cubic-bezier(.2,.8,.2,1) both}#resultScreen:not([hidden]) .result-card{animation:pkScreenIn .35s cubic-bezier(.2,.8,.2,1) both}
 /* Result score pop */
-@keyframes pkScoreIn {
-  0%   { opacity: 0; transform: scale(.8); }
-  60%  { opacity: 1; transform: scale(1.08); }
-  100% { opacity: 1; transform: scale(1); }
-}
-#resultScreen:not([hidden]) .score-value { animation: pkScoreIn .5s cubic-bezier(.2, .8, .2, 1) both; }
-
+@keyframes pkScoreIn{0%{opacity:0;transform:scale(.8)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}#resultScreen:not([hidden]) .score-value{animation:pkScoreIn .5s cubic-bezier(.2,.8,.2,1) both}
 /* Result stats cascade */
-@keyframes pkStatIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-#resultScreen:not([hidden]) .stat { animation: pkStatIn .3s ease both; }
-#resultScreen:not([hidden]) .stat:nth-child(1) { animation-delay: .05s; }
-#resultScreen:not([hidden]) .stat:nth-child(2) { animation-delay: .10s; }
-#resultScreen:not([hidden]) .stat:nth-child(3) { animation-delay: .15s; }
-#resultScreen:not([hidden]) .stat:nth-child(4) { animation-delay: .20s; }
-
+@keyframes pkStatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}#resultScreen:not([hidden]) .stat{animation:pkStatIn .3s ease both}#resultScreen:not([hidden]) .stat:nth-child(1){animation-delay:.05s}#resultScreen:not([hidden]) .stat:nth-child(2){animation-delay:.10s}#resultScreen:not([hidden]) .stat:nth-child(3){animation-delay:.15s}#resultScreen:not([hidden]) .stat:nth-child(4){animation-delay:.20s}
 /* Review items fade in */
-@keyframes pkReviewIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.review-item { animation: pkReviewIn .28s ease both; }
-
+@keyframes pkReviewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.review-item{animation:pkReviewIn .28s ease both}
 /* Timer smooth color transition */
-.timer { transition: background .25s ease, color .25s ease, border-color .25s ease; }
-
+.timer{transition:background .25s ease,color .25s ease,border-color .25s ease}
 /* Smooth modal popups — animate on .open only (Rule 4 compliant) */
-@keyframes pkModalFadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes pkModalPopIn {
-  from { opacity: 0; transform: scale(.94) translateY(8px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); }
-}
-.modal-overlay.open {
-  display: flex;
-  animation: pkModalFadeIn .18s ease both;
-}
-.modal-overlay.open .modal {
-  animation: pkModalPopIn .22s cubic-bezier(.2, .8, .2, 1) both;
-}
-
+@keyframes pkModalFadeIn{from{opacity:0}to{opacity:1}}@keyframes pkModalPopIn{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}.modal-overlay.open{display:flex;animation:pkModalFadeIn .18s ease both}.modal-overlay.open .modal{animation:pkModalPopIn .22s cubic-bezier(.2,.8,.2,1) both}
 /* Reduced motion — kill all animations */
-@media (prefers-reduced-motion: reduce) {
-  .options .option, .q-direction:not([hidden]), .hint-content:not([hidden]),
-  .review-item, #startScreen:not([hidden]) .start-card,
-  #nameScreen:not([hidden]) .start-card, #submittedScreen:not([hidden]) .start-card,
-  #testScreen:not([hidden]) .exam-grid, #resultScreen:not([hidden]) .result-card,
-  #resultScreen:not([hidden]) .score-value, #resultScreen:not([hidden]) .stat,
-  .modal-overlay.open, .modal-overlay.open .modal {
-    animation: none !important;
-  }
-}
-
+@media (prefers-reduced-motion:reduce){.options .option,.q-direction:not([hidden]),.hint-content:not([hidden]),.review-item,#startScreen:not([hidden]) .start-card,#nameScreen:not([hidden]) .start-card,#submittedScreen:not([hidden]) .start-card,#testScreen:not([hidden]) .exam-grid,#resultScreen:not([hidden]) .result-card,#resultScreen:not([hidden]) .score-value,#resultScreen:not([hidden]) .stat,.modal-overlay.open,.modal-overlay.open .modal{animation:none !important}}
 /* ═══════════════════════════════════════════════════════════
    EXAM LAYOUT HARDENING — high-specificity overrides
    Forces correct 2-column layout regardless of style.css.
@@ -153,64 +79,9 @@
    source order — the media query block appears AFTER base in
    this file, and this file loads AFTER style.css.
    ═══════════════════════════════════════════════════════════ */
-
-#testScreen { width: 100%; }
-
-#testScreen .exam-bar {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-#testScreen .exam-grid {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) 280px !important;
-  gap: 20px !important;
-  align-items: start !important;
-  width: 100% !important;
-  box-sizing: border-box;
-}
-
-#testScreen .exam-grid > .question-panel {
-  min-width: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box;
-}
-
+#testScreen{width:100%}#testScreen .exam-bar{width:100%;box-sizing:border-box}#testScreen .exam-grid{display:grid !important;grid-template-columns:minmax(0,1fr) 280px !important;gap:20px !important;align-items:start !important;width:100% !important;box-sizing:border-box}#testScreen .exam-grid > .question-panel{min-width:0 !important;width:100% !important;box-sizing:border-box}
 /* Desktop: sticky side panel (2-col grid). Mobile drawer override in @media below. */
-#testScreen .exam-grid > .palette-panel {
-  min-width: 0 !important;
-  box-sizing: border-box;
-  position: sticky;
-  top: 88px;
-  align-self: start;
-}
-
+#testScreen .exam-grid > .palette-panel{min-width:0 !important;box-sizing:border-box;position:sticky;top:88px;align-self:start}
 /* ─── Tablet / Mobile: single column, palette slides in from right ─── */
 /*-- RULE-3-PAIR: source-order later than base #testScreen .exam-grid above → wins on ≤900px. --*/
-@media (max-width: 900px) {
-  #testScreen .exam-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  #testScreen .exam-grid > .palette-panel {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(320px, 86vw) !important;
-    transform: translateX(101%);
-    transition: transform .22s ease;
-    box-shadow: -8px 0 30px rgba(0, 0, 0, .10);
-    border-radius: 0;
-    border: 0;
-    border-left: 1px solid var(--border);
-    z-index: 160;
-    overflow-y: auto;
-    padding: 18px;
-  }
-  #testScreen .exam-grid > .palette-panel.open {
-    transform: translateX(0);
-  }
-  #testScreen .exam-grid > .palette-panel #paletteClose {
-    display: grid;
-  }
-}
+@media (max-width:900px){#testScreen .exam-grid{grid-template-columns:minmax(0,1fr) !important}#testScreen .exam-grid > .palette-panel{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw) !important;transform:translateX(101%);transition:transform .22s ease;box-shadow:-8px 0 30px rgba(0,0,0,.10);border-radius:0;border:0;border-left:1px solid var(--border);z-index:160;overflow-y:auto;padding:18px}#testScreen .exam-grid > .palette-panel.open{transform:translateX(0)}#testScreen .exam-grid > .palette-panel #paletteClose{display:grid}}
