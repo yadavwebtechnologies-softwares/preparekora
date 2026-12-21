@@ -8,7 +8,7 @@
   <title>Subject — PrepareKora.in</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="page-dark">
+<body class="page-subpage">
 
 <header class="header">
   <div class="header-inner">
@@ -70,7 +70,7 @@
   </div>
 </header>
 
-<main class="page-container">
+<main class="subpage-main">
 
   <section id="subjLoading" class="loading-state">
     <div class="spinner"></div>
@@ -78,23 +78,23 @@
   </section>
 
   <div id="subjContent" hidden>
+    <section id="subjHero" class="subpage-hero"></section>
 
-    <section id="subjHero" class="page-hero"></section>
+    <div class="subpage-content-wrap">
+      <div class="subpage-panel" id="subjPanel">
+        <h2 class="panel-heading" data-i18n="chooseTest">Choose a Test</h2>
+        <div class="test-grid" id="subjAllTests"></div>
+        <div class="empty-state" id="subjEmpty" hidden>
+          <p style="margin-bottom:0;font-size:14px;" data-i18n="noMockTests">No mock tests available.</p>
+        </div>
 
-    <div id="subjEmpty" class="empty-state" hidden>
-      <p style="margin-bottom:0;font-size:14px;" data-i18n="noMockTests">No mock tests available.</p>
+        <div class="panel-about" id="subjAboutSection" hidden>
+          <div class="panel-divider"></div>
+          <h2 class="panel-heading" id="subjAboutHeading">About</h2>
+          <div class="about-body" id="subjAboutBody"></div>
+        </div>
+      </div>
     </div>
-
-    <section id="subjTestSurface" class="content-surface" hidden>
-      <h2 class="content-surface-heading" data-i18n="chooseTest">Choose a Test</h2>
-      <div class="test-grid" id="subjTestsGrid"></div>
-    </section>
-
-    <section id="subjAboutSurface" class="content-surface about-surface" hidden>
-      <h2 class="content-surface-heading" id="subjAboutHeading">About</h2>
-      <div class="about-body" id="subjAboutBody"></div>
-    </section>
-
   </div>
 
 </main>
