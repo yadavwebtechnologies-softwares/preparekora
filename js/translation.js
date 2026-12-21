@@ -437,12 +437,14 @@
       dashSignInRequired: "Sign in required",
       dashSignInRequiredSub: "Please sign in to view your dashboard.",
       dashSignInBtn: "Sign in",
+      allTests: "All Tests",
       dashQuestionPlural: "questions",
       premRequestSuccess: "Request submitted. Complete payment on WhatsApp."
     },
 
     // ASS Start
     as: {
+      allTests: "সকল পৰীক্ষা",
       navAbout: "আমাৰ বিষয়ে", navFindUs: "আমাক বিচাৰক",
       mockTestsHeading: "মক টেষ্ট", mockTestsSub: "মক টেষ্ট চাওক আৰু পৰীক্ষাৰ বাবে প্ৰস্তুতি চলাওক।",
       today: "আজি", yesterday: "যোৱাকালি", earlier: "পূৰ্বে", noMockTests: "কোনো মক টেষ্ট উপলব্ধ নাই।",
