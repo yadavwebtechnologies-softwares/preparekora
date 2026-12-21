@@ -1428,7 +1428,9 @@ toast("Assamese font saved", "success");
       questions.push(cleaned);
     }
     if (questions.length === 0) return { error: "Add at least one question" };
-    return { payload: { title: title, titleAs: titleAs, minutes: minutes, exam: exam, examAs: examAs, subjectId: subjectId, subjectAs: subjectAs, hideResult: hideResult, questions: questions } };
+    const payload = { title: title, titleAs: titleAs, minutes: minutes, exam: exam, examAs: examAs, subjectId: subjectId, subjectAs: subjectAs, hideResult: hideResult, questions: questions };
+    if (typeof state.editing.latexMode === "boolean") payload.latexMode = state.editing.latexMode;
+    return { payload: payload };
   }
 
   async function saveEditor(action) {
@@ -2357,6 +2359,9 @@ toast("Assamese font saved", "success");
       state.editing.examAs = typeof parsed.examAs === "string" ? parsed.examAs.trim() : "";
       state.editing.subjectId = typeof parsed.subjectId === "string" ? parsed.subjectId.trim() : "";
       state.editing.subjectAs = typeof parsed.subjectAs === "string" ? parsed.subjectAs.trim() : "";
+      if (typeof window.__pkEditorImportLatex === "boolean") {
+        state.editing.latexMode = window.__pkEditorImportLatex;
+      }
       state.editing.questions = cleaned;
     } else {
       const onlyOne = state.editing.questions.length === 1;
@@ -2370,7 +2375,16 @@ toast("Assamese font saved", "success");
     toast("Imported " + cleaned.length + " question(s).", "success");
   }
 
-  if (importJsonBtn) importJsonBtn.addEventListener("click", openImportModal);
+  if (importJsonBtn) importJsonBtn.addEventListener("click", function () {
+    if (window.PK_JSON_IMPORT && window.PK_JSON_IMPORT.chooseMode) {
+      window.PK_JSON_IMPORT.chooseMode(function (isLatex) {
+        window.__pkEditorImportLatex = isLatex;
+        openImportModal();
+      });
+    } else {
+      openImportModal();
+    }
+  });
   if (importCancel)  importCancel.addEventListener("click", closeImportModal);
   if (importConfirm) importConfirm.addEventListener("click", handleImport);
 
