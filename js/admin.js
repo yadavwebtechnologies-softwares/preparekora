@@ -15,6 +15,100 @@
       : "https://preparekora-api.yadavsubba2003.workers.dev/api";
   })();
 
+  /* ========== EXAM-SUBJECT DROPDOWN (Task 2) ========== */
+  let __editorHomeCache = null;
+
+  async function loadEditorHomeContent() {
+    if (__editorHomeCache) return __editorHomeCache;
+    try {
+      const res = await fetch("https://preparekora-home-api.yadavsubba2003.workers.dev/home/content", { headers: { Accept: "application/json" } });
+      if (!res.ok) return { exams: [], subjects: [] };
+      const data = await res.json();
+      __editorHomeCache = {
+        exams: Array.isArray(data.exams) ? data.exams : [],
+        subjects: Array.isArray(data.subjects) ? data.subjects : []
+      };
+      return __editorHomeCache;
+    } catch (e) { return { exams: [], subjects: [] }; }
+  }
+
+  function __escVal(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[c];
+    });
+  }
+
+  async function populateExamSelect(currentExam) {
+    const sel = document.getElementById("editorExam");
+    if (!sel) return;
+    const data = await loadEditorHomeContent();
+    const active = data.exams.filter(function (e) { return e && e.active !== false; });
+    let opts = '<option value="">— Select exam —</option>';
+    let found = false;
+    active.forEach(function (ex) {
+      const val = (ex.name || "").trim();
+      if (!val) return;
+      const lbl = ex.displayName || ex.name || "";
+      if (val === currentExam) found = true;
+      opts += '<option value="' + __escVal(val) + '"' + (val === currentExam ? " selected" : "") + '>' + __escVal(lbl) + '</option>';
+    });
+    if (currentExam && !found) {
+      opts += '<option value="' + __escVal(currentExam) + '" selected>' + __escVal(currentExam) + ' (legacy — not in Home)</option>';
+    }
+    sel.innerHTML = opts;
+    sel.value = currentExam || "";
+  }
+
+  async function populateSubjectSelect(currentSubjectId, examName) {
+    const sel = document.getElementById("editorSubjectId");
+    if (!sel) return;
+    const data = await loadEditorHomeContent();
+    const examObj = examName ? data.exams.find(function (e) { return e.name === examName; }) : null;
+    const examId = examObj ? examObj.id : null;
+
+    const active = data.subjects.filter(function (s) { return s && s.active !== false; });
+    let opts = '<option value="">— Select subject —</option>';
+    let found = false;
+
+    active.forEach(function (sub) {
+      if (Array.isArray(sub.examIds) && sub.examIds.length > 0) {
+        if (examId && sub.examIds.indexOf(examId) === -1) return;
+      }
+      const val = sub.slug || (sub.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      if (!val) return;
+      const lbl = sub.name || "";
+      if (val === currentSubjectId) found = true;
+      opts += '<option value="' + __escVal(val) + '"' + (val === currentSubjectId ? " selected" : "") + '>' + __escVal(lbl) + '</option>';
+    });
+
+    if (currentSubjectId && !found) {
+      opts += '<option value="' + __escVal(currentSubjectId) + '" selected>' + __escVal(currentSubjectId) + ' (legacy — not in Home)</option>';
+    }
+    sel.innerHTML = opts;
+    sel.value = currentSubjectId || "";
+  }
+
+  function autoFillExamAs(force) {
+    const sel = document.getElementById("editorExam");
+    const asEl = document.getElementById("editorExamAs");
+    if (!sel || !asEl) return;
+    const currentValue = sel.value;
+    if (!currentValue) { if (force) asEl.value = ""; return; }
+    if (!force && asEl.value.trim()) return;
+    const exams = (__editorHomeCache && __editorHomeCache.exams) || [];
+    const exam = exams.find(function (e) { return e.name === currentValue; });
+    if (exam) asEl.value = (exam.displayNameAs || "").trim();
+  }
+
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.id === "editorExam") {
+      autoFillExamAs(true);
+      const subSel = document.getElementById("editorSubjectId");
+      const currentSubj = subSel ? subSel.value : "";
+      populateSubjectSelect(currentSubj, e.target.value);
+    }
+  });
+
   const TOKEN_KEY = "pk_admin_id_token";
   const REFRESH_KEY = "pk_admin_refresh_token";
   const EXPIRES_KEY = "pk_admin_expires_at";
