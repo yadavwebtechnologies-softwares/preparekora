@@ -440,8 +440,9 @@
       allTests: "All Tests",
 chooseTest: "Choose a Test",
 aboutWord: "About",
-testAvailable: "test available",
-testsAvailable: "tests available",
+testsAvailable: "Tests Available",
+testsUnit: "Tests",
+mcqsUnit: "MCQs",
       dashQuestionPlural: "questions",
       premRequestSuccess: "Request submitted. Complete payment on WhatsApp."
     },
@@ -933,8 +934,9 @@ testsAvailable: "tests available",
       dashSignInBtn: "ছাইন ইন",
       chooseTest: "পৰীক্ষা বাছনি কৰক",
 aboutWord: "বিষয়ে",
-testAvailable: "পৰীক্ষা উপলব্ধ",
 testsAvailable: "পৰীক্ষা উপলব্ধ",
+testsUnit: "পৰীক্ষা",
+mcqsUnit: "MCQs",
       dashQuestionPlural: "প্ৰশ্ন",
       premRequestSuccess: "অনুৰোধ জমা দিয়া হ'ল। WhatsApp-ত পেমেণ্ট সম্পূৰ্ণ কৰক।"
     }
