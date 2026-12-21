@@ -42,57 +42,14 @@
        - Cover preview image max 180px wide; hover → subtle scale
        - Prefers-reduced-motion → no transform/transition animations
    ═══════════════════════════════════════════════════════════ */
-
-#panelEbooks { width: 100% !important; min-width: 0 !important; }
-#ebookListPanel, #ebookEditPanel { width: 100% !important; min-width: 0 !important; }
-#ebookListWrap { width: 100% !important; display: flex !important; flex-direction: column !important; gap: 8px !important; }
-#ebookListWrap .admin-test-card { width: 100% !important; min-width: 0 !important; }
-#ebookListWrap .admin-test-title { overflow-wrap: break-word !important; word-break: normal !important; }
-#ebookEditPanel .card { width: 100% !important; box-sizing: border-box !important; }
-#ebookEditPanel .form-field { min-width: 0 !important; }
-
+#panelEbooks{width:100% !important;min-width:0 !important}#ebookListPanel,#ebookEditPanel{width:100% !important;min-width:0 !important}#ebookListWrap{width:100% !important;display:flex !important;flex-direction:column !important;gap:8px !important}#ebookListWrap .admin-test-card{width:100% !important;min-width:0 !important}#ebookListWrap .admin-test-title{overflow-wrap:break-word !important;word-break:normal !important}#ebookEditPanel .card{width:100% !important;box-sizing:border-box !important}#ebookEditPanel .form-field{min-width:0 !important}
 /* FIX: width: 100% ONLY for text-like inputs — NOT checkbox/radio/file/submit/button */
 /*-- HANDOFF-RULE-5: exact :not() exclusion pattern required — do not simplify --*/
-#ebookEditPanel select,
-#ebookEditPanel textarea,
-#ebookEditPanel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]) {
-  width: 100% !important;
-  box-sizing: border-box !important;
-  max-width: 100% !important;
-}
-
-#ebookEditPanel .editor-grid-2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
-@media (max-width: 640px) { #ebookEditPanel .editor-grid-2 { grid-template-columns: 1fr !important; } }
-#ebookCoverPreview img { max-width: 180px !important; height: auto !important; }
-
+#ebookEditPanel select,#ebookEditPanel textarea,#ebookEditPanel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]){width:100% !important;box-sizing:border-box !important;max-width:100% !important}#ebookEditPanel .editor-grid-2{display:grid !important;grid-template-columns:1fr 1fr !important;gap:12px !important}@media (max-width:640px){#ebookEditPanel .editor-grid-2{grid-template-columns:1fr !important}}#ebookCoverPreview img{max-width:180px !important;height:auto !important}
 /* ─── Hover effects ─── */
 /*-- HOVER-ADDED: ebook list card hover — matches .test-card:hover pattern from style.css --*/
-#ebookListWrap .admin-test-card {
-  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
-}
-#ebookListWrap .admin-test-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
-}
-
+#ebookListWrap .admin-test-card{transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}#ebookListWrap .admin-test-card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
 /*-- HOVER-ADDED: cover preview image — subtle scale on hover --*/
-#ebookCoverPreview img {
-  transition: transform .2s ease;
-  border-radius: var(--radius-sm);
-}
-#ebookCoverPreview img:hover {
-  transform: scale(1.02);
-}
-
+#ebookCoverPreview img{transition:transform .2s ease;border-radius:var(--radius-sm)}#ebookCoverPreview img:hover{transform:scale(1.02)}
 /*-- REDUCED-MOTION: respect user motion preference — disable hover transforms --*/
-@media (prefers-reduced-motion: reduce) {
-  #ebookListWrap .admin-test-card,
-  #ebookCoverPreview img {
-    transition: none !important;
-  }
-  #ebookListWrap .admin-test-card:hover,
-  #ebookCoverPreview img:hover {
-    transform: none !important;
-  }
-}
+@media (prefers-reduced-motion:reduce){#ebookListWrap .admin-test-card,#ebookCoverPreview img{transition:none !important}#ebookListWrap .admin-test-card:hover,#ebookCoverPreview img:hover{transform:none !important}}
