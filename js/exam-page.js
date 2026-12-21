@@ -4,11 +4,7 @@
   const HOME_API = "https://preparekora-home-api.yadavsubba2003.workers.dev";
 
   function t(k, v) { return (window.PK && window.PK.t) ? window.PK.t(k, v) : k; }
-
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[c]));
-  }
-
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[c])); }
   function $(id) { return document.getElementById(id); }
 
   function showScreen(name) {
@@ -60,41 +56,14 @@
 
     card.addEventListener("click", function (e) {
       e.preventDefault();
-      if (isGated(test)) {
-        openLoginModal();
-      } else {
-        window.location.href = startHref;
-      }
+      if (isGated(test)) openLoginModal();
+      else window.location.href = startHref;
     });
 
     return card;
   }
 
-  const state = {
-    exam: null,
-    tests: []
-  };
-
-  function renderTests() {
-    const grid = $("examAllTests");
-    const surface = $("examTestSurface");
-    if (!grid) return;
-
-    const freeTests = state.tests.filter(x => x.isFree === true)
-      .sort((a, b) => b.createdAt - a.createdAt);
-    const nonFreeTests = state.tests.filter(x => x.isFree !== true)
-      .sort((a, b) => b.createdAt - a.createdAt);
-
-    const sorted = freeTests.concat(nonFreeTests);
-
-    grid.replaceChildren();
-    sorted.forEach(test => grid.appendChild(buildCard(test)));
-
-    if (surface) surface.hidden = sorted.length === 0;
-
-    const emptyEl = $("examEmpty");
-    if (emptyEl) emptyEl.hidden = sorted.length !== 0;
-  }
+  const state = { exam: null, tests: [] };
 
   function renderHero() {
     const hero = $("examHero");
@@ -113,17 +82,37 @@
     const countLabel = count === 1 ? t("testAvailable") : t("testsAvailable");
 
     hero.innerHTML =
-      '<h1 class="page-hero-title">' + esc(dispName) + '</h1>' +
-      (sub ? '<p class="page-hero-subtitle">' + esc(sub) + '</p>' : '') +
-      (desc ? '<p class="page-hero-description">' + esc(desc) + '</p>' : '') +
-      '<div class="page-hero-stats">' + count + ' ' + esc(countLabel) + '</div>';
+      '<div class="subpage-hero-inner">' +
+        '<h1 class="subpage-hero-title">' + esc(dispName) + '</h1>' +
+        (sub ? '<p class="subpage-hero-subtitle">' + esc(sub) + '</p>' : '') +
+        (desc ? '<p class="subpage-hero-desc">' + esc(desc) + '</p>' : '') +
+        '<div class="subpage-hero-stats">' +
+          '<span class="subpage-stat-chip">' + count + ' ' + esc(countLabel) + '</span>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderTests() {
+    const grid = $("examAllTests");
+    const emptyEl = $("examEmpty");
+    if (!grid) return;
+
+    const freeTests = state.tests.filter(x => x.isFree === true).sort((a, b) => b.createdAt - a.createdAt);
+    const nonFreeTests = state.tests.filter(x => x.isFree !== true).sort((a, b) => b.createdAt - a.createdAt);
+    const sorted = freeTests.concat(nonFreeTests);
+
+    grid.replaceChildren();
+    sorted.forEach(test => grid.appendChild(buildCard(test)));
+
+    grid.hidden = sorted.length === 0;
+    if (emptyEl) emptyEl.hidden = sorted.length !== 0;
   }
 
   function renderAbout() {
-    const surface = $("examAboutSurface");
+    const section = $("examAboutSection");
     const headingEl = $("examAboutHeading");
     const bodyEl = $("examAboutBody");
-    if (!surface || !headingEl || !bodyEl || !state.exam) return;
+    if (!section || !headingEl || !bodyEl || !state.exam) return;
 
     const ex = state.exam;
     const useAs = (window.PK && window.PK.lang === "as");
@@ -132,30 +121,21 @@
     const desc = useAs && ex.descriptionAs && String(ex.descriptionAs).trim()
       ? ex.descriptionAs : (ex.description || "");
 
-    if (!desc || !desc.trim()) {
-      surface.hidden = true;
-      return;
-    }
-
+    if (!desc || !desc.trim()) { section.hidden = true; return; }
     headingEl.textContent = t("aboutWord") + " " + dispName;
     bodyEl.textContent = desc;
-    surface.hidden = false;
+    section.hidden = false;
   }
 
   async function loadExam() {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get("slug");
-
-    if (!slug) {
-      showScreen("notFound");
-      return;
-    }
+    if (!slug) { showScreen("notFound"); return; }
 
     try {
       const res = await fetch(HOME_API + "/home/exams/" + encodeURIComponent(slug), {
         headers: { Accept: "application/json" }
       });
-
       if (res.status === 404) { showScreen("notFound"); return; }
       if (!res.ok) { showScreen("notFound"); return; }
 
@@ -164,14 +144,12 @@
 
       state.exam = data.exam;
       state.tests = Array.isArray(data.tests) ? data.tests : [];
-
       document.title = (data.exam.displayName || data.exam.name) + " — PrepareKora.in";
 
       renderHero();
       renderTests();
       renderAbout();
       showScreen("content");
-
     } catch (e) {
       showScreen("notFound");
     }
@@ -190,7 +168,6 @@
     searchOverlay.setAttribute("aria-hidden", "false");
     setTimeout(() => { if (searchInput) searchInput.focus(); }, 50);
   }
-
   function closeSearch() {
     if (!searchOverlay) return;
     searchOverlay.classList.remove("open");
@@ -198,7 +175,6 @@
     if (searchInput) searchInput.value = "";
     renderSearchResults("");
   }
-
   function renderSearchResults(query) {
     if (!searchResults) return;
     const q = query.trim().toLowerCase();
@@ -248,7 +224,6 @@
     if (e.key === "Escape" && searchOverlay && searchOverlay.classList.contains("open")) closeSearch();
   });
 
-  /* Language change */
   document.addEventListener("pk:langchange", function () {
     if (state.exam) {
       renderHero();
@@ -269,11 +244,9 @@
     }
   });
 
-  /* Year */
   const yearEl = $("currentYear");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* Init */
   loadExam();
 
 })();
