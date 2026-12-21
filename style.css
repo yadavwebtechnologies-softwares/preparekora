@@ -422,14 +422,14 @@ html[lang="as"] .test-title{overflow-wrap:break-word;word-break:normal}
 /* ═══════════════════════════════════════════════════════════
    EXAM / SUBJECT PAGE — Compact dark hero + floating white panel
    ═══════════════════════════════════════════════════════════ */
-body.page-subpage{background:#F2F3F5}
+body.page-subpage{background:var(--surface)}
 .subpage-main{min-height:70vh}
 .subpage-state{padding:48px 20px}
 
 /* Hero — full-width dark, left-aligned, compact */
 .subpage-hero{background:#171717;color:#fff;padding:28px 0 52px}
 .subpage-hero-inner{max-width:1120px;margin:0 auto;padding:0 24px}
-.subpage-hero-title{margin:0 0 4px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff}
+.subpage-hero-title{margin:0 0 4px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--background)}
 .subpage-hero-subtitle{margin:0 0 10px;font-size:14px;font-weight:500;color:rgba(255,255,255,.72)}
 .subpage-hero-desc{margin:0 0 14px;font-size:13px;line-height:1.55;color:rgba(255,255,255,.62);max-width:640px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .subpage-hero-stats{display:flex;flex-wrap:wrap;gap:8px}
@@ -437,7 +437,7 @@ body.page-subpage{background:#F2F3F5}
 
 /* Floating white content panel — overlaps hero bottom by 24px */
 .subpage-content-wrap{max-width:1120px;margin:0 auto;padding:0 24px 64px}
-.subpage-panel{background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 4px 24px rgba(0,0,0,.06);margin-top:-24px;padding:24px;position:relative;z-index:1}
+.subpage-panel{background:var(--background);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-md);margin-top:-24px;padding:24px;position:relative;z-index:1}
 .panel-heading{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text)}
 .panel-heading::after{content:"";flex:1;height:1px;background:var(--border)}
 
