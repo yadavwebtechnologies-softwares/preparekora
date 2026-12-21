@@ -8,7 +8,7 @@
   <title>Subject — PrepareKora.in</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="page-dark">
 
 <header class="header">
   <div class="header-inner">
@@ -77,25 +77,24 @@
     <span data-i18n="loading">Loading…</span>
   </section>
 
-  <div class="page-heading">
-    <h1 id="subjectHeading">Subject</h1>
-    <p id="subjectSub">Browse tests by subject</p>
-  </div>
+  <div id="subjContent" hidden>
 
-  <div id="subjTestArchive">
-    <section class="archive-section" data-group="free" hidden>
-      <h2 class="archive-heading" data-i18n="freeTests">Free Tests</h2>
-      <div class="test-list" id="subjFree"></div>
+    <section id="subjHero" class="page-hero"></section>
+
+    <div id="subjEmpty" class="empty-state" hidden>
+      <p style="margin-bottom:0;font-size:14px;" data-i18n="noMockTests">No mock tests available.</p>
+    </div>
+
+    <section id="subjTestSurface" class="content-surface" hidden>
+      <h2 class="content-surface-heading" data-i18n="chooseTest">Choose a Test</h2>
+      <div class="test-grid" id="subjTestsGrid"></div>
     </section>
 
-    <section class="archive-section" data-group="all" hidden>
-      <h2 class="archive-heading" data-i18n="allTests">All Tests</h2>
-      <div class="test-list" id="subjAll"></div>
+    <section id="subjAboutSurface" class="content-surface about-surface" hidden>
+      <h2 class="content-surface-heading" id="subjAboutHeading">About</h2>
+      <div class="about-body" id="subjAboutBody"></div>
     </section>
-  </div>
 
-  <div id="subjEmpty" class="empty-state" hidden>
-    <p style="margin-bottom:0;font-size:14px;" data-i18n="noMockTests">No mock tests available.</p>
   </div>
 
 </main>
