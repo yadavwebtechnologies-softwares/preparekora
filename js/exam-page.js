@@ -44,11 +44,13 @@
     try { document.dispatchEvent(new CustomEvent("pk:open-login-modal")); } catch (e) {}
   }
 
-  /* Unified test card — shared builder from js/test-card.js */
-  function buildCard(test) {
+  /* Unified test card — shared builder from js/test-card.js
+     auto-free is passed via `isFree` param — computed by caller from stable createdAt ordering. */
+  function buildCard(test, isFree) {
+    const gated = !isFree && isGated(test);
     return window.PK_TEST_CARD.build(test, {
-      free: test.isFree === true,
-      gated: isGated(test),
+      free: isFree === true,
+      gated: gated,
       onGated: openLoginModal
     });
   }
@@ -66,32 +68,40 @@
     const groups = { today: [], yesterday: [], earlier: [] };
     const freeTests = [];
 
+    /* AUTO-FREE (Task 3): first test per exam by createdAt ascending is FREE.
+       Stable ordering — editing a test does NOT change createdAt → classification never flips. */
+    const sortedByCreation = state.tests.slice().sort(function (a, b) {
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+    const autoFreeId = sortedByCreation.length > 0 ? sortedByCreation[0].id : null;
+
     state.tests.forEach(test => {
-      if (test.isFree === true) freeTests.push(test);
+      const isFree = test.isFree === true || test.id === autoFreeId;
+      if (isFree) freeTests.push(test);
       else groups[groupFor(test.createdAt)].push(test);
     });
 
-    // Free tests
+    // Free section — includes admin-marked + auto-first-free
     const freeList = $("examFreeTests");
     const freeSection = freeList ? freeList.closest(".archive-section") : null;
     if (freeList) {
       freeList.replaceChildren();
-      freeTests.sort((a, b) => b.createdAt - a.createdAt).forEach(test => freeList.appendChild(buildCard(test)));
+      freeTests.sort((a, b) => b.createdAt - a.createdAt).forEach(test => freeList.appendChild(buildCard(test, true)));
     }
     if (freeSection) freeSection.hidden = freeTests.length === 0;
 
-    // Today / Yesterday
+    // Today / Yesterday — all premium (any free test already moved to freeTests)
     const mapping = { today: $("examTodayTests"), yesterday: $("examYesterdayTests") };
     Object.keys(mapping).forEach(key => {
       const container = mapping[key];
       if (!container) return;
       container.replaceChildren();
-      groups[key].sort((a, b) => b.createdAt - a.createdAt).forEach(test => container.appendChild(buildCard(test)));
+      groups[key].sort((a, b) => b.createdAt - a.createdAt).forEach(test => container.appendChild(buildCard(test, false)));
       const section = container.closest(".archive-section");
       if (section) section.hidden = groups[key].length === 0;
     });
 
-    // Earlier (paginated)
+    // Earlier (paginated) — all premium
     groups.earlier.sort((a, b) => b.createdAt - a.createdAt);
     const totalPages = Math.max(1, Math.ceil(groups.earlier.length / EARLIER_PAGE_SIZE));
     if (state.earlierPage > totalPages) state.earlierPage = totalPages;
@@ -105,7 +115,7 @@
     const earlierSection = earlierList ? earlierList.closest(".archive-section") : null;
     if (earlierList) {
       earlierList.replaceChildren();
-      pageItems.forEach(test => earlierList.appendChild(buildCard(test)));
+      pageItems.forEach(test => earlierList.appendChild(buildCard(test, false)));
     }
     if (earlierSection) earlierSection.hidden = groups.earlier.length === 0;
 
