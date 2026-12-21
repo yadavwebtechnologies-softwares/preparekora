@@ -222,7 +222,25 @@
     $("pkJsonImportConfirm").addEventListener("click", handleImport);
   }
 
-  let currentType = null;
+window.PK_JSON_IMPORT = { open: function (type) {
+  if (type === "tests") openModePicker();
+  else openModal(type);
+}, askMode: function (callback) {
+  ensureModePicker();
+  const o = $("pkJsonImportModeOverlay");
+  const nonBtn = $("pkImportModeNonLatex");
+  const latexBtn = $("pkImportModeLatex");
+  function cleanup() {
+    o.classList.remove("open");
+    o.setAttribute("aria-hidden", "true");
+    nonBtn.onclick = null;
+    latexBtn.onclick = null;
+  }
+  nonBtn.onclick = function () { cleanup(); callback(false); };
+  latexBtn.onclick = function () { cleanup(); callback(true); };
+  o.classList.add("open");
+  o.setAttribute("aria-hidden", "false");
+} };
 
   function openModal(type) {
     if (!SCHEMAS[type]) { alert("Unknown import type: " + type); return; }
