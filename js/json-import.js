@@ -303,9 +303,15 @@
         const isHome = ep.indexOf("preparekora-home-api") !== -1;
         const apiBase = isHome ? HOME_API : MAIN_API;
         const path = isHome ? ep.replace(HOME_API, "") : ep.replace(MAIN_API, "");
+        let payload = item;
+        if (currentType === "tests") {
+          payload = Object.assign({}, item);
+          if (currentLatexMode === true) payload.latexMode = true;
+          else delete payload.latexMode;
+        }
         await callApi(apiBase, path, {
           method: schema.method,
-          body: JSON.stringify(item)
+          body: JSON.stringify(payload)
         });
         success++;
       } catch (e) {
@@ -397,5 +403,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(injectAllButtons, 800);
 });
 
-window.PK_JSON_IMPORT = { open: openModal };
+window.PK_JSON_IMPORT = { open: function (type) {
+  if (type === "tests") openModePicker();
+  else openModal(type);
+} };
 })();
