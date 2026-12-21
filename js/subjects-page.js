@@ -62,43 +62,82 @@
     return card;
   }
 
-  function render() {
-    const freeTests = [];
-    const nonFreeTests = [];
-    state.tests.forEach(test => {
-      if (test.isFree === true) freeTests.push(test);
-      else nonFreeTests.push(test);
-    });
+  function renderTests() {
+    const grid = $("subjTestsGrid");
+    const surface = $("subjTestSurface");
+    if (!grid) return;
 
-    const freeList = $("subjFree");
-    const freeSec = freeList ? freeList.closest(".archive-section") : null;
-    if (freeList) {
-      freeList.replaceChildren();
-      freeTests.sort((a, b) => b.createdAt - a.createdAt).forEach(x => freeList.appendChild(buildCard(x)));
-    }
-    if (freeSec) freeSec.hidden = freeTests.length === 0;
+    const freeTests = state.tests.filter(x => x.isFree === true)
+      .sort((a, b) => b.createdAt - a.createdAt);
+    const nonFreeTests = state.tests.filter(x => x.isFree !== true)
+      .sort((a, b) => b.createdAt - a.createdAt);
+    const sorted = freeTests.concat(nonFreeTests);
 
-    const allList = $("subjAll");
-    const allSec = allList ? allList.closest(".archive-section") : null;
-    if (allList) {
-      allList.replaceChildren();
-      nonFreeTests.sort((a, b) => b.createdAt - a.createdAt).forEach(x => allList.appendChild(buildCard(x)));
-    }
-    if (allSec) allSec.hidden = nonFreeTests.length === 0;
+    grid.replaceChildren();
+    sorted.forEach(test => grid.appendChild(buildCard(test)));
 
-    if (state.tests.length === 0) {
-      $("subjEmpty").hidden = false;
-      $("subjTestArchive").hidden = true;
-    } else {
-      $("subjEmpty").hidden = true;
-      $("subjTestArchive").hidden = false;
+    if (surface) surface.hidden = sorted.length === 0;
+
+    const emptyEl = $("subjEmpty");
+    if (emptyEl) emptyEl.hidden = sorted.length !== 0;
+  }
+
+  function renderHero() {
+    const hero = $("subjHero");
+    if (!hero || !state.subject) return;
+    const subj = state.subject;
+    const count = state.tests.length;
+
+    const useAs = window.PK && window.PK.lang === "as";
+    const name = useAs && subj.nameAs && String(subj.nameAs).trim()
+      ? subj.nameAs : (subj.name || "Subject");
+    const sub = useAs && subj.subtitleAs && String(subj.subtitleAs).trim()
+      ? subj.subtitleAs : (subj.subtitle || "");
+    const desc = useAs && subj.descriptionAs && String(subj.descriptionAs).trim()
+      ? subj.descriptionAs : (subj.description || "");
+
+    const countLabel = count === 1 ? t("testAvailable") : t("testsAvailable");
+
+    hero.innerHTML =
+      '<h1 class="page-hero-title">' + esc(name) + '</h1>' +
+      (sub ? '<p class="page-hero-subtitle">' + esc(sub) + '</p>' : '') +
+      (desc ? '<p class="page-hero-description">' + esc(desc) + '</p>' : '') +
+      '<div class="page-hero-stats">' + count + ' ' + esc(countLabel) + '</div>';
+  }
+
+  function renderAbout() {
+    const surface = $("subjAboutSurface");
+    const headingEl = $("subjAboutHeading");
+    const bodyEl = $("subjAboutBody");
+    if (!surface || !headingEl || !bodyEl || !state.subject) return;
+
+    const subj = state.subject;
+    const useAs = window.PK && window.PK.lang === "as";
+    const name = useAs && subj.nameAs && String(subj.nameAs).trim()
+      ? subj.nameAs : (subj.name || "Subject");
+    const desc = useAs && subj.descriptionAs && String(subj.descriptionAs).trim()
+      ? subj.descriptionAs : (subj.description || "");
+
+    if (!desc || !desc.trim()) {
+      surface.hidden = true;
+      return;
     }
+
+    headingEl.textContent = t("aboutWord") + " " + name;
+    bodyEl.textContent = desc;
+    surface.hidden = false;
   }
 
   async function load() {
     const params = new URLSearchParams(window.location.search);
     const slug = (params.get("slug") || "").trim();
-    if (!slug) { $("subjLoading").hidden = true; $("subjEmpty").hidden = false; return; }
+
+    if (!slug) {
+      $("subjLoading").hidden = true;
+      $("subjContent").hidden = false;
+      $("subjEmpty").hidden = false;
+      return;
+    }
 
     try {
       const homeRes = await fetch("https://preparekora-home-api.yadavsubba2003.workers.dev/home/content");
@@ -109,11 +148,7 @@
           const sSlug = s.slug || (s.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
           return sSlug === slug;
         });
-        if (found) {
-          state.subject = found;
-          $("subjectHeading").textContent = found.name || "Subject";
-          $("subjectSub").textContent = found.subtitle || "Browse tests by subject";
-        }
+        if (found) state.subject = found;
       }
     } catch (e) {}
 
@@ -126,7 +161,15 @@
     } catch (e) {}
 
     $("subjLoading").hidden = true;
-    render();
+    $("subjContent").hidden = false;
+
+    if (state.subject) {
+      document.title = (state.subject.name || "Subject") + " — PrepareKora.in";
+    }
+
+    renderHero();
+    renderTests();
+    renderAbout();
   }
 
   /* Search overlay */
@@ -237,19 +280,18 @@
   const y = $("currentYear"); if (y) y.textContent = new Date().getFullYear();
 
   document.addEventListener("pk:langchange", () => {
-    if (state.subject) {
-      const useAs = window.PK && window.PK.lang === "as";
-      $("subjectHeading").textContent = (useAs && state.subject.nameAs) ? state.subject.nameAs : (state.subject.name || "Subject");
-      $("subjectSub").textContent = (useAs && state.subject.subtitleAs) ? state.subject.subtitleAs : (state.subject.subtitle || "Browse tests by subject");
+    if (state.subject || state.tests.length) {
+      renderHero();
+      renderTests();
+      renderAbout();
     }
-    render();
     if (searchOverlay && searchOverlay.classList.contains("open")) {
       renderSearchResults(searchInput ? searchInput.value : "");
     }
   });
 
   document.addEventListener("pk:student-auth-changed", function () {
-    if (state.tests.length) render();
+    if (state.tests.length) renderTests();
     if (searchOverlay && searchOverlay.classList.contains("open")) {
       renderSearchResults(searchInput ? searchInput.value : "");
     }
