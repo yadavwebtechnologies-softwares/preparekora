@@ -636,31 +636,22 @@
             <p class="form-hint">Shown when user switches to Assamese. Leave blank to fall back to English.</p>
           </div>
           <div class="form-field" style="margin-top:12px;">
-            <label for="editorExam" class="form-label">Exam (optional — English)</label>
-            <input id="editorExam" type="text" class="form-input" maxlength="30" placeholder="e.g. ADRE, APSC, Assam Police">
-            <p class="form-hint">Shown as a badge. Must match exam name in Home → Exams.</p>
+            <label for="editorExam" class="form-label">Exam</label>
+            <select id="editorExam" class="form-input">
+              <option value="">— Loading… —</option>
+            </select>
+            <p class="form-hint">Auto-populated from Home → Exams. Changing exam updates the Assamese name.</p>
           </div>
           <div class="form-field" style="margin-top:12px;">
             <label for="editorExamAs" class="form-label">Exam name (অসমীয়া — optional)</label>
             <input id="editorExamAs" type="text" class="form-input" maxlength="30" placeholder="যেনে: ADRE, APSC">
           </div>
-                    <div class="form-field" style="margin-top:12px;">
-            <label for="editorSubjectId" class="form-label">Subject ID</label>
+          <div class="form-field" style="margin-top:12px;">
+            <label for="editorSubjectId" class="form-label">Subject</label>
             <select id="editorSubjectId" class="form-input">
-              <option value="">— None —</option>
-              <option value="mathematics">Mathematics</option>
-              <option value="science">Science</option>
-              <option value="general-english">General English</option>
-              <option value="english-grammar">English Grammar</option>
-              <option value="logical-reasoning">Logical Reasoning</option>
-              <option value="general-knowledge">General Knowledge</option>
-              <option value="assam-history">Assam History</option>
-              <option value="social-studies">Social Studies</option>
-              <option value="geography">Geography</option>
-              <option value="assamese">Assamese</option>
-              <option value="current-affairs">Current Affairs</option>
+              <option value="">— Loading… —</option>
             </select>
-            <p class="form-hint">Used for subject-wise grouping on Subjects page.</p>
+            <p class="form-hint">Auto-populated from Home → Subjects. Filters dynamically based on exam.</p>
           </div>
           <div class="form-field" style="margin-top:12px;">
             <label for="editorSubjectAs" class="form-label">Subject (অসমীয়া — optional)</label>
