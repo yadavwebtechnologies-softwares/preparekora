@@ -438,6 +438,10 @@
       dashSignInRequiredSub: "Please sign in to view your dashboard.",
       dashSignInBtn: "Sign in",
       allTests: "All Tests",
+chooseTest: "Choose a Test",
+aboutWord: "About",
+testAvailable: "test available",
+testsAvailable: "tests available",
       dashQuestionPlural: "questions",
       premRequestSuccess: "Request submitted. Complete payment on WhatsApp."
     },
@@ -927,6 +931,10 @@
       dashSignInRequired: "ছাইন ইন আৱশ্যক",
       dashSignInRequiredSub: "আপোনাৰ ডেশ্বব'ৰ্ড চাবলৈ ছাইন ইন কৰক।",
       dashSignInBtn: "ছাইন ইন",
+      chooseTest: "পৰীক্ষা বাছনি কৰক",
+aboutWord: "বিষয়ে",
+testAvailable: "পৰীক্ষা উপলব্ধ",
+testsAvailable: "পৰীক্ষা উপলব্ধ",
       dashQuestionPlural: "প্ৰশ্ন",
       premRequestSuccess: "অনুৰোধ জমা দিয়া হ'ল। WhatsApp-ত পেমেণ্ট সম্পূৰ্ণ কৰক।"
     }
