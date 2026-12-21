@@ -7,8 +7,6 @@
   })();
 
   function $(id) { return document.getElementById(id); }
-  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[c])); }
-  function t(k, v) { return (window.PK && window.PK.t) ? window.PK.t(k, v) : k; }
 
   const state = { subject: null, tests: [] };
 
@@ -22,28 +20,11 @@
     return "earlier";
   }
 
+  /* Unified test card — shared builder from js/test-card.js */
   function buildCard(test) {
-    const d = new Date(test.createdAt);
-    const day = d.getDate(), mon = d.toLocaleDateString((window.PK && window.PK.locale) ? window.PK.locale() : "en-IN", { month: "short" });
-    const useAs = window.PK && window.PK.lang === "as";
-    const title = (useAs && test.titleAs && test.titleAs.trim()) ? test.titleAs : test.title;
-    const examText = (useAs && test.examAs && test.examAs.trim()) ? test.examAs : (test.exam || "");
-    const examBadge = examText ? '<span class="exam-badge">' + esc(examText) + '</span>' : "";
-    const freeChip = test.isFree === true ? '<span class="free-chip">' + esc(t("freeTest")) + '</span>' : "";
-    const card = document.createElement("article");
-    card.className = "test-card";
-    card.innerHTML =
-      '<div class="date-badge"><span class="date-day">' + day + '</span><span class="date-month">' + esc(mon) + '</span></div>' +
-      '<div class="test-info">' +
-        '<h3 class="test-title">' + esc(title) + '</h3>' +
-        '<p class="test-publisher">' + esc(t("byLine", { name: test.publisherName || "—" })) + '</p>' +
-        '<div class="test-meta">' + examBadge + " " + freeChip +
-          '<span>' + (Number(test.questionCount) || 0) + ' ' + esc(t("questionsUnit")) + '</span>' +
-          '<span>' + (Number(test.minutes) || 0) + ' ' + esc(t("minutesUnit")) + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<a class="start-button" href="mock-test.html?test=' + encodeURIComponent(test.id) + '">' + esc(t("start")) + '</a>';
-    return card;
+    return window.PK_TEST_CARD.build(test, {
+      free: test.isFree === true
+    });
   }
 
   function render() {
