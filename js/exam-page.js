@@ -20,22 +20,7 @@
 
   function locale() { return (window.PK && window.PK.locale) ? window.PK.locale() : "en-IN"; }
 
-  function formatBadgeDate(ts) {
-    const d = new Date(ts);
-    if (isNaN(d.getTime())) return { day: "—", month: "—" };
-    return { day: d.getDate(), month: d.toLocaleDateString(locale(), { month: "short" }) };
-  }
-
-  function groupFor(ts) {
-    const d = new Date(ts);
-    if (isNaN(d.getTime())) return "earlier";
-    const now = new Date();
-    const midnight = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-    const diff = Math.round((midnight(now) - midnight(d)) / 86400000);
-    if (diff <= 0) return "today";
-    if (diff === 1) return "yesterday";
-    return "earlier";
-  }
+  // Date grouping removed — non-free tests render in one continuous list.
 
   function isLoggedIn() {
     try { return !!(window.PK_STUDENT && typeof window.PK_STUDENT.isLoggedIn === "function" && window.PK_STUDENT.isLoggedIn()); }
@@ -53,16 +38,11 @@
   }
 
   function buildCard(test) {
-    const dateParts = formatBadgeDate(test.createdAt);
     const card = document.createElement("article");
     card.className = "test-card";
 
     const useAs = (window.PK && window.PK.lang === "as");
-    const examText = (useAs && test.examAs && String(test.examAs).trim())
-      ? test.examAs
-      : (test && typeof test.exam === "string" ? test.exam.trim() : "");
-    const examBadge = examText ? '<span class="exam-badge">' + esc(examText) + '</span>' : "";
-
+    const titleText = (useAs && test.titleAs && String(test.titleAs).trim()) ? test.titleAs : test.title;
     const freeChip = (test && test.isFree === true)
       ? '<span class="free-chip">' + esc(t("freeTest")) + '</span>' : "";
 
@@ -70,30 +50,27 @@
     const startHref = "mock-test.html?test=" + encodeURIComponent(test.id);
 
     card.innerHTML =
-      '<div class="date-badge" aria-hidden="true">' +
-        '<span class="date-day">' + dateParts.day + '</span>' +
-        '<span class="date-month">' + esc(dateParts.month) + '</span>' +
-      '</div>' +
+      '<div class="test-icon" aria-hidden="true"></div>' +
       '<div class="test-info">' +
-        '<h3 class="test-title">' + esc((useAs && test.titleAs && String(test.titleAs).trim()) ? test.titleAs : test.title) + '</h3>' +
-        '<p class="test-publisher">' + esc(t("byLine", { name: test.publisherName || "—" })) + '</p>' +
+        '<div class="test-title-row">' +
+          '<h3 class="test-title">' + esc(titleText) + '</h3>' +
+          freeChip +
+        '</div>' +
         '<div class="test-meta">' +
-          examBadge + " " + freeChip +
           '<span>' + (Number(test.questionCount) || 0) + ' ' + esc(t("questionsUnit")) + '</span>' +
           '<span>' + (Number(test.minutes) || 0) + ' ' + esc(t("minutesUnit")) + '</span>' +
         '</div>' +
       '</div>' +
-      '<a class="start-button" href="' + startHref + '" aria-label="' + esc(startLabel) + ' ' + esc(test.title) + '">' + esc(startLabel) + '</a>';
+      '<a class="test-arrow" href="' + startHref + '" aria-label="' + esc(startLabel) + ' ' + esc(titleText) + '"></a>';
 
-    if (isGated(test)) {
-      const startBtn = card.querySelector(".start-button");
-      if (startBtn) {
-        startBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          openLoginModal();
-        });
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (isGated(test)) {
+        openLoginModal();
+      } else {
+        window.location.href = startHref;
       }
-    }
+    });
 
     return card;
   }
@@ -108,15 +85,15 @@
   const EARLIER_PAGE_SIZE = 5;
 
   function renderTestGroups() {
-    const groups = { today: [], yesterday: [], earlier: [] };
     const freeTests = [];
+    const nonFreeTests = [];
 
     state.tests.forEach(test => {
       if (test.isFree === true) freeTests.push(test);
-      else groups[groupFor(test.createdAt)].push(test);
+      else nonFreeTests.push(test);
     });
 
-    // Free tests
+    // Free tests (unchanged)
     const freeList = $("examFreeTests");
     const freeSection = freeList ? freeList.closest(".archive-section") : null;
     if (freeList) {
@@ -125,34 +102,23 @@
     }
     if (freeSection) freeSection.hidden = freeTests.length === 0;
 
-    // Today / Yesterday
-    const mapping = { today: $("examTodayTests"), yesterday: $("examYesterdayTests") };
-    Object.keys(mapping).forEach(key => {
-      const container = mapping[key];
-      if (!container) return;
-      container.replaceChildren();
-      groups[key].sort((a, b) => b.createdAt - a.createdAt).forEach(test => container.appendChild(buildCard(test)));
-      const section = container.closest(".archive-section");
-      if (section) section.hidden = groups[key].length === 0;
-    });
-
-    // Earlier (paginated)
-    groups.earlier.sort((a, b) => b.createdAt - a.createdAt);
-    const totalPages = Math.max(1, Math.ceil(groups.earlier.length / EARLIER_PAGE_SIZE));
+    // All non-free tests — one continuous list, newest first, paginated.
+    nonFreeTests.sort((a, b) => b.createdAt - a.createdAt);
+    const totalPages = Math.max(1, Math.ceil(nonFreeTests.length / EARLIER_PAGE_SIZE));
     if (state.earlierPage > totalPages) state.earlierPage = totalPages;
     if (state.earlierPage < 1) state.earlierPage = 1;
     state.earlierTotalPages = totalPages;
 
     const start = (state.earlierPage - 1) * EARLIER_PAGE_SIZE;
-    const pageItems = groups.earlier.slice(start, start + EARLIER_PAGE_SIZE);
+    const pageItems = nonFreeTests.slice(start, start + EARLIER_PAGE_SIZE);
 
-    const earlierList = $("examEarlierTests");
-    const earlierSection = earlierList ? earlierList.closest(".archive-section") : null;
-    if (earlierList) {
-      earlierList.replaceChildren();
-      pageItems.forEach(test => earlierList.appendChild(buildCard(test)));
+    const allList = $("examAllTests");
+    const allSection = allList ? allList.closest(".archive-section") : null;
+    if (allList) {
+      allList.replaceChildren();
+      pageItems.forEach(test => allList.appendChild(buildCard(test)));
     }
-    if (earlierSection) earlierSection.hidden = groups.earlier.length === 0;
+    if (allSection) allSection.hidden = nonFreeTests.length === 0;
 
     const pagination = $("examEarlierPagination");
     if (pagination) {
