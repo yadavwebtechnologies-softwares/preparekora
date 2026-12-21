@@ -437,7 +437,7 @@ body.page-subpage{background:var(--surface)}
 
 /* Floating white content panel — overlaps hero bottom by 24px */
 .subpage-content-wrap{max-width:1120px;margin:0 auto;padding:0 24px 64px}
-.subpage-panel{background:var(--background);border:1px solid var(--border);border-radius:12px 12px 18px 18px;box-shadow:var(--shadow-md);margin-top:-24px;padding:24px;position:relative;z-index:1}
+.subpage-panel{background:var(--background);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-md);margin-top:-24px;padding:24px;position:relative;z-index:1}
 .panel-heading{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text)}
 .panel-heading::after{content:"";flex:1;height:1px;background:var(--border)}
 
@@ -460,7 +460,7 @@ body.page-subpage{background:var(--surface)}
   .subpage-hero-desc{font-size:12.5px;margin-bottom:12px}
   .subpage-stat-chip{font-size:11px;padding:4px 9px}
   .subpage-content-wrap{padding:0 16px 48px}
-  .subpage-panel{padding:16px 14px;border-radius:12px 12px 14px 14px;margin-top:-20px}
+  .subpage-panel{padding:16px 14px;border-radius:24px;margin-top:-20px}
   .panel-heading{font-size:11px;margin-bottom:14px}
   .test-grid{grid-template-columns:1fr;gap:10px}
   .panel-about{margin-top:20px}
