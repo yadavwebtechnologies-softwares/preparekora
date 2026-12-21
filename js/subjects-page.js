@@ -52,34 +52,11 @@
 
     card.addEventListener("click", function (e) {
       e.preventDefault();
-      if (isGated(test)) {
-        openLoginModal();
-      } else {
-        window.location.href = startHref;
-      }
+      if (isGated(test)) openLoginModal();
+      else window.location.href = startHref;
     });
 
     return card;
-  }
-
-  function renderTests() {
-    const grid = $("subjTestsGrid");
-    const surface = $("subjTestSurface");
-    if (!grid) return;
-
-    const freeTests = state.tests.filter(x => x.isFree === true)
-      .sort((a, b) => b.createdAt - a.createdAt);
-    const nonFreeTests = state.tests.filter(x => x.isFree !== true)
-      .sort((a, b) => b.createdAt - a.createdAt);
-    const sorted = freeTests.concat(nonFreeTests);
-
-    grid.replaceChildren();
-    sorted.forEach(test => grid.appendChild(buildCard(test)));
-
-    if (surface) surface.hidden = sorted.length === 0;
-
-    const emptyEl = $("subjEmpty");
-    if (emptyEl) emptyEl.hidden = sorted.length !== 0;
   }
 
   function renderHero() {
@@ -99,17 +76,37 @@
     const countLabel = count === 1 ? t("testAvailable") : t("testsAvailable");
 
     hero.innerHTML =
-      '<h1 class="page-hero-title">' + esc(name) + '</h1>' +
-      (sub ? '<p class="page-hero-subtitle">' + esc(sub) + '</p>' : '') +
-      (desc ? '<p class="page-hero-description">' + esc(desc) + '</p>' : '') +
-      '<div class="page-hero-stats">' + count + ' ' + esc(countLabel) + '</div>';
+      '<div class="subpage-hero-inner">' +
+        '<h1 class="subpage-hero-title">' + esc(name) + '</h1>' +
+        (sub ? '<p class="subpage-hero-subtitle">' + esc(sub) + '</p>' : '') +
+        (desc ? '<p class="subpage-hero-desc">' + esc(desc) + '</p>' : '') +
+        '<div class="subpage-hero-stats">' +
+          '<span class="subpage-stat-chip">' + count + ' ' + esc(countLabel) + '</span>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderTests() {
+    const grid = $("subjAllTests");
+    const emptyEl = $("subjEmpty");
+    if (!grid) return;
+
+    const freeTests = state.tests.filter(x => x.isFree === true).sort((a, b) => b.createdAt - a.createdAt);
+    const nonFreeTests = state.tests.filter(x => x.isFree !== true).sort((a, b) => b.createdAt - a.createdAt);
+    const sorted = freeTests.concat(nonFreeTests);
+
+    grid.replaceChildren();
+    sorted.forEach(test => grid.appendChild(buildCard(test)));
+
+    grid.hidden = sorted.length === 0;
+    if (emptyEl) emptyEl.hidden = sorted.length !== 0;
   }
 
   function renderAbout() {
-    const surface = $("subjAboutSurface");
+    const section = $("subjAboutSection");
     const headingEl = $("subjAboutHeading");
     const bodyEl = $("subjAboutBody");
-    if (!surface || !headingEl || !bodyEl || !state.subject) return;
+    if (!section || !headingEl || !bodyEl || !state.subject) return;
 
     const subj = state.subject;
     const useAs = window.PK && window.PK.lang === "as";
@@ -118,14 +115,10 @@
     const desc = useAs && subj.descriptionAs && String(subj.descriptionAs).trim()
       ? subj.descriptionAs : (subj.description || "");
 
-    if (!desc || !desc.trim()) {
-      surface.hidden = true;
-      return;
-    }
-
+    if (!desc || !desc.trim()) { section.hidden = true; return; }
     headingEl.textContent = t("aboutWord") + " " + name;
     bodyEl.textContent = desc;
-    surface.hidden = false;
+    section.hidden = false;
   }
 
   async function load() {
