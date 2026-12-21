@@ -535,6 +535,8 @@
     }
   }
 
-  loadHomeEbooks();
+    /* loadHomeEbooks() disabled — ebooks.js is the single renderer for #ebooksHomeGrid.
+     Both were populating the same container → duplicate cards / layout race.
+     ebooks.js kept (richer card: category, description, View Details + Sample). */
 
 })();
