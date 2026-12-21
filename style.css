@@ -427,7 +427,10 @@ body.page-subpage{background:var(--surface)}
 .subpage-state{padding:48px 20px}
 
 /* Hero — full-width dark, left-aligned, compact */
-.subpage-hero{background:#171717;color:#fff;padding:28px 0 52px}
+.subpage-hero{background:var(--accent-hover);color:var(--background);padding:28px 0 52px;position:relative}
+.subpage-hero::before,.subpage-hero::after{content:"";position:absolute;top:100%;width:24px;height:24px;background:var(--accent-hover);pointer-events:none}
+.subpage-hero::before{left:0;border-bottom-right-radius:24px}
+.subpage-hero::after{right:0;border-bottom-left-radius:24px}
 .subpage-hero-inner{max-width:1120px;margin:0 auto;padding:0 24px}
 .subpage-hero-title{margin:0 0 4px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--background)}
 .subpage-hero-subtitle{margin:0 0 10px;font-size:14px;font-weight:500;color:rgba(255,255,255,.72)}
