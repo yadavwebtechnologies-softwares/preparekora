@@ -216,7 +216,8 @@
     }, 60);
   }
 
-  function closeModal() {
+  function closeModal(opts) {
+    const wasSuccess = !!(opts && typeof opts === "object" && opts.success === true);
     const overlay = document.getElementById("studentLoginOverlay");
     if (!overlay) return;
     const focused = document.activeElement;
@@ -225,7 +226,10 @@
     overlay.setAttribute("aria-hidden", "true");
     clearErrors();
     setLoading(false);
-    try { document.dispatchEvent(new CustomEvent("pk:login-modal-closed")); } catch (e) {}
+    if (!wasSuccess) {
+      try { sessionStorage.removeItem("pk_pending_test"); } catch (e) {}
+    }
+    try { document.dispatchEvent(new CustomEvent("pk:login-modal-closed", { detail: { success: wasSuccess } })); } catch (e) {}
   }
 
   /* ---------- mode switching ---------- */
@@ -411,7 +415,7 @@
         }
 
         if (!signupMode) {
-          closeModal();
+          closeModal({ success: true });
           return;
         }
 
@@ -444,7 +448,7 @@
             }, "Privacy consent");
           });
         }).then(function () {
-          closeModal();
+          closeModal({ success: true });
           dismissAgeModal();
           document.dispatchEvent(new CustomEvent("pk:age-verified"));
           document.dispatchEvent(new CustomEvent("pk:privacy-consent-saved"));
@@ -477,7 +481,7 @@
 
     setLoading(true);
     window.PK_STUDENT.login(email, password)
-      .then(function () { closeModal(); })
+      .then(function () { closeModal({ success: true }); })
       .catch(function (err) {
         const code = (err && err.code) || "";
         if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential" || code === "auth/invalid-login-credentials") {
@@ -652,7 +656,7 @@
         window.PK_STUDENT.profile = data.profile;
       }
 
-      closeModal();
+      closeModal({ success: true });
       document.dispatchEvent(new CustomEvent("pk:privacy-consent-saved"));
     })()
       .catch(function (err) {
