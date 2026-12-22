@@ -378,7 +378,8 @@
       return;
     }
 
-    state.publicTest = testRes;
+        state.publicTest = testRes;
+    try { sessionStorage.removeItem("pk_401_reload"); } catch (e) {}
     state.translatedTitle = testRes.title;
     state.translatedPublisher = testRes.publisherName;
 
@@ -411,18 +412,32 @@
     container.hidden = false;
   }
 
-
   function handleAuthRequired() {
     const authScreen = document.getElementById("signInRequiredScreen");
-    if (authScreen) authScreen.hidden = true;
+    const loggedIn = (window.PK_STUDENT && typeof window.PK_STUDENT.isLoggedIn === "function" && window.PK_STUDENT.isLoggedIn());
 
-    const loggedIn = (window.PK_STUDENT && window.PK_STUDENT.isLoggedIn());
+    // Hide loading spinner — never leave user stuck on loader
+    if (screens.loading) screens.loading.hidden = true;
 
+    // Logged-in users with persistent 401: reload once (Firebase may refresh token)
     if (loggedIn) {
-      if (authScreen) authScreen.hidden = false;
-      showScreen("loading");
+      try {
+        if (!sessionStorage.getItem("pk_401_reload")) {
+          sessionStorage.setItem("pk_401_reload", "1");
+          window.location.reload();
+          return;
+        }
+      } catch (e) {}
+      if (authScreen) {
+        authScreen.hidden = false;
+        const msgEl = authScreen.querySelector(".muted-text");
+        if (msgEl) msgEl.textContent = "We could not verify your session. Please sign in again or contact support.";
+      }
       return;
     }
+
+    // Not logged in: show authScreen + open login modal
+    if (authScreen) authScreen.hidden = false;
 
     try {
       document.dispatchEvent(new CustomEvent("pk:open-login-modal"));
@@ -431,13 +446,15 @@
     let handled = false;
     const onAuthChange = function () {
       if (handled) return;
-      if (window.PK_STUDENT && window.PK_STUDENT.isLoggedIn()) {
+      if (window.PK_STUDENT && typeof window.PK_STUDENT.isLoggedIn === "function" && window.PK_STUDENT.isLoggedIn()) {
         handled = true;
         document.removeEventListener("pk:student-auth-changed", onAuthChange);
+        try { sessionStorage.removeItem("pk_401_reload"); } catch (e) {}
         window.location.reload();
       }
     };
     document.addEventListener("pk:student-auth-changed", onAuthChange);
+  }
 
     setTimeout(function () {
       if (handled) return;
