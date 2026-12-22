@@ -1020,7 +1020,7 @@
         const badge = document.createElement("div");
         badge.className = "prem-active-badge";
         badge.textContent = T("premYouArePremium");
-        badge.style.cssText = "font-weight:700;letter-spacing:0.05em;font-size:13px;text-transform:uppercase;color:inherit;white-space:nowrap;";
+        badge.style.cssText = "font-weight:700;letter-spacing:0.04em;font-size:10px;text-transform:uppercase;color:#ffffff;background:#dc2626;padding:4px 10px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;line-height:1;";
         content.appendChild(badge);
       }
 
