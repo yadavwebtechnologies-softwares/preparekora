@@ -24,24 +24,6 @@
 
     const state = { exam: null, tests: [] };
 
-  const EXAM_CACHE_PREFIX = "pk_exam_cache_v1_";
-  function readExamCache(slug) {
-    try {
-      const raw = sessionStorage.getItem(EXAM_CACHE_PREFIX + slug);
-      if (!raw) return null;
-      const p = JSON.parse(raw);
-      if (!p || Date.now() - (p.ts || 0) > 300000) return null;
-      return p;
-    } catch (e) { return null; }
-  }
-  function writeExamCache(slug, data) {
-    try {
-      sessionStorage.setItem(EXAM_CACHE_PREFIX + slug, JSON.stringify({
-        exam: data.exam, tests: data.tests, ts: Date.now()
-      }));
-    } catch (e) {}
-  }
-
   function isFreeTest(test) {
     return !!(test && test.isFree === true);
   }
@@ -160,7 +142,33 @@
     section.hidden = false;
   }
 
+  async function loadExam() {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug");
+    if (!slug) { showScreen("notFound"); return; }
 
+    try {
+      const res = await fetch(HOME_API + "/home/exams/" + encodeURIComponent(slug), {
+        headers: { Accept: "application/json" }
+      });
+      if (res.status === 404) { showScreen("notFound"); return; }
+      if (!res.ok) { showScreen("notFound"); return; }
+
+      const data = await res.json();
+      if (!data || !data.exam) { showScreen("notFound"); return; }
+
+      state.exam = data.exam;
+      state.tests = Array.isArray(data.tests) ? data.tests : [];
+      document.title = (data.exam.displayName || data.exam.name) + " — PrepareKora.in";
+
+      renderHero();
+      renderTests();
+      renderAbout();
+      showScreen("content");
+    } catch (e) {
+      showScreen("notFound");
+    }
+  }
 
   /* Search overlay */
   const searchOpenBtn = $("searchOpen");
