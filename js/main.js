@@ -71,7 +71,7 @@
   const earlierPrev = document.getElementById("earlierPrev");
   const earlierNext = document.getElementById("earlierNext");
   const earlierPageInfo = document.getElementById("earlierPageInfo");
-  const homeLoading = document.getElementById("homeLoading");
+  const homeLoading = null;
 
   function t(key, vars) {
     return (window.PK && window.PK.t) ? window.PK.t(key, vars) : key;
