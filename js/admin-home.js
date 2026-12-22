@@ -47,9 +47,17 @@
 
   async function fetchPublishedTests() {
     try {
-      const res = await fetch(MAIN_API + "/admin/tests", {
+      let res = await fetch(MAIN_API + "/admin/tests", {
         headers: { Authorization: "Bearer " + getToken(), Accept: "application/json" }
       });
+      if (res.status === 401) {
+        try {
+          const newToken = await refreshAccess();
+          res = await fetch(MAIN_API + "/admin/tests", {
+            headers: { Authorization: "Bearer " + newToken, Accept: "application/json" }
+          });
+        } catch (e) { return []; }
+      }
       if (!res.ok) return [];
       const data = await res.json().catch(() => null);
       return Array.isArray(data && data.tests) ? data.tests.filter(t => t.status === "published") : [];
