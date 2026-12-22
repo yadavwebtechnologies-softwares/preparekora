@@ -99,15 +99,19 @@
     const emptyEl = $("subjEmpty");
     if (!grid) return;
 
+    const freeTestId = state.subject && state.subject.freeTestId;
     const sorted = state.tests.slice().sort((a, b) => {
+      if (freeTestId) {
+        if (a.id === freeTestId && b.id !== freeTestId) return -1;
+        if (b.id === freeTestId && a.id !== freeTestId) return 1;
+      }
       const aFree = a.isFree === true ? 0 : 1;
       const bFree = b.isFree === true ? 0 : 1;
       if (aFree !== bFree) return aFree - bFree;
       return b.createdAt - a.createdAt;
     });
 
-        grid.replaceChildren();
-    
+    grid.replaceChildren();
     sorted.forEach(test => grid.appendChild(buildCard(test)));
 
     grid.hidden = sorted.length === 0;
@@ -313,8 +317,6 @@
       }
     } catch (err) {}
   });
-
-  load();
 
   load();
 })();
