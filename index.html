@@ -18,6 +18,8 @@
   <meta name="twitter:description" content="Practise free and premium mock tests for competitive exams.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ebooks.css">
+  <link rel="preconnect" href="https://preparekora-home-api.yadavsubba2003.workers.dev" crossorigin>
+  <link rel="preconnect" href="https://preparekora-api.yadavsubba2003.workers.dev" crossorigin>
   <script>
     window.__HOME_CONTENT__ = fetch("https://preparekora-home-api.yadavsubba2003.workers.dev/home/content", { cache: "force-cache" })
       .then(function(r){ return r.ok ? r.json() : null; })
@@ -260,5 +262,32 @@
 <script src="js/student-auth.js"></script>
 <script src="js/login-modal.js"></script>
 <script src="js/analytics.js"></script>
+<script>
+(function () {
+  var prefetched = {};
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="exam.html"]') : null;
+    if (!a) return;
+    var url;
+    try { url = new URL(a.href); } catch (err) { return; }
+    var slug = url.searchParams.get("slug");
+    if (!slug || prefetched[slug]) return;
+    prefetched[slug] = true;
+    if (sessionStorage.getItem("pk_exam_cache_v1_" + slug)) return;
+    fetch("https://preparekora-home-api.yadavsubba2003.workers.dev/home/exams/" + encodeURIComponent(slug), { headers: { Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.exam) {
+          try {
+            sessionStorage.setItem("pk_exam_cache_v1_" + slug, JSON.stringify({
+              exam: d.exam, tests: d.tests, ts: Date.now()
+            }));
+          } catch (err) {}
+        }
+      })
+      .catch(function () {});
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
