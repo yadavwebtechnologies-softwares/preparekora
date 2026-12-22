@@ -225,6 +225,7 @@
     overlay.setAttribute("aria-hidden", "true");
     clearErrors();
     setLoading(false);
+    try { document.dispatchEvent(new CustomEvent("pk:login-modal-closed")); } catch (e) {}
   }
 
   /* ---------- mode switching ---------- */
