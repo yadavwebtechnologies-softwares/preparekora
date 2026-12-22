@@ -54,8 +54,8 @@
   const allTestsList = document.getElementById("allTests");
   const emptyState = document.getElementById("archiveEmpty");
 
-  const freeTestsList = document.getElementById("freeTests");
-  const freeTestsSection = freeTestsList ? freeTestsList.closest(".archive-section") : null;
+  const freeTestsList = null;
+  const freeTestsSection = null;
 
   const menuToggle = document.getElementById("menuToggle");
   const menuPanel = document.getElementById("menuPanel");
@@ -197,32 +197,14 @@
     }
     hideOverlay(homeLoading);
 
-    const freeArr = [];
-    const nonFreeTests = [];
-    state.tests.forEach(function (test) {
-      if (state.gatingEnabled && test.isFree === true) freeArr.push(test);
-      else nonFreeTests.push(test);
-    });
-
-    // Free tests (unchanged)
-    if (freeTestsList) {
-      freeTestsList.replaceChildren();
-      freeArr
-        .sort(function (a, b) { return b.createdAt - a.createdAt; })
-        .forEach(function (test) {
-          freeTestsList.appendChild(buildCard(test));
-        });
-    }
-    if (freeTestsSection) freeTestsSection.hidden = freeArr.length === 0;
-
-    // All non-free tests — one continuous list, newest first, paginated.
-    nonFreeTests.sort(function (a, b) { return b.createdAt - a.createdAt; });
-    const totalPages = Math.max(1, Math.ceil(nonFreeTests.length / EARLIER_PAGE_SIZE));
+    // All tests — one continuous list (free + non-free combined), newest first, paginated.
+    const sorted = state.tests.slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    const totalPages = Math.max(1, Math.ceil(sorted.length / EARLIER_PAGE_SIZE));
     if (state.earlierPage > totalPages) state.earlierPage = totalPages;
     if (state.earlierPage < 1) state.earlierPage = 1;
 
     const start = (state.earlierPage - 1) * EARLIER_PAGE_SIZE;
-    const pageItems = nonFreeTests.slice(start, start + EARLIER_PAGE_SIZE);
+    const pageItems = sorted.slice(start, start + EARLIER_PAGE_SIZE);
 
     if (allTestsList) {
       allTestsList.replaceChildren();
@@ -239,9 +221,9 @@
       section.hidden = !list || list.children.length === 0;
     });
 
-    const total = freeArr.length + nonFreeTests.length;
+    const total = state.tests.length;
     if (emptyState) emptyState.hidden = total !== 0;
-    renderEarlierPagination(nonFreeTests.length);
+    renderEarlierPagination(sorted.length);
   }
 
   async function loadTests() {
