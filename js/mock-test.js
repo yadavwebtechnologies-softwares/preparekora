@@ -456,17 +456,6 @@
     document.addEventListener("pk:student-auth-changed", onAuthChange);
   }
 
-    setTimeout(function () {
-      if (handled) return;
-      const stillNotLoggedIn = !(window.PK_STUDENT && window.PK_STUDENT.isLoggedIn());
-      if (stillNotLoggedIn && authScreen) {
-        document.removeEventListener("pk:student-auth-changed", onAuthChange);
-        authScreen.hidden = false;
-        showScreen("loading");
-      }
-    }, 30000);
-  }
-
   /* ---------- Start screen ---------- */
 
   function renderStart() {
