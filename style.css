@@ -114,8 +114,8 @@ code,pre,.import-textarea,.import-format-code,.hint-en,.hint-as{font-variant-num
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;text-align:center;transition:all var(--t-fast)}.btn:hover{background:var(--surface);border-color:var(--border-strong)}.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}.btn-sm{padding:8px 14px;font-size:12px}.btn-danger{color:var(--error);border-color:var(--error);background:#fff}.btn-danger:hover{background:var(--error-bg)}.btn-block{width:100%;height:46px;margin-top:auto;flex-shrink:0}.btn:disabled{opacity:.45;cursor:not-allowed}.btn:disabled:hover{background:#fff}.btn-primary:disabled:hover{background:var(--accent)}
 
 /* ─── Homepage archive ─── */
-.archive-section{margin-top:36px}.archive-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:15px;font-weight:700;letter-spacing:-.01em}.archive-heading::after{content:"";flex:1;height:1px;background:var(--border)}.test-list{display:flex;flex-direction:column;gap:10px}.test-card{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-lg);background:#fff;transition:transform var(--t-fast),box-shadow var(--t-fast),border-color var(--t-fast);cursor:pointer;text-decoration:none;color:inherit}
-.test-card{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-lg);background:#fff;transition:transform var(--t-fast),box-shadow var(--t-fast),border-color var(--t-fast);cursor:pointer;text-decoration:none;color:inherit}
+.archive-section{margin-top:36px}.archive-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:15px;font-weight:700;letter-spacing:-.01em}.archive-heading::after{content:"";flex:1;height:1px;background:var(--border)}.test-list{display:flex;flex-direction:column;gap:10px}.test-arrow{width:18px;height:18px;flex-shrink:0;color:var(--muted);display:grid;place-items:center;transition:transform var(--t-fast),color var(--t-fast);position:relative}
+.test-arrow{width:18px;height:18px;flex-shrink:0;color:var(--muted);display:grid;place-items:center;transition:transform var(--t-fast),color var(--t-fast);position:relative}
 .test-card:hover{border-color:var(--border-strong);box-shadow:0 2px 8px rgba(0,0,0,.06);transform:translateY(-1px)}
 .test-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -135,7 +135,7 @@ code,pre,.import-textarea,.import-format-code,.hint-en,.hint-as{font-variant-num
 /* ─── Exam badge ─── */
 .exam-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--radius-full);background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 /* ─── Free chip + gated ─── */
-.test-title-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;min-width:0}.test-title-row .test-title{margin:0;flex:0 1 auto;min-width:0}.test-card .free-chip{position:absolute;top:8px;right:12px;display:inline-flex;align-items:center;flex-shrink:0;padding:2px 7px;border-radius:var(--radius-full);background:var(--free-bg);color:var(--free-text);border:1px solid var(--free-border);font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none;z-index:1} .test-title-row{padding-right:56px}.test-card.is-gated .start-button{opacity:.85}.test-card .gated-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid var(--border);border-radius:var(--radius-full);background:var(--surface);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-right:6px}.test-card .gated-chip svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.test-title-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;min-width:0}.test-title-row .test-title{margin:0;flex:0 1 auto;min-width:0}.test-card .free-chip{position:absolute;top:8px;right:12px;display:inline-flex;align-items:center;flex-shrink:0;padding:2px 7px;border-radius:var(--radius-full);background:var(--free-bg);color:var(--free-text);border:1px solid var(--free-border);font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none;z-index:1} .test-title-row{padding-right:0}.test-card.is-gated .start-button{opacity:.85}.test-card .gated-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid var(--border);border-radius:var(--radius-full);background:var(--surface);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-right:6px}.test-card .gated-chip svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ─── Pagination ─── */
 .pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px}.pagination-btn{padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;color:var(--text);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all var(--t-fast)}.pagination-btn:hover:not(:disabled){background:var(--surface);border-color:var(--border-strong)}.pagination-btn:disabled{opacity:.45;cursor:not-allowed}.pagination-info{color:var(--muted);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
 
@@ -246,14 +246,14 @@ code,pre,.import-textarea,.import-format-code,.hint-en,.hint-as{font-variant-num
 .page-heading{margin-bottom:24px}
 .page-heading h1{font-size:24px}
 .page-heading p{font-size:13px}
-  .test-card{gap:10px;padding:10px 11px}
+  .test-card{gap:10px;padding:10px 44px 10px 11px}
   .test-card .free-chip{top:6px;right:8px;font-size:8px;padding:1px 5px}
   .test-title-row{padding-right:48px}
   .test-icon{width:32px;height:32px}
   .test-icon::before{width:18px;height:18px}
   .test-title{font-size:1em}
   .test-meta{gap:6px 8px;font-size:10px}
-  .test-arrow{width:16px;height:16px}
+  .test-arrow{bottom:8px;right:8px;width:16px;height:16px}
 .search-overlay{padding:70px 12px 12px}
 .search-box{padding:16px}
 .footer-inner{padding:18px 16px;gap:14px}
