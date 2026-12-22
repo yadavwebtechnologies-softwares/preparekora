@@ -56,8 +56,12 @@
 
     card.addEventListener("click", function (e) {
       e.preventDefault();
-      if (isGated(test)) openLoginModal();
-      else window.location.href = startHref;
+      if (isGated(test)) {
+        try { sessionStorage.setItem("pk_pending_test", test.id); } catch (err) {}
+        openLoginModal();
+      } else {
+        window.location.href = startHref;
+      }
     });
 
     return card;
@@ -297,6 +301,20 @@
       renderSearchResults(searchInput ? searchInput.value : "");
     }
   });
+
+  document.addEventListener("pk:login-modal-closed", function (e) {
+    if (!e || !e.detail || !e.detail.success) return;
+    if (!window.PK_STUDENT || typeof window.PK_STUDENT.isLoggedIn !== "function" || !window.PK_STUDENT.isLoggedIn()) return;
+    try {
+      const pending = sessionStorage.getItem("pk_pending_test");
+      if (pending) {
+        sessionStorage.removeItem("pk_pending_test");
+        window.location.href = "mock-test.html?test=" + encodeURIComponent(pending);
+      }
+    } catch (err) {}
+  });
+
+  load();
 
   load();
 })();
