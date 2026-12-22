@@ -19,13 +19,10 @@
     try { document.dispatchEvent(new CustomEvent("pk:open-login-modal")); } catch (e) {}
   }
 
-  const state = { subject: null, tests: [], firstFreeId: null };
+    const state = { subject: null, tests: [] };
 
   function isFreeTest(test) {
-    if (!test) return false;
-    if (test.isFree === true) return true;
-    if (state.firstFreeId && test.id === state.firstFreeId) return true;
-    return false;
+    return !!(test && test.isFree === true);
   }
 
   function isGated(test) {
@@ -105,9 +102,8 @@
       return b.createdAt - a.createdAt;
     });
 
-    state.firstFreeId = sorted.length > 0 ? sorted[0].id : null;
-
-    grid.replaceChildren();
+        grid.replaceChildren();
+    
     sorted.forEach(test => grid.appendChild(buildCard(test)));
 
     grid.hidden = sorted.length === 0;
