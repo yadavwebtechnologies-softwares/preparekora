@@ -560,7 +560,7 @@
             }, "Privacy consent");
           });
         }).then(function () {
-          closeModal();
+          closeModal({ success: true });
           dismissAgeModal();
           document.dispatchEvent(new CustomEvent("pk:age-verified"));
           document.dispatchEvent(new CustomEvent("pk:privacy-consent-saved"));
