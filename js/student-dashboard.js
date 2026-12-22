@@ -971,6 +971,7 @@
     persistPremiumCache(data.premium);
     syncPremiumBanner();
     renderProfile();
+    try { if (typeof window.__pkTriggerPremiumReveal === "function") window.__pkTriggerPremiumReveal(); } catch (e) {}
 
     const premPanel = document.querySelector(".dash-panel[data-panel='premium']");
     if (premPanel && premPanel.classList.contains("is-active")) {
@@ -1339,7 +1340,22 @@
     }
   });
 
+    function triggerPremiumReveal() {
+    if (premState.premium && premState.premium.active) {
+      document.body.classList.remove("prem-reveal");
+      void document.body.offsetHeight;
+      document.body.classList.add("prem-reveal");
+    } else {
+      document.body.classList.remove("prem-reveal");
+    }
+  }
+  window.__pkTriggerPremiumReveal = triggerPremiumReveal;
+
   // Initial render
+  loadAll(false);
+  // Defer premium sync — dashboard renders without waiting for 5 premium API calls
+  setTimeout(function () { syncPremiumCache(); }, 1500);
+  setTimeout(function () { triggerPremiumReveal(); }, 300);
   loadAll(false);
   // Defer premium sync — dashboard renders without waiting for 5 premium API calls
   setTimeout(function () { syncPremiumCache(); }, 1500);
