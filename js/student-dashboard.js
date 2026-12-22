@@ -1305,7 +1305,9 @@
 
   /* ========== END PREMIUM MODULE ========== */
 
-  document.addEventListener("pk:student-auth-changed", syncPremiumCache);
+  document.addEventListener("pk:student-auth-changed", function () {
+    setTimeout(function () { syncPremiumCache(); }, 500);
+  });
 
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -1337,8 +1339,9 @@
     }
   });
 
-  // Initial render + silent background verify
+  // Initial render
   loadAll(false);
-  syncPremiumCache();
+  // Defer premium sync — dashboard renders without waiting for 5 premium API calls
+  setTimeout(function () { syncPremiumCache(); }, 1500);
 
 })();
