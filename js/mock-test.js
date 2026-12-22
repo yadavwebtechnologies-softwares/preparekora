@@ -319,30 +319,33 @@
     const settingsRes = results[0];
     testRes = results[1];
 
-    // 401 → maybe token was stale (Firebase not ready yet). Retry after Firebase auth resolves.
+    // 401 → only retry if user appears logged in (token may be stale). If clearly logged out, skip straight to login modal.
     if (testErr && testErr.status === 401) {
-      try {
-        if (window.PK_STUDENT && window.PK_STUDENT.ready) {
-          await Promise.race([
-            window.PK_STUDENT.ready,
-            new Promise(function (r) { setTimeout(r, 2000); })
-          ]);
-        }
-        // Wait for token to be available (Firebase pre-warms it now)
-        let retries = 0;
-        while (retries < 5) {
-          try {
-            const tok = await window.PK_STUDENT.getToken();
-            if (tok && window.PK_STUDENT.isLoggedIn()) {
-              testRes = await apiGet("/tests/" + encodeURIComponent(testId));
-              testErr = null;
-              break;
-            }
-          } catch (e) {}
-          await new Promise(function (r) { setTimeout(r, 300); });
-          retries++;
-        }
-      } catch (e) {}
+      const appearsLoggedIn = !!(window.PK_STUDENT && typeof window.PK_STUDENT.isLoggedIn === "function" && window.PK_STUDENT.isLoggedIn());
+      if (appearsLoggedIn) {
+        try {
+          if (window.PK_STUDENT && window.PK_STUDENT.ready) {
+            await Promise.race([
+              window.PK_STUDENT.ready,
+              new Promise(function (r) { setTimeout(r, 2000); })
+            ]);
+          }
+          let retries = 0;
+          while (retries < 5) {
+            try {
+              const tok = await window.PK_STUDENT.getToken();
+              if (tok && window.PK_STUDENT.isLoggedIn()) {
+                testRes = await apiGet("/tests/" + encodeURIComponent(testId));
+                testErr = null;
+                break;
+              }
+            } catch (e) {}
+            await new Promise(function (r) { setTimeout(r, 300); });
+            retries++;
+          }
+        } catch (e) {}
+      }
+      // If not appearsLoggedIn, falls through immediately to handleAuthRequired
     }
 
     if (settingsRes) {
