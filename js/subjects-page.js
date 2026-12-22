@@ -21,6 +21,24 @@
 
     const state = { subject: null, tests: [] };
 
+  const SUBJ_CACHE_PREFIX = "pk_subj_cache_v1_";
+  function readSubjCache(slug) {
+    try {
+      const raw = sessionStorage.getItem(SUBJ_CACHE_PREFIX + slug);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      if (!p || Date.now() - (p.ts || 0) > 300000) return null;
+      return p;
+    } catch (e) { return null; }
+  }
+  function writeSubjCache(slug, subject, tests) {
+    try {
+      sessionStorage.setItem(SUBJ_CACHE_PREFIX + slug, JSON.stringify({
+        subject: subject, tests: tests, ts: Date.now()
+      }));
+    } catch (e) {}
+  }
+
   function isFreeTest(test) {
     return !!(test && test.isFree === true);
   }
@@ -148,26 +166,68 @@
       return;
     }
 
+    // Cache hit — instant paint + background refresh
+    const cached = readSubjCache(slug);
+    if (cached) {
+      if (cached.subject) state.subject = cached.subject;
+      state.tests = Array.isArray(cached.tests) ? cached.tests : [];
+      $("subjLoading").hidden = true;
+      $("subjContent").hidden = false;
+      if (state.subject) document.title = (state.subject.name || "Subject") + " — PrepareKora.in";
+      renderHero();
+      renderTests();
+      renderAbout();
+
+      Promise.all([
+        fetch("https://preparekora-home-api.yadavsubba2003.workers.dev/home/content")
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch(API_BASE + "/subjects/" + encodeURIComponent(slug) + "/tests")
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (results) {
+        const homeData = results[0];
+        const testsData = results[1];
+        if (homeData && Array.isArray(homeData.subjects)) {
+          const found = homeData.subjects.find(function (s) {
+            const sSlug = s.slug || (s.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+            return sSlug === slug;
+          });
+          if (found) state.subject = found;
+        }
+        if (testsData && Array.isArray(testsData.tests)) state.tests = testsData.tests;
+        writeSubjCache(slug, state.subject, state.tests);
+        renderHero();
+        renderTests();
+        renderAbout();
+      }).catch(function () {});
+      return;
+    }
+
+    // Cold visit — parallel fetches (was sequential)
     try {
-      const homeRes = await fetch("https://preparekora-home-api.yadavsubba2003.workers.dev/home/content");
-      if (homeRes.ok) {
+      const results = await Promise.all([
+        fetch("https://preparekora-home-api.yadavsubba2003.workers.dev/home/content").catch(function () { return null; }),
+        fetch(API_BASE + "/subjects/" + encodeURIComponent(slug) + "/tests").catch(function () { return null; })
+      ]);
+      const homeRes = results[0];
+      const testsRes = results[1];
+
+      if (homeRes && homeRes.ok) {
         const data = await homeRes.json();
         const subjects = Array.isArray(data.subjects) ? data.subjects : [];
-        const found = subjects.find(s => {
+        const found = subjects.find(function (s) {
           const sSlug = s.slug || (s.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
           return sSlug === slug;
         });
         if (found) state.subject = found;
       }
-    } catch (e) {}
 
-    try {
-      const res = await fetch(API_BASE + "/subjects/" + encodeURIComponent(slug) + "/tests");
-      if (res.ok) {
-        const data = await res.json();
+      if (testsRes && testsRes.ok) {
+        const data = await testsRes.json();
         state.tests = Array.isArray(data.tests) ? data.tests : [];
       }
     } catch (e) {}
+
+    writeSubjCache(slug, state.subject, state.tests);
 
     $("subjLoading").hidden = true;
     $("subjContent").hidden = false;
