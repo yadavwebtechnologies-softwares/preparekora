@@ -45,6 +45,37 @@
     return data;
   }
 
+  async function fetchPublishedTests() {
+    try {
+      const res = await fetch(MAIN_API + "/admin/tests", {
+        headers: { Authorization: "Bearer " + getToken(), Accept: "application/json" }
+      });
+      if (!res.ok) return [];
+      const data = await res.json().catch(() => null);
+      return Array.isArray(data && data.tests) ? data.tests.filter(t => t.status === "published") : [];
+    } catch (e) { return []; }
+  }
+
+  function slugifyName(name) {
+    return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  function freeTestSelectHTML(id, currentId, tests, filterFn) {
+    const opts = [{ value: "", label: "— None (no free test selected) —" }];
+    const list = filterFn ? tests.filter(filterFn) : tests;
+    list.forEach(t => {
+      opts.push({ value: t.id, label: (t.title || "Untitled") + " (" + (t.questionCount || 0) + "Q)" });
+    });
+    if (currentId && !opts.some(o => o.value === currentId)) {
+      opts.push({ value: currentId, label: "⚠ Current: " + currentId + " (missing/filtered)" });
+    }
+    return '<div class="form-field"><label class="form-label" for="' + id + '">Free Test (optional)</label>' +
+      '<select class="form-input" id="' + id + '">' +
+      opts.map(o => '<option value="' + esc(o.value) + '"' + (o.value === (currentId || "") ? " selected" : "") + '>' + esc(o.label) + '</option>').join("") +
+      '</select>' +
+      '<p class="form-hint">Selected test becomes FREE (no login). Other tests in this category stay premium.</p></div>';
+  }
+
   const toast = (m, k) => {
     const c = document.getElementById("toastContainer");
     if (!c) return;
@@ -145,16 +176,20 @@
       target.querySelectorAll('[data-action="delete"]').forEach(b => b.addEventListener("click", () => del(target, "organizations", b.getAttribute("data-id"), loadOrgs)));
     } catch (e) { errTpl(target, e.message || "Load failed"); }
   }
-  function editOrg(target, item) {
+  async function editOrg(target, item) {
     const isNew = !item;
-    const d = item || { name: "", subtitle: "", icon: "", order: 0, active: true };
+    const d = item || { name: "", subtitle: "", icon: "", order: 0, active: true, freeTestId: "" };
+    const tests = await fetchPublishedTests();
+    const orgNameLower = (d.name || "").toLowerCase();
+    const filterFn = orgNameLower ? (t => (t.exam || "").toLowerCase() === orgNameLower) : null;
     const html = field("Name", "hOrgName", d.name, { maxlength: 80, hint: "e.g. APSC" }) +
       field("Subtitle", "hOrgSub", d.subtitle, { maxlength: 200 }) +
       field("Icon key", "hOrgIcon", d.icon, { maxlength: 120, hint: "Optional" }) +
       field("Order", "hOrgOrder", d.order, { type: "number", min: 0, max: 999 }) +
+      freeTestSelectHTML("hOrgFreeTest", d.freeTestId || "", tests, filterFn) +
       checkbox("Active", "hOrgActive", d.active !== false);
     openModal(isNew ? "New Organization" : "Edit Organization", html, async () => {
-      const p = { name: $("hOrgName").value.trim(), subtitle: $("hOrgSub").value.trim(), icon: $("hOrgIcon").value.trim(), order: Number($("hOrgOrder").value) || 0, active: $("hOrgActive").checked };
+      const p = { name: $("hOrgName").value.trim(), subtitle: $("hOrgSub").value.trim(), icon: $("hOrgIcon").value.trim(), order: Number($("hOrgOrder").value) || 0, freeTestId: $("hOrgFreeTest").value.trim(), active: $("hOrgActive").checked };
       if (isNew) await api("/admin/home/organizations", { method: "POST", body: JSON.stringify(p) });
       else await api("/admin/home/organizations/" + encodeURIComponent(item.id), { method: "PUT", body: JSON.stringify(p) });
       toast("Saved", "success");
@@ -175,16 +210,20 @@
       target.querySelectorAll('[data-action="delete"]').forEach(b => b.addEventListener("click", () => del(target, "subjects", b.getAttribute("data-id"), loadSubjects)));
     } catch (e) { errTpl(target, e.message || "Load failed"); }
   }
-  function editSub(target, item) {
+  async function editSub(target, item) {
     const isNew = !item;
-    const d = item || { name: "", subtitle: "", icon: "", order: 0, active: true };
+    const d = item || { name: "", subtitle: "", icon: "", order: 0, active: true, freeTestId: "" };
+    const tests = await fetchPublishedTests();
+    const subSlug = slugifyName(d.name || "");
+    const filterFn = subSlug ? (t => (t.subjectId || "") === subSlug) : null;
     const html = field("Name", "hSubName", d.name, { maxlength: 80 }) +
       field("Subtitle", "hSubSub", d.subtitle, { maxlength: 200 }) +
       field("Icon key", "hSubIcon", d.icon, { maxlength: 120 }) +
       field("Order", "hSubOrder", d.order, { type: "number", min: 0, max: 999 }) +
+      freeTestSelectHTML("hSubFreeTest", d.freeTestId || "", tests, filterFn) +
       checkbox("Active", "hSubActive", d.active !== false);
     openModal(isNew ? "New Subject" : "Edit Subject", html, async () => {
-      const p = { name: $("hSubName").value.trim(), subtitle: $("hSubSub").value.trim(), icon: $("hSubIcon").value.trim(), order: Number($("hSubOrder").value) || 0, active: $("hSubActive").checked };
+      const p = { name: $("hSubName").value.trim(), subtitle: $("hSubSub").value.trim(), icon: $("hSubIcon").value.trim(), order: Number($("hSubOrder").value) || 0, freeTestId: $("hSubFreeTest").value.trim(), active: $("hSubActive").checked };
       if (isNew) await api("/admin/home/subjects", { method: "POST", body: JSON.stringify(p) });
       else await api("/admin/home/subjects/" + encodeURIComponent(item.id), { method: "PUT", body: JSON.stringify(p) });
       toast("Saved", "success");
@@ -211,9 +250,12 @@
       target.querySelectorAll('[data-action="delete"]').forEach(b => b.addEventListener("click", () => del(target, "exams", b.getAttribute("data-id"), loadExams)));
     } catch (e) { errTpl(target, e.message || "Load failed"); }
   }
-  function editExam(target, item) {
+  async function editExam(target, item) {
     const isNew = !item;
-    const d = item || { name: "", displayName: "", subtitle: "", description: "", icon: "default", order: 0, active: true };
+    const d = item || { name: "", displayName: "", subtitle: "", description: "", icon: "default", order: 0, active: true, freeTestId: "" };
+    const tests = await fetchPublishedTests();
+    const examNameLower = (d.name || "").toLowerCase();
+    const filterFn = examNameLower ? (t => (t.exam || "").toLowerCase() === examNameLower) : null;
     const html = field("Exam name (must match test.exam)", "hExamName", d.name, { maxlength: 80, hint: "Exact match. Case-insensitive." }) +
       field("Display name", "hExamDisplay", d.displayName, { maxlength: 80 }) +
       field("Subtitle", "hExamSub", d.subtitle, { maxlength: 200 }) +
@@ -223,9 +265,10 @@
       area("Description (অসমীয়া)", "hExamDescAs", d.descriptionAs, { maxlength: 1000, rows: 3 }) +
       field("Icon key", "hExamIcon", d.icon, { maxlength: 120 }) +
       field("Order", "hExamOrder", d.order, { type: "number", min: 0, max: 999 }) +
+      freeTestSelectHTML("hExamFreeTest", d.freeTestId || "", tests, filterFn) +
       checkbox("Active", "hExamActive", d.active !== false);
     openModal(isNew ? "New Exam" : "Edit Exam", html, async () => {
-      const p = { name: $("hExamName").value.trim(), displayName: $("hExamDisplay").value.trim(), subtitle: $("hExamSub").value.trim(), description: $("hExamDesc").value.trim(), displayNameAs: $("hExamDisplayAs")?.value.trim() || "", subtitleAs: $("hExamSubAs")?.value.trim() || "", descriptionAs: $("hExamDescAs")?.value.trim() || "", icon: $("hExamIcon").value.trim(), order: Number($("hExamOrder").value) || 0, active: $("hExamActive").checked };
+      const p = { name: $("hExamName").value.trim(), displayName: $("hExamDisplay").value.trim(), subtitle: $("hExamSub").value.trim(), description: $("hExamDesc").value.trim(), displayNameAs: $("hExamDisplayAs")?.value.trim() || "", subtitleAs: $("hExamSubAs")?.value.trim() || "", descriptionAs: $("hExamDescAs")?.value.trim() || "", icon: $("hExamIcon").value.trim(), order: Number($("hExamOrder").value) || 0, freeTestId: $("hExamFreeTest").value.trim(), active: $("hExamActive").checked };
       if (isNew) await api("/admin/home/exams", { method: "POST", body: JSON.stringify(p) });
       else await api("/admin/home/exams/" + encodeURIComponent(item.id), { method: "PUT", body: JSON.stringify(p) });
       toast("Saved", "success");
