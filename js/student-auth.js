@@ -93,10 +93,21 @@
 
   PK_STUDENT.getToken = async function () {
     try {
-      const fb = window.PK_FIREBASE && window.PK_FIREBASE.auth;
-      if (fb && fb.currentUser) return await fb.currentUser.getIdToken();
+      const c = window.PK_STUDENT._tokenCache;
+      if (c && c.token && c.exp > Date.now()) return c.token;
     } catch (e) {}
-    try { return localStorage.getItem(TOKEN_KEY) || null; } catch (e) { return null; }
+    let tok = null;
+    try {
+      const fb = window.PK_FIREBASE && window.PK_FIREBASE.auth;
+      if (fb && fb.currentUser) tok = await fb.currentUser.getIdToken();
+    } catch (e) {}
+    if (!tok) {
+      try { tok = localStorage.getItem(TOKEN_KEY) || null; } catch (e) { tok = null; }
+    }
+    if (tok) {
+      try { window.PK_STUDENT._tokenCache = { token: tok, exp: Date.now() + 5 * 60 * 1000 }; } catch (e) {}
+    }
+    return tok;
   };
 
   PK_STUDENT.getUser = function () {
@@ -264,6 +275,7 @@
     try { localStorage.removeItem("pk_student_premium"); } catch (e) {}
     PK_STUDENT.user = null;
     PK_STUDENT.profile = null;
+        try { window.PK_STUDENT._tokenCache = null; } catch (e) {}
   };
 
   PK_STUDENT.saveProfile = async function (data) {
@@ -797,84 +809,64 @@ async function init() {
 
       storeUser(PK_STUDENT.user);
 
+      // Use cached token (no forced refresh — Firebase auto-refreshes near expiry)
+      let token = null;
       try {
-        const token = await fbUser.getIdToken(true);
+        token = await fbUser.getIdToken();
         storeToken(token);
+                try { window.PK_STUDENT._tokenCache = { token: token, exp: Date.now() + 5 * 60 * 1000 }; } catch (e) {}
         window.PK_STUDENT._tokenCachedAt = Date.now();
       } catch (e) {}
 
-      const profile = await fetchProfile();
-      PK_STUDENT.profile = profile;
-      storeProfile(profile);
-
+      // Immediate header render from cached profile (no wait)
+      PK_STUDENT.profile = readProfile();
       renderHeader();
       fireAuthChanged();
       applyPremiumStyle();
 
-      // Age gate — check server-side first.
-      let consentCheckToken = null;
-      let ageVerified = false;
+      if (!token) return;
 
-      try {
-        consentCheckToken = await fbUser.getIdToken();
+      // Parallel: profile + age + consent (all independent)
+      const authHeaders = { Authorization: "Bearer " + token, Accept: "application/json" };
 
-        const ageRes = await fetch(API_BASE + "/age/status", {
-          headers: {
-            Authorization: "Bearer " + consentCheckToken,
-            Accept: "application/json"
-          }
-        });
+      const profilePromise = fetch(API_BASE + "/students/me", { headers: authHeaders })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
 
-        if (ageRes.ok) {
-          const ageData = await ageRes.json();
-          ageVerified = !!(ageData && ageData.verified === true);
-        }
-      } catch (e) {}
+      const agePromise = fetch(API_BASE + "/age/status", { headers: authHeaders })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { return !!(d && d.verified === true); })
+        .catch(function () { return false; });
+
+      const consentPromise = fetch(API_BASE + "/students/me/privacy-consent", { headers: authHeaders })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+
+      const results = await Promise.all([profilePromise, agePromise, consentPromise]);
+      const profile = results[0];
+      const ageVerified = results[1];
+      const consentData = results[2];
+
+      if (profile) {
+        PK_STUDENT.profile = profile;
+        storeProfile(profile);
+        renderHeader();
+        fireAuthChanged();
+      }
 
       if (!ageVerified) {
         openAgeModal(false);
         return;
       }
 
-      // Check current Privacy Notice and Terms acceptance.
-      try {
-        const consentRes = await fetch(
-          API_BASE + "/students/me/privacy-consent",
-          {
-            headers: {
-              Authorization: "Bearer " + consentCheckToken,
-              Accept: "application/json"
-            }
-          }
-        );
+      if (!consentData || typeof consentData.consentRequired !== "boolean") {
+        PK_STUDENT.error = new Error("Invalid privacy consent response.");
+        document.dispatchEvent(new CustomEvent("pk:open-login-modal", { detail: { mode: "consent" } }));
+        return;
+      }
 
-        if (!consentRes.ok) {
-          throw new Error("Unable to check privacy consent.");
-        }
-
-        const consentData = await consentRes.json();
-
-        if (!consentData ||
-            typeof consentData.consentRequired !== "boolean") {
-          throw new Error("Invalid privacy consent response.");
-        }
-
-        if (consentData.consentRequired === true) {
-          document.dispatchEvent(
-            new CustomEvent("pk:open-login-modal", {
-              detail: { mode: "consent" }
-            })
-          );
-        }
-      } catch (e) {
-        PK_STUDENT.error = e;
-
-        // Do not silently assume that consent has been recorded.
-        document.dispatchEvent(
-          new CustomEvent("pk:open-login-modal", {
-            detail: { mode: "consent" }
-          })
-        );
+      if (consentData.consentRequired === true) {
+        document.dispatchEvent(new CustomEvent("pk:open-login-modal", { detail: { mode: "consent" } }));
       }
     } else {
       PK_STUDENT.user = null;
