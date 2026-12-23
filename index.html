@@ -103,85 +103,100 @@
     </div>
   </section>
 
-  <!-- Two-column layout -->
-  <div class="home-two-col">
+  <!-- Single-column home flow -->
+  <div class="home-single-flow">
 
-    <!-- MAIN COLUMN: exams + test archive -->
-    <div class="home-main-col">
-      <!-- Organizations section (admin-controlled) -->
-      <section class="home-exams-section" id="homeOrgsSection" hidden>
-        <h2 class="archive-heading">Exam Organizations</h2>
-        <div class="exam-grid" id="homeOrgsGrid"></div>
-      </section>
+    <!-- Organizations section -->
+    <section class="home-exams-section" id="homeOrgsSection" hidden>
+      <h2 class="archive-heading">Exam Organizations</h2>
+      <div class="exam-grid" id="homeOrgsGrid"></div>
+    </section>
 
-      <!-- Exams section (admin-controlled) -->
-      <section class="home-exams-section" id="homeExamsSection" hidden>
-        <h2 class="archive-heading">Choose Your Exam</h2>
-        <div class="exam-grid" id="homeExamsGrid"></div>
-      </section>
-
-      <!-- Test archive (all existing IDs preserved) -->
-      <div id="testArchive">
-
-        <section class="archive-section" data-group="all" hidden>
-          <h2 class="archive-heading" data-i18n="allTests">All Tests</h2>
-          <div class="test-list" id="allTests"></div>
-        </section>
-
-        <nav class="pagination" id="earlierPagination" aria-label="Earlier tests pages" hidden>
-          <button class="pagination-btn" id="earlierPrev" type="button" data-i18n="previous">Previous</button>
-          <span class="pagination-info" id="earlierPageInfo"></span>
-          <button class="pagination-btn" id="earlierNext" type="button" data-i18n="next">Next</button>
-        </nav>
-
-        <div class="empty-state" id="archiveEmpty" hidden data-i18n="noMockTests">
-          No mock tests available.
-        </div>
+    <!-- Exams section -->
+    <section class="home-exams-section" id="homeExamsSection" hidden>
+      <div class="section-head-row">
+        <h2 class="archive-heading" style="margin:0;">Choose Your Examination</h2>
+        <a href="exams.html" class="section-cta" data-i18n="homeExamsCta">Explore All Exams →</a>
       </div>
+      <div class="exam-grid" id="homeExamsGrid"></div>
+    </section>
 
-    </div><!-- /home-main-col -->
+    <!-- Today's Free Mock Test promo -->
+    <section class="home-promo-section" id="homePromoSection" hidden>
+      <div class="home-promo-card">
+        <div class="home-promo-body">
+          <span class="home-promo-badge">FREE</span>
+          <h2 class="home-promo-title" id="homePromoTitle">Today's Free Mock Test</h2>
+          <p class="home-promo-sub" id="homePromoSub">Attempt a timed practice test.</p>
+        </div>
+        <a href="#" class="btn btn-primary home-promo-cta" id="homePromoCta" data-i18n="homePromoCta">Attempt Test →</a>
+      </div>
+    </section>
 
-    <!-- SIDE COLUMN: admin sections -->
-    <aside class="home-side-col">
+    <!-- Subjects section -->
+    <section class="home-subjects-section" id="homeSubjectsSection" hidden>
+      <div class="section-head-row">
+        <h2 class="archive-heading" style="margin:0;">Explore Subjects</h2>
+        <a href="all-subjects.html" class="section-cta" data-i18n="homeSubjectsCta">View All Subjects →</a>
+      </div>
+      <div class="home-subjects-list" id="homeSubjectsGrid"></div>
+    </section>
 
-      <section class="home-ca-section" id="homeCASection" hidden>
-        <h2 class="archive-heading">Current Affairs</h2>
-        <div class="home-ca-list" id="homeCAGrid"></div>
+    <!-- Current Affairs section -->
+    <section class="home-ca-section" id="homeCASection" hidden>
+      <div class="section-head-row">
+        <h2 class="archive-heading" style="margin:0;">Latest Current Affairs</h2>
+        <a href="current-affairs.html" class="section-cta" data-i18n="homeCaCta">Read Latest →</a>
+      </div>
+      <div class="home-ca-list" id="homeCAGrid"></div>
+    </section>
+
+    <!-- All Tests archive -->
+    <div id="testArchive">
+
+      <section class="archive-section" data-group="all" hidden>
+        <h2 class="archive-heading" data-i18n="allTests">All Tests</h2>
+        <div class="test-list" id="allTests"></div>
       </section>
 
-      <section class="home-subjects-section" id="homeSubjectsSection" hidden>
-        <h2 class="archive-heading">Subjects</h2>
-        <div class="home-subjects-list" id="homeSubjectsGrid"></div>
-      </section>
+      <nav class="pagination" id="earlierPagination" aria-label="Earlier tests pages" hidden>
+        <button class="pagination-btn" id="earlierPrev" type="button" data-i18n="previous">Previous</button>
+        <span class="pagination-info" id="earlierPageInfo"></span>
+        <button class="pagination-btn" id="earlierNext" type="button" data-i18n="next">Next</button>
+      </nav>
 
-      <section class="home-whatsapp-section" id="homeWhatsappSection" hidden>
-        <div class="whatsapp-panel">
-          <div class="whatsapp-top">
-            <div class="whatsapp-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.8Z"/>
-                <path d="M9 8.2c.4 2.6 2.3 4.5 5 5l1.2-1.2 2 1.1-.5 2c-4.5 1.2-9-3.3-8.1-7.8l2-.5 1.1 2L9 8.2Z"/>
-              </svg>
-            </div>
-            <div>
-              <h3>PrepareKora</h3>
-              <span>WhatsApp Study Community</span>
-            </div>
-          </div>
-          <p>Follow our WhatsApp group for exam updates, study materials, and preparation resources.</p>
-          <a id="homeWhatsappLink" href="#" class="whatsapp-button" target="_blank" rel="noopener noreferrer">
+      <div class="empty-state" id="archiveEmpty" hidden data-i18n="noMockTests">
+        No mock tests available.
+      </div>
+    </div>
+
+    <!-- WhatsApp community -->
+    <section class="home-whatsapp-section" id="homeWhatsappSection" hidden>
+      <div class="whatsapp-panel">
+        <div class="whatsapp-top">
+          <div class="whatsapp-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.8Z"/>
-              <path d="M9 8.2c.4 2.6 2.3 4.5 5 5l1.2-1.2 2 1.1-.5 2c-4.5 1.2-9-3.3-8.1-7.8"/>
+              <path d="M9 8.2c.4 2.6 2.3 4.5 5 5l1.2-1.2 2 1.1-.5 2c-4.5 1.2-9-3.3-8.1-7.8l2-.5 1.1 2L9 8.2Z"/>
             </svg>
-            Join WhatsApp Group ↗
-          </a>
+          </div>
+          <div>
+            <h3>PrepareKora</h3>
+            <span>WhatsApp Study Community</span>
+          </div>
         </div>
-      </section>
+        <p>Follow our WhatsApp group for exam updates, study materials, and preparation resources.</p>
+        <a id="homeWhatsappLink" href="#" class="whatsapp-button" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.8Z"/>
+            <path d="M9 8.2c.4 2.6 2.3 4.5 5 5l1.2-1.2 2 1.1-.5 2c-4.5 1.2-9-3.3-8.1-7.8"/>
+          </svg>
+          Join WhatsApp Group ↗
+        </a>
+      </div>
+    </section>
 
-    </aside><!-- /home-side-col -->
-
-  </div><!-- /home-two-col -->
+  </div><!-- /home-single-flow -->
 
   <!-- Ebooks (full width) -->
   <section class="home-ebooks-section" id="ebooksHomeSection" hidden>
@@ -189,32 +204,6 @@
     <p class="muted-text" data-i18n="ebooksSub">Curated guides to boost your exam preparation.</p>
     <div id="ebooksHomeGrid" class="ebook-home-grid" aria-live="polite"></div>
   </section>
-
-<!-- About (full width) -->
-<section class="home-about-section" aria-labelledby="homeAboutHeading">
-  <div class="about-topline">
-    <span class="about-label" data-i18n="homeAboutLabel">ABOUT THE PLATFORM</span>
-    <span class="about-rule" aria-hidden="true"></span>
-  </div>
-
-  <div class="about-content">
-    <div class="about-heading-wrap">
-      <h2 id="homeAboutHeading" data-i18n="homeAboutHeading">About PrepareKora.in</h2>
-      <p class="about-lead" data-i18n="homeAboutLead">A simple place to practise, learn and prepare with confidence.</p>
-    </div>
-
-    <div class="about-copy">
-      <p data-i18n="homeAboutP1">PrepareKora is an online mock-test platform designed to support students preparing for competitive examinations such as ADRE, Assam Police, SSC and Railway exams. Students can explore available mock tests, practise questions and review their performance after submitting a test.</p>
-
-      <p data-i18n="homeAboutP2">The platform supports Assamese and English, helping students practise in a language they are comfortable with. Our aim is to make exam preparation straightforward and accessible.</p>
-    </div>
-  </div>
-
-  <div class="about-bottom-line">
-    <span class="about-check" aria-hidden="true">✓</span>
-    <span data-i18n="homeAboutBottomLine">Focused practice. Clear experience. Better preparation.</span>
-  </div>
-</section>
 
 </main>
 
