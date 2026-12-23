@@ -90,13 +90,16 @@
 
 <main class="page-container">
 
-  <section class="page-heading">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;">
-      <div>
-        <h1 data-i18n="mockTestsHeading">Mock Tests</h1>
-        <p data-i18n="mockTestsSub">Explore mock tests and prepare for your next exam.</p>
+  <section class="home-hero" aria-labelledby="homeHeroTitle">
+    <div class="home-hero-inner">
+      <p class="home-hero-eyebrow" data-i18n="homeHeroEyebrow">YOUR PREPARATION STARTS HERE</p>
+      <h1 id="homeHeroTitle" class="home-hero-title" data-i18n="homeHeroTitle">Prepare smarter. Score higher.</h1>
+      <p class="home-hero-sub" data-i18n="homeHeroSub">Practice, improve and prepare for your next big opportunity.</p>
+      <div class="home-hero-actions">
+        <a href="#allTests" class="btn btn-primary home-hero-cta" data-i18n="homeHeroCta1">Start Free Mock Test →</a>
+        <a href="exams.html" class="btn home-hero-cta home-hero-cta-2" data-i18n="homeHeroCta2">Explore All Exams →</a>
       </div>
-      <div id="homeHeroDate" style="color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;"></div>
+      <div id="homeHeroDate" class="home-hero-date"></div>
     </div>
   </section>
 
