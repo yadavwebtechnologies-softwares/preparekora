@@ -3,7 +3,7 @@
   const STRINGS = {
     en: {
       navAbout: "About", navFindUs: "Find Us", navHome: "Home", navExams: "Exams", navTests: "Tests", navCA: "News",
-      mockTestsHeading: "Mock Tests", mockTestsSub: "Explore mock tests and prepare for your next exam.", homeHeroEyebrow: "YOUR PREPARATION STARTS HERE", homeHeroTitle: "Prepare smarter. Score higher.", homeHeroSub: "Practice, improve and prepare for your next big opportunity.", homeHeroCta1: "Start Free Mock Test →", homeHeroCta2: "Explore All Exams →",
+      mockTestsHeading: "Mock Tests", mockTestsSub: "Explore mock tests and prepare for your next exam.", homeHeroEyebrow: "YOUR PREPARATION STARTS HERE", homeHeroTitle: "Prepare smarter. Score higher.", homeHeroSub: "Practice, improve and prepare for your next big opportunity.", homeHeroCta1: "Start Free Mock Test →", homeHeroCta2: "Explore All Exams →", homeExamsCta: "Explore All Exams →", homeSubjectsCta: "View All Subjects →", homeCaCta: "Read Latest →", homePromoCta: "Attempt Test →",
       today: "Today", yesterday: "Yesterday", earlier: "Earlier", noMockTests: "No mock tests available.",
       searchPlaceholder: "Search tests or teachers...", searchHint: "Search for a mock test or teacher.", noMatches: "No matching mock tests found.",
       start: "Start", questionsUnit: "Questions", minutesUnit: "Minutes", byLine: "By {name}", loading: "Loading…", loadFailed: "Could not load. Please refresh.",
@@ -451,7 +451,7 @@ mcqsUnit: "MCQs",
     as: {
       allTests: "সকল পৰীক্ষা",
       navAbout: "আমাৰ বিষয়ে", navFindUs: "আমাক বিচাৰক", navHome: "মুখ্য", navExams: "পৰীক্ষা", navTests: "টেষ্ট", navCA: "বাতৰি",
-      mockTestsHeading: "মক টেষ্ট", mockTestsSub: "মক টেষ্ট চাওক আৰু পৰীক্ষাৰ বাবে প্ৰস্তুতি চলাওক।", homeHeroEyebrow: "আপোনাৰ প্ৰস্তুতি ইয়াৰ পৰা আৰম্ভ হয়", homeHeroTitle: "স্মাৰ্টকৈ প্ৰস্তুতি লওক। বেছি নম্বৰ পাওক।", homeHeroSub: "অনুশীলন কৰক, উন্নতি কৰক আৰু পৰৱৰ্তী সুযোগৰ বাবে প্ৰস্তুত হওক।", homeHeroCta1: "বিনামূলীয়া মক টেষ্ট আৰম্ভ কৰক →", homeHeroCta2: "সকলো পৰীক্ষা চাওক →",
+      mockTestsHeading: "মক টেষ্ট", mockTestsSub: "মক টেষ্ট চাওক আৰু পৰীক্ষাৰ বাবে প্ৰস্তুতি চলাওক।", homeHeroEyebrow: "আপোনাৰ প্ৰস্তুতি ইয়াৰ পৰা আৰম্ভ হয়", homeHeroTitle: "স্মাৰ্টকৈ প্ৰস্তুতি লওক। বেছি নম্বৰ পাওক।", homeHeroSub: "অনুশীলন কৰক, উন্নতি কৰক আৰু পৰৱৰ্তী সুযোগৰ বাবে প্ৰস্তুত হওক।", homeHeroCta1: "বিনামূলীয়া মক টেষ্ট আৰম্ভ কৰক →", homeHeroCta2: "সকলো পৰীক্ষা চাওক →", homeExamsCta: "সকলো পৰীক্ষা চাওক →", homeSubjectsCta: "সকলো বিষয় চাওক →", homeCaCta: "শেহতীয়া পঢ়ক →", homePromoCta: "পৰীক্ষা দিয়ক →",
       today: "আজি", yesterday: "যোৱাকালি", earlier: "পূৰ্বে", noMockTests: "কোনো মক টেষ্ট উপলব্ধ নাই।",
       searchPlaceholder: "পৰীক্ষা বা শিক্ষক বিচাৰক...", searchHint: "মক টেষ্ট বা শিক্ষক বিচাৰক।", noMatches: "কোনো মিল থকা মক টেষ্ট পোৱা নগ'ল।",
       start: "আৰম্ভ", questionsUnit: "প্ৰশ্ন", minutesUnit: "মিনিট", byLine: "{name}ৰ দ্বাৰা", loading: "লোড হৈ আছে…", loadFailed: "লোড কৰিব পৰা নগ'ল। পুনৰ লোড কৰক।",
