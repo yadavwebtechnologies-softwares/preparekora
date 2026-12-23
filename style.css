@@ -549,3 +549,26 @@ body.page-subpage{background:var(--background)}
   .section-head-row{margin-bottom:12px}
   .section-cta{font-size:12px}
 }
+/* ═══════════════════════════════════════════════════════════
+   LISTING PAGES — Phase 4b
+   ═══════════════════════════════════════════════════════════ */
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.subject-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;text-decoration:none;color:var(--text);transition:all var(--t-fast)}
+.subject-card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.subject-icon{width:40px;height:40px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800;flex-shrink:0}
+.subject-info{flex:1;min-width:0}
+.subject-name{margin:0 0 2px;font-size:14px;font-weight:700}
+.subject-meta{margin:0;font-size:11px;color:var(--muted);font-weight:600}
+
+.test-grid-listing{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.test-grid-listing .test-card{padding:10px 56px 10px 12px}
+
+.ca-grid-listing{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ca-card{display:block;padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;text-decoration:none;color:var(--text);transition:all var(--t-fast)}
+.ca-card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.ca-category-badge{display:inline-block;padding:2px 8px;border-radius:var(--radius-full);background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.ca-card-title{margin:0;font-size:14px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+
+@media (max-width:640px){
+  .subject-grid,.test-grid-listing,.ca-grid-listing{grid-template-columns:1fr;gap:10px}
+}
