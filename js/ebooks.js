@@ -89,13 +89,7 @@
     card.appendChild(makeCover(ebook));
 
     const body = makeElement("div", "pk-ebook-card-body");
-    if (ebook.category) {
-      body.appendChild(makeElement("span", "pk-ebook-category", ebook.category));
-    }
     body.appendChild(makeElement("h3", "pk-ebook-card-title", ebook.title || "Untitled ebook"));
-    if (ebook.description) {
-      body.appendChild(makeElement("p", "pk-ebook-card-description", ebook.description));
-    }
     card.appendChild(body);
 
     const side = makeElement("div", "pk-ebook-card-side");
