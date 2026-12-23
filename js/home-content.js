@@ -180,16 +180,32 @@
     if (el) el.textContent = text;
   }
 
-  function updateSingleColLayout() {
-    const wrapper = document.querySelector(".home-two-col");
-    const side = document.querySelector(".home-side-col");
+  function renderPromo() {
+    const section = $("homePromoSection");
+    const cta = $("homePromoCta");
+    if (!section || !cta) return;
 
-    if (!wrapper || !side) return;
+    let cached = null;
+    try {
+      const raw = sessionStorage.getItem("pk_tests_cache_v1");
+      if (raw) cached = JSON.parse(raw);
+    } catch (e) {}
 
-    const visible = side.querySelectorAll("section:not([hidden])");
+    const tests = cached && Array.isArray(cached.tests) ? cached.tests : [];
+    const freeTest = tests.find(function (t) { return t && t.isFree === true; }) || null;
 
-    if (visible.length === 0) wrapper.classList.add("is-single");
-    else wrapper.classList.remove("is-single");
+    if (!freeTest) {
+      section.hidden = true;
+      return;
+    }
+
+    const useAs = window.PK && window.PK.lang === "as";
+    const titleEl = $("homePromoTitle");
+    const subEl = $("homePromoSub");
+    if (titleEl) titleEl.textContent = (useAs && freeTest.titleAs && String(freeTest.titleAs).trim()) ? freeTest.titleAs : (freeTest.title || "Today's Free Mock Test");
+    if (subEl) subEl.textContent = (freeTest.questionCount || 0) + " Questions · " + (freeTest.minutes || 0) + " Minutes";
+    cta.href = "mock-test.html?test=" + encodeURIComponent(freeTest.id);
+    section.hidden = false;
   }
 
   function applyData(data) {
@@ -197,12 +213,12 @@
 
     renderOrgs(data.organizations);
     renderExams(data.exams);
+    renderPromo();
     renderCA(data.currentAffairs);
     renderSubjects(data.subjects);
     updateWhatsapp(data.whatsappGroupUrl);
     updateAbout(data.homeAboutText);
     updateHeroDate(data.heroDateText);
-    updateSingleColLayout();
   }
 
   // Fetch latest published Current Affairs directly from the API.
