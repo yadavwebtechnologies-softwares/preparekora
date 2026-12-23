@@ -2,7 +2,7 @@
 (function () {
   const STRINGS = {
     en: {
-      navAbout: "About", navFindUs: "Find Us",
+      navAbout: "About", navFindUs: "Find Us", navHome: "Home", navExams: "Exams", navTests: "Tests", navCA: "News",
       mockTestsHeading: "Mock Tests", mockTestsSub: "Explore mock tests and prepare for your next exam.",
       today: "Today", yesterday: "Yesterday", earlier: "Earlier", noMockTests: "No mock tests available.",
       searchPlaceholder: "Search tests or teachers...", searchHint: "Search for a mock test or teacher.", noMatches: "No matching mock tests found.",
@@ -450,7 +450,7 @@ mcqsUnit: "MCQs",
     // ASS Start
     as: {
       allTests: "সকল পৰীক্ষা",
-      navAbout: "আমাৰ বিষয়ে", navFindUs: "আমাক বিচাৰক",
+      navAbout: "আমাৰ বিষয়ে", navFindUs: "আমাক বিচাৰক", navHome: "মুখ্য", navExams: "পৰীক্ষা", navTests: "টেষ্ট", navCA: "বাতৰি",
       mockTestsHeading: "মক টেষ্ট", mockTestsSub: "মক টেষ্ট চাওক আৰু পৰীক্ষাৰ বাবে প্ৰস্তুতি চলাওক।",
       today: "আজি", yesterday: "যোৱাকালি", earlier: "পূৰ্বে", noMockTests: "কোনো মক টেষ্ট উপলব্ধ নাই।",
       searchPlaceholder: "পৰীক্ষা বা শিক্ষক বিচাৰক...", searchHint: "মক টেষ্ট বা শিক্ষক বিচাৰক।", noMatches: "কোনো মিল থকা মক টেষ্ট পোৱা নগ'ল।",
