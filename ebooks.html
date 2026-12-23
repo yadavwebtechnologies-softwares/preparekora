@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>eBooks — PrepareKora.in</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ebooks.css">
+  <link rel="preconnect" href="https://preparekora-api.yadavsubba2003.workers.dev" crossorigin>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="PrepareKora home"><span class="brand-main">preparekora</span><span class="brand-in">.in</span></a>
+    <nav class="desktop-nav" aria-label="Desktop navigation">
+      <a href="exams.html">Exams</a>
+      <a href="all-subjects.html">Subjects</a>
+      <a href="mock-tests.html">Mock Tests</a>
+      <a href="current-affairs.html">Current Affairs</a>
+      <a href="ebooks.html">eBooks</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="as" aria-pressed="false">অসমীয়া</button>
+      </div>
+      <button class="icon-button" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <svg id="menuIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="page-container">
+  <section class="page-heading">
+    <h1>eBooks &amp; Guidebooks</h1>
+    <p>Curated study materials and guides.</p>
+  </section>
+  <div id="ebooksListingGrid" class="ebook-home-grid"></div>
+  <div id="ebooksListingEmpty" class="empty-state" hidden>No eBooks available.</div>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="index.html" class="footer-brand">PrepareKora.in</a>
+    <div class="footer-copy">© <span id="currentYear"></span> PrepareKora.in</div>
+    <nav class="footer-links"><a href="about.html">About</a><a href="find-us.html">Find Us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script src="js/translation.js"></script>
+<script src="js/bilingual.js"></script>
+<script src="js/customization-apply.js"></script>
+<script src="js/nav-dropdown.js"></script>
+<script src="js/firebase-loader.js"></script>
+<script src="js/student-auth.js"></script>
+<script src="js/login-modal.js"></script>
+<script src="js/pages-listing.js"></script>
+<script src="js/bottom-nav.js"></script>
+<script src="js/analytics.js"></script>
+</body>
+</html>
