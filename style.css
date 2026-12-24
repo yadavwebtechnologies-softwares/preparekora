@@ -494,8 +494,6 @@ body.page-subpage{background:var(--background)}
   .mobile-bottom-nav a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
   .mobile-bottom-nav a span{font-size:10px;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .mobile-bottom-nav a.is-active{color:var(--accent);background:var(--surface)}
-  #menuToggle{display:none !important}
-  .mobile-bottom-nav + .menu-panel,.menu-panel{display:none !important}
   .footer{padding-bottom:0}
   .toast-container{bottom:80px}
   .mobile-bottom-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -571,4 +569,33 @@ body.page-subpage{background:var(--background)}
 
 @media (max-width:640px){
   .subject-grid,.test-grid-listing,.ca-grid-listing{grid-template-columns:1fr;gap:10px}
+}
+/* ═══════════════════════════════════════════════════════════
+   SMOOTH CASCADE — page load, hero stagger, bottom nav
+   ═══════════════════════════════════════════════════════════ */
+@keyframes pkFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pkFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pkSlideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* Subtle page-load fade */
+body{animation:pkFadeIn .25s ease both}
+
+/* Hero cascade stagger */
+.home-hero-eyebrow{animation:pkFadeUp .5s ease both}
+.home-hero-title{animation:pkFadeUp .55s ease both .08s}
+.home-hero-sub{animation:pkFadeUp .6s ease both .16s}
+.home-hero-actions{animation:pkFadeUp .6s ease both .24s}
+.home-hero-date{animation:pkFadeUp .5s ease both .32s}
+
+/* Bottom nav slide-up */
+@media (max-width:640px){
+  .mobile-bottom-nav{animation:pkSlideUp .35s cubic-bezier(.22,.61,.36,1) both .15s}
+}
+
+/* Header z-index bump — menu panel above bottom nav */
+.header{z-index:70}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion:reduce){
+  body,.home-hero-eyebrow,.home-hero-title,.home-hero-sub,.home-hero-actions,.home-hero-date,.mobile-bottom-nav{animation:none !important}
 }
