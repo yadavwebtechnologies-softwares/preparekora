@@ -57,14 +57,12 @@
       const data = await res.json();
       const tests = Array.isArray(data.tests) ? data.tests : [];
       if (!tests.length) { if (empty) empty.hidden = false; return; }
-      grid.innerHTML = tests.map(t => {
-        const freeBadge = t.isFree === true ? '<span class="free-chip">' + esc(T("freeTest") || "FREE") + '</span>' : "";
-        return '<a href="mock-test.html?test=' + encodeURIComponent(t.id) + '" class="test-card" style="text-decoration:none;color:inherit;">' +
-          '<div class="test-icon" aria-hidden="true"></div>' +
-          '<div class="test-info"><div class="test-title-row"><h3 class="test-title">' + esc(t.title || "Untitled") + '</h3>' + freeBadge + '</div>' +
-          '<div class="test-meta"><span>' + (t.questionCount || 0) + ' Questions</span><span>' + (t.minutes || 0) + ' Minutes</span></div></div>' +
-          '<span class="test-arrow"></span></a>';
-      }).join("");
+      grid.replaceChildren();
+      tests.forEach(function (t) {
+        if (window.PK_TEST_CARD && window.PK_TEST_CARD.build) {
+          grid.appendChild(window.PK_TEST_CARD.build(t));
+        }
+      });
     } catch (e) { if (empty) empty.hidden = false; }
   }
 
