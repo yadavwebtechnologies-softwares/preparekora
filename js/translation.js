@@ -330,7 +330,7 @@
       homeAboutP2: "The platform supports Assamese and English, helping students practise in a language they are comfortable with. Our aim is to make exam preparation straightforward and accessible.",
       homeAboutBottomLine: "Focused practice. Clear experience. Better preparation.",
       homeFooterTagline: "A focused space for exam preparation.",
-      homeFooterNavAria: "Footer navigation",
+      homeFooterNavAria: "Footer navigation", homeSocialHeading: "Stay Connected", homeWaJoin: "Join WhatsApp Group ↗", homeIgFollow: "Follow on Instagram ↗",
 
       // DASHBOARD — ENGLISH
       dashFreeAccount: "Free Account",
@@ -824,7 +824,7 @@ mcqsUnit: "MCQs",
       homeAboutP2: "এই প্লেটফৰ্মে অসমীয়া আৰু ইংৰাজী ভাষা সমৰ্থন কৰে, যাৰ ফলত ছাত্ৰ-ছাত্ৰীসকলে নিজৰ সুবিধাজনক ভাষাত অনুশীলন কৰিব পাৰে। পৰীক্ষাৰ প্ৰস্তুতি সহজ আৰু সকলোৰে বাবে সুলভ কৰি তোলাই আমাৰ লক্ষ্য।",
       homeAboutBottomLine: "লক্ষ্যভিত্তিক অনুশীলন। সহজ অভিজ্ঞতা। উন্নত প্ৰস্তুতি।",
       homeFooterTagline: "পৰীক্ষাৰ প্ৰস্তুতিৰ বাবে এক লক্ষ্যভিত্তিক স্থান।",
-      homeFooterNavAria: "ফুটাৰ নেভিগেচন",
+      homeFooterNavAria: "ফুটাৰ নেভিগেচন", homeSocialHeading: "সংযুক্ত থাকক", homeWaJoin: "WhatsApp গোটত যোগদান কৰক ↗", homeIgFollow: "Instagram-ত অনুসৰণ কৰক ↗",
 
       // DASHBOARD — ASSAMESE
       dashSignInRequired: "ছাইন ইন আৱশ্যক",
