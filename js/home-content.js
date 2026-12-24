@@ -164,6 +164,13 @@
     section.hidden = false;
   }
 
+  function updateInstagram(url) {
+    const link = $("homeInstagramLink");
+    if (!link) return;
+    const fallback = "https://www.instagram.com/preparekora.in/";
+    link.setAttribute("href", (url && /^https?:\/\//i.test(url)) ? url : fallback);
+  }
+
   function updateAbout(text) {
     if (!text || typeof text !== "string") return;
 
@@ -217,6 +224,7 @@
     renderCA(data.currentAffairs);
     renderSubjects(data.subjects);
     updateWhatsapp(data.whatsappGroupUrl);
+    updateInstagram(data.instagramUrl);
     updateAbout(data.homeAboutText);
     updateHeroDate(data.heroDateText);
   }
