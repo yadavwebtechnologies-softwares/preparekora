@@ -261,11 +261,17 @@
 
     if (dashAvatar) {
       if (photoURL && typeof photoURL === "string" && photoURL.length > 0) {
-        dashAvatar.innerHTML = '<img src="' + esc(photoURL) + '" alt="' + esc(initials) + '" loading="lazy" onerror="this.parentNode.textContent=this.alt;">';
+        const currentImg = dashAvatar.querySelector("img");
+        if (!currentImg || currentImg.getAttribute("src") !== photoURL) {
+          dashAvatar.innerHTML = '<img src="' + esc(photoURL) + '" alt="' + esc(initials) + '" loading="lazy" onerror="this.parentNode.textContent=this.alt;">';
+        }
       } else {
-        dashAvatar.textContent = initials;
+        if (dashAvatar.textContent !== initials) {
+          dashAvatar.textContent = initials;
+        }
       }
     }
+    
     if (dashName) dashName.textContent = name;
 
     const lines = [];
@@ -999,6 +1005,20 @@
     const chip = document.getElementById("dashPlanChip");
     const content = document.querySelector(".dash-premium-content");
 
+    // State-hash skip — prevent re-render flicker if premium state + language unchanged
+    const expiresAtCheck = Number(p.expiresAt) || 0;
+    const isActiveCheck = p.active === true && (expiresAtCheck === 0 || expiresAtCheck > Date.now());
+    const isExpiredCheck = !isActiveCheck && expiresAtCheck > 0 && expiresAtCheck <= Date.now();
+    const lang = (window.PK && window.PK.lang) || "en";
+    const stateKey = lang + "|" + (isActiveCheck
+      ? "active:" + (p.planLabel || "") + ":" + Math.max(0, Math.ceil((expiresAtCheck - Date.now()) / 86400000))
+      : (isExpiredCheck ? "expired:" + expiresAtCheck : "none"));
+    const banner = document.getElementById("dashPremiumBanner");
+    if (banner) {
+      if (banner.dataset.pkPremState === stateKey) return;
+      banner.dataset.pkPremState = stateKey;
+    }
+
     if (content) {
       const oldBadge = content.querySelector(".prem-active-badge");
       if (oldBadge) oldBadge.remove();
@@ -1340,15 +1360,15 @@
     }
   });
 
-    function triggerPremiumReveal() {
+  let premiumRevealTriggered = false;
+  function triggerPremiumReveal() {
+    if (premiumRevealTriggered) return;
     if (premState.premium && premState.premium.active) {
-      document.body.classList.remove("prem-reveal");
-      void document.body.offsetHeight;
       document.body.classList.add("prem-reveal");
-    } else {
-      document.body.classList.remove("prem-reveal");
+      premiumRevealTriggered = true;
     }
   }
+  
   window.__pkTriggerPremiumReveal = triggerPremiumReveal;
 
   // Initial render
