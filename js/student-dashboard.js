@@ -249,29 +249,52 @@
 
   if (dashEditBtn) dashEditBtn.addEventListener("click", function () { setTab("settings"); });
 
-  /* ========== PROFILE ========== */
 
-  function renderProfile() {
+/* ========== PROFILE ========== */
+
+function renderProfile() {
     const user = state.user || {};
     const profile = state.profile || {};
+
     const name = profile.name || user.displayName || (user.email ? user.email.split("@")[0] : "User");
     const email = user.email || profile.email || "";
     const photoURL = user.photoURL || "";
+    const isPrem = premState.premium && premState.premium.active === true &&
+        (Number(premState.premium.expiresAt) || 0) > Date.now();
+    const lang = (window.PK && window.PK.lang) || "en";
+
+    const profileKey = [
+        lang,
+        user.uid || "",
+        name,
+        email,
+        photoURL,
+        profile.whatsapp || "",
+        profile.dob || "",
+        profile.pincode || "",
+        isPrem ? "P" : "F"
+    ].join("|");
+
+    const head = document.getElementById("dashProfileHead");
+
+    if (head && head.dataset.pkProfileKey === profileKey) return;
+
     const initials = initialsOf(name, email);
 
     if (dashAvatar) {
-      if (photoURL && typeof photoURL === "string" && photoURL.length > 0) {
-        const currentImg = dashAvatar.querySelector("img");
-        if (!currentImg || currentImg.getAttribute("src") !== photoURL) {
-          dashAvatar.innerHTML = '<img src="' + esc(photoURL) + '" alt="' + esc(initials) + '" loading="lazy" onerror="this.parentNode.textContent=this.alt;">';
+        if (photoURL && typeof photoURL === "string" && photoURL.length > 0) {
+            const currentImg = dashAvatar.querySelector("img");
+
+            if (!currentImg || currentImg.getAttribute("src") !== photoURL) {
+                dashAvatar.innerHTML = '<img src="' + esc(photoURL) + '" alt="' + esc(initials) + '" loading="lazy" onerror="this.parentNode.textContent=this.alt;">';
+            }
+        } else {
+            if (dashAvatar.textContent !== initials) {
+                dashAvatar.textContent = initials;
+            }
         }
-      } else {
-        if (dashAvatar.textContent !== initials) {
-          dashAvatar.textContent = initials;
-        }
-      }
     }
-    
+
     if (dashName) dashName.textContent = name;
 
     const lines = [];
@@ -281,9 +304,7 @@
     if (dashMeta) dashMeta.innerHTML = lines.map(esc).join(" · ");
 
     if (dashPlanChip) {
-      const p = premState.premium || {};
-      const isPrem = p.active === true && (Number(p.expiresAt) || 0) > Date.now();
-      dashPlanChip.textContent = isPrem ? T("premiumHeading") : T("dashFreeAccount");
+        dashPlanChip.textContent = isPrem ? T("premiumHeading") : T("dashFreeAccount");
     }
 
     if (dashFieldName) dashFieldName.value = profile.name || "";
@@ -291,7 +312,11 @@
     if (dashFieldWhatsApp) dashFieldWhatsApp.value = profile.whatsapp || "";
     if (dashFieldDob) dashFieldDob.value = profile.dob || "";
     if (dashFieldPincode) dashFieldPincode.value = profile.pincode || "";
-  }
+
+    // Save hash only after the profile has rendered successfully.
+    if (head) head.dataset.pkProfileKey = profileKey;
+}
+
 
   /* ========== RECOMMENDED PRACTICE ========== */
 
