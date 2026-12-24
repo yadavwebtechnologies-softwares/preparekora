@@ -291,6 +291,7 @@
       let html = '<div class="admin-header-actions" style="margin-bottom:16px;"><h2 style="margin:0;font-size:15px;font-weight:600;">General</h2></div>';
       html += '<div class="card" style="max-width:560px;">';
       html += field("WhatsApp group URL", "hGenWhatsApp", d.whatsappGroupUrl, { maxlength: 500, placeholder: "https://chat.whatsapp.com/..." });
+      html += field("Instagram URL", "hGenInstagram", d.instagramUrl, { maxlength: 500, placeholder: "https://www.instagram.com/preparekora.in/" });
       html += area("Homepage About text", "hGenAbout", d.homeAboutText, { maxlength: 2000, rows: 4 });
       html += field("Hero date text", "hGenHero", d.heroDateText, { maxlength: 200, placeholder: "PrepareKora Online Platform" });
       html += '<div class="form-actions" style="margin-top:16px;"><button class="btn btn-primary" id="hGenSave" type="button">Save</button></div>';
@@ -301,7 +302,7 @@
         if (err) err.hidden = true;
         btn.disabled = true;
         try {
-          await api("/admin/home/general", { method: "PUT", body: JSON.stringify({ whatsappGroupUrl: $("hGenWhatsApp").value.trim(), homeAboutText: $("hGenAbout").value.trim(), heroDateText: $("hGenHero").value.trim() }) });
+          await api("/admin/home/general", { method: "PUT", body: JSON.stringify({ whatsappGroupUrl: $("hGenWhatsApp").value.trim(), instagramUrl: $("hGenInstagram").value.trim(), homeAboutText: $("hGenAbout").value.trim(), heroDateText: $("hGenHero").value.trim() }) });
           toast("Saved", "success");
         } catch (e) { if (err) { err.textContent = e.message || "Save failed"; err.hidden = false; } }
         finally { btn.disabled = false; }
