@@ -61,13 +61,11 @@
     card.innerHTML =
       '<div class="test-icon" aria-hidden="true"></div>' +
       '<div class="test-info">' +
-        '<div class="test-title-row">' +
-          '<h3 class="test-title">' + esc(title) + '</h3>' +
-          freeChip +
-        '</div>' +
+        '<h3 class="test-title">' + esc(title) + '</h3>' +
         '<div class="test-meta">' +
           '<span>' + (Number(test.questionCount) || 0) + ' ' + esc(t("questionsUnit")) + '</span>' +
           '<span>' + (Number(test.minutes) || 0) + ' ' + esc(t("minutesUnit")) + '</span>' +
+          freeChip +
         '</div>' +
       '</div>' +
       '<a class="test-arrow" href="' + startHref + '" aria-label="' + esc(startLabel) + ' ' + esc(title) + '"></a>';
