@@ -35,39 +35,7 @@
   }
 
   function buildCard(test) {
-    const card = document.createElement("article");
-    card.className = "test-card";
-
-    const useAs = (window.PK && window.PK.lang === "as");
-    const titleText = (useAs && test.titleAs && String(test.titleAs).trim()) ? test.titleAs : test.title;
-    const freeChip = isFreeTest(test) ? '<span class="free-chip">' + esc(t("freeTest")) + '</span>' : "";
-
-    const startLabel = t("start");
-    const startHref = "mock-test.html?test=" + encodeURIComponent(test.id);
-
-    card.innerHTML =
-      '<div class="test-icon" aria-hidden="true"></div>' +
-      '<div class="test-info">' +
-        '<h3 class="test-title">' + esc(titleText) + '</h3>' +
-        '<div class="test-meta">' +
-          '<span>' + (Number(test.questionCount) || 0) + ' ' + esc(t("questionsUnit")) + '</span>' +
-          '<span>' + (Number(test.minutes) || 0) + ' ' + esc(t("minutesUnit")) + '</span>' +
-          freeChip +
-        '</div>' +
-      '</div>' +
-      '<a class="test-arrow" href="' + startHref + '" aria-label="' + esc(startLabel) + ' ' + esc(titleText) + '"></a>';
-
-    card.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (isGated(test)) {
-        try { sessionStorage.setItem("pk_pending_test", test.id); } catch (err) {}
-        openLoginModal();
-      } else {
-        window.location.href = startHref;
-      }
-    });
-
-    return card;
+    return window.PK_TEST_CARD.build(test);
   }
 
   function renderHero() {
