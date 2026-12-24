@@ -121,51 +121,14 @@
   }
 
   function buildCard(test) {
-    const card = document.createElement("article");
-    card.className = "test-card";
-
-    const startLabel = t("start");
-    const startHref = "mock-test.html?test=" + encodeURIComponent(test.id);
-
-    const titleText = (window.PK && window.PK.lang === "as" && test.titleAs && String(test.titleAs).trim())
-      ? test.titleAs
-      : test.title;
-
-    const freeChip = isTestFree(test)
-      ? '<span class="free-chip">' + escapeHTML(t("freeTest")) + '</span>'
-      : "";
-
-    card.innerHTML = `
-      <div class="test-icon" aria-hidden="true"></div>
-
-      <div class="test-info">
-        <div class="test-title-row">
-          <h3 class="test-title">${escapeHTML(titleText)}</h3>
-          ${freeChip}
-        </div>
-        <div class="test-meta">
-          <span>${Number(test.questionCount) || 0} ${escapeHTML(t("questionsUnit"))}</span>
-          <span>${Number(test.minutes) || 0} ${escapeHTML(t("minutesUnit"))}</span>
-        </div>
-      </div>
-
-      <a class="test-arrow"
-         href="${startHref}"
-         aria-label="${escapeHTML(startLabel)} ${escapeHTML(titleText)}"></a>
-    `;
-
-    // Whole-row click + arrow click both handled here.
-    // preventDefault() cancels the arrow's native href navigation; JS then routes.
-    card.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (isTestGated(test)) {
-        openLoginModal();
-      } else {
-        window.location.href = startHref;
-      }
-    });
-
-    return card;
+    if (window.PK_TEST_CARD && typeof window.PK_TEST_CARD.build === "function") {
+      return window.PK_TEST_CARD.build(test);
+    }
+    // fallback (should not hit — script loads before main.js)
+    const c = document.createElement("article");
+    c.className = "test-card";
+    c.innerHTML = '<div class="test-icon"></div><div class="test-info"><h3 class="test-title">' + escapeHTML(test.title || "") + '</h3><div class="test-meta"><span>' + (Number(test.questionCount)||0) + ' ' + escapeHTML(t("questionsUnit")) + '</span><span>' + (Number(test.minutes)||0) + ' ' + escapeHTML(t("minutesUnit")) + '</span></div></div><a class="test-arrow" href="mock-test.html?test=' + encodeURIComponent(test.id) + '"></a>';
+    return c;
   }
 
   function renderEarlierPagination(totalItems) {
