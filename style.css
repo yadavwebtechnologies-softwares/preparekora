@@ -126,7 +126,7 @@ code,pre,.import-textarea,.import-format-code,.hint-en,.hint-as{font-variant-num
 .test-arrow::before{content:"";width:100%;height:100%;background-color:currentColor;-webkit-mask:url("assets/icons/arrow-right.svg") center/contain no-repeat;mask:url("assets/icons/arrow-right.svg") center/contain no-repeat}
 .test-card:hover .test-arrow{color:var(--text);transform:translateX(2px)}
 .date-badge{width:50px;min-width:50px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:8px}.date-day{font-size:18px;font-weight:800;line-height:1;color:var(--text)}.date-month{color:var(--muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}.test-info{flex:1;min-width:0}
-.test-title{margin:0;font-size:1em;font-weight:600;line-height:1.4;overflow-wrap:anywhere;color:var(--text)}
+.test-title{margin:0 0 4px;font-size:1em;font-weight:600;line-height:1.4;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .test-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;color:var(--muted);font-size:11px}
 
 /* LEGACY-UNUSED: .test-publisher, .start-button, .date-badge, .date-day, .date-month — removed from buildCard.
@@ -135,7 +135,7 @@ code,pre,.import-textarea,.import-format-code,.hint-en,.hint-as{font-variant-num
 /* ─── Exam badge ─── */
 .exam-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--radius-full);background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 /* ─── Free chip + gated ─── */
-.test-title-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;min-width:0}.test-title-row .test-title{margin:0;flex:0 1 auto;min-width:0}.test-card .free-chip{position:absolute;top:8px;right:12px;display:inline-flex;align-items:center;flex-shrink:0;padding:2px 7px;border-radius:var(--radius-full);background:var(--free-bg);color:var(--free-text);border:1px solid var(--free-border);font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none;z-index:1} .test-title-row{padding-right:56px}.test-card.is-gated .start-button{opacity:.85}.test-card .gated-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid var(--border);border-radius:var(--radius-full);background:var(--surface);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-right:6px}.test-card .gated-chip svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.test-title-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;min-width:0}.test-title-row .test-title{margin:0;flex:0 1 auto;min-width:0}.test-card .free-chip{display:inline-flex;align-items:center;flex-shrink:0;padding:2px 7px;border-radius:var(--radius-full);background:var(--free-bg);color:var(--free-text);border:1px solid var(--free-border);font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none} .test-title-row{padding-right:56px}.test-card.is-gated .start-button{opacity:.85}.test-card .gated-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid var(--border);border-radius:var(--radius-full);background:var(--surface);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-right:6px}.test-card .gated-chip svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ─── Pagination ─── */
 .pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px}.pagination-btn{padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;color:var(--text);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all var(--t-fast)}.pagination-btn:hover:not(:disabled){background:var(--surface);border-color:var(--border-strong)}.pagination-btn:disabled{opacity:.45;cursor:not-allowed}.pagination-info{color:var(--muted);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
 
@@ -247,7 +247,7 @@ code,pre,.import-textarea,.import-format-code,.hint-en,.hint-as{font-variant-num
 .page-heading h1{font-size:24px}
 .page-heading p{font-size:13px}
   .test-card{gap:10px;padding:10px 11px}
-  .test-card .free-chip{top:6px;right:8px;font-size:8px;padding:1px 5px}
+  .test-card .free-chip{font-size:8px;padding:1px 5px}
   .test-title-row{padding-right:48px}
   .test-icon{width:32px;height:32px}
   .test-icon::before{width:18px;height:18px}
