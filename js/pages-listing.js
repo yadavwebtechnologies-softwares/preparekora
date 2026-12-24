@@ -8,7 +8,7 @@
   function T(k, v) { return (window.PK && PK.t) ? PK.t(k, v) : k; }
   function slugify(name) { return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
 
-  const path = (window.location.pathname || "").split("/").pop();
+  const path = ((window.location.pathname || "").split("/").pop() || "").split("?")[0];
 
   async function loadExams() {
     const grid = $("examsGrid"); const empty = $("examsEmpty");
@@ -59,11 +59,38 @@
       if (!tests.length) { if (empty) empty.hidden = false; return; }
       grid.replaceChildren();
       tests.forEach(function (t) {
-        if (window.PK_TEST_CARD && window.PK_TEST_CARD.build) {
-          grid.appendChild(window.PK_TEST_CARD.build(t));
+        if (!t || !t.id) return;
+        let card = null;
+        if (window.PK_TEST_CARD && typeof window.PK_TEST_CARD.build === "function") {
+          card = window.PK_TEST_CARD.build(t);
         }
+        if (!card) {
+          // Fallback inline renderer — never blank even if PK_TEST_CARD fails to load
+          card = document.createElement("article");
+          card.className = "test-card";
+          const free = t.isFree === true ? '<span class="free-chip">FREE</span>' : "";
+          card.innerHTML =
+            '<div class="test-icon" aria-hidden="true"></div>' +
+            '<div class="test-info">' +
+              '<h3 class="test-title">' + esc(t.title || "Untitled") + '</h3>' +
+              '<div class="test-meta">' +
+                '<span>' + (Number(t.questionCount) || 0) + ' Questions</span>' +
+                '<span>' + (Number(t.minutes) || 0) + ' Minutes</span>' +
+                free +
+              '</div>' +
+            '</div>' +
+            '<a class="test-arrow" href="mock-test.html?test=' + encodeURIComponent(t.id) + '"></a>';
+          card.addEventListener("click", function (e) {
+            e.preventDefault();
+            window.location.href = "mock-test.html?test=" + encodeURIComponent(t.id);
+          });
+        }
+        grid.appendChild(card);
       });
-    } catch (e) { if (empty) empty.hidden = false; }
+    } catch (e) {
+      console.error("loadTests failed:", e);
+      if (empty) empty.hidden = false;
+    }
   }
 
   async function loadCA() {
