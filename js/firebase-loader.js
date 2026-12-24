@@ -93,14 +93,18 @@
   async function loadSdk() {
     if (window.firebase && typeof window.firebase.initializeApp === "function") return;
 
-    await loadScript("https://www.gstatic.com/firebasejs/" + SDK_VERSION + "/firebase-app-compat.js");
-    await loadScript("https://www.gstatic.com/firebasejs/" + SDK_VERSION + "/firebase-auth-compat.js");
+    await Promise.all([
+      loadScript("https://www.gstatic.com/firebasejs/" + SDK_VERSION + "/firebase-app-compat.js"),
+      loadScript("https://www.gstatic.com/firebasejs/" + SDK_VERSION + "/firebase-auth-compat.js")
+    ]);
   }
 
   async function init() {
     try {
-      await loadSdk();
-      const config = await fetchConfig();
+      const sdkPromise = loadSdk();
+      const cfgPromise = fetchConfig();
+      await sdkPromise;
+      const config = await cfgPromise;
       PK_FIREBASE.config = config;
 
       let app;
